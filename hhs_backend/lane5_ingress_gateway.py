@@ -23,6 +23,7 @@ import websockets
 
 from hhs_python.runtime.hhs_pass219_lane5_unbounded_workload_scaling_bridge import (
     FULL_MANIFOLD_MODULUS,
+    Lane5NativeCandidateUnresolved,
     Lane5RouteCandidate,
     Lane5WorkloadEnvelope,
     Pass219Lane5UnboundedWorkloadBridge,
@@ -377,6 +378,19 @@ async def _http_proxy(request: Request, path: str = "") -> Response:
                 query_string=query,
                 headers=raw_headers,
                 provenance=provenance,
+            )
+        except Lane5NativeCandidateUnresolved as exc:
+            # The existing native optimizer returned no selectable route.
+            # This is unresolved routing, not a VM81/ERS proof-backed block.
+            return Response(
+                content=b"HHS Lane 5 native route unresolved; no canonical admission performed\n",
+                status_code=503,
+                media_type="text/plain",
+                headers={
+                    "X-HHS-Lane5-Ingress": "routing-unresolved",
+                    "X-HHS-Lane5-Native-Status": str(exc.native_status),
+                    "X-HHS-VM81-Admission": "not-performed",
+                },
             )
         except Lane5IngressRejected:
             # This is a native candidate-routing failure, not a VM81/ERS
