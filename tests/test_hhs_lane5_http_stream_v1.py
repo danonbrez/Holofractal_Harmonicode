@@ -76,6 +76,16 @@ class TestNativeHTTPStream(unittest.TestCase):
                 with patch.object(gateway, "_mediate_file_async", side_effect=failure):
                     return await client.post("/test", content=b"legacy payload")
 
+        from hhs_python.runtime.hhs_pass219_lane5_unbounded_workload_scaling_bridge import (
+            Lane5NativeCandidateUnresolved,
+        )
+        unresolved = asyncio.run(invoke(Lane5NativeCandidateUnresolved(7, 1)))
+        self.assertEqual(unresolved.status_code, 503)
+        self.assertEqual(unresolved.headers["x-hhs-lane5-ingress"], "routing-unresolved")
+        self.assertEqual(unresolved.headers["x-hhs-lane5-native-status"], "7")
+        self.assertEqual(unresolved.headers["x-hhs-vm81-admission"], "not-performed")
+        self.assertNotIn("rejected", unresolved.text.lower())
+
         native = asyncio.run(invoke(gateway.Lane5IngressRejected("NO_CANDIDATE")))
         self.assertEqual(native.status_code, 503)
         self.assertEqual(native.headers["x-hhs-lane5-ingress"], "native-candidate-rejected")
