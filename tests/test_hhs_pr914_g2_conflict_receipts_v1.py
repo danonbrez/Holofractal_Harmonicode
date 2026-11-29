@@ -79,6 +79,36 @@ class TestG2ConflictReceipts(unittest.TestCase):
         self.assertIn("G2_BLOCKED_FROZEN_OR_CANONICAL_AUTHORITY",
                       validate_receipt(receipt, self.contract))
 
+    def test_pending_validation_remains_blocked_with_or_without_receipts(self):
+        receipt = unresolved_receipt(self.sample(), self.contract)
+        receipt.update({
+            "status": "RESOLVED_VALIDATION_PENDING",
+            "resolution_operation": "MANUAL_REQUIREMENT_PRESERVING_RESOLUTION",
+            "integration_commit": "c" * 40,
+            "before_blob_or_tree_identities": {"source": "d" * 40},
+            "after_blob_or_tree_identities": {"source": "e" * 40},
+            "preserved_requirement_ids": ["REQ-1"],
+            "preserved_capability_ids": ["CAP-1"],
+            "semantic_assessment": "COMPATIBLE_REVIEWED",
+            "nonoverlapping_behavior_disposition": "PRESERVED",
+            "frozen_and_canonical_review": {"impact": "NO_IMPACT"},
+            "security_and_authority_review": {"impact": "NO_IMPACT"},
+            "review_authority": "EXACT_HEAD_REVIEW_REQUIRED",
+        })
+        successful = {
+            "status": "completed", "conclusion": "success",
+            "commit": "c" * 40, "run_id": 10, "job_id": 20,
+            "name": "focused-boundary",
+        }
+        for tests in ([], [{**successful, "conclusion": "failure"}], [successful]):
+            with self.subTest(receipts=tests):
+                receipt["focused_test_receipts"] = tests
+                blockers = validate_receipt(receipt, self.contract)
+                self.assertIn("G2_BLOCKED_FOCUSED_VALIDATION_PENDING", blockers)
+        receipt["status"] = "RESOLVED_FOCUSED_VALIDATION_PASSED"
+        self.assertNotIn("G2_BLOCKED_FOCUSED_VALIDATION_PENDING",
+                         validate_receipt(receipt, self.contract))
+
     def test_focused_receipts_require_successful_exact_head_jobs(self):
         receipt = unresolved_receipt(self.sample(), self.contract)
         receipt.update({
