@@ -122,6 +122,10 @@ def validate_receipt(receipt: dict, contract: dict) -> list[str]:
             blockers.append("G2_BLOCKED_UNRESOLVED_SEMANTIC_CONFLICT")
         if receipt["nonoverlapping_behavior_disposition"] in (None, "", "UNASSESSED_NONLOSS_RETENTION_REQUIRED"):
             blockers.append("G2_BLOCKED_CAPABILITY_COVERAGE_GAP")
+        if receipt["status"] == "RESOLVED_VALIDATION_PENDING":
+            # A pending integration receipt cannot satisfy G2 closure. This
+            # controls branch-evidence disposition, not native VM81 admission.
+            blockers.append("G2_BLOCKED_FOCUSED_VALIDATION_PENDING")
         if receipt["status"] == "RESOLVED_FOCUSED_VALIDATION_PASSED":
             tests = receipt["focused_test_receipts"]
             # Every cited job must be a successful exact-integration-head execution.
