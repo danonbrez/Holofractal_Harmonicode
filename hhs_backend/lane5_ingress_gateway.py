@@ -17,7 +17,7 @@ import tempfile
 from typing import Iterable, Sequence
 
 from fastapi import FastAPI, HTTPException, Request, WebSocket
-from fastapi.responses import Response
+from fastapi.responses import Response, StreamingResponse
 import httpx
 import websockets
 
@@ -363,9 +363,11 @@ async def _http_proxy(request: Request, path: str = "") -> Response:
             if not block:
                 continue
             body_bytes += len(block)
-            spool.write(block)
-        spool.flush()
-        spool.seek(0)
+            # Sequential, awaited writes retain streaming backpressure without
+            # blocking unrelated requests on the asyncio event loop.
+            await asyncio.to_thread(spool.write, block)
+        await asyncio.to_thread(spool.flush)
+        await asyncio.to_thread(spool.seek, 0)
 
         try:
             receipt = await _mediate_file_async(
@@ -436,29 +438,35 @@ async def _http_proxy(request: Request, path: str = "") -> Response:
                 request.method, target, headers=headers, content=_source(),
             )
             upstream = await request.app.state.http_client.send(outgoing, stream=True)
-            try:
-                body = await upstream.aread()
-                response_headers: dict[str, str] = {}
-                set_cookies: list[str] = []
-                for name, value in upstream.headers.multi_items():
-                    lowered = name.lower().encode("ascii", "ignore")
-                    if lowered in _HOP_BY_HOP or lowered in {b"content-length", b"content-encoding"}:
-                        continue
-                    if name.lower() == "set-cookie":
-                        set_cookies.append(value)
-                        continue
-                    response_headers[name] = value
-                response_headers["X-HHS-Lane5-Ingress"] = "mediated"
-                response = Response(
-                    content=body,
-                    status_code=upstream.status_code,
-                    headers=response_headers,
-                )
-                for value in set_cookies:
-                    response.headers.append("set-cookie", value)
-                return response
-            finally:
-                await upstream.aclose()
+            response_headers: dict[str, str] = {}
+            set_cookies: list[str] = []
+            for name, value in upstream.headers.multi_items():
+                lowered = name.lower().encode("ascii", "ignore")
+                if lowered in _HOP_BY_HOP or lowered in {b"content-length", b"content-encoding"}:
+                    continue
+                if name.lower() == "set-cookie":
+                    set_cookies.append(value)
+                    continue
+                response_headers[name] = value
+            response_headers["X-HHS-Lane5-Ingress"] = "mediated"
+
+            async def _upstream_body():
+                # The response is already behind native Lane 5 ingress.
+                # Transport it without rereading or revalidating the payload.
+                try:
+                    async for chunk in upstream.aiter_bytes(chunk_size=64 * 1024):
+                        yield chunk
+                finally:
+                    await upstream.aclose()
+
+            response = StreamingResponse(
+                _upstream_body(),
+                status_code=upstream.status_code,
+                headers=response_headers,
+            )
+            for value in set_cookies:
+                response.headers.append("set-cookie", value)
+            return response
         except httpx.HTTPError:
             return Response(
                 content=b"HHS backend unavailable behind Lane 5 ingress\n",
