@@ -144,6 +144,51 @@ class TestNativeHTTPStream(unittest.TestCase):
 
         asyncio.run(run())
 
+    def test_staged_source_preserves_declared_length_through_gateway(self):
+        import httpx
+        from unittest.mock import patch
+
+        async def run():
+            payload = b"abc"
+
+            async def upstream(request):
+                await request.aread()
+                return httpx.Response(
+                    200,
+                    headers={
+                        "content-length": str(len(payload)),
+                        "content-type": "application/octet-stream",
+                        "x-hhs-source-sha256": sha256(payload).hexdigest(),
+                        "x-hhs-canonical-hash216-admitted": "false",
+                    },
+                    content=payload,
+                )
+
+            async def native(app, **kwargs):
+                return {"workload_sha256": "0" * 64, "route_receipt_signature64": 1}
+
+            prior = getattr(gateway.app.state, "http_client", None)
+            gateway.app.state.http_client = httpx.AsyncClient(transport=httpx.MockTransport(upstream))
+            gateway.app.state.lane5_lock = asyncio.Lock()
+            try:
+                transport = httpx.ASGITransport(app=gateway.app)
+                async with httpx.AsyncClient(transport=transport, base_url="http://public.test") as client:
+                    with patch.object(gateway, "_mediate_file_async", side_effect=native):
+                        result = await client.get("/api/runtime/admin-source-stream/uploads/fixture/source")
+                self.assertEqual(result.status_code, 200)
+                self.assertEqual(result.content, payload)
+                self.assertEqual(result.headers["content-length"], "3")
+                self.assertEqual(result.headers["x-hhs-source-sha256"], sha256(payload).hexdigest())
+                self.assertEqual(result.headers["x-hhs-canonical-hash216-admitted"], "false")
+            finally:
+                await gateway.app.state.http_client.aclose()
+                if prior is not None:
+                    gateway.app.state.http_client = prior
+                else:
+                    del gateway.app.state.http_client
+
+        asyncio.run(run())
+
     def test_response_uses_incremental_upstream_iterator(self):
         import inspect
         source = inspect.getsource(gateway._http_proxy)
