@@ -440,9 +440,16 @@ async def _http_proxy(request: Request, path: str = "") -> Response:
             upstream = await request.app.state.http_client.send(outgoing, stream=True)
             response_headers: dict[str, str] = {}
             set_cookies: list[str] = []
+            # httpx.aiter_bytes() decodes content-encoded responses. Keep
+            # Content-Length only when the forwarded body is unchanged so
+            # legacy source downloads retain their declared exact byte count.
+            upstream_encoding = upstream.headers.get("content-encoding", "").strip().lower()
+            preserves_wire_length = upstream_encoding in ("", "identity")
             for name, value in upstream.headers.multi_items():
                 lowered = name.lower().encode("ascii", "ignore")
-                if lowered in _HOP_BY_HOP or lowered in {b"content-length", b"content-encoding"}:
+                if lowered in _HOP_BY_HOP or lowered == b"content-encoding":
+                    continue
+                if lowered == b"content-length" and not preserves_wire_length:
                     continue
                 if name.lower() == "set-cookie":
                     set_cookies.append(value)
