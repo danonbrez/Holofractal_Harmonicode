@@ -97,6 +97,61 @@ class TestNativeHTTPStream(unittest.TestCase):
         self.assertEqual(unavailable.headers["x-hhs-vm81-admission"], "not-performed")
         self.assertNotIn("rejected", unavailable.text.lower())
 
+    def test_upstream_egress_streams_after_native_mediation(self):
+        import httpx
+        from unittest.mock import patch
+
+        async def run():
+            payload = bytes(range(256)) * 500
+            observed = []
+
+            async def upstream(request):
+                incoming = await request.aread()
+                observed.append(("forwarded", incoming, request.headers.get("host")))
+                return httpx.Response(
+                    206,
+                    headers=[("set-cookie", "alpha=1"), ("set-cookie", "beta=2"),
+                             ("content-type", "application/octet-stream")],
+                    stream=httpx.ByteStream(payload),
+                )
+
+            async def native(app, **kwargs):
+                observed.append(("native", kwargs["body_bytes"]))
+                return {"workload_sha256": "0" * 64, "route_receipt_signature64": 1}
+
+            old_client = getattr(gateway.app.state, "http_client", None)
+            gateway.app.state.http_client = httpx.AsyncClient(
+                transport=httpx.MockTransport(upstream), base_url="http://localhost"
+            )
+            gateway.app.state.lane5_lock = asyncio.Lock()
+            try:
+                transport = httpx.ASGITransport(app=gateway.app)
+                async with httpx.AsyncClient(transport=transport, base_url="http://public.test") as client:
+                    with patch.object(gateway, "_mediate_file_async", side_effect=native):
+                        response = await client.post("/legacy", content=b"legacy binary")
+                self.assertEqual(response.status_code, 206)
+                self.assertEqual(response.content, payload)
+                self.assertEqual(response.headers["x-hhs-lane5-ingress"], "mediated")
+                self.assertEqual(response.headers.get_list("set-cookie"), ["alpha=1", "beta=2"])
+                self.assertEqual(observed[0], ("native", len(b"legacy binary")))
+                self.assertEqual(observed[1], ("forwarded", b"legacy binary", "public.test"))
+            finally:
+                await gateway.app.state.http_client.aclose()
+                if old_client is not None:
+                    gateway.app.state.http_client = old_client
+                else:
+                    del gateway.app.state.http_client
+
+        asyncio.run(run())
+
+    def test_response_uses_incremental_upstream_iterator(self):
+        import inspect
+        source = inspect.getsource(gateway._http_proxy)
+        self.assertIn("upstream.aiter_bytes(", source)
+        self.assertIn("StreamingResponse(", source)
+        self.assertNotIn("upstream.aread()", source)
+        self.assertIn("asyncio.to_thread(spool.write, block)", source)
+
     def test_request_payload_frame_width(self):
         self.assertEqual(81 * 64 // 8, 648)
 
