@@ -4,7 +4,7 @@
 Compares complete committed Git trees, including blobs, executable modes,
 symlinks, and gitlinks. The caller supplies explicit path-level attention,
 activation, and authorization domains; this tool does not grant authorization.
-History/receipt additions are distinguished from present-state mutations.
+History/receipt claims are recorded but never exempt changes without independent admission.
 """
 from __future__ import annotations
 
@@ -104,8 +104,11 @@ def evaluate(repo: Path, operation: dict) -> dict:
             if prior is not None or later is None:
                 blocked.append("SCOPE_HISTORY_APPEND_ONLY_VIOLATION")
             if not same:
+                # Caller-supplied history labels are observations, not authority.
+                # Until an independent admission wrapper validates the designation,
+                # retain the change in mutation support and the full complement.
                 history_changes.append(record)
-            continue
+                blocked.append("SCOPE_HISTORY_DESIGNATION_UNVERIFIED")
         if name not in effective:
             complement.append({**record, "identical": same})
             if not same:
@@ -131,6 +134,7 @@ def evaluate(repo: Path, operation: dict) -> dict:
         "complement_manifest": complement,
         "mutation_support": changes,
         "append_only_history_changes": history_changes,
+        "history_designation_independently_verified": False,
         "blockers": blocked,
         "scope_complement_observed": not blocked,
         "authorization_independently_verified": False,
