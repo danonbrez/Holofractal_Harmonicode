@@ -25,6 +25,7 @@ class ScopeComplementTest(unittest.TestCase):
         self.git("add", ".")
         self.git("commit", "-qm", "base")
         self.before = self.git("rev-parse", "HEAD").strip()
+        self.default_branch = self.git("branch", "--show-current").strip()
         self.base_op = {
             "operation_id": "exact-tree-test",
             "before_commit": self.before,
@@ -157,6 +158,38 @@ class ScopeComplementTest(unittest.TestCase):
         self.assertEqual(rec["after"]["mode"], "100644")
         self.assertIn("SCOPE_COMPLEMENT_MUTATED", r["blockers"])
         self.assertIn("observation_sha256", r)
+
+    def test_skipped_intermediate_transition_fails_closed(self):
+        (self.repo / "manuscript.md").unlink()
+        intermediate = self.commit("temporary deletion")
+        (self.repo / "manuscript.md").write_bytes(b"unchanged manuscript\\n")
+        self.commit("restoration")
+        r = self.assess()
+        self.assertIn("SCOPE_OPERATION_PARENT_MISMATCH", r["blockers"])
+        self.assertFalse(r["before_is_direct_parent"])
+        self.assertNotEqual(intermediate, self.before)
+
+    def test_direct_parent_identity_is_recorded(self):
+        (self.repo / "native.c").write_text("int x = 12;")
+        self.commit()
+        r = self.assess()
+        self.assertTrue(r["before_is_direct_parent"])
+        self.assertEqual(r["after_parent_commits_ordered"], [self.before])
+        self.assertNotIn("SCOPE_OPERATION_PARENT_MISMATCH", r["blockers"])
+
+    def test_merge_parent_order_preserved_and_requires_multi_parent_recovery(self):
+        self.git("checkout", "-qb", "other")
+        (self.repo / "side.txt").write_text("side")
+        self.commit("side")
+        self.git("checkout", "-q", self.default_branch)
+        (self.repo / "native.c").write_text("int x = 9;")
+        first_parent = self.commit("main-side")
+        self.git("merge", "--no-ff", "-qm", "merge two parents", "other")
+        r = self.assess(before_commit=first_parent)
+        self.assertEqual(len(r["after_parent_commits_ordered"]), 2)
+        self.assertEqual(r["after_parent_commits_ordered"][0], first_parent)
+        self.assertIn("SCOPE_MULTI_PARENT_RECOVERY_UNVERIFIED", r["blockers"])
+        self.assertIn("SCOPE_COMPLEMENT_MUTATED", r["blockers"])
 
     def test_activation_must_be_inside_attention(self):
         with self.assertRaisesRegex(scope.ScopeError, "SCOPE_ATTENTION_AUTHORITY_CONFLATED"):
