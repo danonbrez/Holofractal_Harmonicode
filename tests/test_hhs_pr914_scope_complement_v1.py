@@ -91,15 +91,72 @@ class ScopeComplementTest(unittest.TestCase):
         (self.repo / "receipt.json").write_text('{"ok": true}')
         self.commit()
         r = self.assess(append_only_history_receipt_paths=["receipt.json"])
-        self.assertTrue(r["scope_complement_observed"])
+        self.assertFalse(r["scope_complement_observed"])
+        self.assertIn("SCOPE_HISTORY_DESIGNATION_UNVERIFIED", r["blockers"])
+        self.assertIn("SCOPE_COMPLEMENT_MUTATED", r["blockers"])
         self.assertEqual(len(r["append_only_history_changes"]), 1)
-        self.assertFalse(any(x["path"] == "receipt.json" for x in r["mutation_support"]))
+        self.assertTrue(any(x["path"] == "receipt.json" for x in r["mutation_support"]))
+        self.assertFalse(r["history_designation_independently_verified"])
 
     def test_history_cannot_rewrite_existing_record(self):
         (self.repo / "manuscript.md").write_text("changed")
         self.commit()
         r = self.assess(append_only_history_receipt_paths=["manuscript.md"])
         self.assertIn("SCOPE_HISTORY_APPEND_ONLY_VIOLATION", r["blockers"])
+
+    def test_history_label_cannot_hide_arbitrary_added_file(self):
+        (self.repo / "unexpected.json").write_text("not a receipt")
+        self.commit()
+        r = self.assess(append_only_history_receipt_paths=["unexpected.json"])
+        self.assertIn("SCOPE_HISTORY_DESIGNATION_UNVERIFIED", r["blockers"])
+        self.assertIn("SCOPE_COMPLEMENT_MUTATED", r["blockers"])
+        self.assertEqual(r["mutation_support"][0]["path"], "unexpected.json")
+
+    def test_symlink_target_changes_are_detected(self):
+        import os
+        target = self.repo / "document.link"
+        os.symlink("manuscript.md", target)
+        self.commit("symlink base")
+        base = self.git("rev-parse", "HEAD").strip()
+        target.unlink()
+        os.symlink("native.c", target)
+        self.commit("symlink target changed")
+        r = self.assess(before_commit=base)
+        rec = next(x for x in r["mutation_support"] if x["path"] == "document.link")
+        self.assertEqual(rec["before"]["mode"], "120000")
+        self.assertNotEqual(rec["before"]["oid"], rec["after"]["oid"])
+        self.assertIn("SCOPE_COMPLEMENT_MUTATED", r["blockers"])
+
+    def test_gitlink_changes_are_detected(self):
+        # Populate two legitimate commit IDs as submodule gitlink targets.
+        target_a = self.before
+        (self.repo / "native.c").write_text("int x = 4;")
+        target_b = self.commit("submodule target")
+        self.git("update-index", "--add", "--cacheinfo", "160000", target_a, "vendor/module")
+        self.git("commit", "-qm", "gitlink base")
+        base = self.git("rev-parse", "HEAD").strip()
+        self.git("update-index", "--add", "--cacheinfo", "160000", target_b, "vendor/module")
+        self.git("commit", "-qm", "gitlink moved")
+        r = self.assess(before_commit=base)
+        rec = next(x for x in r["mutation_support"] if x["path"] == "vendor/module")
+        self.assertEqual(rec["before"]["mode"], "160000")
+        self.assertEqual(rec["before"]["type"], "commit")
+        self.assertEqual(rec["after"]["oid"], target_b)
+        self.assertIn("SCOPE_COMPLEMENT_MUTATED", r["blockers"])
+
+    def test_non_utf8_git_filename_preserves_byte_identity(self):
+        import os
+        raw_name = b"invalid-\\xff.bin".replace(b"\\xff", bytes([255]))
+        raw_path = os.fsencode(str(self.repo)) + b"/" + raw_name
+        with open(raw_path, "wb") as fh:
+            fh.write(b"source bytes")
+        self.commit()
+        r = self.assess()
+        original = raw_name.decode("utf-8", "surrogateescape")
+        rec = next(x for x in r["mutation_support"] if x["path"] == original)
+        self.assertEqual(rec["after"]["mode"], "100644")
+        self.assertIn("SCOPE_COMPLEMENT_MUTATED", r["blockers"])
+        self.assertIn("observation_sha256", r)
 
     def test_activation_must_be_inside_attention(self):
         with self.assertRaisesRegex(scope.ScopeError, "SCOPE_ATTENTION_AUTHORITY_CONFLATED"):
