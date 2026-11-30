@@ -109,27 +109,69 @@ def evaluate(repo: Path, operation: dict) -> dict:
     if before not in parents:
         blocked.append("SCOPE_OPERATION_PARENT_MISMATCH")
     if len(parents) > 1:
-        # Full-resolution merge admission requires each ordered parent-state
-        # and its separate mutation/recovery observation; one edge is insufficient.
+        # Observation of each edge does not itself establish full-resolution
+        # recovery of the ordered histories and transformation payload.
         blocked.append("SCOPE_MULTI_PARENT_RECOVERY_UNVERIFIED")
+
+    # Every merge parent is independently compared to the exact resulting tree.
+    # The ordinary operation fields remain the requested before->after edge.
+    # An unobserved parent can never be silently treated as identical.
+    parent_observations = []
+    for index, parent_sha in enumerate(parents):
+        parent_tree, parent_entries = _tree(repo, parent_sha)
+        edge_changes = []
+        edge_complement = []
+        edge_history = []
+        edge_paths = set(parent_entries) | set(new)
+        edge_blockers = []
+        for name in sorted(edge_paths):
+            prior, later = parent_entries.get(name), new.get(name)
+            identical = prior == later
+            record = {"path": name, "before": prior, "after": later}
+            if name in history_paths:
+                if prior is not None or later is None:
+                    edge_blockers.append("SCOPE_HISTORY_APPEND_ONLY_VIOLATION")
+                if not identical:
+                    edge_history.append(record)
+                    edge_blockers.append("SCOPE_HISTORY_DESIGNATION_UNVERIFIED")
+            if name not in effective:
+                edge_complement.append({**record, "identical": identical})
+                if not identical:
+                    edge_blockers.append("SCOPE_COMPLEMENT_MUTATED")
+            if not identical:
+                edge_changes.append({**record, "in_effective_scope": name in effective})
+        edge_blockers = sorted(set(edge_blockers))
+        blocked.extend(edge_blockers)
+        parent_observations.append({
+            "parent_order_index": index,
+            "parent_commit": parent_sha,
+            "parent_tree": parent_tree,
+            "path_universe_count": len(edge_paths),
+            "before_path_count": len(parent_entries),
+            "after_path_count": len(new),
+            "complement_manifest": edge_complement,
+            "mutation_support": edge_changes,
+            "append_only_history_changes": edge_history,
+            "blockers": edge_blockers,
+        })
+
+    # Preserve the explicitly requested edge evidence even for incorrect,
+    # non-parent before commits so mismatched history can be diagnosed.
     for name in sorted(all_paths):
         prior, later = old.get(name), new.get(name)
-        same = prior == later
+        identical = prior == later
         record = {"path": name, "before": prior, "after": later}
         if name in history_paths:
             if prior is not None or later is None:
                 blocked.append("SCOPE_HISTORY_APPEND_ONLY_VIOLATION")
-            if not same:
-                # Caller-supplied history labels are observations, not authority.
-                # Until an independent admission wrapper validates the designation,
-                # retain the change in mutation support and the full complement.
+            if not identical:
                 history_changes.append(record)
                 blocked.append("SCOPE_HISTORY_DESIGNATION_UNVERIFIED")
         if name not in effective:
-            complement.append({**record, "identical": same})
-            if not same:
+            complement.append({**record, "identical": identical})
+            if not identical:
                 blocked.append("SCOPE_COMPLEMENT_MUTATED")
-        if not same:
+        if not identical:
             changes.append({**record, "in_effective_scope": name in effective})
     if not isinstance(operation.get("scope_authority_reference"), str) or not operation["scope_authority_reference"]:
         blocked.append("SCOPE_AUTHORITY_REFERENCE_MISSING")
@@ -141,6 +183,8 @@ def evaluate(repo: Path, operation: dict) -> dict:
         "before_commit": before, "after_commit": after,
         "after_parent_commits_ordered": parents,
         "before_is_direct_parent": before in parents,
+        "ordered_parent_observations": parent_observations,
+        "all_parent_tree_edges_observed": len(parent_observations) == len(parents) and bool(parents),
         "before_tree": before_tree, "after_tree": after_tree,
         "attention_scope_A_t": sorted(attention),
         "authorized_free_parameters_Theta_auth_t": sorted(authorized),
