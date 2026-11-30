@@ -162,7 +162,7 @@ class ScopeComplementTest(unittest.TestCase):
     def test_skipped_intermediate_transition_fails_closed(self):
         (self.repo / "manuscript.md").unlink()
         intermediate = self.commit("temporary deletion")
-        (self.repo / "manuscript.md").write_bytes(b"unchanged manuscript\\n")
+        (self.repo / "manuscript.md").write_bytes(b"unchanged manuscript\n")
         self.commit("restoration")
         r = self.assess()
         self.assertIn("SCOPE_OPERATION_PARENT_MISMATCH", r["blockers"])
