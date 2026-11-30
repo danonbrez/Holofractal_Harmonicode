@@ -49,7 +49,7 @@ def verify_object(repo: Path, oid: str, kind: str, algorithm: str) -> dict:
     # Hash original Git object representation, including type and byte length.
     # Stream exact bytes to avoid materializing large source files in RAM.
     digest = hashlib.new(algorithm)
-    digest.update(f"{kind} {expected_size}\\0".encode("ascii"))
+    digest.update(f"{kind} {expected_size}\0".encode("ascii"))
     process = subprocess.Popen(["git", "-C", str(repo), "cat-file", kind, oid],
                                stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     read = 0
@@ -85,13 +85,13 @@ def recover_state(repo: Path, commit: str) -> dict:
     entries = []
     external_gitlinks = []
     raw = git(repo, "ls-tree", "-rtz", "--full-tree", sha)
-    if raw and not raw.endswith(b"\\0"):
+    if raw and not raw.endswith(b"\0"):
         raise RecoveryError("RECOVERY_UNTERMINATED_TREE_LIST")
-    for record in raw.split(b"\\0"):
+    for record in raw.split(b"\0"):
         if not record:
             continue
         try:
-            header, path_bytes = record.split(b"\\t", 1)
+            header, path_bytes = record.split(b"\t", 1)
             mode, kind, oid = header.decode("ascii").split(" ")
         except (ValueError, UnicodeDecodeError) as exc:
             raise RecoveryError("RECOVERY_TREE_RECORD_INVALID") from exc
@@ -146,7 +146,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     receipt = recover_state(args.repository, args.commit)
-    rendered = json.dumps(receipt, indent=2, sort_keys=True, ensure_ascii=True) + "\\n"
+    rendered = json.dumps(receipt, indent=2, sort_keys=True, ensure_ascii=True) + "\n"
     if args.output:
         args.output.write_text(rendered, encoding="utf-8")
     else:
