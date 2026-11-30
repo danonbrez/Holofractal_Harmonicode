@@ -191,6 +191,42 @@ class ScopeComplementTest(unittest.TestCase):
         self.assertIn("SCOPE_MULTI_PARENT_RECOVERY_UNVERIFIED", r["blockers"])
         self.assertIn("SCOPE_COMPLEMENT_MUTATED", r["blockers"])
 
+    def test_merge_each_parent_has_independent_exact_tree_complement(self):
+        self.git("checkout", "-qb", "other")
+        (self.repo / "manuscript.md").write_text("other branch edits narrative")
+        second_parent = self.commit("other modifies manuscript")
+        self.git("checkout", "-q", self.default_branch)
+        (self.repo / "native.c").write_text("int x = 123;")
+        first_parent = self.commit("first modifies native")
+        self.git("merge", "--no-ff", "-qm", "merge unrelated edits", "other")
+        r = self.assess(before_commit=first_parent)
+        self.assertTrue(r["all_parent_tree_edges_observed"])
+        self.assertEqual(r["after_parent_commits_ordered"], [first_parent, second_parent])
+        self.assertEqual([x["parent_commit"] for x in r["ordered_parent_observations"]],
+                         [first_parent, second_parent])
+        first, second = r["ordered_parent_observations"]
+        self.assertIn("manuscript.md", [x["path"] for x in first["mutation_support"]])
+        self.assertIn("native.c", [x["path"] for x in second["mutation_support"]])
+        self.assertIn("SCOPE_COMPLEMENT_MUTATED", first["blockers"])
+        # A change present only across the second-parent edge must still block.
+        self.assertFalse(second["blockers"] == [])
+        self.assertIn("SCOPE_MULTI_PARENT_RECOVERY_UNVERIFIED", r["blockers"])
+
+    def test_hidden_second_parent_change_detected_despite_clean_first_edge(self):
+        self.git("checkout", "-qb", "other")
+        (self.repo / "manuscript.md").write_text("different in second parent")
+        other = self.commit("other-only modified manuscript")
+        self.git("checkout", "-q", self.default_branch)
+        (self.repo / "native.c").write_text("int x = 42;")
+        first = self.commit("first changes native")
+        # Merge has a conflict on neither path, yielding other-branch manuscript.
+        self.git("merge", "--no-ff", "-qm", "merge second-parent content", "other")
+        r = self.assess(before_commit=first)
+        self.assertEqual(r["after_parent_commits_ordered"], [first, other])
+        self.assertTrue(any(x["path"] == "native.c"
+                            for x in r["ordered_parent_observations"][1]["mutation_support"]))
+        self.assertIn("SCOPE_COMPLEMENT_MUTATED", r["ordered_parent_observations"][1]["blockers"])
+
     def test_activation_must_be_inside_attention(self):
         with self.assertRaisesRegex(scope.ScopeError, "SCOPE_ATTENTION_AUTHORITY_CONFLATED"):
             self.assess(attention_scope_A_t=[])
