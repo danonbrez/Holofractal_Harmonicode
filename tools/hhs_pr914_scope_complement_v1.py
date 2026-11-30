@@ -37,6 +37,15 @@ def _sha(repo: Path, ref: str) -> str:
     return result
 
 
+def _parents(repo: Path, sha: str) -> list[str]:
+    fields = _git(repo, "rev-list", "--parents", "-n", "1", sha).decode("ascii").strip().split()
+    if not fields or fields[0] != sha or any(not OID.fullmatch(p) for p in fields):
+        raise ScopeError("SCOPE_PARENT_GRAPH_INVALID")
+    if len(set(fields[1:])) != len(fields[1:]):
+        raise ScopeError("SCOPE_PARENT_GRAPH_DUPLICATE")
+    return fields[1:]
+
+
 def _tree(repo: Path, sha: str) -> tuple[str, dict[str, dict]]:
     tree_oid = _git(repo, "rev-parse", f"{sha}^{{tree}}").decode("ascii").strip()
     if not OID.fullmatch(tree_oid):
@@ -74,6 +83,7 @@ def evaluate(repo: Path, operation: dict) -> dict:
         raise ScopeError("SCOPE_OPERATION_ID_REQUIRED")
     before = _sha(repo, operation["before_commit"])
     after = _sha(repo, operation["after_commit"])
+    parents = _parents(repo, after)
     before_tree, old = _tree(repo, before)
     after_tree, new = _tree(repo, after)
     attention = _paths(operation.get("attention_scope_A_t"), "attention")
@@ -96,6 +106,12 @@ def evaluate(repo: Path, operation: dict) -> dict:
     complement = []
     blocked = []
     history_changes = []
+    if before not in parents:
+        blocked.append("SCOPE_OPERATION_PARENT_MISMATCH")
+    if len(parents) > 1:
+        # Full-resolution merge admission requires each ordered parent-state
+        # and its separate mutation/recovery observation; one edge is insufficient.
+        blocked.append("SCOPE_MULTI_PARENT_RECOVERY_UNVERIFIED")
     for name in sorted(all_paths):
         prior, later = old.get(name), new.get(name)
         same = prior == later
@@ -123,6 +139,8 @@ def evaluate(repo: Path, operation: dict) -> dict:
         "schema": STATUS,
         "operation_id": operation["operation_id"],
         "before_commit": before, "after_commit": after,
+        "after_parent_commits_ordered": parents,
+        "before_is_direct_parent": before in parents,
         "before_tree": before_tree, "after_tree": after_tree,
         "attention_scope_A_t": sorted(attention),
         "authorized_free_parameters_Theta_auth_t": sorted(authorized),
