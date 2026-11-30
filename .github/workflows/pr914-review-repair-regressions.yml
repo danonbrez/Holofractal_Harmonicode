@@ -7,6 +7,8 @@ on:
       - 'tests/test_hhs_lane5_public_host_forwarding_v1.py'
       - 'tools/hhs_pr914_g2_conflict_receipts.py'
       - 'tools/hhs_pr914_scope_complement_v1.py'
+      - 'tools/hhs_pr914_git_state_recovery_v1.py'
+      - 'tests/test_hhs_pr914_git_state_recovery_v1.py'
       - 'tests/test_hhs_pr914_scope_complement_v1.py'
       - 'tests/test_hhs_pr914_g2_conflict_receipts_v1.py'
       - 'applications/holofractal_harmonizer/src/admin-source-stream.mjs'
@@ -34,5 +36,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_hhs_pr914_g2_conflict_receipts_v1.py' -v
       - name: PR914 scope complement exact-tree regression and history-designation guards
         run: python -m unittest discover -s tests -p 'test_hhs_pr914_scope_complement_v1.py' -v
+      - name: Exact Git state object recoverability and ordered-parent evidence
+        run: python -m unittest discover -s tests -p 'test_hhs_pr914_git_state_recovery_v1.py' -v
       - name: Stream cancellation and existing admin staging checks
         run: node --test applications/holofractal_harmonizer/tests/admin-source-stream.test.mjs
