@@ -208,8 +208,11 @@ class ScopeComplementTest(unittest.TestCase):
         self.assertIn("manuscript.md", [x["path"] for x in first["mutation_support"]])
         self.assertIn("native.c", [x["path"] for x in second["mutation_support"]])
         self.assertIn("SCOPE_COMPLEMENT_MUTATED", first["blockers"])
-        # A change present only across the second-parent edge must still block.
-        self.assertFalse(second["blockers"] == [])
+        # The second-parent edge changes native.c inside the declared effective
+        # scope: record the mutation without inventing a complement violation.
+        self.assertEqual(second["blockers"], [])
+        self.assertTrue(any(x["path"] == "native.c" and x["in_effective_scope"]
+                            for x in second["mutation_support"]))
         self.assertIn("SCOPE_MULTI_PARENT_RECOVERY_UNVERIFIED", r["blockers"])
 
     def test_hidden_second_parent_change_detected_despite_clean_first_edge(self):
@@ -225,7 +228,10 @@ class ScopeComplementTest(unittest.TestCase):
         self.assertEqual(r["after_parent_commits_ordered"], [first, other])
         self.assertTrue(any(x["path"] == "native.c"
                             for x in r["ordered_parent_observations"][1]["mutation_support"]))
-        self.assertIn("SCOPE_COMPLEMENT_MUTATED", r["ordered_parent_observations"][1]["blockers"])
+        self.assertEqual(r["ordered_parent_observations"][1]["blockers"], [])
+        self.assertTrue(any(x["path"] == "native.c" and x["in_effective_scope"]
+                            for x in r["ordered_parent_observations"][1]["mutation_support"]))
+        self.assertIn("SCOPE_MULTI_PARENT_RECOVERY_UNVERIFIED", r["blockers"])
 
     def test_activation_must_be_inside_attention(self):
         with self.assertRaisesRegex(scope.ScopeError, "SCOPE_ATTENTION_AUTHORITY_CONFLATED"):
