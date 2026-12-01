@@ -98,6 +98,63 @@ class ExactRecoveryTests(unittest.TestCase):
         self.assertIn("RECOVERY_GIT_OBJECT_UNAVAILABLE", receipt["blockers"])
         self.assertFalse(receipt["snapshot_object_bytes_recovered"])
 
+    def test_recursive_linear_history_preserves_every_state(self):
+        (self.repo / "novel.md").write_bytes(b"intermediate, full-resolution text")
+        middle = self.commit("revision")
+        (self.repo / "novel.md").write_bytes(b"original narrative bytes\n")
+        final = self.commit("restoration")
+        r = recovery.recover_ancestry(self.repo, final)
+        self.assertEqual(r["ancestry_order"], [self.base, middle, final])
+        self.assertEqual(r["state_count"], 3)
+        self.assertTrue(r["source_database_ancestry_objects_verified"])
+        self.assertTrue(r["all_ordered_parent_states_observed"])
+        self.assertFalse(r["independent_durable_reconstruction_verified"])
+        self.assertFalse(r["authorization_independently_verified"])
+        self.assertFalse(r["g2_complete"])
+        states = {v["commit"]: v for v in r["states"]}
+        self.assertNotEqual(states[middle]["tree"], states[final]["tree"])
+
+    def test_recursive_merge_preserves_parent_order_and_shared_ancestors(self):
+        self.git("checkout", "-qb", "other")
+        (self.repo / "other.txt").write_text("other")
+        other = self.commit("branch")
+        self.git("checkout", "-q", self.default_branch)
+        (self.repo / "native.c").write_text("int x = 2;")
+        first = self.commit("first")
+        self.git("merge", "--no-ff", "-qm", "merge", "other")
+        merged = self.git("rev-parse", "HEAD").strip()
+        r = recovery.recover_ancestry(self.repo, merged)
+        self.assertEqual(r["state_count"], 4)
+        self.assertEqual(set(r["ancestry_order"]), {self.base, other, first, merged})
+        self.assertEqual(r["states"][-1]["parents_ordered"], [first, other])
+        self.assertTrue(r["source_database_ancestry_objects_verified"])
+        self.assertEqual(r["states"][0]["commit"], self.base)
+
+    def test_recursive_gitlink_preserves_external_dependency_blocker(self):
+        self.git("update-index", "--add", "--cacheinfo", "160000", self.base, "vendor/module")
+        head = self.commit("external dependency")
+        r = recovery.recover_ancestry(self.repo, head)
+        self.assertIn("RECOVERY_EXTERNAL_GITLINK_CONTENT_UNVERIFIED", r["blockers"])
+        self.assertFalse(r["source_database_ancestry_objects_verified"])
+
+    def test_recursive_missing_parent_fails_closed(self):
+        (self.repo / "next.txt").write_text("next")
+        head = self.commit("next")
+        original = recovery._raw_ordered_parents
+        def altered(repo, sha):
+            if sha == head:
+                return ["a" * 40]
+            return original(repo, sha)
+        with mock.patch.object(recovery, "_raw_ordered_parents", side_effect=altered):
+            with self.assertRaises(recovery.RecoveryError):
+                recovery.recover_ancestry(self.repo, head)
+
+    def test_recursive_duplicate_parent_rejected(self):
+        with mock.patch.object(recovery, "_raw_ordered_parents",
+                               return_value=[self.base, self.base]):
+            with self.assertRaisesRegex(recovery.RecoveryError, "RECOVERY_ANCESTRY_CYCLE"):
+                recovery.recover_ancestry(self.repo, self.base)
+
     def test_missing_commit_fails_closed(self):
         with self.assertRaises(recovery.RecoveryError):
             recovery.recover_state(self.repo, "a" * 40)
