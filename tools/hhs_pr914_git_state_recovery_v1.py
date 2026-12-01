@@ -139,13 +139,104 @@ def recover_state(repo: Path, commit: str) -> dict:
     return receipt
 
 
+
+def _raw_ordered_parents(repo: Path, sha: str) -> list[str]:
+    """Read parent order from the exact stored commit payload, not a log walk."""
+    content = git(repo, "cat-file", "commit", sha)
+    header, separator, _body = content.partition(b"\n\n")
+    if not separator:
+        raise RecoveryError("RECOVERY_COMMIT_HEADER_MALFORMED")
+    parents = []
+    for line in header.split(b"\n"):
+        if line.startswith(b"parent "):
+            value = line[7:]
+            try:
+                parent = value.decode("ascii")
+            except UnicodeDecodeError as exc:
+                raise RecoveryError("RECOVERY_COMMIT_PARENT_MALFORMED") from exc
+            if not OID.fullmatch(parent):
+                raise RecoveryError("RECOVERY_COMMIT_PARENT_MALFORMED")
+            parents.append(parent)
+    if len(set(parents)) != len(parents):
+        raise RecoveryError("RECOVERY_DUPLICATE_PARENT")
+    return parents
+
+
+def recover_ancestry(repo: Path, head: str) -> dict:
+    """Iteratively verify each ancestor's exact Git state, preserving causal DAG.
+
+    Each per-state receipt is retained at full observed resolution. This proves
+    only source-object-database readability and consistency, not independent
+    reconstruction, authorization, or external transformation payload recovery.
+    """
+    root = exact_oid(repo, f"{head}^{{commit}}")
+    # Postorder traversal permits a parent-first receipt without flattening the
+    # ordered parent lists. No parent can be silently dropped on read failure.
+    colors: dict[str, int] = {}
+    raw_parents: dict[str, list[str]] = {}
+    order: list[str] = []
+    stack = [(root, False)]
+    while stack:
+        sha, leaving = stack.pop()
+        if leaving:
+            colors[sha] = 2
+            order.append(sha)
+            continue
+        if colors.get(sha) == 2:
+            continue
+        if colors.get(sha) == 1:
+            raise RecoveryError("RECOVERY_ANCESTRY_CYCLE")
+        colors[sha] = 1
+        parents = _raw_ordered_parents(repo, sha)
+        raw_parents[sha] = parents
+        stack.append((sha, True))
+        # Duplicate reachable parents appear as separate stack items in DAGs;
+        # a traversal stack must permit those previously scheduled nodes.
+        for parent in reversed(parents):
+            if colors.get(parent) == 1:
+                raise RecoveryError("RECOVERY_ANCESTRY_CYCLE")
+            if colors.get(parent) != 2:
+                stack.append((parent, False))
+    receipts = []
+    blockers = []
+    for sha in order:
+        receipt = recover_state(repo, sha)
+        if receipt["parents_ordered"] != raw_parents[sha]:
+            blockers.append("RECOVERY_PARENT_LIST_MISMATCH")
+        for parent in raw_parents[sha]:
+            if parent not in colors or colors[parent] != 2:
+                blockers.append("RECOVERY_PARENT_STATE_MISSING")
+        blockers.extend(receipt["blockers"])
+        receipts.append(receipt)
+    result = {
+        "schema": "HHS_PR914_RECURSIVE_GIT_ANCESTRY_RECOVERY_OBSERVATION_V1",
+        "root_commit": root,
+        "ancestry_order": order,
+        "states": receipts,
+        "state_count": len(receipts),
+        "all_ordered_parent_states_observed": not blockers,
+        "blockers": sorted(set(blockers)),
+        "source_database_ancestry_objects_verified": not blockers,
+        "independent_durable_reconstruction_verified": False,
+        "external_transformation_payloads_verified": False,
+        "authorization_independently_verified": False,
+        "g1_complete": False, "g2_complete": False,
+        "promotion_authorized": False,
+    }
+    payload = json.dumps(result, ensure_ascii=True, sort_keys=True, separators=(",", ":"))
+    result["observation_sha256"] = hashlib.sha256(payload.encode("ascii")).hexdigest()
+    return result
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repository", type=Path, default=Path.cwd())
     parser.add_argument("--commit", required=True)
+    parser.add_argument("--recursive", action="store_true", help="Observe all ordered ancestral states")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    receipt = recover_state(args.repository, args.commit)
+    receipt = (recover_ancestry(args.repository, args.commit) if args.recursive
+               else recover_state(args.repository, args.commit))
     rendered = json.dumps(receipt, indent=2, sort_keys=True, ensure_ascii=True) + "\n"
     if args.output:
         args.output.write_text(rendered, encoding="utf-8")
