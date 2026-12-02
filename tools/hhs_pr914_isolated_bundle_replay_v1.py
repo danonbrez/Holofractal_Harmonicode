@@ -67,7 +67,7 @@ def validate_registration(reg: object) -> None:
     states = reg.get("states")
     if not isinstance(refs, dict) or not refs or not isinstance(states, dict) or not states:
         fail("RECOVERY_UNIVERSE_INCOMPLETE")
-    if any(not isinstance(k, str) or not k.startswith("refs/") or not re.fullmatch(r"[0-9a-f]{40,64}", str(v)) for k,v in refs.items()):
+    if any(not isinstance(k, str) or not (k.startswith("refs/") or k == "HEAD") or not re.fullmatch(r"[0-9a-f]{40,64}", str(v)) for k,v in refs.items()):
         fail("RECOVERY_REF_DOMAIN_MISMATCH")
     for sha, state in states.items():
         if not re.fullmatch(r"[0-9a-f]{40,64}", sha) or not isinstance(state, dict):
@@ -106,7 +106,7 @@ def replay(bundle_path: Path, registration_path: Path) -> dict:
         store = Path(temp) / "clean.git"
         run("git", "init", "--bare", "-q", str(store))
         # No remotes: import all registered bundle refs into a blank object DB.
-        for ref in sorted(bundle_refs):
+        for ref in sorted(x for x in bundle_refs if x.startswith("refs/")):
             run("git", "-C", str(store), "-c", "protocol.file.allow=always",
                 "fetch", "--no-tags", "--no-write-fetch-head", str(bundle),
                 f"+{ref}:{ref}")
@@ -117,7 +117,7 @@ def replay(bundle_path: Path, registration_path: Path) -> dict:
         for line in out.splitlines():
             k, v = line.split(" ", 1)
             result_refs[k] = v
-        if result_refs != reg["refs"]:
+        if result_refs != {k: v for k, v in reg["refs"].items() if k.startswith("refs/")}:
             fail("RECOVERY_REF_DOMAIN_MISMATCH")
         if (store / "objects" / "info" / "alternates").exists():
             fail("RECOVERY_SOURCE_OBJECT_BACKFILL_DETECTED")
