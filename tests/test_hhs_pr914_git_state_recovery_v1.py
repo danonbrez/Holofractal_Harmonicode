@@ -132,7 +132,10 @@ class ExactRecoveryTests(unittest.TestCase):
 
     def test_recursive_gitlink_preserves_external_dependency_blocker(self):
         self.git("update-index", "--add", "--cacheinfo", "160000", self.base, "vendor/module")
-        head = self.commit("external dependency")
+        # Preserve the staged gitlink: a generic git add -A without a checked
+        # out submodule would otherwise remove the synthetic index entry.
+        self.git("commit", "-qm", "external dependency")
+        head = self.git("rev-parse", "HEAD").strip()
         r = recovery.recover_ancestry(self.repo, head)
         self.assertIn("RECOVERY_EXTERNAL_GITLINK_CONTENT_UNVERIFIED", r["blockers"])
         self.assertFalse(r["source_database_ancestry_objects_verified"])
