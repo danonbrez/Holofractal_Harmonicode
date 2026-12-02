@@ -9,6 +9,8 @@ on:
       - 'tools/hhs_pr914_scope_complement_v1.py'
       - 'tools/hhs_pr914_git_state_recovery_v1.py'
       - 'tools/hhs_pr914_git_bundle_reconstruction_v1.py'
+      - 'tools/hhs_pr914_isolated_bundle_replay_v1.py'
+      - 'tests/test_hhs_pr914_isolated_bundle_replay_v1.py'
       - 'tests/test_hhs_pr914_git_bundle_reconstruction_v1.py'
       - 'tests/test_hhs_pr914_git_state_recovery_v1.py'
       - 'tests/test_hhs_pr914_scope_complement_v1.py'
@@ -42,5 +44,7 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_hhs_pr914_git_state_recovery_v1.py' -v
       - name: Independent clean-store reconstruction from retained Git bundle
         run: python -m unittest discover -s tests -p 'test_hhs_pr914_git_bundle_reconstruction_v1.py' -v
+      - name: Preregistered multi-ref retained-only replay regressions
+        run: python -m unittest discover -s tests -p 'test_hhs_pr914_isolated_bundle_replay_v1.py' -v
       - name: Stream cancellation and existing admin staging checks
         run: node --test applications/holofractal_harmonizer/tests/admin-source-stream.test.mjs
