@@ -1,0 +1,269 @@
+{
+  "schema": "HHS_PR914_SOURCE_ISOLATED_HISTORICAL_RECOVERY_CONTRACT_V1",
+  "contract_date": "2026-12-03",
+  "repository": "danonbrez/Holofractal_Harmonicode",
+  "coordinating_pr": 914,
+  "coordinating_branch": "feature/admin-resumable-sql-staging-20261114",
+  "specified_at_head": "0195257a3533a969d10b5bdc210bf6922cb1f376",
+  "status": "SPECIFIED_SOURCE_ISOLATED_COMPLETE_RECOVERY_PENDING",
+  "role_boundary": {
+    "contract_authority": "NORMATIVE_SPECIFICATION_ONLY",
+    "implementation_execution": "SEPARATE_IMPLEMENTATION_AGENT",
+    "contract_presence_is_recovery_evidence": false,
+    "contract_presence_is_retention_provenance_or_release_evidence": false
+  },
+  "extends_without_relaxing": {
+    "full_resolution_historical_preservation": {
+      "path": "contracts/architecture/HHS_PR914_FULL_RESOLUTION_HISTORICAL_PRESERVATION_CONTRACT_V1.json",
+      "commit": "63861a5993fa0f5cb372be3b9e7ebbb30aed5c27",
+      "blob_sha": "3d5ffa9fe37a249aeb9574252925d8951de993fc"
+    },
+    "corpus_nonloss_amendment": {
+      "path": "contracts/architecture/HHS_PR914_G1_G2_CORPUS_NONLOSS_RECONCILIATION_AMENDMENT_V1.json",
+      "blob_sha": "a03ce349f2751bfbee23df0857dd510ace9ee6e5"
+    },
+    "attention_authority_scope_contract": {
+      "path": "contracts/architecture/HHS_PR914_ATTENTION_AUTHORITY_KNOWLEDGE_SCOPE_CONTRACT_V1.json",
+      "blob_sha": "d27a75d48ac06f60784fc0b2b1ccb398c3af5ec0"
+    },
+    "accepted_prior_component": {
+      "head": "0195257a3533a969d10b5bdc210bf6922cb1f376",
+      "focused_run": "46924427607",
+      "focused_job": "143615039066",
+      "accepted_scope": "Requested-head recursive Git-object verification and clean-store reconstruction while the source remains available, with caller-supplied bundle checksum comparison.",
+      "source_isolated_recovery_established": false,
+      "complete_corpus_recovery_established": false
+    },
+    "alternate_or_competing_runtime_or_admission_authority_created": false,
+    "existing_vm81_hash72_hash216_lane5_native_frozen_security_or_release_rules_relaxed": false
+  },
+  "purpose": "Require reconstruction from preregistered, independently retained evidence while the original repository and object database are enforceably unavailable. Prove exact identity and complete coverage across the registered recovery universe without consulting, regenerating, or backfilling from the source during isolation.",
+  "formal_recovery_model": {
+    "universe": "U_t is the exact registered set of authoritative ref observations, included historical states, snapshot-only states, external content dependencies, and ordered transformations through t.",
+    "registered_history": "H_registered is the immutable preregistered expectation record for U_t, including exact identities, full-resolution manifests, retained-content locators, retention provenance, and authorization evidence.",
+    "retained_content": "B_retained is the complete set of immutable retained artifacts needed to restore U_t without source access.",
+    "isolated_restore": "H_restored = Restore(B_retained, I_source_unavailable), where I_source_unavailable is an independently witnessed execution environment with no source-repository or source-object-database access.",
+    "isolated_condition": "R_isolated(H) = Restore(B_retained) AND ExactIdentity(H_restored,H_registered) AND SourceUnavailable AND CompleteCoverage(H) AND ProvenanceValid(B_retained).",
+    "original_resolution_condition": "ForAll k <= t: Recover(H_t,k) =_{Omega_k} S_k.",
+    "transformation_condition": "For every ordered transformation T_j in U_t, TransformationRecoverable(T_j) requires its exact retained operation payload, ordered parent states, resulting state, operation order, authorization, provenance, and original-resolution replay or equality evidence.",
+    "single_dag_is_complete_corpus": false,
+    "git_objects_prove_external_operation_payload_or_authorization": false,
+    "isolated_git_recovery_alone_discharges_admit_T": false
+  },
+  "registered_recovery_universe": {
+    "required_members": [
+      "Every authoritative current-main, PR, un-PR'd-branch, snapshot-only, tag, external-base, and other included ref observation at its exact observed identity.",
+      "Every included commit, tree, blob, mode, symlink, raw path, gitlink identity, ordered parent list, original commit metadata, and required external object or large-content dependency.",
+      "Every intermediate and historically restored state, including states absent from current tips and duplicate-tip states that retain distinct ref or provenance observations.",
+      "Every source observation, merge, cherry-pick, patch, manual resolution, replacement, authorized deletion, reconstruction, correction, exclusion, deferral, and candidate-composition transformation.",
+      "Every G1 path and requirement ledger identity and every G2 transformation and candidate-state identity required for cumulative reconciliation."
+    ],
+    "exact_domain_registration": "Register stable universe, ref, state, transformation, and retained-artifact identities plus exact domain-set cardinalities and complete machine-readable membership content before isolation.",
+    "collection_or_permission_failure_is_empty_universe": false,
+    "attention_focus_changed_files_or_latest_head_may_narrow_universe": false,
+    "source_ref_move_or_delete_after_registration_changes_registered_obligations": false,
+    "unregistered_reachable_history_may_be_silently_ignored": false
+  },
+  "phase_1_preregistration": {
+    "must_complete_before_source_isolation": true,
+    "registration_receipt_required_fields": [
+      "recovery_universe_id",
+      "registration_timestamp_and_exact_source_head",
+      "complete_ref_observation_inventory_and_exact_retained_locator",
+      "expected_ref_to_commit_and_commit_to_tree_maps",
+      "per_state_ordered_parent_and_original_resolution_manifest_locators",
+      "ordered_transformation_ledger_and_payload_retention_locators",
+      "g1_path_requirement_and_g2_transformation_ledger_identities",
+      "retained_artifact_ids_sha256_sizes_and_prerequisites",
+      "durable_storage_identities_retention_classes_and_independent_failure_domain_evidence",
+      "retention_provenance_and_authorization_receipts",
+      "registration_procedure_and_exact_tool_source_identities",
+      "registration_run_job_replay_and_independent_review_receipts",
+      "registration_receipt_content_identity_and_independent_retention_locator"
+    ],
+    "expectations_must_be_retained_outside_source_and_restore_object_stores": true,
+    "expectations_may_be_regenerated_from_source_during_isolated_verification": false,
+    "bundle_checksum_alone_is_independent_provenance": false,
+    "locator_without_retrievable_content_is_retention_evidence": false,
+    "hash_without_underlying_expectation_content_is_exact_identity_evidence": false,
+    "retained_bundle_prerequisites": "Every bundle prerequisite and external content dependency must be present in B_retained or carry an explicit unresolved blocker. A thin bundle requiring an unretained source object is incomplete."
+  },
+  "phase_2_enforced_source_isolation": {
+    "required_witness_fields": [
+      "isolation_environment_and_mechanism_identity",
+      "denied_source_repository_worktree_and_object_store_identities",
+      "denied_alternates_object_pools_shared_hardlinks_and_local_clone_paths",
+      "denied_source_network_promisor_partial_clone_and_lazy_fetch_channels",
+      "allowed_retained_artifact_and_preregistered_expectation_ids",
+      "clean_restore_object_store_before_identity",
+      "source_inaccessibility_probe_commands_results_and_timestamps",
+      "isolation_start_and_end_receipts",
+      "independent_witness_or_replay_identity"
+    ],
+    "source_unavailability_must_be_enforced_by_environment": "Deny access to the source worktree, .git directory, object database, alternates, object pools, shared object hardlinks, source remotes, promisor/lazy-fetch paths, and source-backed bundle regeneration. A process assertion that it did not intend to read the source is insufficient.",
+    "negative_access_probe_required": "Demonstrate that representative source paths and fetch channels are inaccessible inside the isolated environment without altering, deleting, renaming, or damaging the actual source repository.",
+    "source_path_may_be_used_as_bundle_input": false,
+    "source_may_supply_expected_or_actual_observations_during_restore_or_comparison": false,
+    "missing_source_access_may_be_repaired_by_relaxing_isolation": false,
+    "secrets_or_capability_tokens_may_appear_in_probe_or_environment_receipts": false
+  },
+  "phase_3_independent_restoration": {
+    "permitted_inputs": [
+      "Preregistered retained artifacts listed in B_retained.",
+      "Preregistered immutable expectations retained independently of the source.",
+      "The exact reviewed restoration procedure and its declared non-source dependencies."
+    ],
+    "restore_target": "A newly initialized clean Git object store with no preexisting source objects, alternates, object pools, working-tree dependencies, or local-object hardlink optimization.",
+    "forbidden_fallbacks": [
+      "Reading the original repository to obtain a missing object, ref, expectation, parent, or transformation.",
+      "Regenerating a replacement bundle from the source after registration.",
+      "Fetching missing prerequisites from origin or another unregistered repository.",
+      "Treating a current-source observation as the expected historical receipt.",
+      "Substituting equivalent reconstructed content for an unavailable original payload."
+    ],
+    "all_requested_refs_states_and_transformations_must_be_restored_or_explicitly_blocked": true,
+    "temporary_or_test_repositories_establish_durable_retention": false
+  },
+  "phase_4_exact_identity_verification": {
+    "comparison_source": "Compare restored observations only with preregistered immutable expectations; do not recompute expected values from the live source.",
+    "required_exact_comparisons": [
+      "Exact ref-observation domain and ref-to-commit maps.",
+      "Exact state domain, commit bytes and identities, tree identities, and ordered parent lists for every state.",
+      "Exact blob, tree, and commit object bytes using the original Git type-size-NUL-content representation and object format.",
+      "Exact raw path bytes represented as hexadecimal, file modes, object types, symlink target bytes, and gitlink identities.",
+      "Exact intermediate states and content restoration chronology without flattening duplicate trees or shared ancestors.",
+      "Exact external-content bytes and dependency relationships where included in the registered universe.",
+      "Exact ordered transformation payloads, parent states, resulting states, operation order, authorization, and provenance through their independent evidence path."
+    ],
+    "set_closure": "RegisteredRefs = RecoveredRefs AND RegisteredStates = RecoveredStates AND RegisteredTransformations = RecoveredTransformations AND RegisteredExternalDependencies = RecoveredExternalDependencies, with explicit non-loss dispositions for every authorized exception.",
+    "missing_or_unregistered_reachable_members_fail_closed": true,
+    "unreachable_extra_objects": "Inventory and retain or quarantine them under policy; they cannot satisfy missing registered content and must not be silently presented as registered recovery evidence.",
+    "sample_or_head_only_comparison_is_universal_proof": false,
+    "matching_current_source_and_bundle_without_preregistered_expectations_is_isolated_proof": false
+  },
+  "external_transformation_and_authority_evidence": {
+    "separate_from_git_object_recovery": true,
+    "required": "Retain and recover original operation payloads, ordered suboperations, conflict and requirement dispositions, before/after states, dependencies, original authorship, authority references, and independently authenticated authorization and provenance receipts.",
+    "commit_message_or_resulting_tree_may_substitute_for_operation_payload": false,
+    "caller_declared_history_or_authority_may_be_promoted_to_verified": false,
+    "git_commit_or_tag_existence_proves_integration_authorization": false,
+    "native_rejection_or_fixture_parent_may_be_overridden_by_recovery_success": false,
+    "restricted_payloads": "Preserve controlled exact retention and identity evidence without placing secrets or administrator capability tokens in receipts, URLs, request bodies, saved projects, or logs."
+  },
+  "recovery_receipt_schema": {
+    "required_fields": [
+      "recovery_universe_id_and_registration_receipt_identity",
+      "retained_artifact_and_storage_provenance_identities",
+      "source_isolation_witness_identity",
+      "restoration_procedure_and_clean_store_identities",
+      "registered_and_recovered_ref_state_transformation_external_dependency_set_comparisons",
+      "per_ref_per_state_and_per_transformation_receipt_locators",
+      "exact_object_raw_path_order_mode_and_original_resolution_comparisons",
+      "external_payload_authorization_and_provenance_results",
+      "g1_path_requirement_and_g2_transformation_binding_results",
+      "blockers_and_explicit_non_loss_dispositions",
+      "exact_implementation_head_and_focused_run_job_step_receipts",
+      "independent_review_and_replay_receipts",
+      "verification_timestamp",
+      "status"
+    ],
+    "independent_flags_required": {
+      "source_unavailable_enforced": false,
+      "preregistered_expectations_only": false,
+      "retained_bundle_checksum_matches": false,
+      "retention_provenance_independently_verified": false,
+      "clean_store_reconstruction_verified": false,
+      "registered_refs_exact": false,
+      "registered_states_exact": false,
+      "registered_transformations_exact": false,
+      "external_payloads_recovered": false,
+      "authorization_independently_verified": false,
+      "complete_corpus_coverage_verified": false,
+      "full_resolution_recovery_verified": false,
+      "g1_complete": false,
+      "g2_complete": false,
+      "promotion_authorized": false
+    },
+    "flag_aggregation_rule": "No higher-level recovery or admission flag may be inferred from a subset. Unknown, stale, skipped, pending, inaccessible, or unbound evidence remains false or blocked.",
+    "permitted_success_status": "SOURCE_ISOLATED_COMPLETE_ORIGINAL_RESOLUTION_RECOVERY_VALIDATED only when every required universe member and independent predicate passes at the exact registered universe and implementation head."
+  },
+  "failure_states": [
+    "RECOVERY_UNIVERSE_INCOMPLETE",
+    "RECOVERY_PREREGISTRATION_MISSING_OR_STALE",
+    "RECOVERY_EXPECTATIONS_SOURCE_REGENERATED",
+    "RECOVERY_RETAINED_ARTIFACT_IDENTITY_MISMATCH",
+    "RECOVERY_RETENTION_PROVENANCE_UNVERIFIED",
+    "RECOVERY_RETAINED_PREREQUISITE_MISSING",
+    "RECOVERY_SOURCE_ISOLATION_NOT_ENFORCED",
+    "RECOVERY_SOURCE_ACCESS_DETECTED",
+    "RECOVERY_SOURCE_OBJECT_BACKFILL_DETECTED",
+    "RECOVERY_REF_DOMAIN_MISMATCH",
+    "RECOVERY_STATE_DOMAIN_MISMATCH",
+    "RECOVERY_ORDERED_ANCESTRY_MISMATCH",
+    "RECOVERY_ORIGINAL_OBJECT_OR_RAW_PATH_MISMATCH",
+    "RECOVERY_EXTERNAL_DEPENDENCY_UNRECOVERABLE",
+    "RECOVERY_TRANSFORMATION_DOMAIN_MISMATCH",
+    "RECOVERY_OPERATION_PAYLOAD_UNRECOVERABLE",
+    "RECOVERY_AUTHORIZATION_OR_PROVENANCE_UNVERIFIED",
+    "RECOVERY_G1_G2_LEDGER_BINDING_INCOMPLETE",
+    "RECOVERY_EXACT_HEAD_VALIDATION_MISSING",
+    "RECOVERY_INDEPENDENT_REVIEW_MISSING"
+  ],
+  "required_focused_regression_evidence": [
+    "Positive linear and ordered-multi-parent recovery with the source object store enforceably inaccessible and expectations preregistered.",
+    "Positive multi-ref recovery containing an unmerged branch, an intermediate state later restored in content, and a snapshot-only state not reachable from the primary head.",
+    "Negative proof that a missing preregistered expectation cannot be regenerated from the source during isolation.",
+    "Negative proof that missing objects, parents, bundle prerequisites, refs, states, external dependencies, and transformations fail closed without source backfill.",
+    "Altered retained bytes, malformed or mismatched checksums, invalid retention provenance, and unauthorized transformation evidence fail closed independently.",
+    "Exact non-UTF8 raw-path hexadecimal, symlink, nested tree, duplicate-tip, shared-ancestor, and intermediate-state comparisons.",
+    "External gitlink or large-content dependencies remain blocked until their separately retained exact content and provenance are recovered.",
+    "Source-access, alternate, object-pool, local-hardlink, network, promisor, and lazy-fetch escape paths are denied by the isolation tests without modifying the real source.",
+    "An available-source clean-clone test is labeled as a control only and is never accepted as the source-isolated positive proof.",
+    "Focused hosted validation binds the exact implementation head, run, job, and successful relevant steps; skipped, stale, queued, or unrelated jobs receive no credit."
+  ],
+  "ledger_integration": {
+    "g1": "Bind every registered source and ref observation to the exhaustive path and requirement ledgers. Source-isolated recovery of one head cannot close G1 while any included source state, current-main path, requirement, or non-loss disposition is unrecovered or unbound.",
+    "g2": "Bind every recovered integration transformation to ordered parent states, exact operation payload, resulting candidate state, path and requirement effects, authorization, and exact-head validation. Reconstructed Git ancestry cannot close G2 while any transformation or candidate state is unaccounted.",
+    "attention_and_lane5": "Isolation, focused tests, hydration, compaction, or active attention cannot narrow the registered universe or redefine the complement that must survive.",
+    "refresh_and_invalidation": "Any source-ref, universe, retained-artifact, expectation, transformation, procedure, or candidate change requires an explicit staleness assessment and rebinding of affected registration and recovery receipts before acceptance."
+  },
+  "acceptance_sequence_for_implementation_agent": [
+    "Extend the existing PR #914 recovery toolchain and receipt architecture without introducing another admission or runtime authority.",
+    "Implement immutable universe and expectation registration with independently retained content and provenance before isolation.",
+    "Implement enforced source isolation and independently replayable inaccessibility witnesses without damaging the source repository.",
+    "Implement clean-store restoration solely from retained artifacts and comparison solely against preregistered expectations.",
+    "Implement exact multi-ref, multi-state, external-dependency, and transformation set reconciliation with per-member receipts.",
+    "Bind the resulting receipts to G1/G2 and obtain focused exact-head CI plus independent review; retain all unrelated gate failures and skipped jobs explicitly."
+  ],
+  "current_boundary_at_specification": {
+    "mechanical_requested_head_reconstruction_validated_at_0195257a": true,
+    "bundle_checksum_comparison_validated_at_0195257a": true,
+    "source_isolated_reconstruction_validated": false,
+    "independent_retention_provenance_validated": false,
+    "complete_ref_state_transformation_coverage_validated": false,
+    "external_payload_authorization_and_provenance_validated": false,
+    "historical_state_register_complete": false,
+    "transformation_ledger_complete": false,
+    "full_resolution_recovery_validated": false,
+    "pass205_exact_head_failure_waived": false,
+    "g0_gate_passed": false,
+    "g1_complete": false,
+    "g2_complete": false,
+    "candidate_composed": false,
+    "g7_authorized": false,
+    "main_merge": "NOT_PERFORMED",
+    "production_deploy": "NOT_PERFORMED"
+  },
+  "non_authorization": {
+    "automatic_mass_merge_or_candidate_promotion_authorized": false,
+    "alternate_vm81_hash72_hash216_lane5_receipt_mutation_or_truth_authority_authorized": false,
+    "native_rejection_bypass_authorized": false,
+    "force_push_frozen_history_rewrite_or_inherited_history_pruning_authorized": false,
+    "untrusted_failed_malicious_secret_or_expired_dependency_bulk_merge_authorized": false,
+    "fixture_or_genesis_parent_reclassified_as_production_authority": false,
+    "administrator_capability_token_in_url_body_saved_project_log_or_receipt_authorized": false,
+    "browser_token_issuing_endpoint_authorized": false,
+    "main_merge_authorized": false,
+    "production_deploy_authorized": false
+  }
+}
