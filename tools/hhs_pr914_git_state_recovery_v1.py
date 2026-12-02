@@ -54,14 +54,23 @@ def verify_object(repo: Path, oid: str, kind: str, algorithm: str) -> dict:
                                stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     read = 0
     assert process.stdout is not None
-    while True:
-        chunk = process.stdout.read(1024 * 1024)
-        if not chunk:
-            break
-        read += len(chunk)
-        digest.update(chunk)
-    stderr = process.stderr.read() if process.stderr is not None else b""
-    if process.wait() != 0 or read != expected_size:
+    assert process.stderr is not None
+    try:
+        while True:
+            chunk = process.stdout.read(1024 * 1024)
+            if not chunk:
+                break
+            read += len(chunk)
+            digest.update(chunk)
+        stderr = process.stderr.read()
+        exit_code = process.wait()
+    finally:
+        process.stdout.close()
+        process.stderr.close()
+        if process.poll() is None:
+            process.kill()
+            process.wait()
+    if exit_code != 0 or read != expected_size:
         raise RecoveryError("RECOVERY_OBJECT_READ_FAILED:" +
                             stderr.decode("utf-8", "replace")[:160])
     if digest.hexdigest() != oid:
