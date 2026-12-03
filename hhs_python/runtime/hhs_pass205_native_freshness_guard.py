@@ -28,6 +28,9 @@ def _build_inputs(root: pathlib.Path) -> tuple[pathlib.Path, ...]:
         root / "hhs_runtime" / "c" / "hhs_pass205_continuation.h",
         root / "hhs_runtime" / "src" / "hhs_hash216.c",
         root / "hhs_runtime" / "include" / "hhs_hash216.h",
+        # The bridge is the active compiler/linker recipe (-lcrypto).
+        # Changes must invalidate prebuilt objects even when C timestamps do not.
+        root / "hhs_python" / "runtime" / "hhs_pass205_continuation_bridge.py",
     )
 
 
