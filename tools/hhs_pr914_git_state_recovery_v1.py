@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -23,9 +24,23 @@ class RecoveryError(ValueError):
     pass
 
 
+def _isolated_git_env() -> dict[str, str]:
+    """Deny inherited Git object paths, alternates, config and lazy fetch."""
+    env = {key: value for key, value in os.environ.items()
+           if not key.startswith("GIT_")
+           and key not in {"SSH_ASKPASS", "GIT_ASKPASS"}}
+    env.update({"GIT_CONFIG_NOSYSTEM": "1",
+                "GIT_CONFIG_GLOBAL": os.devnull,
+                "GIT_TERMINAL_PROMPT": "0",
+                "GIT_NO_LAZY_FETCH": "1",
+                "GIT_ALLOW_PROTOCOL": "file"})
+    return env
+
+
 def git(repo: Path, *args: str) -> bytes:
     process = subprocess.run(["git", "-C", str(repo), *args],
-                             stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                             env=_isolated_git_env())
     if process.returncode:
         raise RecoveryError("RECOVERY_GIT_OBJECT_UNAVAILABLE:" +
                             process.stderr.decode("utf-8", "replace")[:300])
@@ -51,7 +66,8 @@ def verify_object(repo: Path, oid: str, kind: str, algorithm: str) -> dict:
     digest = hashlib.new(algorithm)
     digest.update(f"{kind} {expected_size}\0".encode("ascii"))
     process = subprocess.Popen(["git", "-C", str(repo), "cat-file", kind, oid],
-                               stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                               stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                               env=_isolated_git_env())
     read = 0
     assert process.stdout is not None
     assert process.stderr is not None
