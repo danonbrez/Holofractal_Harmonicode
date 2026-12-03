@@ -63,7 +63,7 @@ class NativeFreshnessTests(unittest.TestCase):
         text = (ROOT / "hhs_python/runtime/hhs_pass205_continuation_bridge.py").read_text()
         self.assertIn("ensure_pass205_native_freshness(_repo_root())", text)
         self.assertIn('if not freshness["ready_for_loader"]:', text)
-        self.assertIn('" -lcrypto"', text.replace('"-lcrypto"', '" -lcrypto"'))
+        self.assertIn('"-lcrypto"', text)
 
 
 if __name__ == "__main__":
