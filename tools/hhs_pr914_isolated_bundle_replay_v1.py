@@ -82,7 +82,14 @@ def validate_registration(reg: object) -> None:
         fail("RECOVERY_STATE_DOMAIN_MISMATCH")
 
 
-def replay(bundle_path: Path, registration_path: Path) -> dict:
+def replay(bundle_path: Path, registration_path: Path,
+           expected_registration_sha256: str) -> dict:
+    # An expectation file cannot serve as its own independent identity anchor.
+    if not isinstance(expected_registration_sha256, str) or not HEX.fullmatch(expected_registration_sha256):
+        fail("RECOVERY_PREREGISTRATION_ANCHOR_MISSING")
+    registered_sha, _ = hash_file(registration_path)
+    if registered_sha != expected_registration_sha256:
+        fail("RECOVERY_PREREGISTRATION_IDENTITY_MISMATCH")
     # No source-repository parameter or source-derived expectations.
     reg = json.loads(registration_path.read_text(encoding="utf-8"))
     validate_registration(reg)
@@ -140,7 +147,10 @@ def replay(bundle_path: Path, registration_path: Path) -> dict:
         "schema": SCHEMA,
         "retained_bundle_sha256": actual_sha,
         "retained_bundle_size_bytes": actual_size,
-        "registration_sha256": hash_file(registration_path)[0],
+        "registration_sha256": registered_sha,
+        "expected_registration_sha256": expected_registration_sha256,
+        "registration_identity_matches_supplied_anchor": True,
+        "registration_anchor_independently_authenticated": False,
         "registered_refs": reg["refs"],
         "registered_state_count": len(reg["states"]),
         "recovered_state_count": len(recovered),
@@ -168,9 +178,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--retained-bundle", type=Path, required=True)
     parser.add_argument("--preregistered-expectations", type=Path, required=True)
+    parser.add_argument("--expected-registration-sha256", required=True,
+                        help="SHA-256 from an independent preregistration record")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    receipt = replay(args.retained_bundle, args.preregistered_expectations)
+    receipt = replay(args.retained_bundle, args.preregistered_expectations,
+                     args.expected_registration_sha256)
     rendered = json.dumps(receipt, indent=2, sort_keys=True) + "\n"
     if args.output:
         args.output.write_text(rendered, encoding="utf-8")
