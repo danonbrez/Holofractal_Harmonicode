@@ -39,6 +39,9 @@ class RetainedReplayTest(unittest.TestCase):
         self.git("commit", "-qm", message)
         return self.git("rev-parse", "HEAD").strip()
 
+    def anchor(self, registration):
+        return hashlib.sha256(registration.read_bytes()).hexdigest()
+
     def prepare(self):
         # Registration is deliberately generated BEFORE source removal.
         self.git("checkout", "-qb", "unmerged")
@@ -75,7 +78,7 @@ class RetainedReplayTest(unittest.TestCase):
     def test_source_deleted_before_replay_and_multiple_refs_restore(self):
         bundle, registration, reg = self.prepare()
         shutil.rmtree(self.repo)
-        result = probe.replay(bundle, registration)
+        result = probe.replay(bundle, registration, self.anchor(registration))
         self.assertTrue(result["registered_states_exact"])
         self.assertTrue(result["registered_refs_exact"])
         self.assertEqual(result["registered_state_count"], len(reg["states"]))
@@ -88,7 +91,8 @@ class RetainedReplayTest(unittest.TestCase):
         bundle, registration, _ = self.prepare()
         proc = subprocess.run(
             ["python", str(SOURCE), "--retained-bundle", str(bundle),
-             "--preregistered-expectations", str(registration)],
+             "--preregistered-expectations", str(registration),
+             "--expected-registration-sha256", self.anchor(registration)],
             capture_output=True, text=True)
         self.assertNotEqual(proc.returncode, 0)
         receipt = json.loads(proc.stdout)
@@ -103,6 +107,7 @@ class RetainedReplayTest(unittest.TestCase):
         proc = subprocess.run(
             ["python", str(SOURCE), "--retained-bundle", str(bundle),
              "--preregistered-expectations", str(registration),
+             "--expected-registration-sha256", self.anchor(registration),
              "--output", str(output)],
             capture_output=True, text=True)
         self.assertNotEqual(proc.returncode, 0)
@@ -112,13 +117,43 @@ class RetainedReplayTest(unittest.TestCase):
         self.assertFalse(receipt["full_resolution_recovery_verified"])
         self.assertFalse(receipt["g2_complete"])
 
+    def test_modified_expectations_rejected_against_previous_anchor(self):
+        bundle, registration, reg = self.prepare()
+        anchored = self.anchor(registration)
+        reg["states"][self.initial]["tree"] = "a" * 40
+        registration.write_text(json.dumps(reg))
+        with self.assertRaisesRegex(probe.mod.RecoveryError,
+                                    "RECOVERY_PREREGISTRATION_IDENTITY_MISMATCH"):
+            probe.replay(bundle, registration, anchored)
+
+    def test_missing_registration_anchor_rejected(self):
+        bundle, registration, _ = self.prepare()
+        for invalid in ("", "a" * 40, "A" * 64):
+            with self.subTest(invalid=invalid):
+                with self.assertRaisesRegex(probe.mod.RecoveryError,
+                                            "RECOVERY_PREREGISTRATION_ANCHOR_MISSING"):
+                    probe.replay(bundle, registration, invalid)
+
+    def test_cli_rejects_stale_anchor_before_reconstruction(self):
+        bundle, registration, reg = self.prepare()
+        stale = self.anchor(registration)
+        reg["refs"].pop(next(iter(reg["refs"])))
+        registration.write_text(json.dumps(reg))
+        proc = subprocess.run(
+            ["python", str(SOURCE), "--retained-bundle", str(bundle),
+             "--preregistered-expectations", str(registration),
+             "--expected-registration-sha256", stale],
+            capture_output=True, text=True)
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertIn("RECOVERY_PREREGISTRATION_IDENTITY_MISMATCH", proc.stderr)
+
     def test_tampered_retained_bundle_rejected(self):
         bundle, registration, _ = self.prepare()
         with bundle.open("ab") as f:
             f.write(b"tampered")
         with self.assertRaisesRegex(probe.mod.RecoveryError,
                                     "RECOVERY_RETAINED_ARTIFACT_IDENTITY_MISMATCH"):
-            probe.replay(bundle, registration)
+            probe.replay(bundle, registration, self.anchor(registration))
 
     def test_missing_registered_ref_fails_closed(self):
         bundle, registration, reg = self.prepare()
@@ -126,7 +161,7 @@ class RetainedReplayTest(unittest.TestCase):
         registration.write_text(json.dumps(reg))
         with self.assertRaisesRegex(probe.mod.RecoveryError,
                                     "RECOVERY_REF_DOMAIN_MISMATCH"):
-            probe.replay(bundle, registration)
+            probe.replay(bundle, registration, self.anchor(registration))
 
     def test_unregistered_state_cannot_be_silently_omitted(self):
         bundle, registration, reg = self.prepare()
@@ -134,13 +169,13 @@ class RetainedReplayTest(unittest.TestCase):
         registration.write_text(json.dumps(reg))
         with self.assertRaisesRegex(probe.mod.RecoveryError,
                                     "RECOVERY_STATE_DOMAIN_MISMATCH"):
-            probe.replay(bundle, registration)
+            probe.replay(bundle, registration, self.anchor(registration))
 
     def test_missing_registration_cannot_be_regenerated(self):
         bundle, _, _ = self.prepare()
         shutil.rmtree(self.repo)
         with self.assertRaises(FileNotFoundError):
-            probe.replay(bundle, self.root / "missing-registration.json")
+            probe.replay(bundle, self.root / "missing-registration.json", "a" * 64)
 
     def test_modified_expected_state_rejected(self):
         bundle, registration, reg = self.prepare()
@@ -149,7 +184,7 @@ class RetainedReplayTest(unittest.TestCase):
         registration.write_text(json.dumps(reg))
         with self.assertRaisesRegex(probe.mod.RecoveryError,
                                     "RECOVERY_ORIGINAL_OBJECT_OR_RAW_PATH_MISMATCH"):
-            probe.replay(bundle, registration)
+            probe.replay(bundle, registration, self.anchor(registration))
 
 
 if __name__ == "__main__":
