@@ -158,6 +158,33 @@ class ExactRecoveryTests(unittest.TestCase):
             with self.assertRaisesRegex(recovery.RecoveryError, "RECOVERY_ANCESTRY_CYCLE"):
                 recovery.recover_ancestry(self.repo, self.base)
 
+    def test_external_git_object_directory_cannot_supply_missing_commit(self):
+        # A clean repository has no local objects. Inheriting
+        # GIT_OBJECT_DIRECTORY from the original would silently backfill it.
+        empty = self.repo.parent / "empty-object-store"
+        subprocess.run(["git", "init", "--bare", "-q", str(empty)], check=True)
+        with mock.patch.dict(os.environ, {
+            "GIT_OBJECT_DIRECTORY": str(self.repo / ".git" / "objects"),
+            "GIT_ALTERNATE_OBJECT_DIRECTORIES": str(self.repo / ".git" / "objects"),
+            "GIT_CONFIG_COUNT": "1",
+            "GIT_CONFIG_KEY_0": "extensions.partialClone",
+            "GIT_CONFIG_VALUE_0": "origin",
+        }):
+            with self.assertRaisesRegex(
+                    recovery.RecoveryError, "RECOVERY_GIT_OBJECT_UNAVAILABLE"):
+                recovery.recover_state(empty, self.base)
+
+    def test_git_object_reads_ignore_poisoned_inherited_git_settings(self):
+        with mock.patch.dict(os.environ, {
+            "GIT_OBJECT_DIRECTORY": str(self.repo / "no-such-objects"),
+            "GIT_ALTERNATE_OBJECT_DIRECTORIES": str(self.repo / "no-such-alternates"),
+            "GIT_CONFIG_COUNT": "1",
+            "GIT_CONFIG_KEY_0": "core.repositoryformatversion",
+            "GIT_CONFIG_VALUE_0": "99",
+        }):
+            result = recovery.recover_state(self.repo, self.base)
+        self.assertTrue(result["snapshot_object_bytes_recovered"])
+
     def test_missing_commit_fails_closed(self):
         with self.assertRaises(recovery.RecoveryError):
             recovery.recover_state(self.repo, "a" * 40)
