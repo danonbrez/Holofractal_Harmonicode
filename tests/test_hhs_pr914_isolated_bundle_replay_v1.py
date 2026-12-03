@@ -77,8 +77,10 @@ class RetainedReplayTest(unittest.TestCase):
 
     def test_source_deleted_before_replay_and_multiple_refs_restore(self):
         bundle, registration, reg = self.prepare()
+        # Freeze the expectation identity before making the source unavailable.
+        anchored = self.anchor(registration)
         shutil.rmtree(self.repo)
-        result = probe.replay(bundle, registration, self.anchor(registration))
+        result = probe.replay(bundle, registration, anchored)
         self.assertTrue(result["registered_states_exact"])
         self.assertTrue(result["registered_refs_exact"])
         self.assertEqual(result["registered_state_count"], len(reg["states"]))
