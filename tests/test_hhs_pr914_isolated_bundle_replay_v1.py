@@ -84,6 +84,34 @@ class RetainedReplayTest(unittest.TestCase):
         self.assertFalse(result["complete_corpus_coverage_verified"])
         self.assertFalse(result["promotion_authorized"])
 
+    def test_cli_returns_failure_and_retains_stdout_diagnostic_receipt(self):
+        bundle, registration, _ = self.prepare()
+        proc = subprocess.run(
+            ["python", str(SOURCE), "--retained-bundle", str(bundle),
+             "--preregistered-expectations", str(registration)],
+            capture_output=True, text=True)
+        self.assertNotEqual(proc.returncode, 0)
+        receipt = json.loads(proc.stdout)
+        self.assertTrue(receipt["registered_refs_exact"])
+        self.assertTrue(receipt["registered_states_exact"])
+        self.assertIn("RECOVERY_SOURCE_ISOLATION_NOT_ENFORCED", receipt["blockers"])
+        self.assertFalse(receipt["promotion_authorized"])
+
+    def test_cli_returns_failure_and_preserves_output_file_receipt(self):
+        bundle, registration, _ = self.prepare()
+        output = self.root / "recovery-receipt.json"
+        proc = subprocess.run(
+            ["python", str(SOURCE), "--retained-bundle", str(bundle),
+             "--preregistered-expectations", str(registration),
+             "--output", str(output)],
+            capture_output=True, text=True)
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertTrue(output.is_file())
+        receipt = json.loads(output.read_text(encoding="utf-8"))
+        self.assertGreater(len(receipt["blockers"]), 0)
+        self.assertFalse(receipt["full_resolution_recovery_verified"])
+        self.assertFalse(receipt["g2_complete"])
+
     def test_tampered_retained_bundle_rejected(self):
         bundle, registration, _ = self.prepare()
         with bundle.open("ab") as f:
