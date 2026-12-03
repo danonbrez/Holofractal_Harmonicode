@@ -176,6 +176,11 @@ def main():
         args.output.write_text(rendered, encoding="utf-8")
     else:
         print(rendered, end="")
+    # Preserve the diagnostic receipt, but never translate an incomplete
+    # recovery/admission observation into a successful process exit.
+    blockers = receipt.get("blockers")
+    if not isinstance(blockers, list) or blockers or receipt.get("promotion_authorized") is not True:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
