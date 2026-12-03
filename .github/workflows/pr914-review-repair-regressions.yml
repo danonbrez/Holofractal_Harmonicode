@@ -7,6 +7,10 @@ on:
       - 'deployment/digitalocean/pass205_state/install.sh'
       - 'bin/post_compile'
       - 'tests/test_hhs_pr914_pass205_state_install_binding_v1.py'
+      - 'hhs_python/runtime/__init__.py'
+      - 'hhs_python/runtime/hhs_pass205_native_freshness_guard.py'
+      - 'hhs_python/runtime/hhs_pass205_continuation_bridge.py'
+      - 'tests/test_hhs_pr914_pass205_native_freshness_binding_v1.py'
       - 'tests/test_hhs_lane5_public_host_forwarding_v1.py'
       - 'tools/hhs_pr914_g2_conflict_receipts.py'
       - 'tools/hhs_pr914_scope_complement_v1.py'
@@ -51,5 +55,7 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_hhs_pr914_isolated_bundle_replay_v1.py' -v
       - name: P205-R2 service-owned state installer binding and shell parsing
         run: python -m unittest discover -s tests -p 'test_hhs_pr914_pass205_state_install_binding_v1.py' -v
+      - name: P205-R1 and R7 native source header recipe freshness checks
+        run: python -m unittest discover -s tests -p 'test_hhs_pr914_pass205_native_freshness_binding_v1.py' -v
       - name: Stream cancellation and existing admin staging checks
         run: node --test applications/holofractal_harmonizer/tests/admin-source-stream.test.mjs
