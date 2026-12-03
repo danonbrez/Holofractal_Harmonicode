@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - 'hhs_backend/lane5_ingress_gateway.py'
+      - 'deployment/digitalocean/pass205_state/install.sh'
+      - 'bin/post_compile'
+      - 'tests/test_hhs_pr914_pass205_state_install_binding_v1.py'
       - 'tests/test_hhs_lane5_public_host_forwarding_v1.py'
       - 'tools/hhs_pr914_g2_conflict_receipts.py'
       - 'tools/hhs_pr914_scope_complement_v1.py'
@@ -46,5 +49,7 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_hhs_pr914_git_bundle_reconstruction_v1.py' -v
       - name: Preregistered multi-ref retained-only replay regressions
         run: python -m unittest discover -s tests -p 'test_hhs_pr914_isolated_bundle_replay_v1.py' -v
+      - name: P205-R2 service-owned state installer binding and shell parsing
+        run: python -m unittest discover -s tests -p 'test_hhs_pr914_pass205_state_install_binding_v1.py' -v
       - name: Stream cancellation and existing admin staging checks
         run: node --test applications/holofractal_harmonizer/tests/admin-source-stream.test.mjs
