@@ -52,8 +52,10 @@ jobs:
         shell: bash
         run: echo "HHS_PASS205_DB=$RUNNER_TEMP/pass205-continuation.sqlite3" >> "$GITHUB_ENV"
 
-      - name: Checkout exact tree
+      - name: Checkout exact tree and historical enforcement baseline
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -122,7 +124,7 @@ jobs:
 
       - name: Execute hosted Pass 205 production validation
         run: |
-          python scripts/pass205_production_validation.py \
+          PYTHONPATH="$PWD" python scripts/pass205_production_validation.py \
             --db "${HHS_PASS205_DB}" \
             --evidence evidence/pass205-ci/PASS205_PRODUCTION_VALIDATION_RECEIPT.json
 
