@@ -21,6 +21,8 @@ def test_pass205_state_installer_uses_system_state_boundary() -> None:
 
 def test_post_compile_installs_state_boundary_only_as_root() -> None:
     source = POST_COMPILE.read_text(encoding="utf-8")
-    assert "[[ $EUID -eq 0 && -x deployment/digitalocean/pass205_state/install.sh ]]" in source
+    # Invoked through bash: a readable tracked script does not need a 100755 mode.
+    # The root restriction and actual installation call remain mandatory.
+    assert "[[ $EUID -eq 0 && -f deployment/digitalocean/pass205_state/install.sh ]]" in source
     assert "bash deployment/digitalocean/pass205_state/install.sh" in source
     assert "Skipping system Pass 205 state installation outside a root deployment context." in source
