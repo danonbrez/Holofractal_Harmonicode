@@ -21,6 +21,19 @@ class Pass205CIHistoryBinding(unittest.TestCase):
                 source = workflow_path.read_text(encoding="utf-8")
                 self.assertIn('PYTHONPATH="$PWD" python scripts/pass205_production_validation.py', source)
 
+    def test_studio_contract_checks_effective_hosted_path(self):
+        source = MULTIMODAL.read_text(encoding="utf-8")
+        self.assertIn('from hhs_backend.application_ide_server import app', source)
+        self.assertIn('assert "/api/runtime/continuation/studio" in paths', source)
+        self.assertNotIn("grep -Fq '/api/runtime/continuation/studio' hhs_backend/api/pass205_continuation_routes.py", source)
+
+    def test_pass206_rejection_is_visible_and_membrane_still_authoritative(self):
+        source = PRODUCTION.read_text(encoding="utf-8")
+        self.assertIn("validate_pass206_enforcement()", source)
+        self.assertIn('"reasons": decision["reasons"]', source)
+        self.assertIn("PYTHONPATH=\"$PWD\" python tests/pass219/test_pass219_cumulative_pass205_membrane_i119.py", source)
+        self.assertNotIn("|| true", source.split("      - name: Validate Pass 219 I119 kernel-derived membrane", 1)[1].split("      - name:", 1)[0])
+
     def test_inherited_fixtures_represent_full_native_dependency_set(self):
         source = FRESHNESS.read_text(encoding="utf-8")
         self.assertIn("build_recipe = root /", source)
