@@ -26,6 +26,14 @@ make c-abi
 test -s hhs_runtime/builds/libhhs_runtime.so
 echo "HHS native Hash72 runtime authority ready."
 
+# P205-R2: install the service-owned continuation state only in a root
+# deployment context. Local builds never mutate /var/lib or systemd.
+if [[ $EUID -eq 0 && -f deployment/digitalocean/pass205_state/install.sh ]]; then
+  bash deployment/digitalocean/pass205_state/install.sh
+else
+  echo "Skipping system Pass 205 state installation outside a root deployment context."
+fi
+
 echo "Verifying executable production language authority..."
 "$PYTHON_BIN" tools/install_production_language_assets.py --install-if-configured --require-assistant
 echo "Production language authority ready."

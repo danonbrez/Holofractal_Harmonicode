@@ -1,0 +1,356 @@
+{
+  "schema": "HHS_PR914_PASS205_LEGACY_CLOSURE_RECONCILIATION_CONTRACT_V1",
+  "contract_id": "PR914-PASS205-LEGACY-CLOSURE-V1",
+  "version": 1,
+  "observed_date": "2026-12-03",
+  "status": "SPECIFIED_PASS205_LEGACY_CLOSURE_BLOCKED",
+  "authority": {
+    "parent_contract": "HHS_PR914_CUMULATIVE_OPEN_BRANCH_INTEGRATION_GATE_V1",
+    "parent_contract_blob": "a7a505d6dd43ddbdc23331bdf2a7521b179e8fc8",
+    "scope": "Dependency-scoped Pass 205 legacy closure inside cumulative PR #914 integration",
+    "integration_process_admission_only": true,
+    "new_vm81_runtime_authority": false,
+    "new_hash72_authority": false,
+    "new_hash216_authority": false,
+    "new_receipt_authority": false,
+    "native_rejection_bypass_permitted": false,
+    "main_merge_authorized": false,
+    "production_deployment_authorized": false
+  },
+  "observed_identities": {
+    "integration_candidate": {
+      "pull_request": 914,
+      "head": "b590042b74c696d15caf0b6dc8146f83cb1339e8",
+      "base": "26fc1403bfbc0a867371d2020c995d0c4e50c28c",
+      "comparison_to_base": {
+        "status": "ahead",
+        "ahead_by": 203,
+        "behind_by": 0
+      },
+      "recursive_tree_entries": 10274,
+      "recursive_tree_truncated": false,
+      "repair_workflow_blob": "6edd3477cfad887af6f23ac7857f73f608b5f489"
+    },
+    "current_main": {
+      "head": "26fc1403bfbc0a867371d2020c995d0c4e50c28c",
+      "recursive_tree_entries": 10201,
+      "recursive_tree_truncated": false,
+      "repair_workflow_blob": "6edd3477cfad887af6f23ac7857f73f608b5f489"
+    },
+    "current_head_ci": {
+      "run": 47136466929,
+      "job": 144359801662,
+      "name": "validate-pass205-repair",
+      "status": "completed",
+      "conclusion": "failure",
+      "exact_head": "b590042b74c696d15caf0b6dc8146f83cb1339e8",
+      "successful_exact_head_pass205_closure": false
+    },
+    "prior_examined_failure": {
+      "run": 47125816054,
+      "head": "a2e67455",
+      "annotation": "Process completed with exit code 127.",
+      "current_head_result_substitution_prohibited": true
+    },
+    "repair_pr_152": {
+      "pull_request": 152,
+      "head": "39d08bb96778884f59cbc16eef5ececfadbe79a2",
+      "branch": "agent/pass205-production-runtime",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "mergeable_state": "dirty",
+      "commits": 122,
+      "changed_files": 65,
+      "merge_base_with_current_main": "7e6311e45e4ccb5b67b7848d84e7dcdc734bd08e",
+      "ahead_of_current_main": 122,
+      "behind_current_main": 7925,
+      "recursive_tree_entries": 5657,
+      "recursive_tree_truncated": false,
+      "original_four_repair_commits": [
+        "f5f7f8c5d99720748d2c9acba52b9f82bb1ba5eb",
+        "eeb8bf8c8524ba1470acfa5dd2840480364027ea",
+        "bb280b6fdfe668c52dfb20f0e3ecfd4ea1900a18",
+        "905a18e0a99ec262ea90aa765cbf97c9fcbaea3d"
+      ],
+      "four_commit_description_is_complete_current_scope": false,
+      "exact_head_production_harmonizer_run": 30912959297,
+      "exact_head_production_harmonizer_job": 92003938102,
+      "exact_head_production_harmonizer_conclusion": "failure",
+      "exact_head_pass205_terminal_closure": false,
+      "wholesale_merge_admissible": false,
+      "requirement_and_implementation_source_retained": true
+    },
+    "linkage_repair_pr_821": {
+      "pull_request": 821,
+      "head": "a57b1eee9f1daef6a9e50833a67264680e8e13be",
+      "state": "open",
+      "merged": false,
+      "mergeable_state": "dirty",
+      "commits": 13,
+      "changed_files": 7,
+      "merge_base_with_current_main": "825b5f82d2d16c910ee38c6337770d5a876582a1",
+      "ahead_of_current_main": 13,
+      "behind_current_main": 329,
+      "source_text_integrity_run": 39034970588,
+      "source_text_integrity_job": 117402830985,
+      "source_text_integrity_conclusion": "success",
+      "exact_head_pass205_and_pass217_terminal_closure": false,
+      "wholesale_merge_admissible": false,
+      "residual_requirements_must_be_reconciled": true
+    }
+  },
+  "diagnosis": {
+    "primary_classification": "PASS205_REPAIR_SURFACE_NOT_INTEGRATED",
+    "secondary_classification": "STALE_WORKFLOW_TO_CORPUS_BINDING",
+    "immediate_absent_path": "deployment/digitalocean/pass205_state/install.sh",
+    "workflow_and_missing_paths_share_current_main": true,
+    "candidate_introduced_regression": false,
+    "candidate_inherited_unclosed_legacy_gate": true,
+    "missing_dependency_count": 11,
+    "adding_only_installer_sufficient": false,
+    "native_build_or_behavioral_test_rejection_established": false,
+    "native_and_behavioral_stages_have_no_closure_evidence": true,
+    "accepted_v1_base_is_requirement_equivalent_to_all_open_repairs": false,
+    "workflow_only_reference_removal_is_legacy_closure": false
+  },
+  "missing_path_ledger": [
+    {
+      "path": "deployment/digitalocean/pass205_state/install.sh",
+      "pr914": "ABSENT",
+      "main": "ABSENT",
+      "pr821": "ABSENT",
+      "pr152_blob": "87e986bf8b8c9e99f1131f8fe9a4c38c57067381",
+      "requirements": ["P205-R2"]
+    },
+    {
+      "path": "hhs_python/runtime/__init__.py",
+      "pr914": "ABSENT",
+      "main": "ABSENT",
+      "pr821": "ABSENT",
+      "pr152_blob": "46895c9e41c2b85754c833f490fc15ef9a269ee8",
+      "requirements": ["P205-R1"]
+    },
+    {
+      "path": "hhs_python/runtime/hhs_pass205_native_freshness_guard.py",
+      "pr914": "ABSENT",
+      "main": "ABSENT",
+      "pr821": "ABSENT",
+      "pr152_blob": "587ba7ca3ee871e6c69077b704efd18cf95b8641",
+      "requirements": ["P205-R1", "P205-R7"]
+    },
+    {
+      "path": "hhs_backend/runtime/hhs_pass205_governed_continuation_v2.py",
+      "pr914": "ABSENT",
+      "main": "ABSENT",
+      "pr821": "ABSENT",
+      "pr152_blob": "f1960cd625950af5d8f9a8143ea348c482a31059",
+      "requirements": ["P205-R3", "P205-R4"]
+    },
+    {
+      "path": "hhs_backend/runtime/hhs_pass205_retrieval_order_v1.py",
+      "pr914": "ABSENT",
+      "main": "ABSENT",
+      "pr821": "ABSENT",
+      "pr152_blob": "193ae8e1b019944f21801fd913186a40fbec812d",
+      "requirements": ["P205-R6"]
+    },
+    {
+      "path": "hhs_backend/api/a0_pass205_transport_bootstrap.py",
+      "pr914": "ABSENT",
+      "main": "ABSENT",
+      "pr821": "ABSENT",
+      "pr152_blob": "b930a23bd538b55fe834eb1321f8cb26dcd47642",
+      "requirements": ["P205-R4", "P205-R5", "P205-R6"]
+    },
+    {
+      "path": "hhs_backend/api/a_pass205_governed_bootstrap.py",
+      "pr914": "ABSENT",
+      "main": "ABSENT",
+      "pr821": "ABSENT",
+      "pr152_blob": "fea1e2832813e40c42e228cbc47bc3faf3aee33e",
+      "requirements": ["P205-R3", "P205-R4"]
+    },
+    {
+      "path": "tests/test_hhs_pass205_native_freshness_guard_v1.py",
+      "pr914": "ABSENT",
+      "main": "ABSENT",
+      "pr821": "ABSENT",
+      "pr152_blob": "19f99988f0bb989d7332e7fa8478f6fcb9b345ff",
+      "requirements": ["P205-R1"]
+    },
+    {
+      "path": "tests/test_hhs_pass205_state_deployment_v1.py",
+      "pr914": "ABSENT",
+      "main": "ABSENT",
+      "pr821": "ABSENT",
+      "pr152_blob": "dbccd92edea5126e8d0acfc7cd3b3005a8b3a7a9",
+      "requirements": ["P205-R2"]
+    },
+    {
+      "path": "tests/test_hhs_pass205_governed_continuation_v2.py",
+      "pr914": "ABSENT",
+      "main": "ABSENT",
+      "pr821": "ABSENT",
+      "pr152_blob": "e14c135b9b6240fb86405d6c3fcacf1854cdf788",
+      "requirements": ["P205-R3", "P205-R4"]
+    },
+    {
+      "path": "tests/test_hhs_pass205_transport_and_retrieval_v1.py",
+      "pr914": "ABSENT",
+      "main": "ABSENT",
+      "pr821": "ABSENT",
+      "pr152_blob": "ab71671cd0c1772ffbf52ae13e1033f8cad4a38b",
+      "requirements": ["P205-R5", "P205-R6"]
+    }
+  ],
+  "additional_pr152_dependency": {
+    "path": "hhs_backend/runtime/hhs_pass205_governed_continuation_v3.py",
+    "pr152_blob": "b4c116e6dac7833bd3ed6ce11f3c9c3ad7c45b7f",
+    "pr914": "ABSENT",
+    "main": "ABSENT",
+    "reason": "The current PR #152 transport, federation bootstrap, and focused tests import the V3 replay repair; importing only the original four commits does not reproduce the current repair surface."
+  },
+  "accepted_legacy_base": {
+    "implementation_pr": 149,
+    "closure_pr": 150,
+    "evidence_pr": 151,
+    "completion_receipt_blob": "7884f6a2b00f1c2254fef5fdf87edca94ac5c6aa",
+    "runtime_blob": "3d465bafc5bb1ae19b4d674328034304d419b90b",
+    "native_source_blob": "4eec6d600bf1dfc544132ec287b6c0968e5a08d3",
+    "native_header_blob": "87ec2b092acc4d23fa15353e987ed9b72062a208",
+    "bridge_blob": "d8c8cf3f3f2fa816e02f6ef50e6cbdce08ea290c",
+    "route_blob": "a8e17408fea207b38f41c83f1e0be6c3af9a7f51",
+    "inherited_test_blob": "849bdde53e7c86e62fd729824d0966afecf9f035",
+    "accepted_base_preserved": true,
+    "old_green_run_reused_as_current_closure": false
+  },
+  "requirement_ledger": [
+    {
+      "id": "P205-R1",
+      "requirement": "Fail-closed native freshness across every required C source, header, Hash216 input, and build-recipe change.",
+      "current_base_observation": "The bridge rebuilds when absent and checks the continuation C source and Hash216 C source timestamps; it does not implement the complete PR #152 header guard or PR #821 bridge-self invalidation.",
+      "status": "OPEN_PARTIAL",
+      "closure_evidence": "Missing inputs and stale prebuilt artifacts are rejected or removed before loading; every source/header/recipe dependency has a focused regression and exact-head native rebuild/load evidence."
+    },
+    {
+      "id": "P205-R2",
+      "requirement": "Writable production continuation state at /var/lib/hhs/pass205 with service-owned permissions and guarded deployment integration.",
+      "current_base_observation": "The V1 default database remains under the repository state/pass205 tree and the installer/test paths are absent.",
+      "status": "OPEN",
+      "closure_evidence": "Installer syntax and deployment tests pass; production state is outside the Git checkout; local tests use isolated temporary databases; no service restart or deployment is claimed without exact-head guarded receipts."
+    },
+    {
+      "id": "P205-R3",
+      "requirement": "Singleton VM81 admission and one ordered Hash72 commit stream before atomic persistence of every new continuation.",
+      "current_base_observation": "V1 advance constructs a native token and persists it without calling the singleton runtime controller admission boundary; a status boolean alone is not execution evidence.",
+      "status": "OPEN",
+      "closure_evidence": "Positive admission and negative LOCKED, QUARANTINED, REJECTED, HALTED, missing-audit, and malformed-receipt tests prove no unauthorized snapshot persists; existing committed continuations cannot bypass admission witnesses."
+    },
+    {
+      "id": "P205-R4",
+      "requirement": "Reconstructive replay from ordered stored deltas with native argument mapping and admission/receipt lineage verification.",
+      "current_base_observation": "V1 replay verifies stored snapshots individually; it does not reconstruct each child state, projection, learning payload, and roots from ordered parent deltas.",
+      "status": "OPEN",
+      "closure_evidence": "Replay reconstructs the complete target from ordered deltas and focused tamper tests reject state, projection, learning, root, admission, and receipt mismatches."
+    },
+    {
+      "id": "P205-R5",
+      "requirement": "Lossless decimal-string HTTP transport for uint64 state words, learning features, and XOR masks without changing internal integer authority.",
+      "current_base_observation": "Current routes expose integer JSON fields and no /api/runtime/continuation/transport surface.",
+      "status": "OPEN",
+      "closure_evidence": "Values above 2^53 and uint64 maximum round-trip losslessly; request compatibility and hosted transport-route federation are tested on the exact head."
+    },
+    {
+      "id": "P205-R6",
+      "requirement": "Canonical compatible and rejected candidate ordering before retrieval Hash216 identity construction and persistence.",
+      "current_base_observation": "V1 retrieval has no SQL ORDER BY for candidate rows and does not canonically sort rejected candidates before hashing them.",
+      "status": "OPEN",
+      "closure_evidence": "Insertion-order reversal and rejected-candidate permutations produce identical ordered payloads and retrieval_root216."
+    },
+    {
+      "id": "P205-R7",
+      "requirement": "Combined Pass205+Hash216 shared object resolves OpenSSL libcrypto and preserves exact ordered 3xHash72/216-coordinate SHA-256 lineage parity.",
+      "current_base_observation": "Current main and PR #914 bridge blob d8c8cf3f3f2fa816e02f6ef50e6cbdce08ea290c already link -lcrypto and rebuild for the precise EVP_Digest loader failure; PR #821 bridge-self invalidation and combined-library lineage regression are not present in the inherited test blob.",
+      "status": "OPEN_PARTIAL",
+      "closure_evidence": "Build recipe changes invalidate stale outputs; dynamic loading succeeds; the actual combined shared object matches the inherited Python lineage witness; no digest semantics change."
+    },
+    {
+      "id": "P205-R8",
+      "requirement": "Dependency-scoped workflow ownership covers Pass205, Hash216, bridge, federation, deployment, and Pass217 integration changes.",
+      "current_base_observation": "Current main production workflow lacks PR #821 Hash216 path ownership and exact-ABI linker repairs; Pass217 workflow lacks the Pass205 bridge path; the active repair workflow still references eleven absent paths.",
+      "status": "OPEN",
+      "closure_evidence": "Every referenced path exists or has an explicit requirement-equivalent successor; workflow dependency completeness is tested; exact-head Pass205 and Pass217 jobs execute and succeed without skipped or stale evidence."
+    },
+    {
+      "id": "P205-R9",
+      "requirement": "Preserve accepted Pass149-151 and Pass219-I119 behavior, native rejection, sparse/full equivalence, accelerator candidate-only boundaries, and inherited Pass201-204 federation/deployment contracts.",
+      "current_base_observation": "Accepted assets remain present, but current repair validation fails before terminal dependency-scoped closure.",
+      "status": "OPEN_EXACT_HEAD_VALIDATION",
+      "closure_evidence": "All inherited native, runtime, design, route, federation, deployment, and Pass219-I119 gates pass separately on the integrated exact head."
+    }
+  ],
+  "integration_rules": {
+    "complete_current_base_repair_forward_required": true,
+    "requirement_equivalent_successor_permitted": true,
+    "wholesale_pr152_merge_required": false,
+    "wholesale_pr152_merge_permitted_without_reconciliation": false,
+    "original_four_commit_cherry_pick_sufficient": false,
+    "pr821_workflow_patch_alone_sufficient": false,
+    "stubs_permitted": false,
+    "test_deletion_or_weakening_permitted": false,
+    "workflow_disablement_permitted": false,
+    "native_rejection_bypass_permitted": false,
+    "frozen_history_rewrite_permitted": false,
+    "duplicate_vm81_or_hash_authority_permitted": false,
+    "unrelated_pr152_files_silently_dropped_permitted": false,
+    "unrelated_pr152_files_disposition": "Reconcile every remaining PR #152 path independently in G1/G2; immediate Pass205 closure does not absorb unrelated IDE, Pass175, Pass176, or Pass203 changes without their own dependency and complement evidence.",
+    "old_green_or_historical_receipt_current_exact_head_evidence": false
+  },
+  "required_repair_sequence": [
+    "Preserve the accepted V1 compute/storage substrate and current-main descendants; do not reset PR #914 to the old PR #152 or PR #821 base.",
+    "Bind each P205-R1 through P205-R9 requirement to a current-base implementation or a separately validated requirement-equivalent successor, retaining the PR #152 and PR #821 source identities for provenance.",
+    "Reconcile the complete native freshness and libcrypto residual surface, including headers, build recipe invalidation, dynamic loading, and combined-library lineage parity.",
+    "Reconcile writable state, singleton admission, reconstructive replay, lossless transport, and deterministic retrieval as one compatible authority chain before changing validation expectations.",
+    "Repair workflow-to-corpus binding only after the requirement surface is present; every workflow path and import must resolve on the exact integrated tree.",
+    "Run all focused repair tests, inherited Pass205 tests, native builds and loads, Pass219-I119, hosted route federation, Pass201-204, guarded deployment, and Pass217 dependency-scoped gates on the same exact head.",
+    "Publish per-requirement implementation/test/run/job receipts and bind the G1/G2 path, mutation, complement, history, and external-dependency ledgers before marking legacy closure complete."
+  ],
+  "acceptance_matrix": {
+    "workflow_dependency_completeness": "REQUIRED",
+    "shell_and_python_syntax": "REQUIRED",
+    "canonical_c_abi_build": "REQUIRED",
+    "pass205_combined_native_build_and_dynamic_load": "REQUIRED",
+    "native_freshness_focused_tests": "REQUIRED",
+    "writable_state_deployment_tests": "REQUIRED",
+    "vm81_admission_and_atomic_persistence_tests": "REQUIRED",
+    "reconstructive_replay_and_tamper_tests": "REQUIRED",
+    "lossless_transport_and_canonical_retrieval_tests": "REQUIRED",
+    "combined_hash216_lineage_parity": "REQUIRED",
+    "inherited_pass205_production_suite": "REQUIRED",
+    "pass219_i119_inherited_native_and_membrane_suite": "REQUIRED",
+    "hosted_governed_route_binding": "REQUIRED",
+    "pass201_202_203_204_inherited_gates": "REQUIRED",
+    "pass217_dependency_scoped_gate": "REQUIRED",
+    "all_jobs_exact_head_bound": true,
+    "skipped_stale_pending_or_unbound_jobs_count_as_success": false
+  },
+  "closure_predicate": {
+    "all_requirements_have_current_base_bindings": "REQUIRED_TRUE",
+    "all_eleven_missing_path_dispositions_resolved": "REQUIRED_TRUE",
+    "pr152_and_pr821_nonloss_ledgers_complete": "REQUIRED_TRUE",
+    "all_acceptance_matrix_gates_green_on_one_exact_head": "REQUIRED_TRUE",
+    "native_rejections_preserved": "REQUIRED_TRUE",
+    "singleton_authority_and_ordering_preserved": "REQUIRED_TRUE",
+    "g1_g2_and_history_receipts_complete": "REQUIRED_TRUE",
+    "current_state": false
+  },
+  "release_state": {
+    "pass205_legacy_closure": "BLOCKED",
+    "g0_through_g6": "OPEN",
+    "g7": "UNAUTHORIZED",
+    "candidate_promotion_authorized": false,
+    "main_merge_authorized": false,
+    "digitalocean_production_deployment_authorized": false
+  }
+}

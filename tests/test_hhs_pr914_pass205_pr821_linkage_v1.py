@@ -1,0 +1,46 @@
+"""Pass205 PR821 residual: exact-ABI linker and dependency ownership receipts."""
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+WORKFLOW = ROOT / ".github/workflows/pass205-production-runtime.yml"
+BRIDGE = ROOT / "hhs_python/runtime/hhs_pass205_continuation_bridge.py"
+GUARD = ROOT / "hhs_python/runtime/hhs_pass205_native_freshness_guard.py"
+
+
+class Pass205PR821Linkage(unittest.TestCase):
+    def test_inherited_pass219_exact_abi_link_is_dependency_scoped(self):
+        text = WORKFLOW.read_text(encoding="utf-8")
+        step = text.split("      - name: Validate Pass 219 I119 inherited Pass 205 exact ABI", 1)[1]
+        step = step.split("      - name:", 1)[0]
+        self.assertIn("-ffunction-sections -fdata-sections", step)
+        self.assertEqual(step.count("-Wl,--gc-sections"), 2)
+        self.assertIn("pass205-c -lcrypto", step)
+        self.assertIn("pass205-cpp -lcrypto", step)
+        self.assertIn("test_pass219_inherited_pass205_1_19.c", step)
+        self.assertIn("test_pass219_inherited_pass205_1_19.cpp", step)
+
+    def test_hash216_recipe_and_bridge_trigger_both_events(self):
+        text = WORKFLOW.read_text(encoding="utf-8")
+        pull, push = text.split("  push:", 1)
+        push = push.split("  workflow_dispatch:", 1)[0]
+        for part in (pull, push):
+            for path in ("hhs_runtime/src/hhs_hash216.c",
+                         "hhs_runtime/include/hhs_hash216_bytes.h",
+                         "hhs_python/runtime/hhs_pass205_native_freshness_guard.py",
+                         "hhs_python/runtime/hhs_pass205_continuation_bridge.py"):
+                self.assertIn("'" + path + "'", part)
+
+    def test_native_bridge_preserves_canonical_hash_and_libcrypto_link(self):
+        bridge = BRIDGE.read_text(encoding="utf-8")
+        self.assertIn('str(source), str(hash_source), "-o", str(output), "-lcrypto"', bridge)
+        self.assertIn("ensure_pass205_native_freshness(_repo_root())", bridge)
+        guard = GUARD.read_text(encoding="utf-8")
+        for source in ("hhs_pass205_continuation.c", "hhs_pass205_continuation.h",
+                       "hhs_hash216.c", "hhs_hash216.h",
+                       "hhs_pass205_continuation_bridge.py"):
+            self.assertIn(source, guard)
+
+
+if __name__ == "__main__":
+    unittest.main()
