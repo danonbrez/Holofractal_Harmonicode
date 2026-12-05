@@ -12,6 +12,9 @@ on:
       - 'hhs_python/runtime/hhs_pass205_continuation_bridge.py'
       - '.github/workflows/pass205-production-runtime.yml'
       - 'tests/test_hhs_pr914_pass205_pr821_linkage_v1.py'
+      - 'tests/test_hhs_pr914_pass205_ci_binding_v1.py'
+      - '.github/workflows/pass205-multimodal-continuation-contract.yml'
+      - 'tests/test_hhs_pass205_native_freshness_guard_v1.py'
       - 'tests/test_hhs_pr914_pass205_native_freshness_binding_v1.py'
       - 'tests/test_hhs_lane5_public_host_forwarding_v1.py'
       - 'tools/hhs_pr914_g2_conflict_receipts.py'
@@ -61,5 +64,7 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_hhs_pr914_pass205_native_freshness_binding_v1.py' -v
       - name: Pass205 PR821 exact linker and dependency ownership regression
         run: python -m unittest discover -s tests -p 'test_hhs_pr914_pass205_pr821_linkage_v1.py' -v
+      - name: Pass205 history and production validator import binding checks
+        run: python -m unittest discover -s tests -p 'test_hhs_pr914_pass205_ci_binding_v1.py' -v
       - name: Stream cancellation and existing admin staging checks
         run: node --test applications/holofractal_harmonizer/tests/admin-source-stream.test.mjs
