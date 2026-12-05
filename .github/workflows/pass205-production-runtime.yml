@@ -106,6 +106,22 @@ jobs:
             -Wl,--gc-sections -o /tmp/pass219-i119-pass205/pass205-cpp -lcrypto
           /tmp/pass219-i119-pass205/pass205-cpp
 
+      - name: Diagnose inherited Pass 206 enforcement without altering admission
+        run: |
+          PYTHONPATH="$PWD" python - <<'PY'
+          import json
+          from hhs_runtime.hhs_pass206_cumulative_enforcement_v1 import validate_pass206_enforcement
+          decision = validate_pass206_enforcement()
+          print(json.dumps({
+              "schema": decision["schema"],
+              "ok": decision["ok"],
+              "status": decision["status"],
+              "reasons": decision["reasons"],
+              "checks": decision["checks"],
+          }, sort_keys=True, indent=2))
+          # Diagnostic step succeeds regardless; the inherited membrane below
+          # remains the only acceptance boundary and must still fail closed.
+          PY
       - name: Validate Pass 219 I119 kernel-derived membrane
         run: PYTHONPATH="$PWD" python tests/pass219/test_pass219_cumulative_pass205_membrane_i119.py
 
