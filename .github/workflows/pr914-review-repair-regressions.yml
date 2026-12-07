@@ -17,6 +17,8 @@ on:
       - 'tests/test_hhs_pr914_pass205_bridge_succession_probe_v1.py'
       - 'tools/hhs_pr914_pass206_live_diagnostic_receipt_v1.py'
       - 'tests/test_hhs_pr914_pass206_live_diagnostic_receipt_v1.py'
+      - 'tools/hhs_pr914_pass205_bridge_ordered_history_v1.py'
+      - 'tests/test_hhs_pr914_pass205_bridge_ordered_history_v1.py'
       - 'contracts/architecture/HHS_PR914_PASS205_BRIDGE_SUCCESSION_CANDIDATE_V1.json'
       - '.github/workflows/pass205-multimodal-continuation-contract.yml'
       - 'tests/test_hhs_pass205_native_freshness_guard_v1.py'
@@ -95,5 +97,7 @@ jobs:
           PY
       - name: Preserve complete Pass206 diagnostic with source-head binding
         run: python -m unittest discover -s tests -p 'test_hhs_pr914_pass206_live_diagnostic_receipt_v1.py' -v
+      - name: Verify all ordered bridge Git parents and exact blob transitions
+        run: python -m unittest discover -s tests -p 'test_hhs_pr914_pass205_bridge_ordered_history_v1.py' -v
       - name: Stream cancellation and existing admin staging checks
         run: node --test applications/holofractal_harmonizer/tests/admin-source-stream.test.mjs
