@@ -45,6 +45,23 @@ class Pass205CIHistoryBinding(unittest.TestCase):
         self.assertIn("PYTHONPATH=\"$PWD\" python tests/pass219/test_pass219_cumulative_pass205_membrane_i119.py", source)
         self.assertNotIn("|| true", source.split("      - name: Validate Pass 219 I119 kernel-derived membrane", 1)[1].split("      - name:", 1)[0])
 
+    def test_live_diagnostic_dependency_ownership_is_symmetric(self):
+        text = PRODUCTION.read_text(encoding="utf-8")
+        pull, push = text.split("  push:", 1)
+        push = push.split("  workflow_dispatch:", 1)[0]
+        for source in (pull, push):
+            for path in (
+                "tools/hhs_pr914_pass206_live_diagnostic_receipt_v1.py",
+                "tools/hhs_pr914_pass205_bridge_ordered_history_v1.py",
+                "contracts/architecture/HHS_PR914_PASS205_BRIDGE_SUCCESSION_CANDIDATE_V1.json",
+                "hhs_runtime/hhs_pass206_cumulative_enforcement_v1.py",
+                "hhs_runtime/hhs_pass219_cumulative_pass_membrane_i118_pass206.py",
+                "hhs_runtime/hhs_pass219_cumulative_pass_membrane_i119_pass205.py",
+                "contracts/pass206/**",
+                "artifacts/pass206/**",
+            ):
+                self.assertIn("'" + path + "'", source)
+
     def test_inherited_fixtures_represent_full_native_dependency_set(self):
         source = FRESHNESS.read_text(encoding="utf-8")
         self.assertIn("build_recipe = root /", source)
