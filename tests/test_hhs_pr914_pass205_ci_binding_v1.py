@@ -36,7 +36,10 @@ class Pass205CIHistoryBinding(unittest.TestCase):
         self.assertIn("HHS_PR_SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}", source)
         self.assertIn("name: pass205-pass206-live-enforcement-", source)
         self.assertIn("if: always()", source)
-        self.assertIn("path: evidence/pass205-ci/PASS206_LIVE_ENFORCEMENT_DECISION.json", source)
+        self.assertIn("path: |", source)
+        self.assertIn("            evidence/pass205-ci/PASS206_LIVE_ENFORCEMENT_DECISION.json", source)
+        self.assertIn("            evidence/pass205-ci/PASS205_BRIDGE_ORDERED_HISTORY.json", source)
+        self.assertIn("tools/hhs_pr914_pass205_bridge_ordered_history_v1.py", source)
         self.assertLess(source.index("Capture full Pass 206 enforcement decision"),
                         source.index("Validate Pass 219 I119 kernel-derived membrane"))
         self.assertIn("PYTHONPATH=\"$PWD\" python tests/pass219/test_pass219_cumulative_pass205_membrane_i119.py", source)
