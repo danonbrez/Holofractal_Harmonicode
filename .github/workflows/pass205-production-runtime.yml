@@ -112,6 +112,8 @@ jobs:
         run: |
           PYTHONPATH="$PWD" python tools/hhs_pr914_pass206_live_diagnostic_receipt_v1.py \
             --output evidence/pass205-ci/PASS206_LIVE_ENFORCEMENT_DECISION.json
+          PYTHONPATH="$PWD" python tools/hhs_pr914_pass205_bridge_ordered_history_v1.py \
+            --output evidence/pass205-ci/PASS205_BRIDGE_ORDERED_HISTORY.json
       - name: Validate Pass 219 I119 kernel-derived membrane
         run: PYTHONPATH="$PWD" python tests/pass219/test_pass219_cumulative_pass205_membrane_i119.py
 
@@ -170,6 +172,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: pass205-pass206-live-enforcement-${{ github.sha }}
-          path: evidence/pass205-ci/PASS206_LIVE_ENFORCEMENT_DECISION.json
+          path: |
+            evidence/pass205-ci/PASS206_LIVE_ENFORCEMENT_DECISION.json
+            evidence/pass205-ci/PASS205_BRIDGE_ORDERED_HISTORY.json
           if-no-files-found: warn
           retention-days: 90
