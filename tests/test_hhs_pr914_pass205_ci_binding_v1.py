@@ -22,10 +22,12 @@ class Pass205CIHistoryBinding(unittest.TestCase):
                 self.assertIn('PYTHONPATH="$PWD" python scripts/pass205_production_validation.py', source)
 
     def test_studio_contract_checks_effective_hosted_path(self):
-        source = MULTIMODAL.read_text(encoding="utf-8")
-        self.assertIn('from hhs_backend.application_ide_server import app', source)
-        self.assertIn('assert "/api/runtime/continuation/studio" in paths', source)
-        self.assertNotIn("grep -Fq '/api/runtime/continuation/studio' hhs_backend/api/pass205_continuation_routes.py", source)
+        for workflow in (MULTIMODAL, PRODUCTION):
+            with self.subTest(workflow=workflow):
+                source = workflow.read_text(encoding="utf-8")
+                self.assertIn('from hhs_backend.application_ide_server import app', source)
+                self.assertIn('assert "/api/runtime/continuation/studio" in paths', source)
+                self.assertNotIn("grep -Fq '/api/runtime/continuation/studio' hhs_backend/api/pass205_continuation_routes.py", source)
 
     def test_pass206_rejection_is_visible_and_membrane_still_authoritative(self):
         source = PRODUCTION.read_text(encoding="utf-8")
