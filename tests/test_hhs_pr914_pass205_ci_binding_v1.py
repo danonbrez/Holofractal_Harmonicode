@@ -29,8 +29,16 @@ class Pass205CIHistoryBinding(unittest.TestCase):
 
     def test_pass206_rejection_is_visible_and_membrane_still_authoritative(self):
         source = PRODUCTION.read_text(encoding="utf-8")
-        self.assertIn("validate_pass206_enforcement()", source)
-        self.assertIn('"reasons": decision["reasons"]', source)
+        # The full source decision, not a hand-selected subset, must be
+        # captured before the unaltered inherited membrane executes.
+        self.assertIn("tools/hhs_pr914_pass206_live_diagnostic_receipt_v1.py", source)
+        self.assertIn("--output evidence/pass205-ci/PASS206_LIVE_ENFORCEMENT_DECISION.json", source)
+        self.assertIn("HHS_PR_SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}", source)
+        self.assertIn("name: pass205-pass206-live-enforcement-", source)
+        self.assertIn("if: always()", source)
+        self.assertIn("path: evidence/pass205-ci/PASS206_LIVE_ENFORCEMENT_DECISION.json", source)
+        self.assertLess(source.index("Capture full Pass 206 enforcement decision"),
+                        source.index("Validate Pass 219 I119 kernel-derived membrane"))
         self.assertIn("PYTHONPATH=\"$PWD\" python tests/pass219/test_pass219_cumulative_pass205_membrane_i119.py", source)
         self.assertNotIn("|| true", source.split("      - name: Validate Pass 219 I119 kernel-derived membrane", 1)[1].split("      - name:", 1)[0])
 
