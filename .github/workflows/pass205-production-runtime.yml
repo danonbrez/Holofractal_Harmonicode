@@ -106,22 +106,12 @@ jobs:
             -Wl,--gc-sections -o /tmp/pass219-i119-pass205/pass205-cpp -lcrypto
           /tmp/pass219-i119-pass205/pass205-cpp
 
-      - name: Diagnose inherited Pass 206 enforcement without altering admission
+      - name: Capture full Pass 206 enforcement decision and Git source binding
+        env:
+          HHS_PR_SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
-          PYTHONPATH="$PWD" python - <<'PY'
-          import json
-          from hhs_runtime.hhs_pass206_cumulative_enforcement_v1 import validate_pass206_enforcement
-          decision = validate_pass206_enforcement()
-          print(json.dumps({
-              "schema": decision["schema"],
-              "ok": decision["ok"],
-              "status": decision["status"],
-              "reasons": decision["reasons"],
-              "checks": decision["checks"],
-          }, sort_keys=True, indent=2))
-          # Diagnostic step succeeds regardless; the inherited membrane below
-          # remains the only acceptance boundary and must still fail closed.
-          PY
+          PYTHONPATH="$PWD" python tools/hhs_pr914_pass206_live_diagnostic_receipt_v1.py \
+            --output evidence/pass205-ci/PASS206_LIVE_ENFORCEMENT_DECISION.json
       - name: Validate Pass 219 I119 kernel-derived membrane
         run: PYTHONPATH="$PWD" python tests/pass219/test_pass219_cumulative_pass205_membrane_i119.py
 
@@ -174,3 +164,12 @@ jobs:
           path: evidence/pass205-ci/*.json
           if-no-files-found: error
           retention-days: 30
+
+      - name: Retain Pass 206 full diagnostic even when inherited membrane rejects
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pass205-pass206-live-enforcement-${{ github.sha }}
+          path: evidence/pass205-ci/PASS206_LIVE_ENFORCEMENT_DECISION.json
+          if-no-files-found: warn
+          retention-days: 90
