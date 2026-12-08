@@ -8,6 +8,12 @@ on:
       - 'hhs_runtime/src/hhs_hash216.c'
       - 'hhs_runtime/include/hhs_hash216_bytes.h'
       - 'hhs_python/runtime/hhs_pass205_native_freshness_guard.py'
+      - 'tests/pass220/test_pass220_hash216_c_python_lineage_parity_v1.py'
+      - 'hhs_runtime/pass219/lane5_penrose8_hash216_loshu_bridge.py'
+      - 'hhs_runtime/src/hhs_hash216.c'
+      - 'hhs_runtime/include/hhs_hash216.h'
+      - 'tests/test_hhs_pass205_governed_continuation_v2.py'
+      - 'tests/test_hhs_pass205_transport_and_retrieval_v1.py'
       - 'tools/hhs_pr914_pass206_live_diagnostic_receipt_v1.py'
       - 'tools/hhs_pr914_pass205_bridge_ordered_history_v1.py'
       - 'tools/hhs_pr914_pass205_bridge_scope_attestation_v1.py'
@@ -35,6 +41,12 @@ on:
       - 'hhs_runtime/src/hhs_hash216.c'
       - 'hhs_runtime/include/hhs_hash216_bytes.h'
       - 'hhs_python/runtime/hhs_pass205_native_freshness_guard.py'
+      - 'tests/pass220/test_pass220_hash216_c_python_lineage_parity_v1.py'
+      - 'hhs_runtime/pass219/lane5_penrose8_hash216_loshu_bridge.py'
+      - 'hhs_runtime/src/hhs_hash216.c'
+      - 'hhs_runtime/include/hhs_hash216.h'
+      - 'tests/test_hhs_pass205_governed_continuation_v2.py'
+      - 'tests/test_hhs_pass205_transport_and_retrieval_v1.py'
       - 'tools/hhs_pr914_pass206_live_diagnostic_receipt_v1.py'
       - 'tools/hhs_pr914_pass205_bridge_ordered_history_v1.py'
       - 'tools/hhs_pr914_pass205_bridge_scope_attestation_v1.py'
@@ -136,6 +148,22 @@ jobs:
             --output evidence/pass205-ci/PASS205_BRIDGE_ORDERED_HISTORY.json
           PYTHONPATH="$PWD" python tools/hhs_pr914_pass205_bridge_scope_attestation_v1.py \
             --output evidence/pass205-ci/PASS205_BRIDGE_SCOPE_ATTESTATION.json
+      - name: Capture native Hash216 lineage parity and rejection evidence
+        run: |
+          mkdir -p evidence/pass205-ci
+          PYTHONPATH="$PWD" python -m pytest -q \
+            tests/pass220/test_pass220_hash216_c_python_lineage_parity_v1.py \
+            tests/test_hhs_pass205_governed_continuation_v2.py \
+            tests/test_hhs_pass205_transport_and_retrieval_v1.py \
+            --junitxml=evidence/pass205-ci/PASS205_NATIVE_LINEAGE_REJECTION_JUNIT.xml
+          readelf -d hhs_runtime/builds/libhhs_pass205_continuation.so \
+            > evidence/pass205-ci/PASS205_NATIVE_DYNAMIC_DEPENDENCIES.txt
+          grep -Eq 'NEEDED.*libcrypto\\.so' \
+            evidence/pass205-ci/PASS205_NATIVE_DYNAMIC_DEPENDENCIES.txt
+          nm -D hhs_runtime/builds/libhhs_pass205_continuation.so \
+            > evidence/pass205-ci/PASS205_NATIVE_EXPORTED_SYMBOLS.txt
+          grep -Fq 'hhs_pass205_build_token' \
+            evidence/pass205-ci/PASS205_NATIVE_EXPORTED_SYMBOLS.txt
       - name: Validate Pass 219 I119 kernel-derived membrane
         run: PYTHONPATH="$PWD" python tests/pass219/test_pass219_cumulative_pass205_membrane_i119.py
 
@@ -202,5 +230,8 @@ jobs:
             evidence/pass205-ci/PASS206_LIVE_ENFORCEMENT_DECISION.json
             evidence/pass205-ci/PASS205_BRIDGE_ORDERED_HISTORY.json
             evidence/pass205-ci/PASS205_BRIDGE_SCOPE_ATTESTATION.json
+            evidence/pass205-ci/PASS205_NATIVE_LINEAGE_REJECTION_JUNIT.xml
+            evidence/pass205-ci/PASS205_NATIVE_DYNAMIC_DEPENDENCIES.txt
+            evidence/pass205-ci/PASS205_NATIVE_EXPORTED_SYMBOLS.txt
           if-no-files-found: warn
           retention-days: 90
