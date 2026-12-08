@@ -29,7 +29,9 @@ def _git(root: Path, *args: str) -> str:
                          text=True, check=False)
     if cmd.returncode:
         raise RuntimeError("PASS205_SCOPE_GIT_UNAVAILABLE:" + cmd.stderr[:240])
-    return cmd.stdout.strip()
+    # git show supplies the exact text bytes, including the terminal newline.
+    # rev-parse and other line commands need their framing whitespace stripped.
+    return cmd.stdout if args and args[0] == "show" else cmd.stdout.strip()
 
 
 def _node_key(node: ast.AST) -> str:
