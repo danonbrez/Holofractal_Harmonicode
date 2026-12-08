@@ -42,6 +42,10 @@ class Pass205CIHistoryBinding(unittest.TestCase):
         self.assertIn("            evidence/pass205-ci/PASS206_LIVE_ENFORCEMENT_DECISION.json", source)
         self.assertIn("            evidence/pass205-ci/PASS205_BRIDGE_ORDERED_HISTORY.json", source)
         self.assertIn("tools/hhs_pr914_pass205_bridge_ordered_history_v1.py", source)
+        self.assertIn("tools/hhs_pr914_pass205_bridge_scope_attestation_v1.py", source)
+        self.assertIn("            evidence/pass205-ci/PASS205_BRIDGE_SCOPE_ATTESTATION.json", source)
+        self.assertLess(source.index("PASS205_BRIDGE_SCOPE_ATTESTATION.json"),
+                        source.index("Validate Pass 219 I119 kernel-derived membrane"))
         self.assertLess(source.index("Capture full Pass 206 enforcement decision"),
                         source.index("Validate Pass 219 I119 kernel-derived membrane"))
         self.assertIn("PYTHONPATH=\"$PWD\" python tests/pass219/test_pass219_cumulative_pass205_membrane_i119.py", source)
@@ -55,6 +59,8 @@ class Pass205CIHistoryBinding(unittest.TestCase):
             for path in (
                 "tools/hhs_pr914_pass206_live_diagnostic_receipt_v1.py",
                 "tools/hhs_pr914_pass205_bridge_ordered_history_v1.py",
+                "tools/hhs_pr914_pass205_bridge_scope_attestation_v1.py",
+                "tests/test_hhs_pr914_pass205_bridge_scope_attestation_v1.py",
                 "contracts/architecture/HHS_PR914_PASS205_BRIDGE_SUCCESSION_CANDIDATE_V1.json",
                 "hhs_runtime/hhs_pass206_cumulative_enforcement_v1.py",
                 "hhs_runtime/hhs_pass219_cumulative_pass_membrane_i118_pass206.py",
