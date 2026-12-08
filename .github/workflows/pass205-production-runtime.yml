@@ -158,7 +158,7 @@ jobs:
             --junitxml=evidence/pass205-ci/PASS205_NATIVE_LINEAGE_REJECTION_JUNIT.xml
           readelf -d hhs_runtime/builds/libhhs_pass205_continuation.so \
             > evidence/pass205-ci/PASS205_NATIVE_DYNAMIC_DEPENDENCIES.txt
-          grep -Eq 'NEEDED.*libcrypto\\.so' \
+          grep -Eq 'NEEDED.*libcrypto[.]so' \
             evidence/pass205-ci/PASS205_NATIVE_DYNAMIC_DEPENDENCIES.txt
           nm -D hhs_runtime/builds/libhhs_pass205_continuation.so \
             > evidence/pass205-ci/PASS205_NATIVE_EXPORTED_SYMBOLS.txt
