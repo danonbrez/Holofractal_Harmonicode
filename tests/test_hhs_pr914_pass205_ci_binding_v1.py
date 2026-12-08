@@ -51,6 +51,34 @@ class Pass205CIHistoryBinding(unittest.TestCase):
         self.assertIn("PYTHONPATH=\"$PWD\" python tests/pass219/test_pass219_cumulative_pass205_membrane_i119.py", source)
         self.assertNotIn("|| true", source.split("      - name: Validate Pass 219 I119 kernel-derived membrane", 1)[1].split("      - name:", 1)[0])
 
+    def test_native_parity_and_security_receipts_precede_inherited_membrane(self):
+        workflow = PRODUCTION.read_text(encoding="utf-8")
+        evidence_step = workflow.index("Capture native Hash216 lineage parity and rejection evidence")
+        inherited_membrane = workflow.index("Validate Pass 219 I119 kernel-derived membrane")
+        self.assertLess(evidence_step, inherited_membrane)
+        for source in (
+            "tests/pass220/test_pass220_hash216_c_python_lineage_parity_v1.py",
+            "tests/test_hhs_pass205_governed_continuation_v2.py",
+            "tests/test_hhs_pass205_transport_and_retrieval_v1.py",
+            "--junitxml=evidence/pass205-ci/PASS205_NATIVE_LINEAGE_REJECTION_JUNIT.xml",
+            "readelf -d hhs_runtime/builds/libhhs_pass205_continuation.so",
+            "grep -Eq 'NEEDED.*libcrypto[.]so'",
+            "nm -D hhs_runtime/builds/libhhs_pass205_continuation.so",
+        ):
+            self.assertIn(source, workflow)
+        retained = workflow.split(
+            "      - name: Retain Pass 206 full diagnostic even when inherited membrane rejects",
+            1,
+        )[1]
+        self.assertIn("if: always()", retained)
+        for artifact in (
+            "PASS205_NATIVE_LINEAGE_REJECTION_JUNIT.xml",
+            "PASS205_NATIVE_DYNAMIC_DEPENDENCIES.txt",
+            "PASS205_NATIVE_EXPORTED_SYMBOLS.txt",
+        ):
+            self.assertIn("evidence/pass205-ci/" + artifact, retained)
+        self.assertNotIn("continue-on-error: true", workflow)
+
     def test_live_diagnostic_dependency_ownership_is_symmetric(self):
         text = PRODUCTION.read_text(encoding="utf-8")
         pull, push = text.split("  push:", 1)
@@ -65,6 +93,12 @@ class Pass205CIHistoryBinding(unittest.TestCase):
                 "hhs_runtime/hhs_pass206_cumulative_enforcement_v1.py",
                 "hhs_runtime/hhs_pass219_cumulative_pass_membrane_i118_pass206.py",
                 "hhs_runtime/hhs_pass219_cumulative_pass_membrane_i119_pass205.py",
+                "tests/pass220/test_pass220_hash216_c_python_lineage_parity_v1.py",
+                "hhs_runtime/pass219/lane5_penrose8_hash216_loshu_bridge.py",
+                "hhs_runtime/src/hhs_hash216.c",
+                "hhs_runtime/include/hhs_hash216.h",
+                "tests/test_hhs_pass205_governed_continuation_v2.py",
+                "tests/test_hhs_pass205_transport_and_retrieval_v1.py",
                 "contracts/pass206/**",
                 "artifacts/pass206/**",
             ):
