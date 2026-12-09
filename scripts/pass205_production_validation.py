@@ -24,7 +24,9 @@ from hhs_python.runtime.hhs_pass205_continuation_bridge import (
     Q_COUNT,
     STATE_BITS,
     Pass205NativeBridge,
-    build_native_library,
+)
+from hhs_python.runtime.hhs_pass205_native_linked_build_v1 import (
+    build_pass205_native_linked_library,
 )
 
 
@@ -34,7 +36,7 @@ def _event(cell: int, mask: int, control: int) -> dict[str, int]:
 
 def run(*, db_path: pathlib.Path, include_hosted: bool = True) -> dict[str, Any]:
     started = time.perf_counter_ns()
-    library = build_native_library(force=True)
+    library = build_pass205_native_linked_library(force=True)
     native = Pass205NativeBridge()
 
     # Exact full hydration address bijection.

@@ -1,0 +1,61 @@
+{
+  "schema": "HHS_PR914_PASS205_BRIDGE_SUCCESSION_CANDIDATE_V1",
+  "status": "SUPERSEDED_BY_EXACT_FROZEN_RESTORATION_VALIDATION_PENDING",
+  "source": "PR914 Pass205/206 diagnostic receipt https://github.com/danonbrez/Holofractal_Harmonicode/pull/914#issuecomment-7441610004",
+  "canonical_bridge_path": "hhs_python/runtime/hhs_pass205_continuation_bridge.py",
+  "grounding_baseline_commit": "918121aeb6d1c55aa8fbd5d60b15f03c4eb22423",
+  "sealed_predecessor_commit": "2fe770d68f6e1da172d2c7992a90e31d69577b90",
+  "approved_repair_merge_commit": "284bf652d9635cc0c940f79dfe6aff6f8b787c3c",
+  "baseline_bridge_blob": "d91e4a0905d450d28397a2ec02952c36624f69ac",
+  "sealed_bridge_blob": "d91e4a0905d450d28397a2ec02952c36624f69ac",
+  "approved_merge_bridge_blob": "d91e4a0905d450d28397a2ec02952c36624f69ac",
+  "proposed_bridge_blob": "cdcd0a5469d5441a499b649cbd41b75195cd1b5c",
+  "diagnostic_head": "2da1b2187c7fcec3099880025ba4f9b234129261",
+  "reported_reasons": [
+    "PASS206_REPAIR_TOUCHED_FROZEN_CORE",
+    "UNAPPROVED_CORE_DRIFT:hhs_python/runtime/hhs_pass205_continuation_bridge.py"
+  ],
+  "reported_reasons_exhaustive": true,
+  "full_live_enforcement_json_published": true,
+  "proposed_scope": {
+    "native_freshness_preload": true,
+    "libcrypto_linkage": true,
+    "evp_digest_specific_retry": true,
+    "canonical_runtime_opcodes_changed": false,
+    "claims_independently_validated": false
+  },
+  "required_independent_receipts": [
+    "exact_full_Pass206_enforcement_json",
+    "intervening_ordered_bridge_git_history",
+    "minimal_core_scope_review",
+    "native_freshness_source_header_recipe_invalidation",
+    "combined_libcrypto_dynamic_load",
+    "hash216_three_hash72_lineage_parity",
+    "vm81_singleton_ordered_hash72_admission",
+    "pqc_and_native_rejection_preservation",
+    "Pass219_I118_I119",
+    "Pass205_P205_R1_R9_all_acceptance_families",
+    "G1_G2_corpus_nonloss_and_history",
+    "separate_authorized_successor_record"
+  ],
+  "authorization": {
+    "separate_authorizing_record_present": false,
+    "approved_successor_blob": null,
+    "allowed_to_rewrite_frozen_baseline": false,
+    "permission_to_bypass_membrane": false,
+    "ready_for_promotion": false,
+    "main_merge_authorized": false,
+    "deployment_authorized": false
+  },
+  "complete_decision_artifact": "https://github.com/danonbrez/Holofractal_Harmonicode/actions/runs/48184432509/artifacts/16226829875",
+  "restoration": {
+    "mode": "EXACT_FROZEN_BRIDGE_WITH_ADDITIVE_NATIVE_LINK_PREPARATION",
+    "restoration_commit": "285b044602e75370160b197ba109bf2e7c960bd7",
+    "expected_restored_blob": "d91e4a0905d450d28397a2ec02952c36624f69ac",
+    "archived_proposed_commit": "2da1b2187c7fcec3099880025ba4f9b234129261",
+    "external_build_recipe": "hhs_python/runtime/hhs_pass205_native_linked_build_v1.py",
+    "preload_entrypoint": "hhs_python/runtime/__init__.py",
+    "restoration_authorized_by_freeze_policy": true,
+    "actual_integrated_head_validation_complete": false
+  }
+}

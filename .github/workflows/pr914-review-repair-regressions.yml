@@ -1,0 +1,111 @@
+name: PR914 Review Repair Regressions
+
+on:
+  pull_request:
+    paths:
+      - 'hhs_backend/lane5_ingress_gateway.py'
+      - 'deployment/digitalocean/pass205_state/install.sh'
+      - 'bin/post_compile'
+      - 'tests/test_hhs_pr914_pass205_state_install_binding_v1.py'
+      - 'hhs_python/runtime/__init__.py'
+      - 'hhs_python/runtime/hhs_pass205_native_freshness_guard.py'
+      - 'hhs_python/runtime/hhs_pass205_native_linked_build_v1.py'
+      - 'tests/test_hhs_pr914_pass205_native_linked_builder_v1.py'
+      - 'hhs_python/runtime/hhs_pass205_continuation_bridge.py'
+      - '.github/workflows/pass205-production-runtime.yml'
+      - 'tests/test_hhs_pr914_pass205_pr821_linkage_v1.py'
+      - 'tests/test_hhs_pr914_pass205_ci_binding_v1.py'
+      - 'tools/hhs_pr914_pass205_bridge_succession_probe_v1.py'
+      - 'tests/test_hhs_pr914_pass205_bridge_succession_probe_v1.py'
+      - 'tools/hhs_pr914_pass206_live_diagnostic_receipt_v1.py'
+      - 'tests/test_hhs_pr914_pass206_live_diagnostic_receipt_v1.py'
+      - 'tools/hhs_pr914_pass205_bridge_ordered_history_v1.py'
+      - 'tests/test_hhs_pr914_pass205_bridge_ordered_history_v1.py'
+      - 'tools/hhs_pr914_pass205_bridge_scope_attestation_v1.py'
+      - 'tests/test_hhs_pr914_pass205_bridge_scope_attestation_v1.py'
+      - 'contracts/architecture/HHS_PR914_PASS205_BRIDGE_SUCCESSION_CANDIDATE_V1.json'
+      - '.github/workflows/pass205-multimodal-continuation-contract.yml'
+      - 'tests/test_hhs_pass205_native_freshness_guard_v1.py'
+      - 'tests/test_hhs_pr914_pass205_native_freshness_binding_v1.py'
+      - 'tests/test_hhs_lane5_public_host_forwarding_v1.py'
+      - 'tools/hhs_pr914_g2_conflict_receipts.py'
+      - 'tools/hhs_pr914_scope_complement_v1.py'
+      - 'tools/hhs_pr914_git_state_recovery_v1.py'
+      - 'tools/hhs_pr914_git_bundle_reconstruction_v1.py'
+      - 'tools/hhs_pr914_isolated_bundle_replay_v1.py'
+      - 'tests/test_hhs_pr914_isolated_bundle_replay_v1.py'
+      - 'tests/test_hhs_pr914_git_bundle_reconstruction_v1.py'
+      - 'tests/test_hhs_pr914_git_state_recovery_v1.py'
+      - 'tests/test_hhs_pr914_scope_complement_v1.py'
+      - 'tests/test_hhs_pr914_g2_conflict_receipts_v1.py'
+      - 'applications/holofractal_harmonizer/src/admin-source-stream.mjs'
+      - 'applications/holofractal_harmonizer/tests/admin-source-stream.test.mjs'
+      - '.github/workflows/pr914-review-repair-regressions.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review-repairs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Public Host header and G2 exact-head receipt guards
+        run: |
+          python -m unittest discover -s tests -p 'test_hhs_lane5_public_host_forwarding_v1.py' -v
+          python -m unittest discover -s tests -p 'test_hhs_pr914_g2_conflict_receipts_v1.py' -v
+      - name: PR914 scope complement exact-tree regression and history-designation guards
+        run: python -m unittest discover -s tests -p 'test_hhs_pr914_scope_complement_v1.py' -v
+      - name: Exact Git state object recoverability and ordered-parent evidence
+        run: python -m unittest discover -s tests -p 'test_hhs_pr914_git_state_recovery_v1.py' -v
+      - name: Independent clean-store reconstruction from retained Git bundle
+        run: python -m unittest discover -s tests -p 'test_hhs_pr914_git_bundle_reconstruction_v1.py' -v
+      - name: Preregistered multi-ref retained-only replay regressions
+        run: python -m unittest discover -s tests -p 'test_hhs_pr914_isolated_bundle_replay_v1.py' -v
+      - name: P205-R2 service-owned state installer binding and shell parsing
+        run: python -m unittest discover -s tests -p 'test_hhs_pr914_pass205_state_install_binding_v1.py' -v
+      - name: P205-R1 and R7 native source header recipe freshness checks
+        run: python -m unittest discover -s tests -p 'test_hhs_pr914_pass205_native_freshness_binding_v1.py' -v
+      - name: External native build/link preflight, frozen bridge and atomic-failure regressions
+        run: python -m unittest discover -s tests -p 'test_hhs_pr914_pass205_native_linked_builder_v1.py' -v
+      - name: Pass205 PR821 exact linker and dependency ownership regression
+        run: python -m unittest discover -s tests -p 'test_hhs_pr914_pass205_pr821_linkage_v1.py' -v
+      - name: Pass205 history and production validator import binding checks
+        run: python -m unittest discover -s tests -p 'test_hhs_pr914_pass205_ci_binding_v1.py' -v
+      - name: Read-only Pass205 bridge succession identities and pending authorization
+        run: |
+          python -m unittest discover -s tests -p 'test_hhs_pr914_pass205_bridge_succession_probe_v1.py' -v
+          python - <<'PY'
+          import json
+          import subprocess
+          result = subprocess.run(
+              ["python", "tools/hhs_pr914_pass205_bridge_succession_probe_v1.py"],
+              capture_output=True, text=True,
+          )
+          if result.returncode != 1:
+              raise SystemExit("BRIDGE_PROBE_MUST_FAIL_CLOSED")
+          receipt = json.loads(result.stdout)
+          print(json.dumps(receipt, indent=2, sort_keys=True))
+          assert receipt["historic_identities_exact"], receipt["identities"]
+          assert receipt["approved_repair_ancestral"]
+          assert not receipt["authorization_observed"]
+          assert not receipt["promotion_authorized"]
+          assert "PASS205_BRIDGE_SUCCESSION_NOT_AUTHORIZED" in receipt["blockers"]
+          PY
+      - name: Preserve complete Pass206 diagnostic with source-head binding
+        run: python -m unittest discover -s tests -p 'test_hhs_pr914_pass206_live_diagnostic_receipt_v1.py' -v
+      - name: Verify all ordered bridge Git parents and exact blob transitions
+        run: python -m unittest discover -s tests -p 'test_hhs_pr914_pass205_bridge_ordered_history_v1.py' -v
+      - name: Frozen-to-proposed Pass205 bridge ABI and scope attestation regressions
+        run: python -m unittest discover -s tests -p 'test_hhs_pr914_pass205_bridge_scope_attestation_v1.py' -v
+      - name: Stream cancellation and existing admin staging checks
+        run: node --test applications/holofractal_harmonizer/tests/admin-source-stream.test.mjs
