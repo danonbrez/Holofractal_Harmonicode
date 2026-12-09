@@ -144,8 +144,21 @@ def main() -> None:
         source_head=str(head),
         path=contract["canonical_bridge_path"],
         expected_baseline_blob=contract["sealed_bridge_blob"],
-        expected_head_blob=contract["proposed_bridge_blob"],
+        expected_head_blob=(contract.get("restoration") or {}).get("expected_restored_blob", contract["proposed_bridge_blob"]),
     )
+    restoration = contract.get("restoration") or {}
+    if restoration:
+        archived = _sha(root, contract["diagnostic_head"], contract["canonical_bridge_path"])
+        result["archived_candidate_head"] = contract["diagnostic_head"]
+        result["archived_candidate_bridge_blob"] = archived
+        result["archived_candidate_identity_ok"] = archived == contract["proposed_bridge_blob"]
+        result["restored_frozen_bridge_identity_ok"] = (
+            result["proposed_blob"] == restoration["expected_restored_blob"]
+        )
+        if not result["archived_candidate_identity_ok"]:
+            result["blockers"].append("PASS205_ARCHIVED_CANDIDATE_BLOB_DRIFT")
+        if not result["restored_frozen_bridge_identity_ok"]:
+            result["blockers"].append("PASS205_FROZEN_BRIDGE_RESTORATION_DRIFT")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     serialized = json.dumps(result, sort_keys=True, indent=2) + "\n"
     args.output.write_text(serialized, encoding="utf-8")
