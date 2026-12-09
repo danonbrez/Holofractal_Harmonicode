@@ -147,19 +147,27 @@ def collect(root: Path, contract: dict[str, Any], *, source_head: str) -> dict[s
     frozen_ref = contract["sealed_predecessor_commit"]
     path = contract["canonical_bridge_path"]
     original_id = _git(root, "rev-parse", frozen_ref + ":" + path)
-    proposed_id = _git(root, "rev-parse", source_head + ":" + path)
+    # Candidate scope is evaluated at its preserved historical commit. The
+    # active source head is now required to hold the exact frozen bridge.
+    archived_candidate_ref = contract.get("diagnostic_head") or source_head
+    proposed_id = _git(root, "rev-parse", archived_candidate_ref + ":" + path)
+    source_head_id = _git(root, "rev-parse", source_head + ":" + path)
     checked_out_id = _git(root, "rev-parse", "HEAD:" + path)
     tested = _git(root, "rev-parse", "HEAD")
     original = _git(root, "show", frozen_ref + ":" + path)
-    proposed = _git(root, "show", source_head + ":" + path)
+    proposed = _git(root, "show", archived_candidate_ref + ":" + path)
     analysis = compare_sources(original, proposed)
     reasons = list(analysis["reasons"])
     if original_id != contract["sealed_bridge_blob"]:
         reasons.append("PASS205_SCOPE_SEALED_BLOB_IDENTITY_MISMATCH")
     if proposed_id != contract["proposed_bridge_blob"]:
         reasons.append("PASS205_SCOPE_PROPOSED_BLOB_IDENTITY_MISMATCH")
-    if checked_out_id != proposed_id:
-        reasons.append("PASS205_SCOPE_TESTED_TREE_BRIDGE_DIFFERENT")
+    restoration = contract.get("restoration") or {}
+    expected_current = restoration.get("expected_restored_blob", proposed_id)
+    if checked_out_id != expected_current:
+        reasons.append("PASS205_SCOPE_TESTED_TREE_BRIDGE_NOT_FROZEN")
+    if source_head_id != checked_out_id:
+        reasons.append("PASS205_SCOPE_SOURCE_AND_TESTED_BRIDGE_DIFFER")
     rev = subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor",
                           source_head, tested], capture_output=True, check=False)
     if rev.returncode not in (0, 1):
@@ -174,6 +182,10 @@ def collect(root: Path, contract: dict[str, Any], *, source_head: str) -> dict[s
         "bridge_path": path,
         "sealed_blob": original_id,
         "proposed_blob": proposed_id,
+        "archived_candidate_ref": archived_candidate_ref,
+        "active_source_head_bridge_blob": source_head_id,
+        "expected_active_bridge_blob": expected_current,
+        "active_bridge_frozen": bool(restoration and checked_out_id == contract["sealed_bridge_blob"]),
         "tested_checkout_bridge_blob": checked_out_id,
         "frozen_source_sha256": hashlib.sha256(original.encode("utf-8")).hexdigest(),
         "proposed_source_sha256": hashlib.sha256(proposed.encode("utf-8")).hexdigest(),
