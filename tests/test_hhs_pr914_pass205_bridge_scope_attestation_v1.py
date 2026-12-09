@@ -25,7 +25,15 @@ class BridgeScopeAttestationTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.frozen = _source(FROZEN)
-        cls.proposed = (ROOT / PATH).read_text(encoding="utf-8")
+        cls.proposed = _source("2da1b2187c7fcec3099880025ba4f9b234129261")
+
+    def test_active_bridge_is_exact_frozen_blob(self):
+        self.assertEqual((ROOT / PATH).read_text(encoding="utf-8"), self.frozen)
+        current_blob = subprocess.check_output(
+            ["git", "-C", str(ROOT), "rev-parse", "HEAD:" + PATH],
+            text=True,
+        ).strip()
+        self.assertEqual(current_blob, "d91e4a0905d450d28397a2ec02952c36624f69ac")
 
     def test_current_candidate_only_changes_build_and_load_functions(self):
         result = scope.compare_sources(self.frozen, self.proposed)
