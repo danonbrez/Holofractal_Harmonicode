@@ -31,6 +31,23 @@ class Pass205PR821Linkage(unittest.TestCase):
                          "hhs_python/runtime/hhs_pass205_continuation_bridge.py"):
                 self.assertIn("'" + path + "'", part)
 
+    def test_delivery_and_production_callers_never_force_frozen_unlinked_builder(self):
+        required = "build_pass205_native_linked_library(force=True)"
+        deprecated = "build_native_library(force=True)"
+        for source_path in (
+            "scripts/pass205_production_validation.py",
+            "deployment/digitalocean/guarded_auto_update/validate-candidate.sh",
+            ".github/workflows/hhs-runtime-os-deploy.yml",
+            ".github/workflows/pass205-production-runtime.yml",
+            ".github/workflows/pass205-multimodal-continuation-contract.yml",
+            ".github/workflows/pass205-repair-validation-base.yml",
+            "docs/pass205/PRODUCTION_IMPLEMENTATION.md",
+        ):
+            with self.subTest(source=source_path):
+                source = (ROOT / source_path).read_text(encoding="utf-8")
+                self.assertIn(required, source)
+                self.assertNotIn(deprecated, source)
+
     def test_frozen_bridge_stays_exact_and_external_builder_links_libcrypto(self):
         bridge = BRIDGE.read_text(encoding="utf-8")
         linker = (ROOT / "hhs_python/runtime/hhs_pass205_native_linked_build_v1.py").read_text()
