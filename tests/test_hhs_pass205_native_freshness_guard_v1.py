@@ -18,10 +18,12 @@ def _fixture_tree(tmp_path):
     header = root / "hhs_runtime" / "c" / "hhs_pass205_continuation.h"
     hash_source = root / "hhs_runtime" / "src" / "hhs_hash216.c"
     hash_header = root / "hhs_runtime" / "include" / "hhs_hash216.h"
+    hash_bytes_header = root / "hhs_runtime" / "include" / "hhs_hash216_bytes.h"
+    package_init = root / "hhs_python" / "runtime" / "__init__.py"
     build_recipe = root / "hhs_python" / "runtime" / "hhs_pass205_continuation_bridge.py"
     linked_recipe = root / "hhs_python" / "runtime" / "hhs_pass205_native_linked_build_v1.py"
     output = root / "hhs_runtime" / "builds" / "libhhs_pass205_continuation.so"
-    for path in (source, header, hash_source, hash_header, build_recipe, linked_recipe, output):
+    for path in (source, header, hash_source, hash_header, hash_bytes_header, package_init, build_recipe, linked_recipe, output):
         _write(path)
     return root, source, header, hash_source, hash_header, output
 
@@ -29,7 +31,7 @@ def _fixture_tree(tmp_path):
 def test_stale_header_removes_native_library(tmp_path) -> None:
     root, source, header, hash_source, hash_header, output = _fixture_tree(tmp_path)
     base_ns = 1_700_000_000_000_000_000
-    for path in (source, hash_source, hash_header, root / "hhs_python/runtime/hhs_pass205_continuation_bridge.py", root / "hhs_python/runtime/hhs_pass205_native_linked_build_v1.py"):
+    for path in (source, hash_source, hash_header, root / "hhs_python/runtime/hhs_pass205_continuation_bridge.py", root / "hhs_python/runtime/hhs_pass205_native_linked_build_v1.py", root / "hhs_runtime/include/hhs_hash216_bytes.h", root / "hhs_python/runtime/__init__.py"):
         os.utime(path, ns=(base_ns, base_ns))
     os.utime(output, ns=(base_ns + 10, base_ns + 10))
     os.utime(header, ns=(base_ns + 20, base_ns + 20))
@@ -46,7 +48,7 @@ def test_stale_header_removes_native_library(tmp_path) -> None:
 def test_fresh_native_library_is_preserved(tmp_path) -> None:
     root, source, header, hash_source, hash_header, output = _fixture_tree(tmp_path)
     base_ns = 1_700_000_000_000_000_000
-    for path in (source, header, hash_source, hash_header, root / "hhs_python/runtime/hhs_pass205_continuation_bridge.py", root / "hhs_python/runtime/hhs_pass205_native_linked_build_v1.py"):
+    for path in (source, header, hash_source, hash_header, root / "hhs_python/runtime/hhs_pass205_continuation_bridge.py", root / "hhs_python/runtime/hhs_pass205_native_linked_build_v1.py", root / "hhs_runtime/include/hhs_hash216_bytes.h", root / "hhs_python/runtime/__init__.py"):
         os.utime(path, ns=(base_ns, base_ns))
     os.utime(output, ns=(base_ns + 20, base_ns + 20))
 
