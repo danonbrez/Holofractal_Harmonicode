@@ -56,8 +56,8 @@ jobs:
         run: |
           make c-abi
           python - <<'PY'
-          from hhs_python.runtime.hhs_pass205_continuation_bridge import build_native_library
-          print(build_native_library(force=True))
+          from hhs_python.runtime.hhs_pass205_native_linked_build_v1 import build_pass205_native_linked_library
+          print(build_pass205_native_linked_library(force=True))
           PY
 
       - name: Run focused repair tests
