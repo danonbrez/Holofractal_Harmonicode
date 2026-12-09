@@ -35,8 +35,10 @@ class NativeFreshnessTests(unittest.TestCase):
             "hhs_runtime/c/hhs_pass205_continuation.h",
             "hhs_runtime/src/hhs_hash216.c",
             "hhs_runtime/include/hhs_hash216.h",
+            "hhs_runtime/include/hhs_hash216_bytes.h",
             "hhs_python/runtime/hhs_pass205_continuation_bridge.py",
             "hhs_python/runtime/hhs_pass205_native_linked_build_v1.py",
+            "hhs_python/runtime/__init__.py",
         })
 
     def test_recipe_change_invalidates_prebuilt(self):
@@ -47,6 +49,13 @@ class NativeFreshnessTests(unittest.TestCase):
         self.assertTrue(receipt["removed"])
         self.assertFalse(self.output.exists())
         self.assertTrue(receipt["ready_for_loader"])
+
+    def test_hash216_bytes_header_change_invalidates_native_link(self):
+        header = self.root / "hhs_runtime/include/hhs_hash216_bytes.h"
+        os.utime(header, ns=(self.time + 200, self.time + 200))
+        receipt = ensure_pass205_native_freshness(self.root)
+        self.assertTrue(receipt["removed"])
+        self.assertFalse(self.output.exists())
 
     def test_missing_header_rejects_prebuilt(self):
         (self.root / "hhs_runtime/include/hhs_hash216.h").unlink()
