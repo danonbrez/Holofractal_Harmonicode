@@ -47,12 +47,24 @@ def observe(root: Path, record: dict) -> dict:
     proposed = record["proposed_bridge_blob"]
     if not OID.fullmatch(proposed):
         raise ValueError("PASS205_INVALID_PROPOSED_BLOB")
-    actual = git(root, "rev-parse", "HEAD:" + path)
-    identities["proposed_bridge_blob"] = {
-        "expected": proposed, "actual": actual, "matches": actual == proposed
+    # The unapproved proposal is retained at its immutable historical commit.
+    archived = git(root, "rev-parse", record["diagnostic_head"] + ":" + path)
+    identities["archived_proposed_bridge_blob"] = {
+        "commit": record["diagnostic_head"], "expected": proposed,
+        "actual": archived, "matches": archived == proposed,
     }
-    if actual != proposed:
-        reasons.append("PASS205_CURRENT_BRIDGE_NOT_PROPOSED_BLOB")
+    if archived != proposed:
+        reasons.append("PASS205_ARCHIVED_BRIDGE_CANDIDATE_IDENTITY_MISMATCH")
+    restoration = record.get("restoration") or {}
+    expected_current = restoration.get("expected_restored_blob", proposed)
+    actual = git(root, "rev-parse", "HEAD:" + path)
+    identities["current_bridge_blob"] = {
+        "expected": expected_current, "actual": actual,
+        "matches": actual == expected_current,
+    }
+    if actual != expected_current:
+        reasons.append("PASS205_CURRENT_BRIDGE_NOT_FROZEN_BLOB"
+                       if restoration else "PASS205_CURRENT_BRIDGE_NOT_PROPOSED_BLOB")
     ancestor = subprocess.run(
         ["git", "-C", str(root), "merge-base", "--is-ancestor",
          record["approved_repair_merge_commit"], "HEAD"], capture_output=True
@@ -78,6 +90,8 @@ def observe(root: Path, record: dict) -> dict:
         "identities": identities,
         "approved_repair_ancestral": ancestor.returncode == 0,
         "historic_identities_exact": all(row["matches"] for row in identities.values()),
+        "restoration_observed": bool(restoration and actual == expected_current),
+        "archived_successor_not_applied": bool(restoration and actual != proposed),
         "authorization_observed": False,
         "pass206_membrane_bypassed": False,
         "promotion_authorized": False,
