@@ -112,9 +112,7 @@ def build_native_library(*, force: bool = False) -> pathlib.Path:
         command.extend(["-fPIC", "-dynamiclib"])
     else:
         command.extend(["-fPIC", "-shared"])
-    # The Hash216 implementation uses OpenSSL EVP_Digest. Link libcrypto
-    # explicitly so ctypes/dlopen does not depend on ambient global symbols.
-    command.extend([str(source), str(hash_source), "-o", str(output), "-lcrypto"])
+    command.extend([str(source), str(hash_source), "-o", str(output)])
     completed = subprocess.run(
         command,
         cwd=str(root),
@@ -134,14 +132,6 @@ def build_native_library(*, force: bool = False) -> pathlib.Path:
 
 
 def _load_library() -> ctypes.CDLL:
-    # Native freshness is a required pre-load gate, not an optional import
-    # side-effect. It includes the header and linker-recipe dependencies.
-    from .hhs_pass205_native_freshness_guard import ensure_pass205_native_freshness
-
-    freshness = ensure_pass205_native_freshness(_repo_root())
-    if not freshness["ready_for_loader"]:
-        raise RuntimeError("Pass 205 native build inputs missing: " +
-                           ", ".join(freshness["missing_inputs"]))
     output = _library_path()
     disable = os.environ.get("HHS_DISABLE_PASS205_C_AUTOBUILD", "").lower() in {
         "1", "true", "yes", "on"
@@ -150,15 +140,7 @@ def _load_library() -> ctypes.CDLL:
         raise FileNotFoundError(f"Pass 205 native library missing: {output}")
     if not output.exists():
         build_native_library()
-    try:
-        return ctypes.CDLL(str(output))
-    except OSError as exc:
-        # An older shared object may predate the explicit -lcrypto recipe.
-        # Rebuild only for that precise stale OpenSSL linkage failure.
-        if disable or "undefined symbol: EVP_Digest" not in str(exc):
-            raise
-        build_native_library(force=True)
-        return ctypes.CDLL(str(output))
+    return ctypes.CDLL(str(output))
 
 
 _LIB = _load_library()
