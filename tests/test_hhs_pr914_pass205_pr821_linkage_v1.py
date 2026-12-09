@@ -31,14 +31,19 @@ class Pass205PR821Linkage(unittest.TestCase):
                          "hhs_python/runtime/hhs_pass205_continuation_bridge.py"):
                 self.assertIn("'" + path + "'", part)
 
-    def test_native_bridge_preserves_canonical_hash_and_libcrypto_link(self):
+    def test_frozen_bridge_stays_exact_and_external_builder_links_libcrypto(self):
         bridge = BRIDGE.read_text(encoding="utf-8")
-        self.assertIn('str(source), str(hash_source), "-o", str(output), "-lcrypto"', bridge)
-        self.assertIn("ensure_pass205_native_freshness(_repo_root())", bridge)
+        linker = (ROOT / "hhs_python/runtime/hhs_pass205_native_linked_build_v1.py").read_text()
+        preflight = (ROOT / "hhs_python/runtime/__init__.py").read_text()
+        self.assertIn('str(source), str(hash_source), "-o", str(output)', bridge)
+        self.assertNotIn('"-lcrypto"', bridge)
+        self.assertIn('str(source), str(hash_source), "-o", str(temp_path), "-lcrypto"', linker)
+        self.assertIn("build_pass205_native_linked_library()", preflight)
         guard = GUARD.read_text(encoding="utf-8")
         for source in ("hhs_pass205_continuation.c", "hhs_pass205_continuation.h",
                        "hhs_hash216.c", "hhs_hash216.h",
-                       "hhs_pass205_continuation_bridge.py"):
+                       "hhs_pass205_continuation_bridge.py",
+                       "hhs_pass205_native_linked_build_v1.py"):
             self.assertIn(source, guard)
 
 
