@@ -9,6 +9,8 @@ on:
       - 'tests/test_hhs_pr914_pass205_state_install_binding_v1.py'
       - 'hhs_python/runtime/__init__.py'
       - 'hhs_python/runtime/hhs_pass205_native_freshness_guard.py'
+      - 'hhs_python/runtime/hhs_pass205_native_linked_build_v1.py'
+      - 'tests/test_hhs_pr914_pass205_native_linked_builder_v1.py'
       - 'hhs_python/runtime/hhs_pass205_continuation_bridge.py'
       - '.github/workflows/pass205-production-runtime.yml'
       - 'tests/test_hhs_pr914_pass205_pr821_linkage_v1.py'
@@ -73,6 +75,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_hhs_pr914_pass205_state_install_binding_v1.py' -v
       - name: P205-R1 and R7 native source header recipe freshness checks
         run: python -m unittest discover -s tests -p 'test_hhs_pr914_pass205_native_freshness_binding_v1.py' -v
+      - name: External native build/link preflight, frozen bridge and atomic-failure regressions
+        run: python -m unittest discover -s tests -p 'test_hhs_pr914_pass205_native_linked_builder_v1.py' -v
       - name: Pass205 PR821 exact linker and dependency ownership regression
         run: python -m unittest discover -s tests -p 'test_hhs_pr914_pass205_pr821_linkage_v1.py' -v
       - name: Pass205 history and production validator import binding checks
