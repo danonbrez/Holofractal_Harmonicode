@@ -32,8 +32,10 @@ class SuccessionProbeTest(TestCase):
             ):
                 if target == record[commit_key]:
                     return record[blob_key]
+            if target == record["diagnostic_head"]:
+                return record["proposed_bridge_blob"]
             if target == "HEAD":
-                return current or record["proposed_bridge_blob"]
+                return current or record["restoration"]["expected_restored_blob"]
             raise AssertionError(arguments)
         process = mock.Mock(returncode=0 if ancestral else 1)
         with mock.patch.object(probe, "git", side_effect=identity), \
@@ -47,12 +49,14 @@ class SuccessionProbeTest(TestCase):
         self.assertFalse(receipt["authorization_observed"])
         self.assertFalse(receipt["promotion_authorized"])
         self.assertIn("PASS205_BRIDGE_SUCCESSION_NOT_AUTHORIZED", receipt["blockers"])
-        self.assertIn("PASS205_FULL_ENFORCEMENT_DIAGNOSTIC_MISSING", receipt["blockers"])
+        self.assertTrue(receipt["restoration_observed"])
+        self.assertTrue(receipt["archived_successor_not_applied"])
+        self.assertNotIn("PASS205_FULL_ENFORCEMENT_DIAGNOSTIC_MISSING", receipt["blockers"])
 
     def test_changed_current_bridge_fails_identity(self):
         receipt = self.run_observation(current="f" * 40)
         self.assertFalse(receipt["historic_identities_exact"])
-        self.assertIn("PASS205_CURRENT_BRIDGE_NOT_PROPOSED_BLOB", receipt["blockers"])
+        self.assertIn("PASS205_CURRENT_BRIDGE_NOT_FROZEN_BLOB", receipt["blockers"])
 
     def test_unapproved_repair_lineage_is_not_silently_accepted(self):
         receipt = self.run_observation(ancestral=False)
@@ -64,4 +68,5 @@ class SuccessionProbeTest(TestCase):
         self.assertNotEqual(self.contract["proposed_bridge_blob"], self.contract["sealed_bridge_blob"])
         self.assertFalse(self.contract["authorization"]["main_merge_authorized"])
         self.assertFalse(self.contract["authorization"]["permission_to_bypass_membrane"])
-        self.assertFalse(self.contract["reported_reasons_exhaustive"])
+        self.assertTrue(self.contract["reported_reasons_exhaustive"])
+        self.assertEqual(self.contract["restoration"]["expected_restored_blob"], self.contract["sealed_bridge_blob"])
