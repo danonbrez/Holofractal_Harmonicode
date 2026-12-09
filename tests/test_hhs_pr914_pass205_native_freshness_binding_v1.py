@@ -36,6 +36,7 @@ class NativeFreshnessTests(unittest.TestCase):
             "hhs_runtime/src/hhs_hash216.c",
             "hhs_runtime/include/hhs_hash216.h",
             "hhs_python/runtime/hhs_pass205_continuation_bridge.py",
+            "hhs_python/runtime/hhs_pass205_native_linked_build_v1.py",
         })
 
     def test_recipe_change_invalidates_prebuilt(self):
@@ -59,11 +60,15 @@ class NativeFreshnessTests(unittest.TestCase):
         self.assertEqual(receipt["reason"], "LIBRARY_FRESH")
         self.assertTrue(self.output.exists())
 
-    def test_bridge_guards_load_and_retains_libcrypto(self):
-        text = (ROOT / "hhs_python/runtime/hhs_pass205_continuation_bridge.py").read_text()
-        self.assertIn("ensure_pass205_native_freshness(_repo_root())", text)
-        self.assertIn('if not freshness["ready_for_loader"]:', text)
-        self.assertIn('"-lcrypto"', text)
+    def test_package_prepares_explicit_libcrypto_before_frozen_bridge(self):
+        frozen = (ROOT / "hhs_python/runtime/hhs_pass205_continuation_bridge.py").read_text()
+        linked = (ROOT / "hhs_python/runtime/hhs_pass205_native_linked_build_v1.py").read_text()
+        package = (ROOT / "hhs_python/runtime/__init__.py").read_text()
+        self.assertNotIn("ensure_pass205_native_freshness(_repo_root())", frozen)
+        self.assertNotIn('"-lcrypto"', frozen)
+        self.assertIn("build_pass205_native_linked_library()", package)
+        self.assertIn("ensure_pass205_native_freshness(root)", linked)
+        self.assertIn('"-lcrypto"', linked)
 
 
 if __name__ == "__main__":
