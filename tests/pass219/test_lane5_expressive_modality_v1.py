@@ -11,8 +11,10 @@ from hhs_runtime.pass219.hhs_lane5_expressive_modality_v1 import (
     PHASE_ACCOUNTED, PHASE_FAIL, PHASE_UNRESOLVED,
     StructuralMeaning, SourceArtifact, CarrierLink, ExpressiveProjection,
     ObserverExperience, project_relationships, observe_resonance,
-    compile_expressive_fabric, EXPRESSIVE_MODALITIES,
+    compile_expressive_fabric, bind_expressive_cognitive_structure,
+    EXPRESSIVE_MODALITIES,
 )
+from hhs_runtime.pass219.hhs_lane5_cognitive_compilation_v1 import CognitiveSystem
 from hhs_runtime.pass219.hhs_lane5_atomic_constraint_reference_v1 import (
     REQUIRED_MODALITIES_V1,
 )
@@ -206,3 +208,51 @@ def test_invalid_source_kernel_style_and_observer_scope_fail_closed():
 
 def test_unavailable_expressive_artifact_is_explicitly_unresolved():
     assert compile_expressive_fabric(meaning(), ())["phase"] == PHASE_UNRESOLVED
+
+
+def test_bidirectional_cognitive_associations_do_not_impersonate_isomorphism():
+    system = CognitiveSystem(
+        "candidate-finite-structure", ("a", "b"), ("b", "a"),
+        ((), ()), ((), ()), ("a",), "original-cognitive-history",
+    )
+    pairs = (("recursion", "a"), ("agency", "b"),
+             ("historical-preservation", "a"))
+    result = bind_expressive_cognitive_structure(meaning(), system, pairs)
+    assert result["phase"] == PHASE_ACCOUNTED
+    assert result["ordered_relationship_state_links"] == [
+        {"relationship_ref": pair[0], "state_ref": pair[1]} for pair in pairs
+    ]
+    assert result["cognitive_source_signature"]["historical_provenance"] == (
+        "original-cognitive-history")
+    assert result["structural_mapping_proven"] is False
+    assert result["semantic_equivalence_proven"] is False
+    assert result["hash216_persisted"] is False
+    assert result["vm81_mutation_authorized"] is False
+
+    missing = bind_expressive_cognitive_structure(meaning(), system, pairs[:2])
+    assert missing["phase"] == PHASE_UNRESOLVED
+    assert missing["unrepresented_relationships"] == ["historical-preservation"]
+    wrong = bind_expressive_cognitive_structure(
+        meaning(), system, pairs + (("invented-inference", "a"),)
+    )
+    assert wrong["phase"] == PHASE_FAIL
+    assert wrong["rejected_relationship_state_links"][0]["reason"] == (
+        "UNKNOWN_STRUCTURAL_LINK_ENDPOINT"
+    )
+
+
+def test_style_changes_do_not_rewrite_structural_kernel_or_observer_report():
+    original = expression()
+    alternate = replace(original, projection_ref="expressive-NARRATIVE-v2",
+                        subjective_style_ref="new-artist-style",
+                        historical_provenance_ref="revised-art-history")
+    first = project_relationships(meaning(), original)
+    second = project_relationships(meaning(), alternate)
+    assert first["ordered_kernel_relationships"] == second["ordered_kernel_relationships"]
+    assert first["subjective_style_ref"] != second["subjective_style_ref"]
+    assert first["historical_provenance_ref"] != second["historical_provenance_ref"]
+    assert first["artifact_git_blob"] == second["artifact_git_blob"]
+    report = observer()
+    with pytest.raises(ValueError, match="OBSERVER_PROJECTION_MISMATCH"):
+        observe_resonance(meaning(), alternate, report)
+    assert observe_resonance(meaning(), original, report)["report_missing"] is False
