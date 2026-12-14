@@ -33,7 +33,8 @@ class StructuralMeaning:
     provenance_ref: str
 
     def validate(self) -> None:
-        if not self.kernel_ref or not self.provenance_ref:
+        if (type(self.kernel_ref) is not str or not self.kernel_ref.strip() or
+            type(self.provenance_ref) is not str or not self.provenance_ref.strip()):
             raise ValueError("EXPRESSIVE_KERNEL_PROVENANCE_REQUIRED")
         _unique_labels(self.ordered_relationships, "RELATIONSHIPS")
         if not self.ordered_relationships:
@@ -51,8 +52,9 @@ class SourceArtifact:
         if (type(self.source_path) is not str or not self.source_path or
             self.source_path.startswith("/") or
             any(part in ("", ".", "..") for part in self.source_path.split("/")) or
+            type(self.git_blob) is not str or
             not _GIT_BLOB.fullmatch(self.git_blob) or
-            type(self.content_ref) is not str or not self.content_ref):
+            type(self.content_ref) is not str or not self.content_ref.strip()):
             raise ValueError("EXPRESSIVE_INVALID_SOURCE_ANCHOR")
 
 
@@ -353,6 +355,74 @@ def bind_expressive_cognitive_structure(
         "structural_mapping_proven": False,
         "semantic_equivalence_proven": False,
         "observer_recognition_proven": False,
+        "vm81_mutation_authorized": False,
+        "hash216_persisted": False,
+    }
+
+
+def observe_shared_experience(
+    meaning: StructuralMeaning,
+    projection: ExpressiveProjection,
+    reports: Sequence[ObserverExperience],
+    *,
+    required_observers: Sequence[str],
+) -> dict[str, object]:
+    """Retain each observer's interpretation and separately identify overlap.
+
+    Reported common recognition is an intersection of *self-attributed*
+    relationships, not proof of identical experience, imposed audience
+    consensus, or a permission to rewrite source content.
+    """
+    required = tuple(required_observers)
+    if (not required or len(set(required)) != len(required) or
+        any(type(x) is not str or not x.strip() for x in required)):
+        raise ValueError("EXPRESSIVE_DECLARED_OBSERVERS_REQUIRED")
+    given: dict[str, ObserverExperience] = {}
+    invalid_reports: list[str] = []
+    for report in reports:
+        if not isinstance(report, ObserverExperience):
+            raise ValueError("EXPRESSIVE_INVALID_OBSERVER_REPORT")
+        report.validate()
+        if report.observer_ref in given:
+            invalid_reports.append(report.observer_ref)
+            continue
+        given[report.observer_ref] = report
+    missing = [x for x in required if x not in given]
+    extra = [x for x in given if x not in required]
+    ordered: list[dict[str, object]] = []
+    acknowledged: list[set[str]] = []
+    for observer_ref in required:
+        if observer_ref in given:
+            result = observe_resonance(meaning, projection, given[observer_ref])
+            ordered.append(result)
+            if result["phase"] == PHASE_ACCOUNTED:
+                acknowledged.append(set(given[observer_ref].reported_recognitions))
+    overlap = (set.intersection(*acknowledged)
+               if len(acknowledged) == len(required) else set())
+    if invalid_reports or extra or any(r["phase"] == PHASE_FAIL for r in ordered):
+        phase = PHASE_FAIL
+    elif missing or any(r["phase"] == PHASE_UNRESOLVED for r in ordered):
+        phase = PHASE_UNRESOLVED
+    else:
+        phase = PHASE_ACCOUNTED
+    return {
+        "schema": "HHS_LANE5_EXPRESSIVE_SHARED_EXPERIENCE_OBSERVATION_V1",
+        "kernel_ref": meaning.kernel_ref,
+        "projection_ref": projection.projection_ref,
+        "required_observers": list(required),
+        "ordered_observer_observations": ordered,
+        "missing_observers": missing,
+        "unregistered_observers": extra,
+        "duplicate_observer_refs": invalid_reports,
+        "commonly_reported_recognitions": [
+            x for x in meaning.ordered_relationships if x in overlap
+        ],
+        "phase": phase,
+        "individual_interpretations_preserved": True,
+        "equal_subjective_interior_states_proven": False,
+        "audience_consensus_required": False,
+        "observer_agency_not_overridden": True,
+        "good_closed_claimed": False,
         "vm81_mutation_authorized": False,
         "hash216_persisted": False,
     }
