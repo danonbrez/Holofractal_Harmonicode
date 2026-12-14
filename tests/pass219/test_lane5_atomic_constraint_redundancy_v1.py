@@ -17,6 +17,7 @@ import pytest
 from hhs_runtime.pass219.hhs_lane5_atomic_constraint_reference_v1 import (
     FAIL, PASS, UNRESOLVED, Witness, reconcile, affected_constraints,
     reusable_witness, WitnessQuery, lookup_cached_witness,
+    fold_constraint_bundle,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -266,3 +267,44 @@ def test_unregistered_and_duplicate_evidence_is_preserved_unresolved():
     assert duplicate["missing_modalities"] == ["HARMONICODE"]
     assert len(duplicate["quarantined_witnesses"]) == 2
     assert duplicate["good_closed_claimed"] is False
+
+
+def test_e01_e18_bundle_reduction_is_noncompensatory_and_source_ordered():
+    import json
+    ids = json.loads(REGISTRY.read_text(encoding="utf-8"))["invariant_order"]
+    complete = {id_: reconcile(MODALITIES, [witness(m) for m in MODALITIES])
+                for id_ in ids}
+    good_candidate = fold_constraint_bundle(ids, complete)
+    assert good_candidate["phase"] == PASS
+    assert good_candidate["complete"] is True
+    assert [item["constraint_id"] for item in good_candidate["ordered_results"]] == ids
+    assert good_candidate["good_closed_claimed"] is False
+    assert good_candidate["vm81_mutation_authorized"] is False
+
+    # One failed required family cannot be compensated by 17 passing families.
+    wrong = dict(complete)
+    wrong[ids[5]] = reconcile(
+        MODALITIES, [witness(m, phase=FAIL, numerator=1) for m in MODALITIES]
+    )
+    failed = fold_constraint_bundle(ids, wrong)
+    assert failed["phase"] == FAIL
+    assert failed["ordered_results"][5]["phase"] == FAIL
+
+    # Missing or under-evidenced families cannot become an ethical PASS.
+    absent = dict(complete)
+    del absent[ids[7]]
+    held = fold_constraint_bundle(ids, absent)
+    assert held["phase"] == UNRESOLVED
+    assert held["missing_constraints"] == [ids[7]]
+    incomplete = dict(complete)
+    incomplete[ids[7]] = reconcile(MODALITIES, [witness(m) for m in MODALITIES[:-1]])
+    held = fold_constraint_bundle(ids, incomplete)
+    assert held["phase"] == UNRESOLVED
+    assert held["invalid_observations"] == [ids[7]]
+
+    # An extra unregistered family must not vanish in silent normalization.
+    extra = dict(complete)
+    extra["UNREGISTERED"] = complete[ids[0]]
+    held = fold_constraint_bundle(ids, extra)
+    assert held["phase"] == UNRESOLVED
+    assert held["unexpected_constraints"] == ["UNREGISTERED"]
