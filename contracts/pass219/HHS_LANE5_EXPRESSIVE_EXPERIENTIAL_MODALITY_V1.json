@@ -1,0 +1,140 @@
+{
+  "schema": "HHS_LANE5_EXPRESSIVE_EXPERIENTIAL_MODALITY_V1",
+  "version": 1,
+  "status": "ADDITIVE_OBSERVATIONAL_EXPRESSION_FABRIC_EXACT_HEAD_VALIDATION_PENDING",
+  "definition": "Art = subjective style as the carrier of shared subjective experience.",
+  "preservation_law": "Meaning is light; medium is shadow. Preserve the source relationship and medium-specific representation without imposing a single observer interpretation.",
+  "primary_identity": "SOURCE_OWNED_EXPRESSIVE_RELATIONSHIP_NOT_INDEPENDENT_PROOF_OR_ETHICAL_ADMISSION",
+  "inherits": [
+    "HHS_LANE5_REFLEXIVE_COGNITIVE_COMPILATION_V1",
+    "HHS_LANE5_REFLEXIVE_COGNITIVE_COMPILATION_CLOSURE_AMENDMENT_V1",
+    "HHS_LANE5_ATOMIC_CONSTRAINT_HETEROGENEOUS_REDUNDANCY_V1",
+    "PASS_219_LANE5_PREDICTIVE_NARRATIVE_ETHICAL_SIMULATION_1_0"
+  ],
+  "source": "hhs_runtime/pass219/hhs_lane5_expressive_modality_v1.py",
+  "test_surface": "tests/pass219/test_lane5_expressive_modality_v1.py",
+  "authority": {
+    "hydration": "EXISTING_LANE5_INPUTS_ONLY",
+    "native_execution": "EXISTING_LANE5_AND_VM81_ONLY",
+    "ethical_admission": "EXISTING_E01_E18_AND_PASS219_ONLY",
+    "scheduler": "EXISTING_PASS190_ONLY",
+    "formal_proof": "REQUIRED_INDEPENDENT_HETEROGENEOUS_WITNESSES",
+    "new_authority": false,
+    "new_vm81_opcode": false,
+    "new_hash72_mint": false,
+    "new_hash216_mint": false,
+    "hash216_persistence": false,
+    "good_closed": false
+  },
+  "registries": {
+    "expressive_modalities": [
+      "NARRATIVE",
+      "MUSIC",
+      "VISUAL_SIMULATION",
+      "GEOMETRY",
+      "SURREALISM",
+      "RHETORIC",
+      "IMAGE",
+      "INTERACTIVE_SIMULATION"
+    ],
+    "formal_witness_modalities_inherited_unchanged": [
+      "HARMONICODE",
+      "LEAN4",
+      "VM81",
+      "C",
+      "CPP",
+      "PYTHON",
+      "WOLFRAM",
+      "CONWAY",
+      "NARRATIVE",
+      "GPU"
+    ],
+    "distinct_roles_even_when_label_overlaps": true,
+    "expressive_witness_does_not_substitute_for_formal_narrative_proof": true,
+    "required_expressive_modalities_declared_by_task": true,
+    "missing_required_art": "PRESERVE_UNRESOLVED_NO_FABRICATED_CARRIER"
+  },
+  "registers": {
+    "meaning_kernel": [
+      "kernel_ref",
+      "ordered_relationships",
+      "provenance_ref"
+    ],
+    "art_projection": [
+      "projection_ref",
+      "kernel_ref",
+      "medium",
+      "creator_ref",
+      "subjective_style_ref",
+      "artifact_source_path",
+      "git_blob",
+      "content_ref",
+      "ordered_carriers",
+      "unresolved_relationships",
+      "historical_provenance_ref"
+    ],
+    "observer_report": [
+      "report_ref",
+      "observer_ref",
+      "projection_ref",
+      "reported_recognitions",
+      "reported_unresolved",
+      "reported_novel",
+      "experience_ref",
+      "interpretation_scope_ref"
+    ],
+    "cognitive_association": [
+      "source_cognitive_signature",
+      "ordered_relationship_state_links",
+      "unknown_links",
+      "unrepresented_relationships",
+      "source_history_ref"
+    ]
+  },
+  "source_anchors_verified_on_branch": [
+    {
+      "path": "creative_writing/novels/PANTHEON_OF_THE_PANOPTICON_COMPLETE_MANUSCRIPT.md",
+      "git_blob": "e77411f25051aaed04ff135c21441b40e52597da",
+      "role": "NARRATIVE_SOURCE_UNMODIFIED"
+    },
+    {
+      "path": "examples/ParticleSimulation.html",
+      "git_blob": "dca15250c07863f9a3bdc9966a84db34eb8e5405",
+      "role": "VISUAL_SIMULATION_SOURCE_UNMODIFIED"
+    },
+    {
+      "path": "docs/course/HARMONICODE_Algebra_Course_Expanded_0_189.md",
+      "git_blob": "58bf2118a69644813068c99fbe4f0e53a7a96a7e",
+      "role": "MATHEMATICAL_FORMAL_SOURCE_UNMODIFIED"
+    }
+  ],
+  "audio_master_source_blobs_verified": false,
+  "unavailable_artistic_assets_must_not_be_fabricated": true,
+  "proposed_experience_model": {
+    "creator_and_observer_subjectivity_independent": true,
+    "structural_projection_is_candidate_not_equivalence": true,
+    "explicit_vision_gap_can_remain_unresolved": true,
+    "observer_can_report_recognition_disagreement_novelty": true,
+    "shared_internal_experience_not_asserted_from_structural_match": true,
+    "noncoercive_observer_interpretation": true,
+    "provenance_and_style_remain_separate": true,
+    "no_semantic_erasure_by_compression": true,
+    "aesthetic_resonance_not_formal_deductive_certification": true,
+    "creator_style_may_change_without_rewriting_kernel": true
+  },
+  "cognitive_compilation": {
+    "from_experience_to_structure": "OBSERVER_ATTRIBUTED_REPORT_TO_RELATIONSHIP_CANDIDATE",
+    "from_structure_to_expression": "EXPLICIT_ORDERED_CARRIER_LINKS",
+    "structural_binding": "COGNITIVE_SYSTEM_SIGNATURE_ONLY_NO_AUTOMATIC_DOMAIN_EQUIVALENCE",
+    "formal_relation_check": "EXISTING_DEDUCE_MAPPING_AND_REQUIRED_MODALITIES",
+    "recursive_revision": "SAME_INHERITED_ADMISSION_AND_HISTORY"
+  },
+  "pending": [
+    "REQUIRED_TASK_SPECIFIC_EXPRESSIVE_ASSET_SET_AND_OBSERVER_SCOPE",
+    "LIVE_AUDIO_DSP_ASSET_AND_PROVENANCE_VERIFICATION",
+    "INHERITED_HASH216_RELATIONAL_HYDRATION_AND_REPLAY",
+    "CANDIDATE_SPECIFIC_HETEROGENEOUS_PROOFS",
+    "PASS219_I118_I119_AND_VM81_TERMINAL_ADMISSION",
+    "PR914_G0_G6_INTEGRATION_ACCEPTANCE"
+  ]
+}
