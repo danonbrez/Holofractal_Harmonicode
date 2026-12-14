@@ -206,6 +206,26 @@ def test_exact_conservation_residual_and_no_scalar_compensation():
     }
 
 
+def test_commuting_equally_drifting_systems_cannot_launder_conservation(native):
+    a, b = system(), system(target=True)
+    altered_coordinate = (("mass", 1, 1), ("charge", 1, 2))
+    a = replace(a, invariants=a.invariants[:2] +
+                (altered_coordinate,) + a.invariants[3:])
+    b = replace(b, invariants=b.invariants[:2] +
+                (altered_coordinate,) + b.invariants[3:])
+    # Both domains now have identical nonconserved residuals. Their transition
+    # maps commute, but matching violations do not imply ethical/algebraic closure.
+    assert native_check(native, a, b, MAPPING).structural_isomorphism == 1
+    result = deduce_mapping(a, b, MAPPING)
+    assert result["finite_structural_mapping_verified"] is False
+    assert result["phase"] == PHASE_FAIL
+    codes = [item["reason"] for item in result["all_discrepancies"]]
+    assert "SOURCE_DECLARED_INVARIANT_NOT_CONSERVED" in codes
+    assert "TARGET_DECLARED_INVARIANT_NOT_CONSERVED" in codes
+    assert result["source_conservation_residuals"][0]["numerator"] == "-1"
+    assert result["source_conservation_residuals"][0]["denominator"] == "2"
+
+
 def test_total_homomorphism_does_not_claim_bijective_isomorphism():
     a = CognitiveSystem(
         "two-states", ("a", "b"), ("a", "a"),
