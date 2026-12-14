@@ -83,6 +83,8 @@ int hhs_lane5_atomic_constraint_fold_v1(
             out->discrepancy_mask |= bit;
         }
     }
+    if (!out->complete)
+        out->all_residuals_zero = 0;
     if (any_failed || (out->complete && !out->all_residuals_zero))
         out->phase = -1;
     else if (!out->complete || !out->exact_agreement ||
