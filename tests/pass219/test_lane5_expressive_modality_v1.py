@@ -79,6 +79,22 @@ def test_existing_artistic_and_formal_assets_retain_exact_git_source_blobs():
         SourceArtifact(path, expected, "content-byte-ref").validate()
 
 
+def test_complete_source_bytes_are_reconstructable_from_exact_git_blobs():
+    # HEAD blob identity alone is not substituted for retrieved content.
+    # Verify that the repository can actually supply the complete source bytes.
+    minimum_bytes = (200_000, 1_000_000, 600_000)
+    for (path, blob), minimum in zip(SOURCES, minimum_bytes):
+        full = subprocess.check_output(
+            ["git", "-C", str(ROOT), "show", "HEAD:" + path]
+        )
+        assert len(full) > minimum
+        hashed = subprocess.run(
+            ["git", "-C", str(ROOT), "hash-object", "--stdin"],
+            input=full, check=True, capture_output=True,
+        ).stdout.decode("ascii").strip()
+        assert hashed == blob
+
+
 def test_artistic_projection_preserves_creator_style_medium_and_source():
     original = expression()
     result = project_relationships(meaning(), original)
