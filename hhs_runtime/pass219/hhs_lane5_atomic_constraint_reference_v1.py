@@ -184,6 +184,59 @@ def reconcile(required: Sequence[str], witnesses: Sequence[Witness]) -> dict[str
     }
 
 
+def fold_constraint_bundle(
+    ordered_ids: Sequence[str],
+    observations: Mapping[str, Mapping[str, object]],
+) -> dict[str, object]:
+    """Non-compensatory *candidate* fold over inherited ordered constraint IDs.
+
+    Results are never ethical membrane decisions or GOOD_CLOSED evidence.
+    Missing, extra or malformed observations remain explicit and fail closed.
+    """
+    if not ordered_ids or len(set(ordered_ids)) != len(ordered_ids):
+        raise ValueError("ORDERED_CONSTRAINT_IDS_REQUIRED")
+    required = set(ordered_ids)
+    missing = [id_ for id_ in ordered_ids if id_ not in observations]
+    unexpected = [id_ for id_ in observations if id_ not in required]
+    observed: list[dict[str, object]] = []
+    invalid: list[str] = []
+    for id_ in ordered_ids:
+        if id_ not in observations:
+            continue
+        item = observations[id_]
+        phase = item.get("phase")
+        if (type(phase) is not int or phase not in (FAIL, UNRESOLVED, PASS) or
+            item.get("complete") is not True or
+            item.get("exact_agreement") is not True or
+            item.get("all_residuals_zero") is not True or
+            item.get("vm81_mutation_authorized") is not False or
+            item.get("good_closed_claimed") is not False):
+            invalid.append(id_)
+        observed.append({"constraint_id": id_, "phase": phase,
+                         "observation": dict(item)})
+    if any(entry["phase"] == FAIL for entry in observed):
+        aggregate = FAIL
+    elif missing or unexpected or invalid or any(
+        entry["phase"] == UNRESOLVED for entry in observed
+    ):
+        aggregate = UNRESOLVED
+    else:
+        aggregate = PASS
+    return {
+        "schema": "HHS_LANE5_ATOMIC_CONSTRAINT_BUNDLE_OBSERVATION_V1",
+        "phase": aggregate,
+        "complete": not (missing or unexpected or invalid),
+        "ordered_results": observed,
+        "missing_constraints": missing,
+        "unexpected_constraints": unexpected,
+        "invalid_observations": invalid,
+        "vm81_mutation_authorized": False,
+        "hash72_minted": False,
+        "hash216_persisted": False,
+        "good_closed_claimed": False,
+    }
+
+
 def affected_constraints(
     ordered_ids: Sequence[str],
     dependents: Mapping[str, Sequence[str]],
