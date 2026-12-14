@@ -1,0 +1,72 @@
+{
+  "schema": "HHS_LANE5_REFLEXIVE_COGNITIVE_COMPILATION_V1",
+  "version": 1,
+  "status": "ADDITIVE_FINITE_STATE_CANDIDATE_COMPILER_NO_ADMISSION",
+  "inherits": [
+    "HHS_LANE5_ATOMIC_CONSTRAINT_HETEROGENEOUS_REDUNDANCY_V1",
+    "HHS_PASS_218_219_AGI_ETHICAL_INVARIANTS_V1",
+    "HHS_PASS_219_LANE5_PREDICTIVE_NARRATIVE_ETHICAL_SIMULATION_1_0"
+  ],
+  "authority": {
+    "hydration": "LANE5_INHERITED_INPUTS",
+    "ethical_membrane": "EXISTING_E01_E18_ONLY",
+    "canonical_transition": "VM81_ONLY",
+    "scheduler": "PASS190_EXISTING_PURE_OPERATION_FABRIC",
+    "hash72_mint": false,
+    "hash216_mint": false,
+    "hash216_persistence": false,
+    "good_closed_granted": false,
+    "core_mutation": false
+  },
+  "source": "hhs_runtime/pass219/hhs_lane5_cognitive_compilation_v1.py",
+  "native_relation": "hhs_runtime/c/hhs_lane5_cognitive_commuting_v1.c",
+  "maximum_finite_states": 5184,
+  "structural_registers": [
+    "identity",
+    "states",
+    "successors",
+    "boundaries",
+    "invariants",
+    "goals",
+    "history_ref"
+  ],
+  "execution_phases": [
+    "teleological_goal_reachability",
+    "constraint_boundary_and_conservation",
+    "feedback_orbits",
+    "coarse_structural_retrieval",
+    "proposed_mapping",
+    "exact_commutation",
+    "typed_boundary_and_invariant_residuals",
+    "inherited_redundancy_and_membrane"
+  ],
+  "retrieval": {
+    "coarse_signature_is_candidate_only": true,
+    "mapping_inferred_from_semantics": false,
+    "requires_explicit_ordered_candidate_pairs": true,
+    "hash216_storage_claimed": false
+  },
+  "exact_mapping": {
+    "transition_law": "phi(T_A(s)) = T_B(phi(s))",
+    "requires_state_totality": true,
+    "isomorphism_requires_bijection": true,
+    "homomorphism_may_be_nonbijective": true,
+    "requires_typed_boundary_preservation": true,
+    "requires_componentwise_rational_invariants": true,
+    "requires_goal_membership_preservation": true,
+    "source_and_target_history_are_distinct_refs": true
+  },
+  "native_scope": {
+    "witness_size": "uint16_t indices",
+    "max_state_count": 5184,
+    "transition_totality_required": true,
+    "observational_only": true,
+    "semantic_isomorphism_claimed": false
+  },
+  "mandatory_modalities_inherited": true,
+  "candidate_specific_lean_proofs_issued": false,
+  "complete_heterogeneous_witnesses_issued": false,
+  "vm81_admission_claimed": false,
+  "performance_benchmark_claimed": false,
+  "test_surface": "tests/pass219/test_lane5_reflexive_cognitive_compilation_v1.py"
+}
