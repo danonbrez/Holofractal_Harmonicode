@@ -32,21 +32,41 @@ class CognitiveSystem:
     history_ref: str
 
     def validate(self) -> None:
-        if not self.identity or not self.history_ref:
+        if (type(self.identity) is not str or not self.identity.strip() or
+            type(self.history_ref) is not str or not self.history_ref.strip()):
             raise ValueError("COGNITIVE_PROVENANCE_REQUIRED")
+        if (type(self.states) is not tuple or
+            type(self.successors) is not tuple or
+            type(self.boundaries) is not tuple or
+            type(self.invariants) is not tuple or
+            type(self.goals) is not tuple):
+            raise ValueError("COGNITIVE_ORDERED_FIELDS_REQUIRED")
         count = len(self.states)
-        if not 1 <= count <= MAX_STATES or len(set(self.states)) != count or not all(self.states):
+        if (not 1 <= count <= MAX_STATES or
+            any(type(x) is not str or not x for x in self.states) or
+            len(set(self.states)) != count):
             raise ValueError("COGNITIVE_UNIQUE_BOUNDED_STATES_REQUIRED")
-        if len(self.successors) != count or any(x not in self.states for x in self.successors):
+        if (len(self.successors) != count or
+            any(type(x) is not str or x not in self.states for x in self.successors)):
             raise ValueError("COGNITIVE_TOTAL_TRANSITION_REQUIRED")
         if len(self.boundaries) != count or len(self.invariants) != count:
             raise ValueError("COGNITIVE_TYPED_STATE_FIELDS_MISMATCH")
-        if len(set(self.goals)) != len(self.goals) or any(x not in self.states for x in self.goals):
+        if (any(type(x) is not str or x not in self.states for x in self.goals) or
+            len(set(self.goals)) != len(self.goals)):
             raise ValueError("COGNITIVE_INVALID_GOAL_SET")
         names: tuple[str, ...] | None = None
         for boundary, vector in zip(self.boundaries, self.invariants):
-            if len(set(boundary)) != len(boundary) or not all(boundary):
+            if type(boundary) is not tuple or type(vector) is not tuple:
+                raise ValueError("COGNITIVE_TYPED_STATE_FIELDS_MISMATCH")
+            if (any(type(tag) is not str or not tag for tag in boundary) or
+                len(set(boundary)) != len(boundary)):
                 raise ValueError("COGNITIVE_INVALID_BOUNDARY_TAGS")
+            if any(
+                type(entry) is not tuple or len(entry) != 3 or
+                type(entry[0]) is not str
+                for entry in vector
+            ):
+                raise ValueError("COGNITIVE_INVALID_INVARIANT_ORDER")
             current = tuple(entry[0] for entry in vector)
             if len(set(current)) != len(current) or not all(current):
                 raise ValueError("COGNITIVE_INVALID_INVARIANT_ORDER")
@@ -240,6 +260,12 @@ def deduce_mapping(
     a.validate()
     b.validate()
     pairs = tuple(ordered_pairs)
+    if any(
+        type(pair) not in (tuple, list) or len(pair) != 2 or
+        any(type(value) is not str for value in pair)
+        for pair in pairs
+    ):
+        raise ValueError("COGNITIVE_TYPED_MAPPING_PAIRS_REQUIRED")
     src = {state: i for i, state in enumerate(a.states)}
     dst = {state: i for i, state in enumerate(b.states)}
     reasons: list[dict[str, object]] = []
