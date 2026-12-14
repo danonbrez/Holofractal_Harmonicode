@@ -255,6 +255,8 @@ def observe_resonance(
 def compile_expressive_fabric(
     meaning: StructuralMeaning,
     projections: Sequence[ExpressiveProjection],
+    *,
+    required_modalities: Sequence[str],
 ) -> dict[str, object]:
     """Aggregate independently styled projections without homogenization.
 
@@ -262,19 +264,27 @@ def compile_expressive_fabric(
     kernel. An unavailable projection remains an unresolved coverage state.
     """
     meaning.validate()
+    required = tuple(required_modalities)
+    if (not required or len(set(required)) != len(required) or
+        any(type(m) is not str or m not in EXPRESSIVE_MODALITIES for m in required)):
+        raise ValueError("EXPRESSIVE_DECLARED_REQUIRED_MODALITIES_MISSING")
     if len({p.projection_ref for p in projections}) != len(projections):
         raise ValueError("EXPRESSIVE_DUPLICATE_PROJECTION")
     records = [project_relationships(meaning, p) for p in projections]
     represented = {item["projection_ref"] for item in records}
+    present_media = {p.modality for p in projections}
+    missing_media = [m for m in required if m not in present_media]
     return {
         "schema": "HHS_LANE5_EXPRESSIVE_FABRIC_OBSERVATION_V1",
         "kernel_ref": meaning.kernel_ref,
         "projections": records,
         "source_projection_count": len(projections),
         "distinct_projection_count": len(represented),
-        "distinct_mediums": sorted({p.modality for p in projections}),
+        "distinct_mediums": sorted(present_media),
+        "required_expressive_modalities": list(required),
+        "missing_expressive_modalities": missing_media,
         "phase": (PHASE_FAIL if any(r["phase"] == PHASE_FAIL for r in records)
-                  else PHASE_UNRESOLVED if not records or any(
+                  else PHASE_UNRESOLVED if missing_media or any(
                       r["phase"] == PHASE_UNRESOLVED for r in records
                   ) else PHASE_ACCOUNTED),
         "artistic_shared_experience_proven": False,
