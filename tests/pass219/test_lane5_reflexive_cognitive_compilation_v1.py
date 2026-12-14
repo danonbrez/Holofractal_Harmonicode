@@ -196,7 +196,7 @@ def test_exact_conservation_residual_and_no_scalar_compensation():
 def test_total_homomorphism_does_not_claim_bijective_isomorphism():
     a = CognitiveSystem(
         "two-states", ("a", "b"), ("a", "a"),
-        ((), ()), ((), ()), ("a",), "history-A",
+        ((), ()), ((), ()), ("a", "b"), "history-A",
     )
     b = CognitiveSystem(
         "one-state", ("u",), ("u",),
