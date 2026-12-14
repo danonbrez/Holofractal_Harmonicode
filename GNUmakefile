@@ -57,6 +57,18 @@ PASS169_RUNTIME_BINDING_SRCS += $(PASS220_I086_CONWAY_OBJ) $(PASS220_I028_RNA_G3
 PASS219_LANE5_ATOMIC_FOLD_SRC := hhs_runtime/c/hhs_lane5_atomic_constraint_reconcile_v1.c
 PASS219_LANE5_ATOMIC_FOLD_OBJ := $(RUNTIME_BUILD_DIR)/pass219/hhs_lane5_atomic_constraint_reconcile_v1.o
 PASS169_RUNTIME_BINDING_SRCS += $(PASS219_LANE5_ATOMIC_FOLD_OBJ)
+# Read-only reflexive cognitive compiler: finite-state structural relations.
+# No Hash72 mint, VM81 mutation, semantic authorization, or new scheduler.
+PASS219_LANE5_COGNITIVE_SRC := hhs_runtime/c/hhs_lane5_cognitive_commuting_v1.c
+PASS219_LANE5_COGNITIVE_OBJ := $(RUNTIME_BUILD_DIR)/pass219/hhs_lane5_cognitive_commuting_v1.o
+PASS169_RUNTIME_BINDING_SRCS += $(PASS219_LANE5_COGNITIVE_OBJ)
+$(ABI_LIB): $(PASS219_LANE5_COGNITIVE_OBJ)
+
+$(PASS219_LANE5_COGNITIVE_OBJ): $(PASS219_LANE5_COGNITIVE_SRC) \
+        hhs_runtime/c/hhs_lane5_cognitive_commuting_v1.h | $(RUNTIME_BUILD_DIR)
+	mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -Werror -pedantic -fPIC -c $< -o $@
+
 # The inherited Makefile parses prerequisites before this overlay expansion.
 $(ABI_LIB): $(PASS219_LANE5_ATOMIC_FOLD_OBJ)
 
