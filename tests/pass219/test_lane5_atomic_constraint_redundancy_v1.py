@@ -251,3 +251,18 @@ def test_all_ten_contract_modalities_are_mandatory_not_fabricated():
     assert partial["complete"] is False
     assert partial["missing_modalities"] == list(all_required[len(MODALITIES):])
     assert partial["good_closed_claimed"] is False
+
+
+def test_unregistered_and_duplicate_evidence_is_preserved_unresolved():
+    valid = [witness(m) for m in MODALITIES]
+    unknown = witness("UNREGISTERED_PROVIDER")
+    case = reconcile(MODALITIES, valid + [unknown])
+    assert case["phase"] == UNRESOLVED
+    assert case["complete"] is False
+    assert case["unregistered_modalities"] == ["UNREGISTERED_PROVIDER"]
+    assert case["quarantined_witnesses"][0]["witness_ref"] == unknown.witness_ref
+    duplicate = reconcile(MODALITIES, valid + [valid[0]])
+    assert duplicate["phase"] == UNRESOLVED
+    assert duplicate["missing_modalities"] == ["HARMONICODE"]
+    assert len(duplicate["quarantined_witnesses"]) == 2
+    assert duplicate["good_closed_claimed"] is False
