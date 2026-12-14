@@ -179,6 +179,19 @@ def test_unknown_duplicate_and_incomplete_mappings_preserve_all_discrepancies(na
     assert incomplete.unmapped_count == 1
 
 
+def test_missing_successor_mapping_is_unresolved_not_a_false_contradiction():
+    a, b = system(), system(target=True)
+    # No image for a, so the b->a transition cannot yet be checked.
+    partial = (("b", "u"), ("c", "w"), ("d", "x"))
+    result = deduce_mapping(a, b, partial)
+    reasons = [item["reason"] for item in result["all_discrepancies"]]
+    assert result["phase"] == PHASE_UNRESOLVED
+    assert "UNMAPPED_STATE" in reasons
+    assert "TRANSITION_RELATION_UNRESOLVED" in reasons
+    assert "TRANSITION_DOES_NOT_COMMUTE" not in reasons
+    assert result["finite_structural_mapping_verified"] is False
+
+
 def test_exact_conservation_residual_and_no_scalar_compensation():
     a = system()
     changed = replace(
