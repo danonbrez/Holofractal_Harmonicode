@@ -89,6 +89,15 @@
       "unknown_links",
       "unrepresented_relationships",
       "source_history_ref"
+    ],
+    "shared_experience_observation": [
+      "required_observers",
+      "ordered_observer_observations",
+      "commonly_reported_recognitions",
+      "missing_observers",
+      "unregistered_observers",
+      "duplicate_observer_refs",
+      "distinct_interpretations"
     ]
   },
   "source_anchors_verified_on_branch": [
@@ -120,7 +129,11 @@
     "provenance_and_style_remain_separate": true,
     "no_semantic_erasure_by_compression": true,
     "aesthetic_resonance_not_formal_deductive_certification": true,
-    "creator_style_may_change_without_rewriting_kernel": true
+    "creator_style_may_change_without_rewriting_kernel": true,
+    "common_recognition_is_intersection_of_self_attributed_reports_not_external_truth": true,
+    "differing_observer_experience_refs_never_homogenized": true,
+    "missing_required_observer_remains_unresolved": true,
+    "duplicate_or_unregistered_report_is_explicitly_preserved": true
   },
   "cognitive_compilation": {
     "from_experience_to_structure": "OBSERVER_ATTRIBUTED_REPORT_TO_RELATIONSHIP_CANDIDATE",
@@ -130,6 +143,7 @@
     "recursive_revision": "SAME_INHERITED_ADMISSION_AND_HISTORY"
   },
   "pending": [
+    "SOURCE_BOUND_OBSERVER_REPORT_PROVENANCE_AND_SCOPE_AUTHORIZATION",
     "REQUIRED_TASK_SPECIFIC_EXPRESSIVE_ASSET_SET_AND_OBSERVER_SCOPE",
     "LIVE_AUDIO_DSP_ASSET_AND_PROVENANCE_VERIFICATION",
     "INHERITED_HASH216_RELATIONAL_HYDRATION_AND_REPLAY",
