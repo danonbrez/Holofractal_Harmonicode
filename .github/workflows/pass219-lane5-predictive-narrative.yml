@@ -11,6 +11,7 @@ on:
       - 'tests/pass219/test_hhs_pass219_lane5_predictive_narrative_v1.py'
       - 'hhs_runtime/c/hhs_lane5_atomic_constraint_reconcile_v1.c'
       - 'hhs_runtime/c/hhs_lane5_atomic_constraint_reconcile_v1.h'
+      - 'GNUmakefile'
       - 'hhs_runtime/pass219/hhs_lane5_atomic_constraint_reference_v1.py'
       - 'tests/pass219/test_lane5_atomic_constraint_redundancy_v1.py'
       - 'contracts/pass219/HHS_LANE5_ATOMIC_CONSTRAINT_HETEROGENEOUS_REDUNDANCY_V1.json'
@@ -23,6 +24,7 @@ on:
       - 'tests/pass219/test_hhs_pass219_lane5_predictive_narrative_v1.py'
       - 'hhs_runtime/c/hhs_lane5_atomic_constraint_reconcile_v1.c'
       - 'hhs_runtime/c/hhs_lane5_atomic_constraint_reconcile_v1.h'
+      - 'GNUmakefile'
       - 'hhs_runtime/pass219/hhs_lane5_atomic_constraint_reference_v1.py'
       - 'tests/pass219/test_lane5_atomic_constraint_redundancy_v1.py'
       - 'contracts/pass219/HHS_LANE5_ATOMIC_CONSTRAINT_HETEROGENEOUS_REDUNDANCY_V1.json'
@@ -56,6 +58,12 @@ jobs:
 
       - name: Verify independent exact native and Python Lane5 atomic witness reconciliation
         run: PYTHONPATH="$PWD" python -m pytest -q tests/pass219/test_lane5_atomic_constraint_redundancy_v1.py
+
+      - name: Verify pure Lane5 fold is linked into inherited native ABI
+        run: |
+          make c-abi
+          nm -D hhs_runtime/builds/libhhs_runtime.so |
+            grep -F 'hhs_lane5_atomic_constraint_fold_v1'
 
       - name: Re-run inherited native ethical membrane
         run: make -C native_projects/hhs_pass219_ethical_scope_membrane clean test
