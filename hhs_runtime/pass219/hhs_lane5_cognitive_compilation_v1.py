@@ -270,6 +270,14 @@ def deduce_mapping(
     src = {state: i for i, state in enumerate(a.states)}
     dst = {state: i for i, state in enumerate(b.states)}
     reasons: list[dict[str, object]] = []
+    source_conservation = detect_conservation(a)
+    target_conservation = detect_conservation(b)
+    for residual in source_conservation:
+        reasons.append({"reason": "SOURCE_DECLARED_INVARIANT_NOT_CONSERVED",
+                        **residual})
+    for residual in target_conservation:
+        reasons.append({"reason": "TARGET_DECLARED_INVARIANT_NOT_CONSERVED",
+                        **residual})
     mapping: dict[str, str] = {}
     for original, proposed in pairs:
         if original not in src or proposed not in dst:
@@ -346,6 +354,8 @@ def deduce_mapping(
             ) for x in reasons
         ) else PHASE_UNRESOLVED,
         "all_discrepancies": reasons,
+        "source_conservation_residuals": list(source_conservation),
+        "target_conservation_residuals": list(target_conservation),
         "cross_domain_semantic_equivalence_proven": False,
         "vm81_mutation_authorized": False,
         "good_closed_claimed": False,
