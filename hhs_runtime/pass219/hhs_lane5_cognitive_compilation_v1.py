@@ -78,18 +78,23 @@ def detect_feedback(system: CognitiveSystem) -> tuple[tuple[str, ...], ...]:
     """
     nxt = system.successor_indexes()
     seen_cycles: set[tuple[int, ...]] = set()
+    processed: set[int] = set()
     for origin in range(len(nxt)):
+        if origin in processed:
+            continue
         visited: dict[int, int] = {}
         route: list[int] = []
         current = origin
-        while current not in visited:
+        while current not in visited and current not in processed:
             visited[current] = len(route)
             route.append(current)
             current = nxt[current]
-        cycle = route[visited[current]:]
-        smallest = cycle.index(min(cycle))
-        rotated = tuple(cycle[smallest:] + cycle[:smallest])
-        seen_cycles.add(rotated)
+        if current in visited:
+            cycle = route[visited[current]:]
+            smallest = cycle.index(min(cycle))
+            rotated = tuple(cycle[smallest:] + cycle[:smallest])
+            seen_cycles.add(rotated)
+        processed.update(route)
     return tuple(
         tuple(system.states[i] for i in orbit)
         for orbit in sorted(seen_cycles)
@@ -122,21 +127,42 @@ def detect_attractor(system: CognitiveSystem) -> dict[str, object]:
     A goal is caller-supplied; this operation does not infer normative purpose.
     """
     nxt = system.successor_indexes()
-    goal_indices = {system.states.index(goal) for goal in system.goals}
-    nearest: list[dict[str, object]] = []
+    index = {state: i for i, state in enumerate(system.states)}
+    goal_indices = {index[goal] for goal in system.goals}
+    # Memoized finite functional graph evaluation: each node is visited once.
+    resolved: dict[int, tuple[int | None, int | None]] = {
+        goal: (goal, 0) for goal in goal_indices
+    }
     for origin in range(len(nxt)):
+        if origin in resolved:
+            continue
+        route: list[int] = []
+        visited: dict[int, int] = {}
         current = origin
-        visited: set[int] = set()
-        steps = 0
-        while current not in visited and current not in goal_indices:
-            visited.add(current)
+        while current not in resolved and current not in visited:
+            visited[current] = len(route)
+            route.append(current)
             current = nxt[current]
-            steps += 1
-        nearest.append({
-            "state": system.states[origin],
-            "reachable_goal": system.states[current] if current in goal_indices else None,
-            "steps_to_goal": steps if current in goal_indices else None,
-        })
+        if current in visited:
+            # No goal was reached along this cycle. Resolve every cycle
+            # position as unreachable without asserting global closure.
+            for node in route[visited[current]:]:
+                resolved[node] = (None, None)
+            route = route[:visited[current]]
+        for node in reversed(route):
+            goal, distance = resolved[nxt[node]]
+            resolved[node] = (
+                goal, distance + 1 if distance is not None else None
+            )
+    nearest = [
+        {
+            "state": state,
+            "reachable_goal": system.states[resolved[i][0]]
+            if resolved[i][0] is not None else None,
+            "steps_to_goal": resolved[i][1],
+        }
+        for i, state in enumerate(system.states)
+    ]
     return {
         "goal_states": list(system.goals),
         "ordered_reachability": nearest,
@@ -234,7 +260,8 @@ def deduce_mapping(
             reasons.append({"reason": "DIFFERENT_STATE_CARDINALITY"})
         if len(set(mapping.values())) != len(mapping):
             reasons.append({"reason": "NONINJECTIVE_MAPPING"})
-        omitted = [x for x in b.states if x not in mapping.values()]
+        images = set(mapping.values())
+        omitted = [x for x in b.states if x not in images]
         for state in omitted:
             reasons.append({"reason": "TARGET_STATE_UNCOVERED", "state": state})
 
