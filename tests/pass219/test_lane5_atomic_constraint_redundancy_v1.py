@@ -16,7 +16,7 @@ import pytest
 
 from hhs_runtime.pass219.hhs_lane5_atomic_constraint_reference_v1 import (
     FAIL, PASS, UNRESOLVED, Witness, reconcile, affected_constraints,
-    reusable_witness,
+    reusable_witness, WitnessQuery, lookup_cached_witness,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -193,3 +193,44 @@ def test_inherited_e01_e18_order_and_finite_dirty_dependency_closure():
     assert len(ids) * len(MODALITIES) == 108
     assert len(dirty) * len(MODALITIES) == 24
     # Counts are logical positions, not measured hardware time or power.
+
+
+def test_front_loaded_witness_reuse_is_exact_and_scoped():
+    import json
+    ids = json.loads(REGISTRY.read_text(encoding="utf-8"))["invariant_order"]
+    cache = {}
+    for constraint_id in ids:
+        for modality in MODALITIES:
+            w = witness(modality)
+            cache[w.cache_identity(constraint_id)] = w
+
+    dirty = affected_constraints(ids, {ids[0]: [ids[3]]}, [ids[0]])
+    reused, requires_fresh = 0, 0
+    for constraint_id in ids:
+        for modality in MODALITIES:
+            w = cache[witness(modality).cache_identity(constraint_id)]
+            query = WitnessQuery(
+                constraint_id, modality, w.implementation_ref, w.input_ref,
+                w.scope_ref, w.provenance_ref, w.ordered_dependencies,
+            )
+            existing = lookup_cached_witness(
+                cache, query, dirty_constraints=dirty,
+            )
+            if existing is None:
+                requires_fresh += 1
+            else:
+                reused += 1
+                assert existing is w
+            # Exact version, scope, causal input, provenance, dependency changes
+            # must all invalidate a cached record independently of dirty status.
+            for changes in (
+                {"implementation_ref": "new-bytecode"},
+                {"input_ref": "changed-input"},
+                {"scope_ref": "revoked-scope"},
+                {"provenance_ref": "new-provenance"},
+                {"ordered_dependencies": (("parent", "changed-receipt"),)},
+            ):
+                altered = replace(query, **changes)
+                assert lookup_cached_witness(cache, altered) is None
+    assert (reused, requires_fresh) == (16 * 6, 2 * 6)
+    # Position counts only; no runtime benchmark, proof promotion or VM81 commit.
