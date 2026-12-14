@@ -177,9 +177,11 @@ def test_multiple_media_remain_distinct_and_do_not_form_new_formal_proof():
     visual = replace(expression("VISUAL_SIMULATION", 1),
                      creator_ref="same-creator-independent-medium",
                      subjective_style_ref="visual-dynamics-style")
-    observed = compile_expressive_fabric(meaning(), (literature, visual))
+    observed = compile_expressive_fabric(meaning(), (literature, visual),
+                                        required_modalities=("NARRATIVE", "VISUAL_SIMULATION"))
     assert observed["phase"] == PHASE_ACCOUNTED
     assert observed["distinct_mediums"] == ["NARRATIVE", "VISUAL_SIMULATION"]
+    assert observed["missing_expressive_modalities"] == []
     assert observed["source_projection_count"] == 2
     assert observed["projections"][0]["artifact_git_blob"] == SOURCES[0][1]
     assert observed["projections"][1]["artifact_git_blob"] == SOURCES[1][1]
@@ -203,11 +205,11 @@ def test_invalid_source_kernel_style_and_observer_scope_fail_closed():
         observe_resonance(meaning(), art,
                           replace(observer(), projection_ref="unknown-projection"))
     with pytest.raises(ValueError, match="DUPLICATE_PROJECTION"):
-        compile_expressive_fabric(meaning(), (art, art))
+        compile_expressive_fabric(meaning(), (art, art), required_modalities=("NARRATIVE",))
 
 
 def test_unavailable_expressive_artifact_is_explicitly_unresolved():
-    assert compile_expressive_fabric(meaning(), ())["phase"] == PHASE_UNRESOLVED
+    assert compile_expressive_fabric(meaning(), (), required_modalities=("NARRATIVE",))["phase"] == PHASE_UNRESOLVED
 
 
 def test_bidirectional_cognitive_associations_do_not_impersonate_isomorphism():
@@ -256,3 +258,20 @@ def test_style_changes_do_not_rewrite_structural_kernel_or_observer_report():
     with pytest.raises(ValueError, match="OBSERVER_PROJECTION_MISMATCH"):
         observe_resonance(meaning(), alternate, report)
     assert observe_resonance(meaning(), original, report)["report_missing"] is False
+
+
+def test_required_expressive_art_is_not_fabricated_from_another_medium():
+    narrative = expression()
+    pending = compile_expressive_fabric(
+        meaning(), (narrative,), required_modalities=("NARRATIVE", "MUSIC", "VISUAL_SIMULATION")
+    )
+    assert pending["phase"] == PHASE_UNRESOLVED
+    assert pending["missing_expressive_modalities"] == ["MUSIC", "VISUAL_SIMULATION"]
+    assert pending["source_projection_count"] == 1
+    assert pending["projections"][0]["artifact_git_blob"] == SOURCES[0][1]
+    assert pending["formal_modalities_not_substituted"] is True
+    with pytest.raises(ValueError, match="DECLARED_REQUIRED_MODALITIES_MISSING"):
+        compile_expressive_fabric(meaning(), (narrative,), required_modalities=())
+    with pytest.raises(ValueError, match="DECLARED_REQUIRED_MODALITIES_MISSING"):
+        compile_expressive_fabric(meaning(), (narrative,),
+                                 required_modalities=("NARRATIVE", "NARRATIVE"))
