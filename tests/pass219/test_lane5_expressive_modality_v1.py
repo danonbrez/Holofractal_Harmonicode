@@ -12,6 +12,7 @@ from hhs_runtime.pass219.hhs_lane5_expressive_modality_v1 import (
     StructuralMeaning, SourceArtifact, CarrierLink, ExpressiveProjection,
     ObserverExperience, project_relationships, observe_resonance,
     compile_expressive_fabric, bind_expressive_cognitive_structure,
+    observe_shared_experience,
     EXPRESSIVE_MODALITIES,
 )
 from hhs_runtime.pass219.hhs_lane5_cognitive_compilation_v1 import CognitiveSystem
@@ -275,3 +276,68 @@ def test_required_expressive_art_is_not_fabricated_from_another_medium():
     with pytest.raises(ValueError, match="DECLARED_REQUIRED_MODALITIES_MISSING"):
         compile_expressive_fabric(meaning(), (narrative,),
                                  required_modalities=("NARRATIVE", "NARRATIVE"))
+
+
+def test_shared_experience_uses_reports_not_forced_identical_states():
+    a = replace(observer(("recursion", "agency")),
+                observer_ref="observer-one", report_ref="one",
+                experience_ref="observer-one-experience")
+    b = replace(observer(("recursion",)),
+                observer_ref="observer-two", report_ref="two",
+                experience_ref="observer-two-experience")
+    result = observe_shared_experience(
+        meaning(), expression(), (a, b),
+        required_observers=("observer-one", "observer-two"),
+    )
+    assert result["phase"] == PHASE_ACCOUNTED
+    assert result["commonly_reported_recognitions"] == ["recursion"]
+    assert [entry["observer_reports"][0]["observer_ref"] for entry in
+            result["ordered_observer_observations"]] == ["observer-one", "observer-two"]
+    assert result["ordered_observer_observations"][0]["vision_gap"] == [
+        "historical-preservation"
+    ]
+    assert result["ordered_observer_observations"][1]["vision_gap"] == [
+        "agency", "historical-preservation"
+    ]
+    assert result["equal_subjective_interior_states_proven"] is False
+    assert result["audience_consensus_required"] is False
+    assert result["observer_agency_not_overridden"] is True
+
+
+def test_missing_disagreeing_and_duplicate_observer_reports_remain_visible():
+    a = replace(observer(("recursion",)),
+                observer_ref="observer-one", report_ref="one")
+    waiting = observe_shared_experience(
+        meaning(), expression(), (a,),
+        required_observers=("observer-one", "observer-two"),
+    )
+    assert waiting["phase"] == PHASE_UNRESOLVED
+    assert waiting["missing_observers"] == ["observer-two"]
+    assert waiting["commonly_reported_recognitions"] == []
+    duplicate = observe_shared_experience(
+        meaning(), expression(), (a, a),
+        required_observers=("observer-one",),
+    )
+    assert duplicate["phase"] == PHASE_FAIL
+    assert duplicate["duplicate_observer_refs"] == ["observer-one"]
+    extra = observe_shared_experience(
+        meaning(), expression(), (a,),
+        required_observers=("different-observer",),
+    )
+    assert extra["phase"] == PHASE_FAIL
+    assert extra["unregistered_observers"] == ["observer-one"]
+    with pytest.raises(ValueError, match="DECLARED_OBSERVERS_REQUIRED"):
+        observe_shared_experience(meaning(), expression(), (a,),
+                                  required_observers=())
+
+
+def test_untyped_kernel_or_git_anchor_does_not_coerce_to_valid_expression():
+    with pytest.raises(ValueError, match="KERNEL_PROVENANCE_REQUIRED"):
+        project_relationships(
+            replace(meaning(), kernel_ref=17), expression()
+        )
+    with pytest.raises(ValueError, match="INVALID_SOURCE_ANCHOR"):
+        project_relationships(
+            meaning(), replace(expression(),
+                               artifact=SourceArtifact("art/source", None, "content"))
+        )
