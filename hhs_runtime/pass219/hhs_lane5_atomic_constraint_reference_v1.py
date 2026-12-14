@@ -40,6 +40,51 @@ class Witness:
                 self.ordered_dependencies)
 
 
+@dataclass(frozen=True)
+class WitnessQuery:
+    """Exact pre-evaluation lookup requirements, not an authority token."""
+    constraint_id: str
+    modality: str
+    implementation_ref: str
+    input_ref: str
+    scope_ref: str
+    provenance_ref: str
+    ordered_dependencies: tuple[tuple[str, str], ...] = ()
+
+    def identity(self) -> tuple[object, ...]:
+        return (self.constraint_id, self.modality, self.implementation_ref,
+                self.input_ref, self.scope_ref, self.provenance_ref,
+                self.ordered_dependencies)
+
+
+def lookup_cached_witness(
+    cache: Mapping[tuple[object, ...], Witness],
+    query: WitnessQuery,
+    *,
+    dirty_constraints: Sequence[str] = (),
+) -> Witness | None:
+    """Reuse the *existing* immutable witness without invoking its evaluator.
+
+    The caller supplies an exact version/input/scope/provenance/dependency
+    identity and invalidation from the inherited dependency fabric. A matching
+    local witness is not new proof of compositional admission.
+    """
+    if query.constraint_id in dirty_constraints:
+        return None
+    candidate = cache.get(query.identity())
+    if candidate is None:
+        return None
+    if candidate.cache_identity(query.constraint_id) != query.identity():
+        return None
+    if candidate.phase not in (FAIL, UNRESOLVED, PASS) or not candidate.witness_ref:
+        return None
+    try:
+        candidate.exact_residual()
+    except ValueError:
+        return None
+    return candidate
+
+
 def reconcile(required: Sequence[str], witnesses: Sequence[Witness]) -> dict[str, object]:
     """Resolve all *required* modality states in their declared positional order.
 
