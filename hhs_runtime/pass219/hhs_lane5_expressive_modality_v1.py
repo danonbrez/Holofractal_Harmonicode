@@ -282,3 +282,67 @@ def compile_expressive_fabric(
         "hash216_persisted": False,
         "good_closed_claimed": False,
     }
+
+
+def bind_expressive_cognitive_structure(
+    meaning: StructuralMeaning,
+    system: "CognitiveSystem",
+    ordered_relationship_state_links: Sequence[tuple[str, str]],
+) -> dict[str, object]:
+    """Bind expressive relationship refs to supplied cognitive state addresses.
+
+    The source structural signature remains intact; these are candidate
+    associative links, not a proved homomorphism, semantic equivalence or new
+    Hash216 memory commitment. Existing `deduce_mapping` remains responsible
+    for exact commuting-diagram checks.
+    """
+    from hhs_runtime.pass219.hhs_lane5_cognitive_compilation_v1 import (
+        CognitiveSystem, structural_signature,
+    )
+
+    meaning.validate()
+    if not isinstance(system, CognitiveSystem):
+        raise ValueError("EXPRESSIVE_INVALID_COGNITIVE_STRUCTURE")
+    system.validate()
+    if type(ordered_relationship_state_links) not in (tuple, list):
+        raise ValueError("EXPRESSIVE_UNORDERED_STRUCTURAL_LINKS")
+    relations = set(meaning.ordered_relationships)
+    states = set(system.states)
+    included: list[dict[str, str]] = []
+    rejected: list[dict[str, object]] = []
+    covered: set[str] = set()
+    seen: set[tuple[str, str]] = set()
+    for pair in ordered_relationship_state_links:
+        if (type(pair) not in (tuple, list) or len(pair) != 2 or
+            any(type(x) is not str or not x for x in pair)):
+            raise ValueError("EXPRESSIVE_INVALID_STRUCTURAL_LINK")
+        relation, state = pair
+        if relation not in relations or state not in states:
+            rejected.append({"relationship_ref": relation, "state_ref": state,
+                             "reason": "UNKNOWN_STRUCTURAL_LINK_ENDPOINT"})
+            continue
+        if (relation, state) in seen:
+            rejected.append({"relationship_ref": relation, "state_ref": state,
+                             "reason": "DUPLICATE_STRUCTURAL_LINK"})
+            continue
+        seen.add((relation, state))
+        covered.add(relation)
+        included.append({"relationship_ref": relation, "state_ref": state})
+    unrepresented = [name for name in meaning.ordered_relationships if name not in covered]
+    phase = (PHASE_FAIL if rejected else
+             PHASE_UNRESOLVED if unrepresented else PHASE_ACCOUNTED)
+    return {
+        "schema": "HHS_LANE5_EXPRESSIVE_COGNITIVE_LINK_OBSERVATION_V1",
+        "kernel_ref": meaning.kernel_ref,
+        "cognitive_system_ref": system.identity,
+        "cognitive_source_signature": structural_signature(system),
+        "ordered_relationship_state_links": included,
+        "rejected_relationship_state_links": rejected,
+        "unrepresented_relationships": unrepresented,
+        "phase": phase,
+        "structural_mapping_proven": False,
+        "semantic_equivalence_proven": False,
+        "observer_recognition_proven": False,
+        "vm81_mutation_authorized": False,
+        "hash216_persisted": False,
+    }
