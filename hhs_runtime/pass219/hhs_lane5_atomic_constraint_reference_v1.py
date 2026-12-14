@@ -1,0 +1,160 @@
+"""Independent exact-rational reference for Lane 5 atomic constraint witnesses.
+
+Pure local computation: no VM81 mutation, Hash72 mint, Hash216 persistence,
+Pass219 membrane decision, scheduler, or ethical-law substitution.
+Native C implements the same mathematical fold independently.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from fractions import Fraction
+from typing import Mapping, Sequence
+
+FAIL, UNRESOLVED, PASS = -1, 0, 1
+
+
+@dataclass(frozen=True)
+class Witness:
+    modality: str
+    phase: int
+    numerator: int
+    denominator: int
+    witness_ref: str
+    implementation_ref: str
+    input_ref: str
+    scope_ref: str
+    provenance_ref: str
+    ordered_dependencies: tuple[tuple[str, str], ...] = ()
+
+    def exact_residual(self) -> Fraction:
+        if type(self.numerator) is not int or type(self.denominator) is not int:
+            raise ValueError("EXACT_INTEGER_RESIDUAL_REQUIRED")
+        if self.denominator <= 0:
+            raise ValueError("POSITIVE_DENOMINATOR_REQUIRED")
+        return Fraction(self.numerator, self.denominator)
+
+    def cache_identity(self, constraint_id: str) -> tuple[object, ...]:
+        # In-memory lookup identity, NOT an independently minted Hash216 key.
+        return (constraint_id, self.modality, self.implementation_ref,
+                self.input_ref, self.scope_ref, self.provenance_ref,
+                self.ordered_dependencies)
+
+
+def reconcile(required: Sequence[str], witnesses: Sequence[Witness]) -> dict[str, object]:
+    """Resolve all *required* modality states in their declared positional order.
+
+    A result is a preliminary observation for the inherited Pass219 membrane,
+    not an E01-E18 legal finding or GOOD_CLOSED certification.
+    """
+    if not required or len(required) > 64 or len(set(required)) != len(required):
+        raise ValueError("REQUIRED_MODALITIES_MUST_BE_UNIQUE_NONEMPTY_AND_AT_MOST_64")
+    evidence: dict[str, list[Witness]] = {name: [] for name in required}
+    for witness in witnesses:
+        if witness.modality in evidence:
+            evidence[witness.modality].append(witness)
+    missing: list[str] = []
+    discrepancy: list[str] = []
+    observed: list[tuple[str, int, Fraction]] = []
+    context: tuple[object, ...] | None = None
+    for modality in required:
+        records = evidence[modality]
+        if len(records) != 1:
+            missing.append(modality)
+            if records:
+                discrepancy.append(modality)
+            continue
+        w = records[0]
+        if (w.phase not in (FAIL, UNRESOLVED, PASS) or
+            not w.witness_ref or not w.implementation_ref or
+            not w.input_ref or not w.scope_ref or not w.provenance_ref):
+            missing.append(modality)
+            discrepancy.append(modality)
+            continue
+        try:
+            residual = w.exact_residual()
+        except ValueError:
+            missing.append(modality)
+            discrepancy.append(modality)
+            continue
+        current_context = (w.input_ref, w.scope_ref, w.provenance_ref,
+                           w.ordered_dependencies)
+        if context is None:
+            context = current_context
+        elif current_context != context:
+            discrepancy.append(modality)
+        if w.phase == PASS and residual != 0:
+            discrepancy.append(modality)
+        observed.append((modality, w.phase, residual))
+
+    if observed:
+        first = (observed[0][1], observed[0][2])
+        discrepancy.extend(
+            modality for modality, phase, residual in observed[1:]
+            if (phase, residual) != first
+        )
+    complete = not missing
+    agreement = not discrepancy
+    all_zero = complete and all(residual == 0 for _, _, residual in observed)
+    if any(phase == FAIL for _, phase, _ in observed) or (complete and not all_zero):
+        phase = FAIL
+    elif not complete or not agreement or any(p == UNRESOLVED for _, p, _ in observed):
+        phase = UNRESOLVED
+    else:
+        phase = PASS
+    return {
+        "schema": "HHS_LANE5_ATOMIC_CONSTRAINT_RECONCILIATION_OBSERVATION_V1",
+        "required_modalities": list(required),
+        "phase": phase,
+        "complete": complete,
+        "exact_agreement": agreement,
+        "all_residuals_zero": all_zero,
+        "missing_modalities": missing,
+        "discrepant_modalities": [m for m in required if m in discrepancy],
+        "ordered_residuals": [
+            {"modality": name, "numerator": str(value.numerator),
+             "denominator": str(value.denominator), "phase": state}
+            for name, state, value in observed
+        ],
+        "vm81_mutation_authorized": False,
+        "hash72_minted": False,
+        "hash216_persisted": False,
+        "good_closed_claimed": False,
+    }
+
+
+def affected_constraints(
+    ordered_ids: Sequence[str],
+    dependents: Mapping[str, Sequence[str]],
+    changed: Sequence[str],
+) -> tuple[str, ...]:
+    """Finite dependency-closure observation; the Pass190 fabric still schedules.
+
+    Cyclic dependency edges terminate by visited-set closure. No cycle is
+    silently declared to have reached an algebraic fixed point.
+    """
+    if len(ordered_ids) != len(set(ordered_ids)):
+        raise ValueError("DUPLICATE_CONSTRAINT_IDS")
+    valid = set(ordered_ids)
+    if any(node not in valid for node in changed):
+        raise ValueError("UNKNOWN_CHANGED_CONSTRAINT")
+    if any(node not in valid or any(child not in valid for child in children)
+           for node, children in dependents.items()):
+        raise ValueError("UNKNOWN_DEPENDENCY_ENDPOINT")
+    dirty = set(changed)
+    pending = list(changed)
+    while pending:
+        node = pending.pop()
+        for child in dependents.get(node, ()):
+            if child not in dirty:
+                dirty.add(child)
+                pending.append(child)
+    return tuple(node for node in ordered_ids if node in dirty)
+
+
+def reusable_witness(cached: Witness, current: Witness, constraint_id: str) -> bool:
+    """Never reuse a prior result across changed input, scope, provenance,
+    code identity or ordered dependency receipts. Comparison is exact, not
+    merely a hash match; reuse still cannot authorize a composition.
+    """
+    return (cached.cache_identity(constraint_id) ==
+            current.cache_identity(constraint_id) and cached == current)
