@@ -272,7 +272,12 @@ def deduce_mapping(
         target_index = dst[target]
         successor_a = a.successors[i]
         mapped_successor = mapping.get(successor_a)
-        if mapped_successor is None or mapped_successor != b.successors[target_index]:
+        if mapped_successor is None:
+            reasons.append({
+                "reason": "TRANSITION_RELATION_UNRESOLVED",
+                "state": state, "unmapped_successor": successor_a,
+            })
+        elif mapped_successor != b.successors[target_index]:
             reasons.append({
                 "reason": "TRANSITION_DOES_NOT_COMMUTE",
                 "state": state,
@@ -308,7 +313,10 @@ def deduce_mapping(
         "required_isomorphism": require_isomorphism,
         "finite_structural_mapping_verified": success,
         "phase": PHASE_PASS if success else PHASE_FAIL if any(
-            x["reason"] not in ("UNMAPPED_STATE", "TARGET_STATE_UNCOVERED") for x in reasons
+            x["reason"] not in (
+                "UNMAPPED_STATE", "TARGET_STATE_UNCOVERED",
+                "TRANSITION_RELATION_UNRESOLVED"
+            ) for x in reasons
         ) else PHASE_UNRESOLVED,
         "all_discrepancies": reasons,
         "cross_domain_semantic_equivalence_proven": False,
