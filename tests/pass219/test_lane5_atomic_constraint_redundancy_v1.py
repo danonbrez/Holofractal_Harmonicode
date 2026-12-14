@@ -234,3 +234,20 @@ def test_front_loaded_witness_reuse_is_exact_and_scoped():
                 assert lookup_cached_witness(cache, altered) is None
     assert (reused, requires_fresh) == (16 * 6, 2 * 6)
     # Position counts only; no runtime benchmark, proof promotion or VM81 commit.
+
+
+def test_all_ten_contract_modalities_are_mandatory_not_fabricated():
+    import json
+    contract_path = ROOT / "contracts/pass219/HHS_LANE5_ATOMIC_CONSTRAINT_HETEROGENEOUS_REDUNDANCY_V1.json"
+    contract = json.loads(contract_path.read_text(encoding="utf-8"))
+    all_required = tuple(contract["required_modalities"])
+    assert len(all_required) == 10 == len(set(all_required))
+    assert set(MODALITIES).issubset(all_required)
+    assert contract["verified_candidate_specific_independent_providers"] == []
+    assert contract["vm81_mutation_authority"] is False
+    assert contract["hash72_mint_authority"] is False
+    partial = reconcile(all_required, [witness(m) for m in MODALITIES])
+    assert partial["phase"] == UNRESOLVED
+    assert partial["complete"] is False
+    assert partial["missing_modalities"] == list(all_required[len(MODALITIES):])
+    assert partial["good_closed_claimed"] is False
