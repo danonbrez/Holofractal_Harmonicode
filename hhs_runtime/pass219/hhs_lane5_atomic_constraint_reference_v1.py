@@ -12,6 +12,13 @@ from typing import Mapping, Sequence
 
 FAIL, UNRESOLVED, PASS = -1, 0, 1
 
+# Contract-bound mandatory set. An independent fixture testing six modality
+# calculations must not be promoted to a fully witnessed E01-E18 bundle.
+REQUIRED_MODALITIES_V1 = (
+    "HARMONICODE", "LEAN4", "VM81", "C", "CPP", "PYTHON",
+    "WOLFRAM", "CONWAY", "NARRATIVE", "GPU",
+)
+
 
 @dataclass(frozen=True)
 class Witness:
@@ -206,6 +213,7 @@ def fold_constraint_bundle(
         item = observations[id_]
         phase = item.get("phase")
         if (type(phase) is not int or phase not in (FAIL, UNRESOLVED, PASS) or
+            item.get("required_modalities") != list(REQUIRED_MODALITIES_V1) or
             item.get("complete") is not True or
             item.get("exact_agreement") is not True or
             item.get("all_residuals_zero") is not True or
@@ -234,6 +242,7 @@ def fold_constraint_bundle(
         "hash72_minted": False,
         "hash216_persisted": False,
         "good_closed_claimed": False,
+        "candidate_specific_provider_coverage_verified": False,
     }
 
 
