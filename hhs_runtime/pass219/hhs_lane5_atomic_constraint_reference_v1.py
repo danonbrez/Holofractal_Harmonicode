@@ -94,9 +94,13 @@ def reconcile(required: Sequence[str], witnesses: Sequence[Witness]) -> dict[str
     if not required or len(required) > 64 or len(set(required)) != len(required):
         raise ValueError("REQUIRED_MODALITIES_MUST_BE_UNIQUE_NONEMPTY_AND_AT_MOST_64")
     evidence: dict[str, list[Witness]] = {name: [] for name in required}
+    unexpected: list[Witness] = []
     for witness in witnesses:
         if witness.modality in evidence:
             evidence[witness.modality].append(witness)
+        else:
+            unexpected.append(witness)
+    quarantined: list[Witness] = list(unexpected)
     missing: list[str] = []
     discrepancy: list[str] = []
     observed: list[tuple[str, int, Fraction]] = []
@@ -107,6 +111,7 @@ def reconcile(required: Sequence[str], witnesses: Sequence[Witness]) -> dict[str
             missing.append(modality)
             if records:
                 discrepancy.append(modality)
+                quarantined.extend(records)
             continue
         w = records[0]
         if (w.phase not in (FAIL, UNRESOLVED, PASS) or
@@ -114,12 +119,14 @@ def reconcile(required: Sequence[str], witnesses: Sequence[Witness]) -> dict[str
             not w.input_ref or not w.scope_ref or not w.provenance_ref):
             missing.append(modality)
             discrepancy.append(modality)
+            quarantined.append(w)
             continue
         try:
             residual = w.exact_residual()
         except ValueError:
             missing.append(modality)
             discrepancy.append(modality)
+            quarantined.append(w)
             continue
         current_context = (w.input_ref, w.scope_ref, w.provenance_ref,
                            w.ordered_dependencies)
@@ -137,8 +144,8 @@ def reconcile(required: Sequence[str], witnesses: Sequence[Witness]) -> dict[str
             modality for modality, phase, residual in observed[1:]
             if (phase, residual) != first
         )
-    complete = not missing
-    agreement = not discrepancy
+    complete = not missing and not unexpected
+    agreement = not discrepancy and not unexpected
     all_zero = complete and all(residual == 0 for _, _, residual in observed)
     if any(phase == FAIL for _, phase, _ in observed) or (complete and not all_zero):
         phase = FAIL
@@ -155,6 +162,16 @@ def reconcile(required: Sequence[str], witnesses: Sequence[Witness]) -> dict[str
         "all_residuals_zero": all_zero,
         "missing_modalities": missing,
         "discrepant_modalities": [m for m in required if m in discrepancy],
+        "unregistered_modalities": [w.modality for w in unexpected],
+        "quarantined_witnesses": [
+            {"modality": w.modality, "phase": w.phase,
+             "numerator": str(w.numerator), "denominator": str(w.denominator),
+             "witness_ref": w.witness_ref, "implementation_ref": w.implementation_ref,
+             "input_ref": w.input_ref, "scope_ref": w.scope_ref,
+             "provenance_ref": w.provenance_ref,
+             "ordered_dependencies": [list(pair) for pair in w.ordered_dependencies]}
+            for w in quarantined
+        ],
         "ordered_residuals": [
             {"modality": name, "numerator": str(value.numerator),
              "denominator": str(value.denominator), "phase": state}
