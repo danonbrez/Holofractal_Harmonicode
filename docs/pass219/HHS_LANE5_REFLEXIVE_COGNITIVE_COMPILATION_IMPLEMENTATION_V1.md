@@ -29,7 +29,7 @@ source invariant vector == mapped target invariant vector, coordinate by coordin
 source goal membership == mapped target goal membership
 ```
 
-The source and target history refs are separately preserved; neither is erased or substituted with the other. The full ordered candidate pairs and discrepancies remain inspectable. An isomorphism candidate additionally requires totality, injectivity and surjectivity. A separately requested homomorphism may be noninjective. A finite structural mapping is a proof about **supplied finite abstract transition data**, not a proof that the external hydration captured every material fact or that external domains are semantically identical.
+The source and target history refs are separately preserved; neither is erased or substituted with the other. The full ordered candidate pairs and discrepancies remain inspectable. An isomorphism candidate additionally requires totality, injectivity and surjectivity. A separately requested homomorphism may be noninjective. Both source and target must also independently conserve every declared invariant coordinate through their own transitions. Two agreeing systems with the same nonzero drift do not establish closure, and an absent correspondence remains **unresolved**, not a fabricated counterexample. A finite structural mapping is a proof about **supplied finite abstract transition data**, not a proof that the external hydration captured every material fact or that external domains are semantically identical.
 
 ## 3. Independent native C relation witness
 
