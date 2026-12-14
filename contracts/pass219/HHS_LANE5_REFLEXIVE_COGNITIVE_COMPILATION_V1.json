@@ -54,7 +54,10 @@
     "requires_typed_boundary_preservation": true,
     "requires_componentwise_rational_invariants": true,
     "requires_goal_membership_preservation": true,
-    "source_and_target_history_are_distinct_refs": true
+    "source_and_target_history_are_distinct_refs": true,
+    "requires_source_and_target_per_transition_conservation": true,
+    "agreeing_nonzero_residuals_do_not_close": true,
+    "missing_correspondences_remain_unresolved": true
   },
   "native_scope": {
     "witness_size": "uint16_t indices",
