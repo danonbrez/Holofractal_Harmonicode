@@ -30,6 +30,7 @@ The pure module `hhs_runtime/pass219/hhs_lane5_expressive_modality_v1.py` implem
 - `observe_resonance`: preserves an observer-attributed report, recognition, novel interpretations, and the unrecognized **vision gap** without requiring the observer to reproduce the creator's internal state. No absent report is invented.
 - `bind_expressive_cognitive_structure`: attaches explicitly declared relationship references to states of the existing `CognitiveSystem`, retaining its complete structural signature. A link is **not** a formal isomorphism proof or external semantic conclusion.
 - `compile_expressive_fabric`: preserves independently versioned projections across distinct media and requires a declared set of expressive modalities. Missing mandatory media remain `UNRESOLVED`; one medium never impersonates another.
+- `observe_shared_experience`: keeps every observer's self-attributed report, independent vision gap and novel interpretations; it records only declared common recognitions and never infers identical subjective interiors. Missing observers are unresolved and duplicate or foreign reports remain visible.
 
 Formal computational and artistic expressive modalities have **distinct evidence roles**, even where they both use the word `NARRATIVE`. Existing ten-modality computational redundancy still requires its candidate-specific independent proofs. Artistic recognition is neither a replacement for Lean/coprocessor proof nor an independent VM81 admission gate.
 
@@ -71,7 +72,7 @@ The first two categories are **expressive/epistemic observations**, not the thir
 PYTHONPATH="$PWD" python -m pytest -q tests/pass219/test_lane5_expressive_modality_v1.py
 ```
 
-Included in `.github/workflows/pass219-lane5-predictive-narrative.yml` before the existing native ethical membrane. Tests cover source blob identity, preservation of style and creator, unrepresented/contradictory carriers, missing observer testimony, independent audience disagreement, the vision gap, distinct expressive media, cognitive signature links, source/version mismatches and mandatory-media absence.
+Included in `.github/workflows/pass219-lane5-predictive-narrative.yml` before the existing native ethical membrane. Tests cover source blob identity, preservation of style and creator, unrepresented/contradictory carriers, missing observer testimony, multiple independently attributed observers, duplicate/foreign reports, audience disagreement, the vision gap, distinct expressive media, cognitive signature links, source/version mismatches and mandatory-media absence.
 
 The module does not mint Hash72/Hash216 records, extend VM81 opcodes, create a new scheduler, alter ethical admission, or authorize transformations of the original manuscript or simulation.
 
