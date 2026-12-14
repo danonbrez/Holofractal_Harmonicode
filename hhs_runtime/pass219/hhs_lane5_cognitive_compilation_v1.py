@@ -46,12 +46,13 @@ class CognitiveSystem:
             any(type(x) is not str or not x for x in self.states) or
             len(set(self.states)) != count):
             raise ValueError("COGNITIVE_UNIQUE_BOUNDED_STATES_REQUIRED")
+        known_states = set(self.states)
         if (len(self.successors) != count or
-            any(type(x) is not str or x not in self.states for x in self.successors)):
+            any(type(x) is not str or x not in known_states for x in self.successors)):
             raise ValueError("COGNITIVE_TOTAL_TRANSITION_REQUIRED")
         if len(self.boundaries) != count or len(self.invariants) != count:
             raise ValueError("COGNITIVE_TYPED_STATE_FIELDS_MISMATCH")
-        if (any(type(x) is not str or x not in self.states for x in self.goals) or
+        if (any(type(x) is not str or x not in known_states for x in self.goals) or
             len(set(self.goals)) != len(self.goals)):
             raise ValueError("COGNITIVE_INVALID_GOAL_SET")
         names: tuple[str, ...] | None = None
