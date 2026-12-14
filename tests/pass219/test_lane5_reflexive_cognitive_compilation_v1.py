@@ -271,3 +271,23 @@ def test_overbound_finite_projection_does_not_truncate():
     )
     with pytest.raises(ValueError, match="COGNITIVE_UNIQUE_BOUNDED_STATES_REQUIRED"):
         system_candidate.validate()
+
+
+def test_untyped_hydration_and_mapping_inputs_are_not_silently_coerced():
+    a, b = system(), system(target=True)
+    invalid = (
+        replace(a, states=["a", "b", "c", "d"]),
+        replace(a, identity=7),
+        replace(a, history_ref=0),
+        replace(a, goals=["a"]),
+        replace(a, boundaries=(("feedback",), ("feedback",), ("ingress",), ("closed", 9))),
+        replace(a, invariants=a.invariants[:1] +
+                ((("mass", True, 1), ("charge", 0, 1)),) + a.invariants[2:]),
+    )
+    for malformed in invalid:
+        with pytest.raises(ValueError):
+            malformed.validate()
+    with pytest.raises(ValueError, match="COGNITIVE_TYPED_MAPPING_PAIRS_REQUIRED"):
+        deduce_mapping(a, b, (("a", "v"), "not-a-pair"))
+    with pytest.raises(ValueError, match="COGNITIVE_TYPED_MAPPING_PAIRS_REQUIRED"):
+        deduce_mapping(a, b, (("a", 1),))
