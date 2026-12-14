@@ -6,6 +6,7 @@
   "preservation_law": "Meaning is light; medium is shadow. Preserve the source relationship and medium-specific representation without imposing a single observer interpretation.",
   "primary_identity": "SOURCE_OWNED_EXPRESSIVE_RELATIONSHIP_NOT_INDEPENDENT_PROOF_OR_ETHICAL_ADMISSION",
   "inherits": [
+    "HHS_LANE5_EXPERIENTIAL_EXPRESSION_MODALITY_CONTRACT_V1",
     "HHS_LANE5_REFLEXIVE_COGNITIVE_COMPILATION_V1",
     "HHS_LANE5_REFLEXIVE_COGNITIVE_COMPILATION_CLOSURE_AMENDMENT_V1",
     "HHS_LANE5_ATOMIC_CONSTRAINT_HETEROGENEOUS_REDUNDANCY_V1",
@@ -104,17 +105,20 @@
     {
       "path": "creative_writing/novels/PANTHEON_OF_THE_PANOPTICON_COMPLETE_MANUSCRIPT.md",
       "git_blob": "e77411f25051aaed04ff135c21441b40e52597da",
-      "role": "NARRATIVE_SOURCE_UNMODIFIED"
+      "role": "NARRATIVE_SOURCE_UNMODIFIED",
+      "content_retrieval_and_blob_rehash_required": true
     },
     {
       "path": "examples/ParticleSimulation.html",
       "git_blob": "dca15250c07863f9a3bdc9966a84db34eb8e5405",
-      "role": "VISUAL_SIMULATION_SOURCE_UNMODIFIED"
+      "role": "VISUAL_SIMULATION_SOURCE_UNMODIFIED",
+      "content_retrieval_and_blob_rehash_required": true
     },
     {
       "path": "docs/course/HARMONICODE_Algebra_Course_Expanded_0_189.md",
       "git_blob": "58bf2118a69644813068c99fbe4f0e53a7a96a7e",
-      "role": "MATHEMATICAL_FORMAL_SOURCE_UNMODIFIED"
+      "role": "MATHEMATICAL_FORMAL_SOURCE_UNMODIFIED",
+      "content_retrieval_and_blob_rehash_required": true
     }
   ],
   "audio_master_source_blobs_verified": false,
@@ -133,7 +137,8 @@
     "common_recognition_is_intersection_of_self_attributed_reports_not_external_truth": true,
     "differing_observer_experience_refs_never_homogenized": true,
     "missing_required_observer_remains_unresolved": true,
-    "duplicate_or_unregistered_report_is_explicitly_preserved": true
+    "duplicate_or_unregistered_report_is_explicitly_preserved": true,
+    "complete_artifact_content_must_remain_retrievable": true
   },
   "cognitive_compilation": {
     "from_experience_to_structure": "OBSERVER_ATTRIBUTED_REPORT_TO_RELATIONSHIP_CANDIDATE",
