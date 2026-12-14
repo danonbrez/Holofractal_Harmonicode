@@ -291,3 +291,21 @@ def test_untyped_hydration_and_mapping_inputs_are_not_silently_coerced():
         deduce_mapping(a, b, (("a", "v"), "not-a-pair"))
     with pytest.raises(ValueError, match="COGNITIVE_TYPED_MAPPING_PAIRS_REQUIRED"):
         deduce_mapping(a, b, (("a", 1),))
+
+
+def test_reflexive_reasoning_function_revision_is_an_ordinary_candidate():
+    prior = replace(system(), identity="cognitive-compiler-v1",
+                    history_ref="history-of-compiler-v1")
+    proposed = replace(system(target=True), identity="cognitive-compiler-v2",
+                       history_ref="history-of-compiler-v2")
+    observed = deduce_mapping(prior, proposed, MAPPING)
+    assert observed["finite_structural_mapping_verified"] is True
+    assert observed["source_history_ref"] == "history-of-compiler-v1"
+    assert observed["target_history_ref"] == "history-of-compiler-v2"
+    assert observed["vm81_mutation_authorized"] is False
+    assert observed["good_closed_claimed"] is False
+    altered = replace(proposed, successors=("v", "u", "v", "x"))
+    rejected = deduce_mapping(prior, altered, MAPPING)
+    assert rejected["phase"] == PHASE_FAIL
+    assert rejected["finite_structural_mapping_verified"] is False
+    assert rejected["vm81_mutation_authorized"] is False
