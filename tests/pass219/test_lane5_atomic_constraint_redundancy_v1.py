@@ -17,7 +17,7 @@ import pytest
 from hhs_runtime.pass219.hhs_lane5_atomic_constraint_reference_v1 import (
     FAIL, PASS, UNRESOLVED, Witness, reconcile, affected_constraints,
     reusable_witness, WitnessQuery, lookup_cached_witness,
-    fold_constraint_bundle,
+    fold_constraint_bundle, REQUIRED_MODALITIES_V1,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -243,6 +243,7 @@ def test_all_ten_contract_modalities_are_mandatory_not_fabricated():
     contract = json.loads(contract_path.read_text(encoding="utf-8"))
     all_required = tuple(contract["required_modalities"])
     assert len(all_required) == 10 == len(set(all_required))
+    assert all_required == REQUIRED_MODALITIES_V1
     assert set(MODALITIES).issubset(all_required)
     assert contract["verified_candidate_specific_independent_providers"] == []
     assert contract["vm81_mutation_authority"] is False
@@ -272,7 +273,8 @@ def test_unregistered_and_duplicate_evidence_is_preserved_unresolved():
 def test_e01_e18_bundle_reduction_is_noncompensatory_and_source_ordered():
     import json
     ids = json.loads(REGISTRY.read_text(encoding="utf-8"))["invariant_order"]
-    complete = {id_: reconcile(MODALITIES, [witness(m) for m in MODALITIES])
+    full_required = REQUIRED_MODALITIES_V1
+    complete = {id_: reconcile(full_required, [witness(m) for m in full_required])
                 for id_ in ids}
     good_candidate = fold_constraint_bundle(ids, complete)
     assert good_candidate["phase"] == PASS
@@ -280,11 +282,17 @@ def test_e01_e18_bundle_reduction_is_noncompensatory_and_source_ordered():
     assert [item["constraint_id"] for item in good_candidate["ordered_results"]] == ids
     assert good_candidate["good_closed_claimed"] is False
     assert good_candidate["vm81_mutation_authorized"] is False
+    assert good_candidate["candidate_specific_provider_coverage_verified"] is False
+    six_only = {id_: reconcile(MODALITIES, [witness(m) for m in MODALITIES])
+                for id_ in ids}
+    rejected = fold_constraint_bundle(ids, six_only)
+    assert rejected["phase"] == UNRESOLVED
+    assert rejected["invalid_observations"] == ids
 
     # One failed required family cannot be compensated by 17 passing families.
     wrong = dict(complete)
     wrong[ids[5]] = reconcile(
-        MODALITIES, [witness(m, phase=FAIL, numerator=1) for m in MODALITIES]
+        full_required, [witness(m, phase=FAIL, numerator=1) for m in full_required]
     )
     failed = fold_constraint_bundle(ids, wrong)
     assert failed["phase"] == FAIL
@@ -297,7 +305,7 @@ def test_e01_e18_bundle_reduction_is_noncompensatory_and_source_ordered():
     assert held["phase"] == UNRESOLVED
     assert held["missing_constraints"] == [ids[7]]
     incomplete = dict(complete)
-    incomplete[ids[7]] = reconcile(MODALITIES, [witness(m) for m in MODALITIES[:-1]])
+    incomplete[ids[7]] = reconcile(full_required, [witness(m) for m in full_required[:-1]])
     held = fold_constraint_bundle(ids, incomplete)
     assert held["phase"] == UNRESOLVED
     assert held["invalid_observations"] == [ids[7]]
