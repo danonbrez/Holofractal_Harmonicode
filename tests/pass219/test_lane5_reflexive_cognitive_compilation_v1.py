@@ -225,3 +225,36 @@ def test_invalid_hydration_rejected_before_deduction():
     for invalid in cases:
         with pytest.raises(ValueError):
             invalid.validate()
+
+
+def test_full_vm5184_finite_chain_is_bounded_and_memoized(native):
+    count = 5184
+    states = tuple("s" + str(i) for i in range(count))
+    successor = states[1:] + states[-1:]
+    base = CognitiveSystem(
+        "long-chain", states, successor,
+        ((),) * count, ((),) * count, (states[-1],), "history-chain",
+    )
+    projected = detect_attractor(base)
+    assert projected["ordered_reachability"][0]["steps_to_goal"] == count - 1
+    assert projected["ordered_reachability"][-1]["steps_to_goal"] == 0
+    assert projected["periodic_orbits"] == [[states[-1]]]
+    assert projected["all_states_reach_goal"] is True
+    pairs = tuple((state, state) for state in states)
+    native_result = native_check(native, base, base, pairs)
+    py = deduce_mapping(base, base, pairs)
+    assert native_result.structural_isomorphism == 1
+    assert py["finite_structural_mapping_verified"] is True
+    assert py["vm81_mutation_authorized"] is False
+    assert py["hash216_persisted"] is False
+
+
+def test_overbound_finite_projection_does_not_truncate():
+    count = 5185
+    states = tuple("s" + str(i) for i in range(count))
+    system_candidate = CognitiveSystem(
+        "too-large", states, states, ((),) * count, ((),) * count,
+        (), "history-overbound",
+    )
+    with pytest.raises(ValueError, match="COGNITIVE_UNIQUE_BOUNDED_STATES_REQUIRED"):
+        system_candidate.validate()
