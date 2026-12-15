@@ -136,25 +136,28 @@ jobs:
           set -euo pipefail
           ! grep -REn '\b(float|double)\b'             hhs_runtime/include/hhs_pass219_mandatory_genesis_scaling_1_22.h             hhs_runtime/include/hhs_pass219_mandatory_genesis_scaling_1_22.hpp             hhs_runtime/c/hhs_pass219_mandatory_genesis_scaling_1_22.inc
 
-      - name: Compile cumulative exact ABI
+      - name: Build inherited canonical C ABI
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p /tmp/pass219-122 artifacts/pass219/mandatory-data-ml
-          gcc -O3 -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include             -c hhs_runtime/c/hhs_runtime_exact_abi.c             -o /tmp/pass219-122/exact.o
+          sudo apt-get update
+          sudo apt-get install -y build-essential libssl-dev
+          make c-abi
+          test -s hhs_runtime/builds/libhhs_runtime.so
 
       - name: Run mandatory Genesis scaling C conformance
         shell: bash
         run: |
           set -euo pipefail
-          gcc -O3 -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include             tests/pass219/test_pass219_mandatory_genesis_scaling_1_22.c             /tmp/pass219-122/exact.o             -o /tmp/pass219-122/genesis-c
+          gcc -O3 -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include             tests/pass219/test_pass219_mandatory_genesis_scaling_1_22.c             -L"$PWD/hhs_runtime/builds" -Wl,-rpath,"$PWD/hhs_runtime/builds" -lhhs_runtime             -o /tmp/pass219-122/genesis-c
           /tmp/pass219-122/genesis-c
 
       - name: Run mandatory Genesis scaling C++ conformance
         shell: bash
         run: |
           set -euo pipefail
-          g++ -O3 -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include             tests/pass219/test_pass219_mandatory_genesis_scaling_1_22.cpp             /tmp/pass219-122/exact.o             -o /tmp/pass219-122/genesis-cpp
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include             tests/pass219/test_pass219_mandatory_genesis_scaling_1_22.cpp             -L"$PWD/hhs_runtime/builds" -Wl,-rpath,"$PWD/hhs_runtime/builds" -lhhs_runtime             -o /tmp/pass219-122/genesis-cpp
           /tmp/pass219-122/genesis-cpp
 
       - name: Validate mandatory Pass 219 registration
@@ -166,9 +169,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include             tests/pass219/test_pass219_rna_execution_composer_1_14.c             /tmp/pass219-122/exact.o             -o /tmp/pass219-122/rna-composer-c
+          gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include             tests/pass219/test_pass219_rna_execution_composer_1_14.c             -L"$PWD/hhs_runtime/builds" -Wl,-rpath,"$PWD/hhs_runtime/builds" -lhhs_runtime             -o /tmp/pass219-122/rna-composer-c
           /tmp/pass219-122/rna-composer-c
-          g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include             tests/pass219/test_pass219_rna_execution_composer_1_14.cpp             /tmp/pass219-122/exact.o             -o /tmp/pass219-122/rna-composer-cpp
+          g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include             tests/pass219/test_pass219_rna_execution_composer_1_14.cpp             -L"$PWD/hhs_runtime/builds" -Wl,-rpath,"$PWD/hhs_runtime/builds" -lhhs_runtime             -o /tmp/pass219-122/rna-composer-cpp
           /tmp/pass219-122/rna-composer-cpp
 
       - name: Preserve Pass 219B I1 I5 I7 I8 C and C++ conformance
@@ -177,15 +180,15 @@ jobs:
           set -euo pipefail
           for stem in             test_pass219b_phase_quantized_hydration_1_0             test_pass219b_universal_phase_locality_1_0             test_pass219b_selective_projection_1_0             test_pass219b_sparse_dirty_projection_1_0
           do
-            gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include               "tests/pass219/${stem}.c" /tmp/pass219-122/exact.o               -o "/tmp/pass219-122/${stem}-c"
+            gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include               "tests/pass219/${stem}.c" -L"$PWD/hhs_runtime/builds" -Wl,-rpath,"$PWD/hhs_runtime/builds" -lhhs_runtime               -o "/tmp/pass219-122/${stem}-c"
             "/tmp/pass219-122/${stem}-c"
-            g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include               "tests/pass219/${stem}.cpp" /tmp/pass219-122/exact.o               -o "/tmp/pass219-122/${stem}-cpp"
+            g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include               "tests/pass219/${stem}.cpp" -L"$PWD/hhs_runtime/builds" -Wl,-rpath,"$PWD/hhs_runtime/builds" -lhhs_runtime               -o "/tmp/pass219-122/${stem}-cpp"
             "/tmp/pass219-122/${stem}-cpp"
           done
 
       - name: Build inherited Pass 205 and Pass 207 native runtimes
         run: |
-          python -c 'from hhs_python.runtime.hhs_pass205_continuation_bridge import build_native_library; print(build_native_library(force=True))'
+          python -c 'from hhs_python.runtime.hhs_pass205_native_linked_build_v1 import build_pass205_native_linked_library; print(build_pass205_native_linked_library(force=True))'
           python -c 'from hhs_python.runtime.hhs_pass207_gpu_driver_native import build_native_library; print(build_native_library(force=True))'
 
       - name: Preserve Pass 207 and Pass 208 accelerator semantics
@@ -214,7 +217,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          g++ -O3 -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include             benchmarks/pass219b/pass219b_canonical_scaling_composition_benchmark.cpp             /tmp/pass219-122/exact.o             -o /tmp/pass219-122/composition-bench
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include             benchmarks/pass219b/pass219b_canonical_scaling_composition_benchmark.cpp             -L"$PWD/hhs_runtime/builds" -Wl,-rpath,"$PWD/hhs_runtime/builds" -lhhs_runtime             -o /tmp/pass219-122/composition-bench
           /tmp/pass219-122/composition-bench             artifacts/pass219/mandatory-data-ml/composition.json
           python -m json.tool artifacts/pass219/mandatory-data-ml/composition.json >/dev/null
 
