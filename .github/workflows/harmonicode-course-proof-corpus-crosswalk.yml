@@ -20,6 +20,9 @@ on:
       - 'tests/pass219/test_pass219_hhcq_structural_phase_lift_1_33.c'
       - 'hhs_runtime/c/hhs_runtime_exact_abi.c'
       - 'hhs_runtime/include/hhs_runtime_exact_abi.h'
+      - 'hhs_runtime/include/hhs_pass220_course_ers_composition_v1.h'
+      - 'hhs_runtime/c/hhs_pass220_course_ers_composition_v1.c'
+      - 'tests/pass220/test_pass220_course_ers_composition_v1.c'
       - 'GNUmakefile'
       - 'Makefile'
       - 'hhs_runtime/hhs_pass220_course_i081_exact_dependency_projection_v1.py'
@@ -42,6 +45,9 @@ on:
       - 'tests/pass219/test_pass219_hhcq_structural_phase_lift_1_33.c'
       - 'hhs_runtime/c/hhs_runtime_exact_abi.c'
       - 'hhs_runtime/include/hhs_runtime_exact_abi.h'
+      - 'hhs_runtime/include/hhs_pass220_course_ers_composition_v1.h'
+      - 'hhs_runtime/c/hhs_pass220_course_ers_composition_v1.c'
+      - 'tests/pass220/test_pass220_course_ers_composition_v1.c'
       - 'GNUmakefile'
       - 'Makefile'
       - 'hhs_runtime/hhs_pass220_course_i081_exact_dependency_projection_v1.py'
@@ -121,6 +127,26 @@ jobs:
               -lhhs_runtime -lcrypto -lm -o "/tmp/course-native-relations/$stem"
             "/tmp/course-native-relations/$stem"
           done
+      - name: Execute source-specialized M005 native ERS composition
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          source = Path("docs/course/HARMONICODE_Algebra_Course_Expanded_0_190.md").read_bytes().splitlines(keepends=True)
+          index = json.loads(Path("contracts/pass220/HARMONICODE_COURSE_EXPANSION_INDEX_V1.json").read_bytes())
+          section = b"".join(source[index["modules"][5]["start_line"]-1:index["modules"][6]["start_line"]-1])
+          start = section.index(b"List(\n  List((x*y)")
+          end = section.index(b"\n)", start) + 2
+          Path("/tmp/course-native-relations/ers-source.harmonicode").write_bytes(section[start:end])
+          PY
+          cc -O2 -std=c11 -Wall -Wextra -Werror -pedantic \
+            -Ihhs_runtime/include tests/pass220/test_pass220_course_ers_composition_v1.c \
+            -L"$PWD/hhs_runtime/builds" -Wl,-rpath,"$PWD/hhs_runtime/builds" \
+            -lhhs_runtime -lcrypto -lm -o /tmp/course-native-relations/ers-test
+          /tmp/course-native-relations/ers-test /tmp/course-native-relations/ers-source.harmonicode \
+            | tee /tmp/course-native-relations/ers-execution.json
       - name: Record exact source and inherited native execution scope
         run: |
           python - <<'PY'
@@ -154,6 +180,13 @@ jobs:
               "native_regressions": [dict(identity(name), exit_code=0) for name in spec["native_regressions"]],
               "native_library": identity("hhs_runtime/builds/libhhs_runtime.so"),
               "classification": spec["classification"],
+              "source_specialized_ers_composition": {
+                  "source_expression": identity("/tmp/course-native-relations/ers-source.harmonicode"),
+                  "implementation": identity("hhs_runtime/c/hhs_pass220_course_ers_composition_v1.c"),
+                  "header": identity("hhs_runtime/include/hhs_pass220_course_ers_composition_v1.h"),
+                  "regression": identity("tests/pass220/test_pass220_course_ers_composition_v1.c"),
+                  "execution": json.loads(Path("/tmp/course-native-relations/ers-execution.json").read_bytes()),
+              },
               "module_specific_lowering_verified": False,
               "complete_ers_tensor_executed": False,
               "whole_module_proof": False,

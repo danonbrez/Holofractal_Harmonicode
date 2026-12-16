@@ -97,6 +97,18 @@
     "canonical_hash72_minted": false,
     "canonical_hash216_minted": false
   },
+  "source_specialized_ers_composition": {
+    "source_expression_bytes": 127,
+    "source_module": 5,
+    "constructor": "hhs_runtime/c/hhs_pass220_course_ers_composition_v1.c",
+    "header": "hhs_runtime/include/hhs_pass220_course_ers_composition_v1.h",
+    "regression": "tests/pass220/test_pass220_course_ers_composition_v1.c",
+    "scope": "EXACT_SOURCE_SPECIALIZED_NINE_CELL_ORDERED_ADDITIVE_COMPOSITION_OVER_INHERITED_HHCQ_RELATIONS",
+    "term_occurrences": 20,
+    "general_source_lowering_verified": false,
+    "whole_module_proof": false,
+    "canonical_admission": false
+  },
   "policy": {
     "original_source_does_not_limit_validated_native_constructor": true,
     "exact_source_and_statement_binding_required_for_specific_receipt": true,

@@ -219,3 +219,13 @@ setup-start:
 
 benchmark-ledger: c-kernel
 	python3 tools/benchmark_hhs_ledger_append_v1.py --entries $${HHS_BENCHMARK_ENTRIES:-300}
+
+# Additive source-specialized M005 local composition over inherited Lane5 lift.
+PASS220_COURSE_ERS_SRC := hhs_runtime/c/hhs_pass220_course_ers_composition_v1.c
+PASS220_COURSE_ERS_OBJ := $(RUNTIME_BUILD_DIR)/pass220/hhs_pass220_course_ers_composition_v1.o
+PASS169_RUNTIME_BINDING_SRCS += $(PASS220_COURSE_ERS_OBJ)
+$(ABI_LIB): $(PASS220_COURSE_ERS_OBJ)
+
+$(PASS220_COURSE_ERS_OBJ): $(PASS220_COURSE_ERS_SRC) hhs_runtime/include/hhs_pass220_course_ers_composition_v1.h hhs_runtime/include/hhs_pass219_hhcq_structural_phase_lift_1_33.h | $(RUNTIME_BUILD_DIR)
+	mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -std=c11 -Wall -Wextra -Werror -pedantic -fPIC -Ihhs_runtime/include -c $< -o $@
