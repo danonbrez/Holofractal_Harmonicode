@@ -7,6 +7,7 @@ int main(int argc, char **argv) {
     char source[HHS_COURSE_ERS_SOURCE_BYTES + 1U] = {0};
     char changed[sizeof(source)];
     FILE *file;
+    FILE *witness = NULL;
     HHSExactPass219HydrationCoordinateV1 parent;
     HHSExactPass219HHCQStructuralPhaseLiftV1 lift, bad;
     HHSCourseERSCompositionV1 result, replay, zero;
@@ -15,7 +16,11 @@ int main(int argc, char **argv) {
     const uint8_t roles[] = {4,0,1,5,4,6,0,1,2,3,4,5,6,7,7,5,7,2,3,6};
     const int8_t signs[] = {1,1,1,1,1,-1,1,1,-1,-1,1,1,-1,-1,1,-1,1,1,1,1};
     unsigned origin, i;
-    assert(argc == 2);
+    assert(argc == 2 || argc == 3);
+    if (argc == 3) {
+        witness = fopen(argv[2], "wb");
+        assert(witness != NULL);
+    }
     file = fopen(argv[1], "rb");
     assert(file != NULL);
     assert(fread(source, 1, HHS_COURSE_ERS_SOURCE_BYTES, file) == HHS_COURSE_ERS_SOURCE_BYTES);
@@ -43,6 +48,20 @@ int main(int argc, char **argv) {
         }
         assert(hhs_exact_pass220_course_ers_compose(source,HHS_COURSE_ERS_SOURCE_BYTES,&lift,&replay) == HHS_EXACT_STATUS_OK);
         assert(memcmp(&result,&replay,sizeof(result)) == 0);
+        if (witness != NULL) {
+            unsigned cell, k;
+            for (cell=0; cell<HHS_COURSE_ERS_CELLS; ++cell) {
+                for (k=result.cell_offset[cell]; k<result.cell_offset[cell+1U]; ++k) {
+                    assert(fprintf(witness,"term %u %u %u %u %d\n",
+                        origin,cell,k-result.cell_offset[cell],(unsigned)result.terms[k].role,
+                        (int)result.terms[k].sign)>0);
+                }
+                assert(fprintf(witness,"cell %u %u %d %d %d %d %u\n",
+                    origin,cell,(int)result.coefficients[cell][0],
+                    (int)result.coefficients[cell][1],(int)result.coefficients[cell][2],
+                    (int)result.normalized[cell],(unsigned)result.normalized_valid[cell])>0);
+            }
+        }
     }
     memcpy(changed,source,sizeof(source));
     changed[0] = 'X';
@@ -63,6 +82,7 @@ int main(int argc, char **argv) {
     bad=lift; bad.canonical_mutation_authority=1U;
     assert(hhs_exact_pass220_course_ers_compose(source,HHS_COURSE_ERS_SOURCE_BYTES,&bad,&result) != HHS_EXACT_STATUS_OK);
     assert(memcmp(&result,&zero,sizeof(result)) == 0);
+    if (witness != NULL) assert(fclose(witness) == 0);
     puts("{\"phase_origins\":81,\"cells_per_origin\":9,\"terms_per_origin\":20,\"byte_exact_replays\":81,\"negative_fixtures\":6,\"candidate_only\":true}");
     return 0;
 }

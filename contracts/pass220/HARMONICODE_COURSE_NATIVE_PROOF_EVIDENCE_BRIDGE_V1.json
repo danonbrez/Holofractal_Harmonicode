@@ -109,6 +109,21 @@
     "whole_module_proof": false,
     "canonical_admission": false
   },
+  "source_specialized_ers_lean_witness": {
+    "source_module": 5,
+    "formal_source": "formal/lean/HHS/Pass220/CourseERSComposition.lean",
+    "native_regression": "tests/pass220/test_pass220_course_ers_composition_v1.c",
+    "scope": "INDEPENDENT_ORDERED_TERM_AND_FORMAL_ADDITIVE_COEFFICIENT_WITNESS",
+    "role_identity": "distinct ordered products",
+    "compared_records": 2349,
+    "phase_origin_labels": 81,
+    "formal_scope": "phase-independent logical statement; native phase topology verified by inherited native tests",
+    "reconciliation_artifact": "course-m005-native-lean-witness-parity",
+    "status": "IMPLEMENTED_PENDING_EXACT_HEAD_CI",
+    "general_source_lowering_verified": false,
+    "canonical_admission": false,
+    "hash216_persistence": false
+  },
   "policy": {
     "original_source_does_not_limit_validated_native_constructor": true,
     "exact_source_and_statement_binding_required_for_specific_receipt": true,
