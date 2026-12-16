@@ -63,6 +63,40 @@
       "proof_receipt_status": "SOURCE_PATH_ONLY"
     }
   ],
+  "expanded_course_inherited_relation_execution": {
+    "expanded_source": "docs/course/HARMONICODE_Algebra_Course_Expanded_0_190.md",
+    "expanded_source_blob": "24a05483083d8aebde1b781db12ecbac8adc0d20",
+    "expansion_index": "contracts/pass220/HARMONICODE_COURSE_EXPANSION_INDEX_V1.json",
+    "modules": [
+      4,
+      5
+    ],
+    "classification": "INHERITED_NATIVE_RELATION_EXECUTION_EVIDENCE_ONLY",
+    "native_sources": [
+      "hhs_runtime/include/hhs_pass219_hhcq_symbolic_phase_gear_1_32.h",
+      "hhs_runtime/c/hhs_pass219_hhcq_symbolic_phase_gear_1_32.inc",
+      "hhs_runtime/include/hhs_pass219_hhcq_structural_phase_lift_1_33.h",
+      "hhs_runtime/c/hhs_pass219_hhcq_structural_phase_lift_1_33.inc"
+    ],
+    "native_regressions": [
+      "tests/pass219/test_pass219_hhcq_symbolic_phase_gear_1_32.c",
+      "tests/pass219/test_pass219_hhcq_structural_phase_lift_1_33.c"
+    ],
+    "scope": [
+      "ordered product symbols and reciprocal opposition",
+      "structural ring and relation-role identity",
+      "81 phase origins and deterministic replay",
+      "negative structural and projection fixtures"
+    ],
+    "workflow": ".github/workflows/harmonicode-course-proof-corpus-crosswalk.yml",
+    "receipt_artifact": "course-m004-m005-inherited-native-relations",
+    "module_specific_lowering_verified": false,
+    "complete_ers_tensor_executed": false,
+    "whole_module_proof": false,
+    "canonical_vm81_admission": false,
+    "canonical_hash72_minted": false,
+    "canonical_hash216_minted": false
+  },
   "policy": {
     "original_source_does_not_limit_validated_native_constructor": true,
     "exact_source_and_statement_binding_required_for_specific_receipt": true,
