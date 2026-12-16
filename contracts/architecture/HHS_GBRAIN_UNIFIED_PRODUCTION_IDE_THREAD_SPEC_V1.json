@@ -85,13 +85,58 @@
         "Retain Module194 HNAN local-symmetry artifact as additive source",
         "Arbitrary-length resumable authenticated staged-source ingestion with exact-byte identity, source replay and SQL custody",
         "Native Lane 5 hydration graph, typed UQCEL candidates, current parent Hash216 witness, signed environmental VM81 admission and replay",
-        "Functional neural knowledge browsing, provenance, references, user interactions and IDE integration without invented execution results"
+        "Functional neural knowledge browsing, provenance, references, user interactions and IDE integration without invented execution results",
+        "Incorporate DuckDB's embedded C/C++ analytical execution into the existing GBrain-inspired harness through authorized Lane 5 capabilities, not a second brain, scheduler, validator, canonical store or admission path."
       ],
       "acceptance": [
         "Authenticated owner scope tested",
         "Exact source readback/replay proven and all missing source paths explicitly reported",
-        "Signed canonical admission and Hash72/Hash216 provenance reported open until independently executed and verified"
-      ]
+        "Signed canonical admission and Hash72/Hash216 provenance reported open until independently executed and verified",
+        "DuckDB analytical integration is accepted only with all duckdb_integration validation requirements independently executed at the candidate head; source inspection or this requirement entry is not implementation evidence."
+      ],
+      "duckdb_integration": {
+        "status": "REQUIREMENTS_CAPTURED_IMPLEMENTATION_OPEN",
+        "source_references": [
+          {
+            "repository": "https://github.com/duckdb/duckdb",
+            "observed_source_head": "68a56fdc86a27018b1f25229c597e8bc40ef48f7",
+            "role": "Embedded vectorized analytical execution, columnar/nested projections, bounded query planning and portable analytics"
+          },
+          {
+            "repository": "https://github.com/garrytan/gbrain",
+            "observed_source_head": "d6db8cff4074cea28e8954397a415947632cd19b",
+            "role": "Shared cited memory, source-grounded retrieval, typed graph traversal, correction-aware historical recall and agent interoperability"
+          }
+        ],
+        "source_head_note": "Observed upstream references are discovery anchors, not approved build dependency pins. Pin and review the selected dependency version, license and transitive build inputs before native integration.",
+        "integration_sequence": [
+          "Discover and reuse existing indexed Lane 5 and Pass 219/220 data, source-custody, hydration, retrieval and registered worker interfaces; reconcile PR #915 and other overlapping candidate branches before merge.",
+          "Bind owner-scoped original source bytes and admitted Hash216 lineage to typed analytical projections through the existing C/C++ Lane 5 coprocessor. Keep staged/unadmitted data explicitly separate.",
+          "Expose bounded, parameterized analytical capabilities through the existing service registry and GBrain-inspired IDE/harness; use embedded DuckDB for batched scans, joins, recursive dependency traversal, grouped witness comparisons and selective projections.",
+          "Use inherited exact symbolic evaluation and HNAN guards; preserve original Harmonicode course tensors, ordered List positions, operand identities, phase shells, exact rational/BigInt encodings, source spans, provenance and reversible return paths. No scalar coercion or approximate arithmetic as canonical authority.",
+          "Return scoped candidate evidence to the existing Lane 5 and signed environmental VM81 path; canonical transitions require existing Hash72 receipts followed by Hash216 lineage and replay."
+        ],
+        "analytical_surfaces": [
+          "Owner-scoped source and citation retrieval, temporal/as-of correction and supersession traversal without deleting historical records",
+          "Dependency-closed sparse dirty updates, structural correspondence search across untagged corpus, reusable constraint witnesses and Conway connectome projections",
+          "Columnar views of typed Lo Shu/Sudoku qudit cells, ordered 81x64 operation positions and 72x72 projection; never substitute a SQL matrix for native tensors",
+          "Independent set-based relational witness calculations where applicable; wrappers calling the same native kernel do not count as independent heterogeneous witnesses",
+          "Rebuildable derived projections from authorized original bytes and admitted lineage; retain existing resumable SQL source custody without destructive migration"
+        ],
+        "security_and_execution": [
+          "No arbitrary user SQL, uncontrolled file reads, external network access or automatic extension installation/loading. Use bounded registered operations, explicit parameter binding, owner/scope filtering before exposure, pinned approved extensions and resource limits.",
+          "No independent canonical mutation, receipt minting, persistence authority, scheduler, validator or hidden fallback. Missing required capability is BLOCKED; no invented success.",
+          "Use deterministic explicit ordering with stable tie breaks, typed exact arithmetic or lossless encodings, and native candidate execution for operations outside the SQL exact domain. Approximate ranking is candidate-only and cannot prune required proof branches.",
+          "Preserve mandatory heterogeneous parallel witnesses; reuse dependency-keyed work and do not expand a Cartesian tree of implementation choices."
+        ],
+        "validation_requirements": [
+          "Demonstrate exact-byte retrieval and source-span citation, owner isolation including negative cross-owner cases, temporal cutoff and correction-aware retrieval with historical replay.",
+          "Demonstrate lossless typed round trip including ordered xy/yx and AB/BA, nonzero residuals, HNAN gain-1/no-phase-write where authorized, rational and BigInt boundaries, and stable ordering across thread counts.",
+          "Prove analytical projection rebuild from admitted lineage and existing staged-source custody with no independent canonical writes; verify existing VM81/Hash72/Hash216 signed admission and replay on actual candidate path.",
+          "Benchmark inherited retrieval and dependency-scoped execution against the same workload with DuckDB: correctness, recall/citation coverage, latency, memory, cold build/rebuild and incremental update costs. Report measured results and mismatches; do not claim performance gains before testing.",
+          "Run existing dependency-scoped and frozen-layer checks, native build/ABI tests and actual integrated IDE retrieval/interaction tests at exact head; retain G0-G7 cumulative integration and deployment gates."
+        ]
+      }
     },
     {
       "id": "game",
@@ -151,11 +196,13 @@
     "storybook_primary_removal": "OPEN",
     "ide_redesign": "OPEN",
     "gbrain_signed_canonical_admission": "OPEN",
-    "production_deploy": "NOT_PERFORMED"
+    "production_deploy": "NOT_PERFORMED",
+    "gbrain_duckdb_analytics": "OPEN"
   },
   "notes": [
     "This contract records requested behavior, not acceptance evidence.",
     "PR #914 remains one component of cumulative effort; PR #915 independent harness mergeability checklist must be reconciled, not silently overwritten.",
-    "Backend audio/VM81 integer PCM transport is separate from requested Float64 IEEE mastering export."
+    "Backend audio/VM81 integer PCM transport is separate from requested Float64 IEEE mastering export.",
+    "DuckDB is an additive embedded analytical capability in the existing GBrain-inspired harness. Source references and requirements are recorded; native implementation, selected dependency pin, build, validation and production acceptance remain open."
   ]
 }
