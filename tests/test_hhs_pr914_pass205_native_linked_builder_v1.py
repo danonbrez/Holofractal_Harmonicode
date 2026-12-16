@@ -85,6 +85,49 @@ class Pass205ExternalLinkerTest(unittest.TestCase):
         self.assertEqual(commands[0][-1], "-lcrypto")
         self.assertFalse(list(self.output.parent.glob(".pass205-native-link-*")))
 
+    @unittest.skipUnless(__import__("platform").system() == "Linux", "Linux ELF linkage")
+    def test_linux_dependency_inspection_preserves_sandbox_process_boundary(self):
+        import subprocess
+        import sys
+
+        # Exercise actual native objects with and without a crypto dependency.
+        source = self.root / "fixture.c"
+        source.write_text(
+            '#include <openssl/evp.h>\n'
+            'const EVP_MD *fixture(void) { return EVP_sha256(); }\n',
+            encoding="utf-8",
+        )
+        linked = self.root / "linked.so"
+        unlinked = self.root / "unlinked.so"
+        cc = os.environ.get("CC", "cc")
+        subprocess.run([cc, "-shared", "-fPIC", str(source), "-o", str(linked), "-lcrypto"], check=True)
+        subprocess.run([cc, "-shared", "-fPIC", str(source), "-o", str(unlinked)], check=True)
+        raw = linked.read_bytes()
+        malformed = self.root / "malformed.so"
+        malformed.write_bytes(raw[:len(raw) // 2])
+        with mock.patch.object(linker.subprocess, "run", side_effect=AssertionError("process forbidden")):
+            self.assertTrue(linker._linked_to_libcrypto(linked))
+            self.assertFalse(linker._linked_to_libcrypto(unlinked))
+            self.assertFalse(linker._linked_to_libcrypto(malformed))
+            self.assertFalse(linker._linked_to_libcrypto(self.root / "missing.so"))
+        code = """
+import sys
+from pathlib import Path
+from hhs_python.runtime import hhs_pass205_native_linked_build_v1 as link
+
+def deny(event, args):
+    if event == "subprocess.Popen":
+        raise RuntimeError("process forbidden")
+
+sys.addaudithook(deny)
+assert link._linked_to_libcrypto(Path(sys.argv[1]))
+assert not link._linked_to_libcrypto(Path(sys.argv[2]))
+"""
+        subprocess.run(
+            [sys.executable, "-c", code, str(linked), str(unlinked)],
+            cwd=str(Path(__file__).resolve().parents[1]), check=True,
+        )
+
     def test_frozen_bridge_remains_exact_git_blob(self):
         import subprocess
         repository = Path(__file__).resolve().parents[1]

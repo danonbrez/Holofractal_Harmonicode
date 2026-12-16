@@ -10,6 +10,7 @@ import os
 import pathlib
 import platform
 import re
+import struct
 import subprocess
 import tempfile
 
@@ -18,12 +19,86 @@ from .hhs_pass205_native_freshness_guard import (
 )
 
 
+def _linux_elf_needs_libcrypto(path: pathlib.Path) -> bool:
+    """Read DT_NEEDED from the ELF load image without executing a tool."""
+    try:
+        data = path.read_bytes()
+        if len(data) < 16 or data[:4] != b"\x7fELF" or data[6] != 1:
+            return False
+        endian = {1: "<", 2: ">"}.get(data[5])
+        elf_class = data[4]
+        if endian is None or elf_class not in (1, 2):
+            return False
+        is64 = elf_class == 2
+        header = struct.unpack_from(endian + ("HHIQQQIHHHHHH" if is64 else "HHIIIIIHHHHHH"), data, 16)
+        if header[0] != 3 or header[2] != 1:  # ET_DYN, EV_CURRENT
+            return False
+        phoff, phentsize, phnum = header[4], header[8], header[9]
+        phfmt = endian + ("IIQQQQQQ" if is64 else "IIIIIIII")
+        if not (0 < phnum < 65535) or phentsize != struct.calcsize(phfmt) or phoff + phentsize * phnum > len(data):
+            return False
+        loads, dynamic = [], []
+        for index in range(phnum):
+            fields = struct.unpack_from(phfmt, data, phoff + index * phentsize)
+            if is64:
+                kind, _, offset, vaddr, _, size, _, _ = fields
+            else:
+                kind, offset, vaddr, _, size, _, _, _ = fields
+            if kind in (1, 2) and offset + size > len(data):
+                return False
+            if kind == 1:  # PT_LOAD
+                loads.append((offset, vaddr, size))
+            elif kind == 2:  # PT_DYNAMIC
+                dynamic.append((offset, size))
+        if len(dynamic) != 1:
+            return False
+        offset, size = dynamic[0]
+        dynfmt = endian + ("qQ" if is64 else "iI")
+        step = struct.calcsize(dynfmt)
+        if size % step:
+            return False
+        needed, strtabs, strsizes = [], [], []
+        for pos in range(offset, offset + size, step):
+            tag, value = struct.unpack_from(dynfmt, data, pos)
+            if tag == 0:  # DT_NULL
+                break
+            if tag == 1:
+                needed.append(value)
+            elif tag == 5:
+                strtabs.append(value)
+            elif tag == 10:
+                strsizes.append(value)
+        else:
+            return False
+        if len(strtabs) != 1 or len(strsizes) != 1 or not strsizes[0]:
+            return False
+        addr, length = strtabs[0], strsizes[0]
+        locations = {base + addr - start for base, start, extent in loads
+                     if start <= addr and addr + length <= start + extent}
+        if len(locations) != 1:
+            return False
+        start = locations.pop()
+        strings = data[start:start + length]
+        names = []
+        for index in needed:
+            if index >= len(strings):
+                return False
+            end = strings.find(b"\0", index)
+            if end < 0:
+                return False
+            names.append(strings[index:end])
+        return any(name == b"libcrypto.so" or name.startswith(b"libcrypto.so.") for name in names)
+    except (OSError, struct.error, ValueError, OverflowError):
+        return False
+
+
 def _linked_to_libcrypto(path: pathlib.Path) -> bool:
     """Require a real dynamic dependency, not ambient symbol resolution."""
     system = platform.system().lower()
     if system == "linux":
-        command = ["readelf", "-d", str(path)]
-        pattern = r"NEEDED.*libcrypto[.]so"
+        # The frozen Pass204 sandbox prohibits subprocess creation. Inspect the
+        # identical dynamic dependency directly, without changing that boundary.
+        return _linux_elf_needs_libcrypto(path)
     elif system == "darwin":
         command = ["otool", "-L", str(path)]
         pattern = r"libcrypto.*[.]dylib"
