@@ -6,7 +6,8 @@
   "source_specifications": [
     "HARMONICODE x SophonticAI crosswalk report supplied for PR #914 integration",
     "SophonticAI/Quantitative-Symbolic-Dynamics v0.13.0 and observed main source identities",
-    "SophonticAI/Geometric-Reasoner-124M observed main generator-principles source identity"
+    "SophonticAI/Geometric-Reasoner-124M observed main generator-principles source identity",
+    "Follow-up live-source comparison: scoped DCR/UCI concordances and explicit Onsager-Casimir typed-adapter boundary"
   ],
   "inherits": [
     "HHS_LANE5_EXACT_RATIONAL_SYMBOLIC_TENSOR_NETWORKING_CONTRACT_V1",
@@ -43,6 +44,18 @@
       "commit": "42306a58abe0d079ad80c6eda6074220b32500e2",
       "blob_sha": "131d795b4d581ef7dec5272e0f56b74d277d20f8",
       "requirements": "UCI-R1 through UCI-R14, DCR-R1 through DCR-R20 and DPC-R1 through DPC-R16"
+    },
+    "dcr_contract": {
+      "path": "contracts/pass219/HHS_LANE5_DISTRIBUTED_COMMUTATIVE_CAUSAL_RECONCILIATION_CONTRACT_V1.json",
+      "commit": "0c749e7bdc70cd230243f6bc136acd4212cb1444",
+      "blob_sha": "d040e210a777aecf71e88079025c0cbcffcb5e34",
+      "requirements": "DCR-R1 through DCR-R20"
+    },
+    "uci_contract": {
+      "path": "contracts/pass219/HHS_LANE5_CONSTRAINT_BOUNDED_UNDERSTANDING_INHERITANCE_CONTRACT_V1.json",
+      "commit": "1c9200af977ffb37134d4a9cca10892be4f24434",
+      "blob_sha": "08bc701d51f01acd14d67657f7c0413151d2a4d8",
+      "requirements": "UCI-R1 through UCI-R14"
     }
   },
   "observed_integration_context": {
@@ -57,7 +70,13 @@
     "integration_target": "PR914",
     "CompleteOperatorCrosswalk": "PENDING",
     "FormalTransportEquivalence": "PENDING",
-    "HistoricalProvenanceReconciliation": "PENDING"
+    "HistoricalProvenanceReconciliation": "PENDING",
+    "revision_observation": {
+      "parent_head": "10fe9d4f53b15803fec165a3e6a67c62db4f5bbc",
+      "parent_contract_blob": "908198cac1b357a844ab17b0d719259245215160",
+      "mergeable_state_at_revision_observation": "unstable",
+      "interpretation": "No cause is inferred from mergeable_state alone; this observation is neither a native test failure nor release credit."
+    }
   },
   "role_boundary": {
     "contract_authority": "NORMATIVE_SPECIFICATION_ONLY",
@@ -159,7 +178,7 @@
   "local_noncommutative_bridge": {
     "QSD_definition": "[A,B]=AB-BA",
     "HHS_ordered_relationships": ["AB=P^4", "BA=-P^4"],
-    "derived_candidate_identities": ["[A,B]=2P^4", "{A,B}=AB+BA=0", "S=(AB+BA)/2=0", "N=(AB-BA)/2=P^4"],
+    "derived_candidate_identities": ["[A_HHS,B_HHS]=2P^4", "{A_HHS,B_HHS}=AB+BA=0", "S_HHS_local=(AB+BA)/2=0", "N_HHS_local=(AB-BA)/2=P^4"],
     "typed_assumptions": [
       "One common typed additive and multiplicative realization contains A, B and P^4",
       "The same A, B, product order, additive inverse, zero and P^4 identities are bound on both sides",
@@ -167,22 +186,65 @@
       "All applicable native domain guards, addresses, phase order and provenance are preserved"
     ],
     "xy_yx_and_AB_BA_may_be_commutatively_collapsed": false,
+    "Onsager_Casimir_separation": {
+      "QSD_cpl_identity": "K_QSD=R_QSD A_QSD^T=S_QSD+N_QSD",
+      "QSD_cpl_orthogonality": "Tr(S_QSD^T N_QSD)=0",
+      "QSD_comm_identity": "[A_QSD,B_QSD]=A_QSD B_QSD-B_QSD A_QSD",
+      "QSD_S_QSD_N_QSD_are_identical_to_HHS_AB_BA_or_HHS_local_S_N_by_default": false,
+      "required_typed_adapter": {
+        "identity": "Lambda_OC",
+        "required_record": [
+          "Exact QSD and HHS source/commit/blob/operator/facet identities",
+          "Source and target types, domains, codomains, dimensions, guards and provenance",
+          "Namespaced bindings for K_QSD, R_QSD, A_QSD, S_QSD, N_QSD and A_HHS, B_HHS, P^4, S_HHS_local, N_HHS_local",
+          "Exact transpose, multiplication, addition, additive inversion and division-by-2 semantics where admitted",
+          "Independent verification of QSD K_QSD=R_QSD A_QSD^T=S_QSD+N_QSD and HHS AB=P^4, BA=-P^4 before any claimed relation between them",
+          "Explicit theorem, execution and negative-control witnesses for every asserted adapter equation"
+        ],
+        "absent_or_unproven_adapter_disposition": "RETAIN_TWO_SEPARATE_LOCAL_WITNESSES_AND_RECORD_CROSS_SYSTEM_RELATION_UNKNOWN_OR_NON_EQUIVALENT",
+        "comm_or_cpl_cross_system_witness_permitted_without_this_adapter": false
+      }
+    },
     "scope": "DEDUCTIVELY_VALID_LOCAL_CANDIDATE_WITNESS_ONLY_UNDER_THE_DECLARED_COMMON_TYPED_REALIZATION",
     "establishes_complete_operator_equivalence_homomorphism_or_formal_transport_equivalence": false
   },
+  "scoped_structural_concordances": [
+    {
+      "id": "SC-1",
+      "surface": "IMPOSTOR_KILLING_NEGATIVE_CONTROLS",
+      "HHS_anchor": "DCR-R9: canonical Lo Shu [[4,9,2],[3,5,7],[8,1,6]], rank 7, nullspace dimension 2; [[5,9,1],[1,5,9],[9,1,5]] preserves all eight magic sums but not Lo Shu identity",
+      "foreign_anchor": "QSD 55 constructive impostor-separation obligations and PRINCIPLES.md Invariant 4 surface-extraction gates",
+      "joint_witness_obligation": "Test that magic-sum-only acceptance admits the named impostor while the complete identity/distinctness/orientation/order/provenance gates reject it; map each applicable QSD contrast explicitly rather than asserting a one-to-one correspondence with Lo Shu residuals.",
+      "status": "SOURCE_VERIFIED_STRUCTURAL_CORRESPONDENCE_PENDING_JOINT_EXECUTABLE_WITNESS"
+    },
+    {
+      "id": "SC-2",
+      "surface": "DEPENDENCY_FRONTIER_ORDER_AND_SAFE_PARALLELISM",
+      "HHS_anchor": "DCR-R5/R7/R8: four distinct orders, F_i(t)=Max_prec H_i(t), Anc(F_j) minus Anc(F_i), and contextual independence I(T_a,T_b;S) under both orderings",
+      "foreign_anchor": "QSD Extension Calculus dependency posets, antichain frontiers, sibling Exchange and parallel product factorization; Weave mixture/parallel/dataflow/interlocked and fail-loud unindexed consuming-feedback rejection",
+      "joint_witness_obligation": "Exercise missing ancestors, consequence-before-antecedent delivery, sibling exchange, both-order constraint checks, cyclic dataflow rejection and unstratifiable consuming feedback; unproven independence remains nonparallel and VM81 alone selects canonical order.",
+      "status": "SOURCE_VERIFIED_STRUCTURAL_CORRESPONDENCE_PENDING_JOINT_EXECUTABLE_WITNESS"
+    },
+    {
+      "id": "SC-3",
+      "surface": "NON_COMPENSATORY_FAIL_CLOSED_COMPOSITION",
+      "HHS_anchor": "DCR-R10 componentwise R(E)=0 rather than sum_k R_k=0; UCI-R3 E_global=min E_k with applicability separate from trinary satisfaction",
+      "foreign_anchor": "QSD Weave P1-P4, whole-composite rejection on any component violation, and claim_bearing=False rejection of unstratified NAF/naive",
+      "joint_witness_obligation": "Combine many passing components with one violation, opposing nonzero residuals, an unresolved entry, an inapplicable entry and NAF/naive; require fail-closed localization without aggregate cancellation. P3 propagation is not by itself proof of UCI min-semantics equivalence.",
+      "status": "SOURCE_VERIFIED_STRUCTURAL_CORRESPONDENCE_PENDING_JOINT_EXECUTABLE_WITNESS"
+    },
+    {
+      "id": "SC-4",
+      "surface": "OPERATION_GENERALIZATION_VERSUS_SURFACE_SUPPORT",
+      "HHS_anchor": "UCI-R2/R4/R13: MEMORIZATION, COMPLIANCE and UNDERSTANDING remain distinct; generalization preserves C_k=(B_k,R_k,D_k,P_k,W_k) across unfamiliar contexts",
+      "foreign_anchor": "PRINCIPLES.md names crystallization_target, trained_support_object, operation_object, address_surface and claim_expression, with held-out family/template-disjoint evaluation and empirical shortcut gates",
+      "joint_witness_obligation": "Test trained-support success, address-only success and operation-generalization separately on held-out template-disjoint fixtures; retain constraint rationale/dependencies/provenance/witnesses and do not use neural-generator results as QSD symbolic-algebra proof.",
+      "status": "SOURCE_VERIFIED_STRUCTURAL_CORRESPONDENCE_PENDING_JOINT_EXECUTABLE_WITNESS"
+    }
+  ],
   "sophontic_generator_invariants": {
     "source": "SophonticAI/Geometric-Reasoner-124M/generators/PRINCIPLES.md at observed main",
-    "names": [
-      "Oracle-backed generation",
-      "Rejection-first corpus extraction",
-      "Held-out eval surfaces",
-      "Surface-extraction gates as first-class artifacts",
-      "Perturbation discipline",
-      "Staging discipline",
-      "Parser-gated open generation",
-      "Build instances precede frameworks",
-      "Progressive widening discipline"
-    ],
+    "names": ["Oracle-backed generation", "Rejection-first corpus extraction", "Held-out eval surfaces", "Surface-extraction gates as first-class artifacts", "Perturbation discipline", "Staging discipline", "Parser-gated open generation", "Build instances precede frameworks", "Progressive widening discipline"],
     "appendix_A_rule": "Every promoted failure-prevention gate must be inherited, explicitly adapted, or explicitly exempted with justification; silent omission is not closure.",
     "candidate_HHS_correspondence": "UCI failure memory and cumulative constraint preservation",
     "correspondence_is_proven_contract_equivalence": false,
@@ -213,6 +275,7 @@
       "HHS typed domain, codomain, exact representation, native constructors and registered runtime path",
       "Ordered operands, addresses, phase order, lexical encoding, provenance and domain guards",
       "Candidate functional correspondence and explicit NON_EQUIVALENT, PARTIAL, UNKNOWN or VERIFIED_SCOPED disposition",
+      "For comm/cpl or any S/N bridge, the explicit Lambda_OC typed-adapter record and separate QSD Onsager-Casimir versus HHS AB/BA witness identities",
       "Lean theorem and dependency identities with exact checker/toolchain evidence where claimed",
       "Independent foreign and HHS execution witnesses with exact inputs, outputs and componentwise residuals",
       "Negative controls, rejection behavior, replay/recovery evidence and unresolved frontier",
@@ -288,7 +351,7 @@
     {"id": "QSDX-R4", "requirement": "Produce the complete per-(operator,carrier,facet) HHS crosswalk with typed signatures, exact representations, native constructors, guards, ordered semantics, law and theorem dependencies, explicit scoped dispositions and no bare-operator-name substitution."},
     {"id": "QSDX-R5", "requirement": "Preserve tagged documentation drift: tagged README prose says 17 law forms while tagged sorts.json already contains 25 and is blob-identical to observed main; distinguish 22 registry-required operator law forms from the 25-form schema without inventing a schema migration."},
     {"id": "QSDX-R6", "requirement": "Verify the QSD trinary policy per typed entry, including closed-binary versus open-ternary behavior, unsupported modes and inconsistent closure; preserve contradiction, unresolved, inapplicable, rejected and admitted states as distinct and never treat candidate +1/0/-1 as VM81 admission."},
-    {"id": "QSDX-R7", "requirement": "Validate the local bridge [A,B]=2P^4, {A,B}=0, S=0 and N=P^4 only in a declared common typed exact realization; retain AB/BA and xy/yx order and do not infer global operator, homomorphism or transport equivalence."},
+    {"id": "QSDX-R7", "requirement": "Validate [A_HHS,B_HHS]=2P^4, {A_HHS,B_HHS}=0, S_HHS_local=0 and N_HHS_local=P^4 only in a declared common typed exact realization; retain AB/BA and xy/yx order. QSD cpl uses K_QSD=R_QSD A_QSD^T=S_QSD+N_QSD, so no comm/cpl joint witness may identify QSD S_QSD/N_QSD with HHS AB/BA or S_HHS_local/N_HHS_local without an explicit verified Lambda_OC typed adapter; infer no global operator, homomorphism or transport equivalence."},
     {"id": "QSDX-R8", "requirement": "Crosswalk every applicable schema law and Lean theorem/dependency to an exact HHS proposition or explicit non-equivalence; rebuild proofs under pinned toolchains and record checker evidence rather than treating theorem names or prose as proof."},
     {"id": "QSDX-R9", "requirement": "Bind Extension Calculus and all four Weave coupling grades plus P1-P4 to applicable UCI/DCR/DPC/ERSN dependency and composition structures, preserving type soundness, uniqueness, fail-loud propagation, exclusivity, inertness, non-monotonicity and native guards."},
     {"id": "QSDX-R10", "requirement": "Demonstrate formal typed transport per applicable registry entry and transformation with commutation, composition, reversibility, exact serialization, ordered-product preservation, contradiction preservation and independent heterogeneous witnesses; local parity is insufficient."},
@@ -298,7 +361,7 @@
     {"id": "QSDX-R14", "requirement": "Execute foreign code only after exact source/dependency pinning, security and license acceptance in an isolated least-privilege environment with source preservation and no external repository writes or production credentials; keep infrastructure and access failures distinct from test outcomes."},
     {"id": "QSDX-R15", "requirement": "Complete exact QSD license/NOTICE/attribution/patent review before import, modification, vendoring or distribution, and separately review Geometric-Reasoner licensing; this contract grants no legal, patent or redistribution clearance."},
     {"id": "QSDX-R16", "requirement": "Reconcile historical provenance from exact dated artifacts, commits, dependencies and independent evidence without presuming direction of influence; preserve source claims as claims and leave unresolved provenance explicit."},
-    {"id": "QSDX-R17", "requirement": "Run negative controls for wrong carrier/facet dispatch, baseline-as-claim substitution, missing law or constructive obligation, binary/open-policy confusion, contradiction collapse, commutativity, stale source identity, wrapper-only parity, proof/toolchain drift, unauthorized mutation, token disclosure, replay drift and native-rejection bypass."},
+    {"id": "QSDX-R17", "requirement": "Run negative controls for wrong carrier/facet dispatch, baseline-as-claim substitution, missing law or constructive obligation, binary/open-policy confusion, contradiction collapse, commutativity, missing Lambda_OC or QSD-S/N-to-HHS-AB/BA default identification, stale source identity, wrapper-only parity, proof/toolchain drift, unauthorized mutation, token disclosure, replay drift and native-rejection bypass."},
     {"id": "QSDX-R18", "requirement": "Bind all QSDX, ERSN, native, security, proof, replay, recovery and any benchmark evidence to one exact integrated PR #914 head; preserve corpus non-loss and complete G0-G6 and every inherited release gate before any main merge or production deployment."}
   ],
   "mandatory_negative_controls": [
@@ -311,6 +374,7 @@
     "QSD_TRUE_AS_VM81_ADMISSION_OR_FALSE_AS_AUTOMATIC_NATIVE_REJECTION",
     "COMMUTATIVE_AB_BA_OR_XY_YX_COLLAPSE",
     "LOCAL_COMMUTATOR_IDENTITY_AS_GLOBAL_TRANSPORT_EQUIVALENCE",
+    "QSD_ONSAGER_CASIMIR_S_N_AS_HHS_AB_BA_OR_HHS_LOCAL_S_N_WITHOUT_VERIFIED_LAMBDA_OC",
     "STALE_TAG_MAIN_OR_BLOB_SUBSTITUTION",
     "THEOREM_NAME_WITHOUT_REBUILT_PROOF_AND_DEPENDENCY_EVIDENCE",
     "WRAPPER_ONLY_PARITY_OR_SHARED_MISIMPLEMENTATION_AS_INDEPENDENCE",
@@ -343,6 +407,9 @@
     "legal_security_or_patent_clearance": false,
     "new_HHS_implementation_or_test_execution_claimed": false,
     "benchmark_claimed": false,
+    "scoped_structural_concordances_source_verified": 4,
+    "scoped_structural_concordances_jointly_executed": 0,
+    "Lambda_OC_typed_adapter_bound_or_verified": false,
     "existing_70_requirement_closure": false,
     "QSDX_18_requirement_closure": false,
     "combined_88_requirement_closure": false,
@@ -353,6 +420,7 @@
   "prohibited_shortcuts": [
     "FOREIGN_WITNESS_AS_CANONICAL_VM81_HASH72_HASH216_TRUTH_OR_MUTATION_AUTHORITY",
     "FUNCTIONAL_CORRESPONDENCE_AS_HOMOMORPHISM_PROOF_OR_TRANSPORT_EQUIVALENCE",
+    "QSD_ONSAGER_CASIMIR_DECOMPOSITION_AS_DEFAULT_HHS_AB_BA_IDENTIFICATION",
     "OPERATOR_COUNT_AS_COMPLETE_ITEMIZED_CROSSWALK",
     "CONSTRUCTIVE_COMPLETENESS_AS_UNIVERSAL_HHS_OR_SEMANTIC_COMPLETENESS",
     "TAG_AND_MAIN_SOURCE_IDENTITY_MIXING",
