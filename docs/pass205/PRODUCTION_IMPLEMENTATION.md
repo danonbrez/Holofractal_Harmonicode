@@ -102,7 +102,7 @@ python -m py_compile \
   scripts/pass205_production_validation.py \
   tests/test_hhs_pass205_continuation_runtime_v1.py
 
-python -c 'from hhs_python.runtime.hhs_pass205_continuation_bridge import build_native_library; print(build_native_library(force=True))'
+python -c 'from hhs_python.runtime.hhs_pass205_native_linked_build_v1 import build_pass205_native_linked_library; print(build_pass205_native_linked_library(force=True))'
 python -m pytest -q tests/test_hhs_pass205_continuation_runtime_v1.py
 python scripts/pass205_production_validation.py \
   --db evidence/pass205-ci/pass205.sqlite3 \

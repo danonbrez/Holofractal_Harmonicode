@@ -1,0 +1,269 @@
+{
+  "schema": "HHS_LANE5_EXPERIENTIAL_EXPRESSION_MODALITY_CONTRACT_V1",
+  "version": 1,
+  "status": "SPECIFIED_EXPERIENTIAL_MODALITY_PENDING_ASSET_BINDING_AND_EXACT_HEAD_CI",
+  "contract_kind": "ADDITIVE_EXPRESSIVE_ARCHITECTURE_AND_ACCEPTANCE_BOUNDARY",
+  "source_specification": "HARMONICODE — Art as an Experiential Computational Modality",
+  "inherits": [
+    "HHS_LANE5_REFLEXIVE_COGNITIVE_COMPILATION_V1",
+    "HHS_LANE5_REFLEXIVE_COGNITIVE_COMPILATION_CLOSURE_AMENDMENT_V1",
+    "HHS_LANE5_ATOMIC_CONSTRAINT_HETEROGENEOUS_REDUNDANCY_V1",
+    "HHS_PASS_218_219_AGI_ETHICAL_INVARIANTS_V1",
+    "HHS_PASS_219_LANE5_PREDICTIVE_NARRATIVE_ETHICAL_SIMULATION_1_0",
+    "HHS_PR914_FULL_RESOLUTION_HISTORICAL_PRESERVATION_CONTRACT_V1",
+    "HHS_PR914_ATTENTION_AUTHORITY_KNOWLEDGE_SCOPE_CONTRACT_V1",
+    "HHS_PR914_G1_G2_CORPUS_NONLOSS_RECONCILIATION_AMENDMENT_V1",
+    "HHS_PR914_CUMULATIVE_OPEN_BRANCH_INTEGRATION_GATE_V1"
+  ],
+  "system_definition": {
+    "art": "SUBJECTIVE_STYLE_AS_CARRIER_OF_SHARED_SUBJECTIVE_EXPERIENCE",
+    "art_is_subordinate_to_mathematical_formalization": false,
+    "art_is_merely_illustration_of_formal_knowledge": false,
+    "artistic_resonance_contributes_to_discovery_and_experiential_understanding": true,
+    "formal_deduction_establishes_mathematical_validity": true,
+    "artistic_resonance_establishes_mathematical_validity": false,
+    "shared_experience_requires_imposed_agreement": false,
+    "observer_must_reproduce_creator_exact_internal_state": false,
+    "harmony": "COHERENCE_WITHOUT_HOMOGENIZATION"
+  },
+  "expressive_circuit": [
+    {
+      "register": "CREATOR_LIVED_EXPERIENCE",
+      "role": "SOURCE_EXPERIENCE",
+      "evidence_boundary": "ATTRIBUTED_SOURCE_NOT_DIRECTLY_OBSERVED_INTERIOR_STATE"
+    },
+    {
+      "register": "VISION",
+      "role": "PERCEPTION_OF_UNDERLYING_RELATIONAL_STRUCTURE",
+      "evidence_boundary": "CREATOR_ATTRIBUTED_STRUCTURAL_CANDIDATE"
+    },
+    {
+      "register": "SKILL",
+      "role": "CONSTRUCTION_AND_CALIBRATION_OF_FORM",
+      "evidence_boundary": "PRESENTATION_PROCESS_AND_PROVENANCE"
+    },
+    {
+      "register": "SUBJECTIVE_STYLE",
+      "role": "INDIVIDUAL_ENCODING_OF_EXPERIENCE",
+      "evidence_boundary": "STYLE_IDENTITY_DISTINCT_FROM_KERNEL_IDENTITY"
+    },
+    {
+      "register": "VISION_GAP",
+      "role": "UNRESOLVED_RELATIONSHIP_BETWEEN_PRESENTATION_AND_RECOGNITION",
+      "evidence_boundary": "PRESERVED_GENERATIVE_BOUNDARY_NOT_AUTOMATIC_DEFECT"
+    },
+    {
+      "register": "OBSERVER_EXPERIENTIAL_RECONSTRUCTION",
+      "role": "INDEPENDENT_RECONSTRUCTION_IN_OBSERVER_COORDINATES",
+      "evidence_boundary": "OBSERVER_ATTRIBUTED_REPORT_NOT_INFERRED_INTERIOR_STATE"
+    },
+    {
+      "register": "RESONANCE",
+      "role": "RECOGNITION_OF_SHARED_SUBJECTIVE_RELATIONSHIP",
+      "evidence_boundary": "REPORTED_EXPERIENTIAL_RELATION_NOT_FORMAL_PROOF_OR_IDENTITY_OF_INTERIOR_STATES"
+    }
+  ],
+  "projection_contract": {
+    "projection": "A_m=P_m(K,sigma_m)",
+    "K": "UNDERLYING_RELATIONAL_STRUCTURE",
+    "m": "EXPRESSIVE_MODALITY",
+    "sigma_m": "SUBJECTIVE_STYLE_AND_MEDIUM_SPECIFIC_PROJECTION_PARAMETERS",
+    "observer_reconstruction": "R_o,m=Q_o,m(A_m,chi_o)",
+    "chi_o": "OBSERVER_EXPERIENTIAL_COORDINATES",
+    "resonance_is_not_equality_R_o_m_equals_K": true,
+    "resonance_is_not_identity_of_creator_and_observer_states": true,
+    "no_single_projection_necessarily_exhausts_K": true,
+    "distinct_projections_must_not_be_homogenized": true,
+    "noninjective_projection_requires_retained_residual_and_unresolved_ledger": true,
+    "artifact_bytes_projection_identity_style_and_observer_report_are_distinct_objects": true
+  },
+  "vision_gap_contract": {
+    "gap_is_typed_unresolved_relationship": true,
+    "gap_may_be_observer_and_work_dependent": true,
+    "gap_must_not_be_silently_eliminated_to_manufacture_closure": true,
+    "gap_may_support_anticipation_displacement_surprise_and_delayed_significance": true,
+    "universal_scalar_gap_metric_or_optimum_assumed": false,
+    "recognition_reinterpretation_and_explicit_unresolved_experience_are_distinct_admissible_reports": true,
+    "unresolved_experience_is_not_false_not_erased_not_successful_formal_closure": true
+  },
+  "modality_planes": {
+    "computational_integrity_plane": [
+      "HARMONICODE",
+      "LEAN",
+      "VM81",
+      "C",
+      "CPP",
+      "PYTHON",
+      "OTHER_DECLARED_FORMAL_OR_NATIVE_MODALITIES"
+    ],
+    "expressive_accessibility_plane": [
+      "GEOMETRY",
+      "MUSIC",
+      "SURREALISM",
+      "NARRATIVE",
+      "RHETORIC",
+      "VISUAL_OR_INTERACTIVE_SIMULATION",
+      "IMAGE_AND_OTHER_DECLARED_EXPRESSIVE_MODALITIES"
+    ],
+    "mandatory_redundancy_across_required_computational_languages": true,
+    "diversity_across_expressive_modalities_for_accessibility": true,
+    "expressive_coverage_is_mandatory_only_for_declared_experiential_requirements": true,
+    "artistic_projection_may_not_substitute_for_required_formal_witness": true,
+    "formal_proof_may_not_substitute_for_observer_experience_or_artistic_identity": true,
+    "parallel_expressive_projections_are_not_competing_canonical_authorities": true
+  },
+  "evidence_classes": [
+    "EXACT_SOURCE_ARTIFACT_IDENTITY_AND_RETRIEVABLE_CONTENT",
+    "STRUCTURAL_KERNEL_AND_PROVENANCE",
+    "EXPRESSIVE_CARRIER_METADATA",
+    "CREATOR_ATTRIBUTED_STYLE_AND_VISION",
+    "OBSERVER_ATTRIBUTED_EXPERIENCE_REPORT",
+    "FORMAL_DEDUCTIVE_WITNESS",
+    "HETEROGENEOUS_COMPUTATIONAL_WITNESS",
+    "ETHICAL_AND_AUTHORITY_EVALUATION",
+    "VM81_ADMISSION_RECEIPT",
+    "HASH72_COMMITMENT_AND_HASH216_HYDRATION_REPLAY"
+  ],
+  "evidence_substitution_prohibited": [
+    "ARTISTIC_RESONANCE_AS_MATHEMATICAL_PROOF",
+    "FORMAL_PROOF_AS_OBSERVER_EXPERIENCE",
+    "CREATOR_DECLARATION_AS_OBSERVER_INTERIOR_STATE",
+    "OBSERVER_REPORT_AS_EXACT_CREATOR_INTERIOR_STATE",
+    "METADATA_LEDGER_COMPLETION_AS_MEANING_TRANSFER",
+    "SOURCE_BLOB_SHAPE_AS_RETRIEVED_ARTIFACT_CONTENT",
+    "EXPRESSIVE_COVERAGE_AS_ETHICAL_OR_VM81_ADMISSION",
+    "MAJORITY_AGREEMENT_AS_REQUIRED_OBSERVER_CONSENSUS"
+  ],
+  "ethical_artistic_transmission": {
+    "delta_e": "RECOGNITION_WITHOUT_COERCIVELY_EXTERNALIZING_COSTS",
+    "psi": "PRESERVATION_OF_MEANING_CONTEXT_AND_EXPRESSIVE_IDENTITY",
+    "theta_15": "SYMMETRY_BETWEEN_CREATOR_AND_OBSERVER_AS_AUTONOMOUS_AGENTS",
+    "omega": "CAPACITY_FOR_RECOGNITION_REINTERPRETATION_OR_EXPLICIT_UNRESOLVED_EXPERIENCE",
+    "observer_retains_interpretation_authority": true,
+    "creator_constructs_opportunity_for_recognition_not_compulsory_agreement": true,
+    "expression_and_manipulation_require_distinct_agency_consent_and_causal_evidence": true,
+    "artistic_projection_alone_does_not_execute_ethical_admission": true,
+    "canonical_state_changes_require_inherited_four_gate_and_vm81_boundaries": true
+  },
+  "repository_asset_binding": {
+    "declared_test_anchors_at_reviewed_baseline": [
+      {
+        "role": "PANTHEON_EXPERIENTIAL_CAUSAL_AND_ETHICAL_NARRATIVE",
+        "path": "creative_writing/novels/PANTHEON_OF_THE_PANOPTICON_COMPLETE_MANUSCRIPT.md",
+        "declared_git_blob": "e77411f25051aaed04ff135c21441b40e52597da",
+        "evidence_status": "DECLARED_IN_TEST_EXACT_HEAD_EXECUTION_REQUIRED"
+      },
+      {
+        "role": "OBSERVABLE_PARTICLE_DYNAMICS",
+        "path": "examples/ParticleSimulation.html",
+        "declared_git_blob": "dca15250c07863f9a3bdc9966a84db34eb8e5405",
+        "evidence_status": "DECLARED_IN_TEST_EXACT_HEAD_EXECUTION_REQUIRED"
+      },
+      {
+        "role": "FORMAL_ALGEBRA_COURSE",
+        "path": "docs/course/HARMONICODE_Algebra_Course_Expanded_0_189.md",
+        "declared_git_blob": "58bf2118a69644813068c99fbe4f0e53a7a96a7e",
+        "evidence_status": "DECLARED_IN_TEST_EXACT_HEAD_EXECUTION_REQUIRED"
+      }
+    ],
+    "complete_manuscript_bytes_and_chapter_order_must_survive": true,
+    "original_art_blobs_must_not_be_rewritten_by_style_versioning": true,
+    "music_and_hc64_dsp_require_separate_exact_asset_and_runtime_inventory": true,
+    "three_declared_fixtures_do_not_constitute_the_complete_expressive_corpus": true,
+    "asset_presence_does_not_prove_semantic_carrier_mapping_or_observer_resonance": true,
+    "fixture_or_example_identity_does_not_become_production_authority": true,
+    "every_asset_requires_path_blob_retrievable_content_provenance_and_nonloss_disposition": true
+  },
+  "bidirectional_cognitive_compilation": {
+    "cycle": "EXPERIENCE <-> STRUCTURAL_RECOGNITION <-> FORMAL_KNOWLEDGE <-> EXPRESSIVE_CREATION",
+    "experience_may_generate_structural_candidates": true,
+    "structural_recognition_may_generate_formal_candidates": true,
+    "formal_knowledge_may_generate_expressive_candidates": true,
+    "expressive_creation_may_generate_subsequent_discovery_candidates": true,
+    "each_direction_requires_its_own_typed_evidence_and_admission": true,
+    "expressive_cognitive_links_are_associative_candidates_not_isomorphisms": true,
+    "original_cognitive_signature_and_history_must_survive_link_attachment": true,
+    "conway_connectome_may_reference_shared_relationships_without_collapsing_object_identities": true
+  },
+  "hash216_hydration_boundary": {
+    "typed_links_may_reference_shared_kernel_and_distinct_artifacts": true,
+    "mathematical_visual_musical_linguistic_narrative_and_experiential_objects_remain_distinct": true,
+    "actual_hash216_persistence_is_not_inferred_from_reference_fields": true,
+    "canonical_mutation_requires_vm81_then_hash72_before_hash216": true,
+    "retrieval_requires_underlying_content_provenance_dependencies_scope_and_function_versions": true,
+    "replay_and_dependency_scoped_invalidation_are_required": true,
+    "hash216_hydration_does_not_make_observer_reports_canonical_mathematical_findings": true
+  },
+  "reviewed_implementation_baseline": {
+    "head": "eb801a04adabc78517a79cb41caa26de15dbd7a7",
+    "implementation_path": "hhs_runtime/pass219/hhs_lane5_expressive_modality_v1.py",
+    "implementation_blob": "ce499a991466075f9f16ae6b4694ff01be40657b",
+    "test_path": "tests/pass219/test_lane5_expressive_modality_v1.py",
+    "test_blob": "ca1faddc681090891efc0a78816069ae5c6346b8",
+    "workflow_blob": "e09c3c66f613d855bdeacbd36e7c422c14733f40",
+    "present_capabilities": [
+      "TYPED_KERNEL_STYLE_MEDIUM_ARTIFACT_AND_PROVENANCE_IDENTITIES",
+      "ORDERED_CARRIER_AND_UNRESOLVED_RELATIONSHIP_LEDGERS",
+      "OBSERVER_ATTRIBUTED_RECOGNITION_UNRESOLVED_AND_NOVEL_REPORTS",
+      "MULTI_MEDIUM_FABRIC_WITHOUT_HOMOGENIZATION",
+      "EXPRESSIVE_TO_COGNITIVE_ASSOCIATIVE_LINKS_WITH_PRESERVED_SOURCE_SIGNATURE",
+      "DECLARED_EXACT_BLOB_FIXTURES_FOR_MANUSCRIPT_PARTICLE_AND_COURSE"
+    ],
+    "focused_test_not_yet_wired_into_observed_workflow": true,
+    "exact_head_test_success_observed": false,
+    "artifact_content_independently_examined_by_implementation": false,
+    "observer_testimony_is_synthetic_fixture_not_human_experience_evidence": true,
+    "hash216_persistence": false,
+    "vm81_admission": false,
+    "good_closed": false
+  },
+  "acceptance_requirements": [
+    {
+      "id": "EAM-R1",
+      "requirement": "Wire and execute the complete expressive modality tests and inherited narrative, cognitive, native, and ethical membranes on one exact integrated head; unbound, queued, skipped, stale, or failed runs grant no closure credit."
+    },
+    {
+      "id": "EAM-R2",
+      "requirement": "Verify every declared artifact's exact blob and retrievable bytes, including the complete Pantheon manuscript and chapter order, and inventory music, HC-64 DSP, simulation, course, and other expressive assets without omission."
+    },
+    {
+      "id": "EAM-R3",
+      "requirement": "Preserve every kernel relationship as carried, explicitly unresolved, or unrepresented; unexpected and contradictory carriers must remain visible and must not receive closure."
+    },
+    {
+      "id": "EAM-R4",
+      "requirement": "Keep creator, style, medium, projection, artifact, observer, experience, and interpretation-scope identities distinct through every revision and associative link."
+    },
+    {
+      "id": "EAM-R5",
+      "requirement": "Preserve the vision gap and observer-led recognition, reinterpretation, novelty, disagreement, and unresolved experience without inferring interior states or imposing consensus."
+    },
+    {
+      "id": "EAM-R6",
+      "requirement": "Maintain formal, computational, experiential, ethical, and canonical evidence classes with negative controls against every prohibited substitution."
+    },
+    {
+      "id": "EAM-R7",
+      "requirement": "Apply the inherited constitutional invariants and observer agency boundary to any proposed artistic transmission or canonical mutation; expression alone grants no ethical admission."
+    },
+    {
+      "id": "EAM-R8",
+      "requirement": "Validate bidirectional experience/structure/formal/expressive candidate generation without converting associative links into mappings, proofs, or semantic equivalence."
+    },
+    {
+      "id": "EAM-R9",
+      "requirement": "If reusable hydration is claimed, demonstrate inherited VM81 admission, Hash72 commitment, actual Hash216 persistence, typed retrieval, dependency invalidation, and full-content replay in authoritative order."
+    },
+    {
+      "id": "EAM-R10",
+      "requirement": "Complete PR #914 corpus, requirement, dependency, conflict, historical recovery, attention-scope, review, trusted-base, Pass 160, Pass 205, and release gates independently of expressive fixture success."
+    }
+  ],
+  "closure_predicate": "EXPERIENTIAL_MODALITY_INTEGRATION_CLOSED iff EAM-R1 through EAM-R10 and every inherited parent gate are satisfied on one exact integrated head with recoverable evidence",
+  "current_closure": false,
+  "implementation_claim": "TYPED_EXPRESSIVE_METADATA_AND_SYNTHETIC_OBSERVER_FIXTURES_ONLY",
+  "contract_change_only": true,
+  "implementation_or_test_files_modified_by_this_contract": false,
+  "main_merge_authorized": false,
+  "production_deployment_authorized": false
+}

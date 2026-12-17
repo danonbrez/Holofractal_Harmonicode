@@ -1,0 +1,408 @@
+{
+  "schema": "HHS_LANE5_DUAL_PERSPECTIVE_CONSTRAINT_COMPOSITION_CONTRACT_V1",
+  "version": 1,
+  "status": "SPECIFIED_DUAL_PERSPECTIVE_RECURSIVE_COMPOSITION_PENDING_IMPLEMENTATION_EVIDENCE",
+  "contract_kind": "ADDITIVE_RECURSIVE_NODE_DUALITY_AND_GLOBAL_COMPOSITION_ACCEPTANCE_BOUNDARY",
+  "source_specification": "HARMONICODE — Inside-Out / Outside-In Constraint Duality",
+  "inherits": [
+    "HHS_LANE5_DISTRIBUTED_COMMUTATIVE_CAUSAL_RECONCILIATION_CONTRACT_V1",
+    "HHS_LANE5_CONSTRAINT_BOUNDED_UNDERSTANDING_INHERITANCE_CONTRACT_V1",
+    "HHS_LANE5_REFLEXIVE_COGNITIVE_COMPILATION_CLOSURE_AMENDMENT_V1",
+    "HHS_LANE5_EXPERIENTIAL_EXPRESSION_MODALITY_CONTRACT_V1",
+    "HHS_LANE5_ATOMIC_CONSTRAINT_HETEROGENEOUS_REDUNDANCY_V1",
+    "HHS_PASS_218_219_AGI_ETHICAL_INVARIANTS_V1",
+    "HHS_PR914_FULL_RESOLUTION_HISTORICAL_PRESERVATION_CONTRACT_V1",
+    "HHS_PR914_ATTENTION_AUTHORITY_KNOWLEDGE_SCOPE_CONTRACT_V1",
+    "HHS_PR914_CUMULATIVE_OPEN_BRANCH_INTEGRATION_GATE_V1"
+  ],
+  "amends_without_relaxing": {
+    "distributed_contract": {
+      "commit": "0c749e7bdc70cd230243f6bc136acd4212cb1444",
+      "blob_sha": "d040e210a777aecf71e88079025c0cbcffcb5e34"
+    },
+    "understanding_contract": {
+      "commit": "1c9200af977ffb37134d4a9cca10892be4f24434",
+      "blob_sha": "08bc701d51f01acd14d67657f7c0413151d2a4d8"
+    },
+    "existing_UCI_DCR_or_parent_requirements_relaxed": false,
+    "alternate_scope_knowledge_admission_or_truth_authority_created": false
+  },
+  "observed_integration_context": {
+    "pr": 914,
+    "branch_head_observed_before_contract": "0c749e7bdc70cd230243f6bc136acd4212cb1444",
+    "new_dual_perspective_runtime_verified": false,
+    "new_execution_or_scaling_benchmark_claimed": false
+  },
+  "role_boundary": {
+    "contract_authority": "NORMATIVE_SPECIFICATION_ONLY",
+    "implementation_execution": "SEPARATE_IMPLEMENTATION_AGENT",
+    "contract_presence_is_global_closure_or_release_evidence": false
+  },
+  "dual_perspective_principle": {
+    "inside_out": "GENERATIVE_NODE_WITH_APPLICABLE_SHARED_FABRIC_CAPABILITY_UNDER_LOCAL_BOUNDARIES",
+    "outside_in": "CONSTRAINT_BEARING_COMPONENT_CONTRIBUTING_RELATIONSHIPS_AND_WITNESSES_TO_GLOBAL_CLOSURE",
+    "perspectives_are_simultaneous_and_reciprocal": true,
+    "node_is_neither_isolated_function_nor_unrestricted_SYSTEM_replica": true,
+    "local_autonomy_does_not_imply_unbounded_authority": true,
+    "external_constraint_contribution_does_not_erase_internal_generative_identity": true,
+    "whole_supplies_capability_to_part_and_part_supplies_constraint_structure_to_whole": true
+  },
+  "notation_namespacing": {
+    "complete_computational_fabric": "frakF=(K,C,W,D,H)",
+    "fabric_fields": {
+      "K": "COMPLETE_RECOVERABLE_KNOWLEDGE",
+      "C": "CONSTRAINT_RELATIONSHIPS",
+      "W": "HETEROGENEOUS_WITNESSES",
+      "D": "DEPENDENCY_AND_CAUSAL_STRUCTURE",
+      "H": "RECOVERABLE_HISTORY"
+    },
+    "source_node_form": "N_i=(frakF_i,B_i,R_i,D_i,F_i)",
+    "typed_node_form": "N_i=(frakF_i^cap,B_i,R_i^rationale,D_i,F_i^op)",
+    "frakF_i^cap": "ACCESSIBLE_APPLICABLE_CAPABILITY_PROJECTION",
+    "F_i^op": "LOCAL_GENERATIVE_OR_COMPUTATIONAL_FUNCTION_DISTINCT_FROM_FAILURE_RECORD_F_k",
+    "external_constraint_function": "C_i:frakF->R_i^residual",
+    "R_i^rationale_is_distinct_from_R_i^residual": true,
+    "node_C_i_is_distinct_from_constraint_knowledge_object_C_k": true,
+    "node_D_i_is_local_dependency_structure_and_D_is_global_dependency_fabric": true,
+    "A_t^ctx": "APPLICABLE_CONSTRAINT_SET",
+    "A_t^attn": "DEPENDENCY_DIRECTED_ATTENTION_SCOPE",
+    "Theta_auth_and_Theta_eff": "INHERITED_AUTHORIZED_AND_EFFECTIVE_MUTATION_SCOPES"
+  },
+  "inside_out_capability": {
+    "source_capability_equation": "frakF_i=Reachable_i(frakF) intersection Admissible(B_i)",
+    "context_refined_capability": "frakF_i^cap=Reachable_i(frakF,availability,ingress) intersection Admissible(B_i,R_i^rationale,D_i) intersection Applicable(A_t^ctx)",
+    "capability_supports": [
+      "SHARED_KNOWLEDGE_RETRIEVAL",
+      "HASH216_ADDRESSING",
+      "HETEROGENEOUS_WITNESS_ACCESS",
+      "PEER_AND_NESTED_CONSTRAINT_INVOCATION",
+      "IMMUTABLE_SNAPSHOT_COMPUTATION",
+      "RECURSIVE_ALGORITHM_COMPOSITION",
+      "LANE5_OPERATION_LOCAL_HYDRATION"
+    ],
+    "local_role_substrate_boundary_rationale_and_dependency_constraints_remain_enforced": true,
+    "capability_reachability_is_not_actual_availability": true,
+    "actual_availability_is_not_semantic_validity": true,
+    "semantic_validity_is_not_canonical_admission": true,
+    "read_or_invoke_access_is_not_mutation_authority": true,
+    "canonical_mutation_still_requires_Theta_eff_and_inherited_VM81_admission": true,
+    "native_rejection_or_unavailable_dependency_cannot_be_bypassed_through_peer_invocation": true
+  },
+  "whole_within_part_addressing": {
+    "local_retained_knowledge": "K_i subseteq K",
+    "source_potential_reachability": "Reachable(K_i)=K subject to access boundaries and availability",
+    "typed_interpretation": "AddressableFrom(K_i) may equal K as a potential address universe; actual resolved reachable content is separately bounded by ingress, applicability, availability and authority",
+    "potential_addressability_does_not_assert_simultaneous_hydration_or_possession_of_complete_corpus": true,
+    "node_need_not_physically_duplicate_complete_system": true,
+    "Hash216_supplies_addressing_and_continuation_not_a_second_truth_authority": true,
+    "Lane5_hydration_is_operation_local_and_never_canonical_replacement": true,
+    "global_capability_is_inherited_through_recoverable_relationships_rather_than_required_local_duplication": true,
+    "unavailable_or_unresolved_address_remains_visible_and_is_not_empty_knowledge": true,
+    "reference_without_retrievable_underlying_content_is_insufficient_for_recovery": true
+  },
+  "outside_in_contribution": {
+    "constraint_function": "C_i:frakF->R_i^residual",
+    "contributions": [
+      "SINGULAR_OR_COMPOUND_CONSTRAINT_EVALUATION",
+      "COMPLEMENTARY_RELATIONSHIP",
+      "INDEPENDENT_WITNESS",
+      "DEPENDENCY_SATISFACTION",
+      "ORDERED_CAUSAL_IDENTITY",
+      "KNOWLEDGE_AND_PROVENANCE_PRESERVATION",
+      "GLOBAL_COMPOSITION_RESIDUAL"
+    ],
+    "node_consumes_and_contributes_computational_structure": true,
+    "required_complementary_nodes_must_be_explicitly_registered": true,
+    "not_every_possible_node_is_automatically_necessary_for_global_closure": true,
+    "missing_required_complementary_contribution_blocks_completeness": true,
+    "missing_required_independent_witness_blocks_reliability": true,
+    "node_may_not_declare_itself_globally_closed_from_its_local_result": true
+  },
+  "reciprocal_perspective_map": {
+    "GenerativeCapability": "ConstraintContribution",
+    "KnowledgeRetrieval": "KnowledgePreservation",
+    "PeerInvocation": "DependencySatisfaction",
+    "LocalAutonomy": "GlobalCompatibility",
+    "RecursiveExpansion": "RecursiveClosure",
+    "AvailableComputationalFreedom": "ApplicableComputationalBoundaries"
+  },
+  "complementarity_and_redundancy": {
+    "horizontal_redundancy": "INDEPENDENT_IMPLEMENTATIONS_OR_WITNESSES_ESTABLISH_THE_SAME_APPLICABLE_CONSTRAINT",
+    "vertical_complementarity": "DISTINCT_CONSTRAINT_RELATIONSHIPS_SUPPLY_SEPARATE_REQUIREMENTS_FOR_COMPLETE_SYSTEM_CLOSURE",
+    "redundancy_establishes_reliability_within_a_relationship": true,
+    "complementarity_establishes_completeness_across_distinct_relationships": true,
+    "neither_substitutes_for_the_other": true,
+    "global_closure_formula": "GLOBAL_CLOSURE=COMPLEMENTARY_CONSTRAINTS AND INDEPENDENT_WITNESSES AND COMPOSITION_CLOSURE",
+    "redundant_witnesses_remain_separately_recoverable_by_direct_sum_not_consensus_compression": true,
+    "wrapper_only_repetition_is_not_independent_redundancy": true,
+    "many_redundant_witnesses_for_one_constraint_do_not_supply_missing_orthogonal_constraints": true,
+    "many_complementary_constraints_without_independent_validation_do_not_supply_redundancy": true
+  },
+  "ers_reciprocal_encoding": {
+    "assignment": "(x,y)=(i,-i)",
+    "additive_relationship": "x+y=0",
+    "multiplicative_relationship": "xy=1",
+    "inside_out_correspondence": "GENERATIVE_EXPANSION_THROUGH_ACCESSIBLE_RELATIONSHIPS",
+    "outside_in_correspondence": "CONSTRAINT_RECONCILIATION_THROUGH_APPLICABLE_BOUNDARIES",
+    "additive_closure_scope": "CANCELLATION_ONLY_BETWEEN_COMPATIBLE_TYPED_RESIDUALS_WITHIN_THE_SAME_APPLICABLE_ERS_RELATIONSHIP",
+    "multiplicative_unity_scope": "PRESERVATION_OF_THE_DECLARED_SHARED_STRUCTURAL_RELATIONSHIP",
+    "encoding_is_proposed_architecture_not_repository_execution_evidence": true,
+    "ERS_additive_cancellation_may_not_cancel_unrelated_constraint_violations": true,
+    "ERS_multiplicative_unity_does_not_establish_semantic_equivalence_or_canonical_authority": true,
+    "inside_out_and_outside_in_identities_are_not_interchangeable": true
+  },
+  "recursive_scale_composition": {
+    "composition": "F^(n+1)=Compose(F_1^(n),...,F_k^(n))",
+    "complete_subalgorithm_may_be_exposed_as_singular_callable_at_next_scale": true,
+    "required_composition_bindings": [
+      "TYPED_INPUT_OUTPUT_AND_STATE_DOMAINS",
+      "ORDERED_ARGUMENT_AND_OPERATOR_IDENTITIES",
+      "EXACT_FUNCTION_AND_DEPENDENCY_VERSIONS",
+      "APPLICABILITY_AND_LOCAL_BOUNDARIES",
+      "CAUSAL_ORDER_AND_PARENT_IDENTITIES",
+      "COMPONENT_AND_COMPOSITION_RESIDUALS",
+      "INDEPENDENT_WITNESS_REQUIREMENTS",
+      "RECOVERY_AND_HISTORY_RELATIONSHIPS"
+    ],
+    "composition_must_satisfy_M_composition_not_only_component_local_manifolds": true,
+    "higher_order_interface_does_not_make_internal_primitives_unrecoverable": true,
+    "new_composition_requires_revalidation_and_cannot_reuse_local_witnesses_as_complete_composition_proof": true,
+    "recursive_calls_require_termination_resource_bound_or_explicit_unresolved_boundary": true,
+    "dependency_cycles_must_be_detected_without_erasing_legitimate_recursive_function_identity": true,
+    "scale_invariance_is_an_architectural_organization_claim_not_measured_performance": true
+  },
+  "recursive_scales": [
+    {
+      "scale": "ATOMIC_FUNCTION",
+      "inside_out": "INVOKE_APPLICABLE_OPERATORS",
+      "outside_in": "RESOLVE_SINGULAR_CONSTRAINT"
+    },
+    {
+      "scale": "NESTED_ALGORITHM",
+      "inside_out": "COMPOSE_CONSTRAINT_FUNCTIONS",
+      "outside_in": "RESOLVE_COMPOUND_RELATIONSHIP"
+    },
+    {
+      "scale": "PARALLEL_THREAD",
+      "inside_out": "ACCESS_SHARED_EXECUTION_CONTEXT",
+      "outside_in": "PRODUCE_INDEPENDENT_WITNESS"
+    },
+    {
+      "scale": "VM81_NODE",
+      "inside_out": "EXECUTE_APPLICABLE_NATIVE_PROGRAMS",
+      "outside_in": "PRESERVE_STATE_TRANSITION_INTEGRITY"
+    },
+    {
+      "scale": "DISTRIBUTED_NETWORK",
+      "inside_out": "ACCESS_CONNECTED_COMPUTATIONAL_RESOURCES",
+      "outside_in": "RECONCILE_CAUSAL_RELATIONSHIPS"
+    },
+    {
+      "scale": "COGNITIVE_AGENT",
+      "inside_out": "GENERATE_RETRIEVE_AND_EVALUATE_KNOWLEDGE",
+      "outside_in": "PARTICIPATE_IN_SHARED_INVARIANT_CLOSURE"
+    }
+  ],
+  "constraint_manifold_composition": {
+    "local_manifold": "M_i={S:C_i(S)=0}",
+    "heterogeneous_state_rule": "Local state spaces must first be transported or lifted through admissible typed mappings into a declared composition state S_comp; direct intersection of unrelated state spaces is undefined",
+    "lifted_local_manifold": "M_i^comp={S in S_comp:C_i^comp(S)=0}",
+    "global_manifold": "M_global=(INTERSECTION_i M_i^comp) INTERSECTION M_composition",
+    "composition_manifold_preserves_relationships_emerging_only_from_component_interaction": true,
+    "empty_M_global_means_INCOMPATIBLE_CONSTRAINT_COMPOSITION_not_closure": true,
+    "nonempty_M_global_alone_does_not_establish_current_state_closure": true,
+    "current_global_state_must_belong_to_M_global_and_satisfy_all_applicable_witness_and_receipt_requirements": true,
+    "local_satisfaction_does_not_imply_global_composition_satisfaction": true,
+    "global_closure_does_not_flatten_node_identity_or_eliminate_local_residual_history": true,
+    "local_boundaries_are_interfaces_for_safe_composition_not_merely_restrictions": true
+  },
+  "dynamic_trinary_activation": {
+    "activation": "A_t^attn=DependencyClosure(deltaS_t)",
+    "active_surface_changes_with_applicable_dependencies": true,
+    "states": {
+      "+1": "CONSTRUCTIVE_PROPAGATION_AND_GENERATION_AFTER_ESTABLISHED_SATISFACTION_SUBJECT_TO_REMAINING_GATES",
+      "0": "OBSERVATION_EQUILIBRIUM_RETRIEVAL_OR_UNRESOLVED_EVALUATION_WITHOUT_FALSE_CLOSURE",
+      "-1": "LOCALIZATION_REJECTION_OR_PHASE_CANCELLATION_OF_ESTABLISHED_VIOLATION_WITH_RECOVERY_RECORD"
+    },
+    "plus_one_zero_and_minus_one_are_explicit_not_dropped_table_symbols": true,
+    "zero_is_not_automatic_prohibition_or_satisfaction": true,
+    "minus_one_cannot_be_compensated_by_unrelated_plus_one": true,
+    "inactive_functions_remain_addressable_and_recoverable": true,
+    "inactivity_does_not_delete_constraints_witnesses_or_history": true,
+    "A_t^attn_does_not_reduce_A_t^ctx_or_authoritative_corpus": true,
+    "activation_is_not_authorization": true,
+    "dependency_change_requires_witness_revalidation_or_explicit_unresolved_status": true,
+    "resource_saving_from_inactivity_is_not_claimed_without_measurement": true
+  },
+  "peer_and_nested_invocation": {
+    "shared_snapshots_must_be_immutable_and_exactly_identified": true,
+    "caller_callee_node_function_constraint_and_witness_identities_must_remain_distinct": true,
+    "nested_capability_inherits_only_applicable_authorized_scope_not_unlimited_parent_privilege": true,
+    "child_result_is_candidate_until_required_parent_and_global_composition_reconciliation": true,
+    "peer_agreement_does_not_override_native_rejection": true,
+    "recursive_capability_expansion_does_not_create_new_canonical_authority": true,
+    "failed_or_unresolved_nested_call_must_return_typed_residual_and_preserve_branch_history": true
+  },
+  "architectural_integration_target": {
+    "NodeIdentity": "DUAL_PERSPECTIVE",
+    "InsideOut": [
+      "SHARED_FABRIC_REACHABILITY",
+      "RECURSIVE_PEER_INVOCATION",
+      "NESTED_ALGORITHM_COMPOSITION",
+      "KNOWLEDGE_HYDRATION",
+      "LOCAL_BOUNDARY_ENFORCEMENT"
+    ],
+    "OutsideIn": [
+      "SINGULAR_CONSTRAINT_CONTRIBUTION",
+      "COMPLEMENTARY_FUNCTION",
+      "INDEPENDENT_WITNESS",
+      "ORDERED_CAUSAL_IDENTITY",
+      "GLOBAL_COMPOSITION_CLOSURE"
+    ],
+    "MandatoryRedundancy": true,
+    "Complementarity": true,
+    "LocalAutonomy": true,
+    "GlobalCompatibility": true,
+    "SharedMemory": "HASH216",
+    "NativeComputation": "LANE5",
+    "CanonicalAdmission": "VM81",
+    "TransitionCommitment": "HASH72",
+    "RelationalEvolution": "CONWAY_CONNECTOME",
+    "RecursiveComposition": true,
+    "RecoverableHistory": true,
+    "DependencyDirectedActivation": true,
+    "target_not_observed_current_state": true
+  },
+  "target_global_invariants": {
+    "Delta_e": 0,
+    "Psi": 0,
+    "Theta15": true,
+    "Omega": true,
+    "these_are_required_closure_targets_not_current_execution_receipts": true,
+    "all_components_and_composition_residuals_must_be_componentwise_closed": true
+  },
+  "native_authority_topology": [
+    "HASH216_SHARED_RECOVERABLE_ADDRESSING",
+    "LANE5_TYPED_NATIVE_HYDRATION_AND_COMPUTATION",
+    "CONWAY_CONNECTOME_DEPENDENCY_DIRECTED_RELATIONAL_ACTIVATION",
+    "DUAL_PERSPECTIVE_NODES_GENERATE_AND_CONSTRAIN",
+    "VM81_SINGLETON_CANONICAL_ADMISSION",
+    "HASH72_TRANSITION_COMMITMENT",
+    "HASH216_CAUSAL_KNOWLEDGE_CONTINUITY",
+    "OMEGA_RECURSIVE_CONTINUATION"
+  ],
+  "emergent_reciprocal_relationships": [
+    "PART<->WHOLE",
+    "AUTONOMY<->COHERENCE",
+    "GENERATION<->CONSTRAINT",
+    "EXPANSION<->CLOSURE"
+  ],
+  "atomic_dual_perspective_functions": [
+    "resolve_accessible_fabric",
+    "separate_addressability_from_availability",
+    "enforce_local_boundaries",
+    "invoke_peer_on_immutable_snapshot",
+    "contribute_constraint_residual",
+    "register_complementary_requirement",
+    "reconcile_independent_witnesses",
+    "lift_constraints_to_composition_state",
+    "evaluate_global_manifold",
+    "compose_recursive_functions",
+    "activate_dependency_closure",
+    "recover_inactive_relationship",
+    "close_dual_perspective_candidate"
+  ],
+  "acceptance_requirements": [
+    {
+      "id": "DPC-R1",
+      "requirement": "Implement the dual-perspective node with distinct accessible fabric, local operation, boundary, rationale, dependency, external constraint and residual identities; preserve both inside-out and outside-in behavior."
+    },
+    {
+      "id": "DPC-R2",
+      "requirement": "Separate potential addressability, actual reachability, availability, applicability, read/invoke permission and mutation authority; test complete address universes with unavailable or unauthorized objects without treating them as present hydrated knowledge."
+    },
+    {
+      "id": "DPC-R3",
+      "requirement": "Execute peer and nested functions only over exact immutable snapshots with bounded inherited scope, typed residuals and preserved caller/callee history; privilege expansion and native-rejection bypass must fail closed."
+    },
+    {
+      "id": "DPC-R4",
+      "requirement": "Verify complementary constraint coverage and independent redundant witnesses separately; include missing-complement, wrapper-only redundancy and majority-agreement negative controls."
+    },
+    {
+      "id": "DPC-R5",
+      "requirement": "Lift heterogeneous local manifolds into a typed composition state, evaluate emergent composition constraints, distinguish empty incompatibility from closure and prove the current global state belongs to the complete admissible manifold."
+    },
+    {
+      "id": "DPC-R6",
+      "requirement": "Verify (x,y)=(i,-i), x+y=0 and xy=1 as scoped ERS fixtures while rejecting unrelated cross-constraint cancellation, semantic-equivalence claims and authority derivation."
+    },
+    {
+      "id": "DPC-R7",
+      "requirement": "Compose functions across every declared scale with exact types, order, versions, dependencies, residuals and recovery; externally singular callables must retain complete internal primitive and history recovery."
+    },
+    {
+      "id": "DPC-R8",
+      "requirement": "Implement explicit +1, 0 and -1 activation behavior with dependency closure, unresolved preservation, violation localization and recoverable inactive relationships; attention must not reduce applicability or authority boundaries."
+    },
+    {
+      "id": "DPC-R9",
+      "requirement": "Test local boundaries as composition interfaces with compatible, incompatible, unresolved and emergent-interaction fixtures; local satisfaction alone must never produce global closure."
+    },
+    {
+      "id": "DPC-R10",
+      "requirement": "Verify Hash216 retrieval, Lane 5 selective hydration and witness invalidation without requiring complete local corpus duplication or treating references as retrievable content by themselves."
+    },
+    {
+      "id": "DPC-R11",
+      "requirement": "Complete mandatory heterogeneous independent witnesses for each required relationship and composition; missing modalities, timeouts and cross-modal disagreement remain visible and block closure."
+    },
+    {
+      "id": "DPC-R12",
+      "requirement": "Preserve singleton VM81 admission followed by Hash72 and Hash216, native rejection and exact receipts; neither local capability, external necessity nor recursive scale grants independent canonical authority."
+    },
+    {
+      "id": "DPC-R13",
+      "requirement": "Preserve ordered causal identity, append-only transformation history, full-resolution complement and complete recovery for every local, nested, parallel and distributed composition."
+    },
+    {
+      "id": "DPC-R14",
+      "requirement": "Evaluate Delta_e, Psi, Theta15, Omega and all composition residuals as targets on the exact candidate state; contract presence or an integration-target declaration is not a current closure receipt."
+    },
+    {
+      "id": "DPC-R15",
+      "requirement": "Benchmark claims about reduced duplication, activation resources or recursive scaling only with paired dependency-scoped measurements and complete hydration, communication, witness and recovery costs; otherwise retain architectural claims only."
+    },
+    {
+      "id": "DPC-R16",
+      "requirement": "Execute all focused UCI, DCR, DPC and inherited tests on one exact integrated head and independently complete PR #914 corpus, recovery, review, trusted-base, Pass 160, Pass 205 and release gates."
+    }
+  ],
+  "prohibited_shortcuts": [
+    "ADDRESSABILITY_AS_ACTUAL_AVAILABILITY_OR_AUTHORITY",
+    "SHARED_FABRIC_ACCESS_AS_UNRESTRICTED_REPLICATION",
+    "LOCAL_SATISFACTION_AS_GLOBAL_CLOSURE",
+    "COMPLEMENTARITY_AS_REDUNDANCY_OR_REDUNDANCY_AS_COMPLEMENTARITY",
+    "NODE_COUNT_AS_INDEPENDENT_WITNESS",
+    "DIRECT_INTERSECTION_OF_UNTYPED_HETEROGENEOUS_STATE_SPACES",
+    "EMPTY_GLOBAL_MANIFOLD_AS_CLOSED_SYSTEM",
+    "ERS_CANCELLATION_ACROSS_UNRELATED_CONSTRAINTS",
+    "ERS_UNITY_AS_SEMANTIC_EQUIVALENCE_OR_CANONICAL_AUTHORITY",
+    "SINGULAR_CALLABLE_AS_LOSSY_INTERNAL_COMPACTION",
+    "LOCAL_WITNESS_AS_NEW_COMPOSITION_PROOF",
+    "INACTIVE_AS_DELETED_OR_UNRECOVERABLE",
+    "ATTENTION_AS_APPLICABILITY_OR_AUTHORIZATION",
+    "NESTED_INVOCATION_AS_PRIVILEGE_ESCALATION",
+    "TARGET_INVARIANT_DECLARATION_AS_CURRENT_RECEIPT",
+    "ARCHITECTURAL_SCALE_INVARIANCE_AS_MEASURED_PERFORMANCE",
+    "SECOND_VM81_HASH72_HASH216_RECEIPT_OR_TRUTH_AUTHORITY",
+    "QUEUED_SKIPPED_STALE_FAILED_OR_UNBOUND_CI_AS_SUCCESS"
+  ],
+  "closure_predicate": "DUAL_PERSPECTIVE_COMPOSITION_CLOSED iff DPC-R1 through DPC-R16, all applicable UCI and DCR requirements and every inherited parent gate are satisfied on one exact integrated head with complete recoverable evidence",
+  "current_closure": false,
+  "implementation_claim": "DESIGN_SPECIFICATION_ONLY_NO_DUAL_PERSPECTIVE_RUNTIME_EXECUTION_OR_SCALING_BENCHMARK_VERIFIED",
+  "contract_change_only": true,
+  "implementation_or_test_files_modified_by_this_contract": false,
+  "main_merge_authorized": false,
+  "production_deployment_authorized": false
+}

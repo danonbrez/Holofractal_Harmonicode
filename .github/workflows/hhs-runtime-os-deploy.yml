@@ -112,8 +112,8 @@ jobs:
             hhs_backend/api/a0_pass205_transport_bootstrap.py \
             hhs_backend/api/a_pass205_governed_bootstrap.py
           python - <<'PY'
-          from hhs_python.runtime.hhs_pass205_continuation_bridge import build_native_library
-          print(build_native_library(force=True))
+          from hhs_python.runtime.hhs_pass205_native_linked_build_v1 import build_pass205_native_linked_library
+          print(build_pass205_native_linked_library(force=True))
           PY
           timeout 600s pytest -q \
             tests/test_hhs_pass205_native_freshness_guard_v1.py \

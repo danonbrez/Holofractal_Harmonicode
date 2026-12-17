@@ -1,0 +1,280 @@
+{
+  "schema": "HHS_PR914_G1_G2_CORPUS_NONLOSS_RECONCILIATION_AMENDMENT_V1",
+  "contract_date": "2026-11-30",
+  "repository": "danonbrez/Holofractal_Harmonicode",
+  "coordinating_pr": 914,
+  "coordinating_branch": "feature/admin-resumable-sql-staging-20261114",
+  "specified_at_head": "eb35e4a387135731cd6230b9aee4699e3f576322",
+  "status": "SPECIFIED_COMPLETE_CORPUS_RECONCILIATION_PENDING",
+  "role_boundary": {
+    "contract_authority": "NORMATIVE_SPECIFICATION_ONLY",
+    "implementation_execution": "SEPARATE_IMPLEMENTATION_AGENT",
+    "contract_presence_is_reconciliation_evidence": false,
+    "contract_presence_is_candidate_or_release_evidence": false
+  },
+  "amends_without_relaxing": {
+    "parent_gate": {
+      "path": "contracts/architecture/HHS_PR914_CUMULATIVE_OPEN_BRANCH_INTEGRATION_GATE_V1.json",
+      "blob_sha": "a7a505d6dd43ddbdc23331bdf2a7521b179e8fc8"
+    },
+    "g1_contract": {
+      "path": "contracts/architecture/HHS_PR914_G1_RECONCILIATION_EVIDENCE_AND_DISPOSITION_CONTRACT_V1.json",
+      "commit": "c33215f6ee1668f0e31b593b25e1915e8d0676f5",
+      "blob_sha": "cbe39b7ad05c5bf6c983846a6e6a5d54b9ce73ca"
+    },
+    "g2_contract": {
+      "path": "contracts/architecture/HHS_PR914_G2_DEPENDENCY_CONFLICT_AND_CANDIDATE_COMPOSITION_CONTRACT_V1.json",
+      "corrected_commit": "7be4d6543d44ef1df51ea6a477931650025c2c5f",
+      "blob_sha": "a9e83bbd435dc827a7276ea77ecccc476148f404"
+    },
+    "alternate_or_competing_nonloss_authority_created": false,
+    "existing_entry_requirement_dependency_conflict_and_security_rules_relaxed": false
+  },
+  "purpose": "Close the coverage dimension exposed by the Pantheon manuscript counterexample. Entry-by-entry PR and branch dispositions are necessary but insufficient: reconcile the complete current-main corpus, every source-tree path delta, and every authoritative requirement independently, then prove closure against the exact cumulative candidate tree.",
+  "controlling_distinctions": {
+    "entry_disposition_proves_whole_tree_preservation": false,
+    "source_branch_absence_proves_deletion": false,
+    "clean_mergeability_proves_corpus_nonloss": false,
+    "successful_pr_head_ci_proves_corpus_nonloss": false,
+    "contract_or_inventory_presence_proves_candidate_content": false,
+    "one_repaired_path_proves_universal_corpus_closure": false,
+    "path_repair_is_retroactive_proof_of_prior_completeness": false,
+    "candidate_composition_proves_requirement_validation": false
+  },
+  "confirmed_counterexample": {
+    "path": "creative_writing/novels/PANTHEON_OF_THE_PANOPTICON_COMPLETE_MANUSCRIPT.md",
+    "merge_base": "26fc1403bfbc0a867371d2020c995d0c4e50c28c",
+    "main_addition_commit": "b0a4f358b8b051431919eeac42a5b9267afa00d8",
+    "current_main_at_specification": "8ee5dd22fcac29f99d70346c5e3b6b01842672eb",
+    "pre_restoration_integration_head": "a1b4d90fd5d192ad60449237f5d01dadd6e9e504",
+    "restoration_commit": "eb35e4a387135731cd6230b9aee4699e3f576322",
+    "main_and_restored_blob": "e77411f25051aaed04ff135c21441b40e52597da",
+    "pre_restoration_classification": "MAIN_ADDED_AFTER_DIVERGENCE",
+    "pre_restoration_failure": "CORPUS_MAIN_PATH_MISSING",
+    "restoration_effect": "EXACT_PATH_CONTENT_GAP_CLOSED_ONLY",
+    "committed_branch_deletion_established": false,
+    "global_corpus_closure_established_by_restoration": false,
+    "logical_rule": "PathClosed(H1, manuscript) does not entail ForAll p PathClosed(H1, p)."
+  },
+  "exact_ref_cutoff": {
+    "required_before_ledger_finalization": true,
+    "required_again_before_candidate_composition": true,
+    "required_again_before_any_merge_review": true,
+    "main_sha": "EXACT_FULL_SHA_REQUIRED",
+    "observed_at": "EXACT_TIMESTAMP_REQUIRED",
+    "entry_heads_bases_and_merge_bases": "EXACT_FULL_SHAS_REQUIRED",
+    "source_census_and_refresh_identities": "EXACT_ARTIFACT_HASHES_REQUIRED",
+    "ref_move_invalidates_ledger_and_candidate_evidence": true,
+    "historical_counts_or_green_checks_may_substitute_for_refresh": false
+  },
+  "path_universe": {
+    "definition": "The exact union of every path present in refreshed current main, every live entry merge-base tree, every live entry head tree, every retained snapshot-only source tree, and every authoritative requirement-declared generated or external-materialization path.",
+    "current_main_paths_in_scope_by_default": true,
+    "unpr_and_snapshot_only_source_trees_in_scope": true,
+    "deleted_paths_remain_visible_through_merge_base_trees": true,
+    "generated_paths_require_generator_source_and_output_identity": true,
+    "path_identity_rules": [
+      "Use exact Git path bytes; do not case-fold, Unicode-normalize, or silently collapse distinct paths.",
+      "Record UTF-8 paths directly and retain raw-path hexadecimal encoding when a Git path is not valid UTF-8.",
+      "Record Git object type, mode, blob SHA, symlink target bytes without dereference, and submodule commit identity where applicable.",
+      "Do not treat directories as file-content authorities or rename similarity alone as proof of preservation."
+    ],
+    "count_only_reconciliation_allowed": false,
+    "sampled_or_scoped_subset_may_be_called_complete": false
+  },
+  "path_ledger_record_schema": {
+    "required_fields": [
+      "path_identity",
+      "current_main_value",
+      "source_observations",
+      "candidate_value_or_null_pending_g2",
+      "ancestry_classification",
+      "contributing_entry_ids",
+      "requirement_ids",
+      "capability_ids",
+      "disposition",
+      "integration_commits",
+      "before_after_object_identities",
+      "authorized_change_receipt_or_null",
+      "focused_validation_receipts",
+      "review_authority",
+      "status"
+    ],
+    "source_observation_required_fields": [
+      "entry_id",
+      "source_ref",
+      "exact_head_sha",
+      "exact_base_sha",
+      "merge_base_sha",
+      "base_value",
+      "head_value",
+      "changed_path_status",
+      "source_commit_ids",
+      "non_loss_retention_identity"
+    ],
+    "permitted_ancestry_classifications": [
+      "UNCHANGED_ABSENT",
+      "UNCHANGED_PRESENT",
+      "IDENTICAL",
+      "MAIN_ADDED_AFTER_DIVERGENCE",
+      "MAIN_MODIFIED_AFTER_DIVERGENCE",
+      "BRANCH_ADDED",
+      "BRANCH_MODIFIED",
+      "BRANCH_DELETED",
+      "BOTH_MODIFIED",
+      "RENAME_MODE_SYMLINK_OR_SUBMODULE_CHANGE",
+      "AUTHORIZED_CHANGE",
+      "UNRESOLVED"
+    ],
+    "authorized_change_is_tree_evidence_without_receipt": false,
+    "unresolved_or_missing_observation_may_be_dropped": false
+  },
+  "current_main_preservation_rule": {
+    "rule": "For every path p with current_main_value(p) present, the candidate must contain the identical object or an explicit evidence-backed authorized replacement. Candidate absence is CORPUS_MAIN_PATH_MISSING unless an authorized deletion receipt exists.",
+    "applies_when_no_pr_or_branch_entry_claims_path": true,
+    "main_side_only_addition_may_be_omitted_because_branch_is_unchanged": false,
+    "equivalent_capability_elsewhere_automatically_authorizes_asset_deletion": false,
+    "authorized_receipt_required_fields": [
+      "exact_path_and_before_after_object_identities",
+      "explicit_authority_reference",
+      "reason_and_scope",
+      "requirement_and_capability_impact",
+      "nonoverlapping_content_preservation",
+      "exact_candidate_commit",
+      "focused_validation",
+      "independent_review"
+    ]
+  },
+  "source_delta_preservation_rule": {
+    "rule": "For every source entry and every base-to-head path delta, map the delta to exact candidate content, validated equivalent content, a verified replacement, or an explicit blocked/deferred non-loss record. Preserve nonoverlapping changes even when another contribution is superseded or blocked.",
+    "selected_contribution_requires_candidate_object_identity": true,
+    "equivalence_requires_requirement_and_behavior_proof": true,
+    "supersession_requires_nonoverlapping_content_disposition": true,
+    "rename_detection_may_hide_source_or_main_deletion": false,
+    "textual_cleanliness_is_not_semantic_preservation": true
+  },
+  "requirement_universe": {
+    "definition": "The exact union of requirements inherited from the parent gate, authoritative source contracts, inherited pass obligations, reviewed PR and branch requirement records, protected current-main asset obligations, and security/native/frozen/canonical authority constraints.",
+    "title_or_filename_inference_is_sufficient": false,
+    "newly_discovered_requirements_must_be_added": true,
+    "requirement_record_required_fields": [
+      "requirement_id",
+      "authoritative_source_path_blob_and_location",
+      "contributing_entry_ids",
+      "contribution_paths",
+      "required_behavior_or_asset",
+      "dependencies",
+      "frozen_canonical_security_and_native_impact",
+      "candidate_paths_and_object_identities",
+      "integration_commits",
+      "preservation_or_replacement_map",
+      "exact_candidate_head_test_receipts",
+      "disposition",
+      "non_loss_record",
+      "review_authority"
+    ],
+    "permitted_dispositions": [
+      "PRESERVED_VALIDATED",
+      "EQUIVALENT_ALREADY_PRESENT_VALIDATED",
+      "SUPERSEDED_WITH_VERIFIED_REPLACEMENT",
+      "BLOCKED_REQUIRES_REPAIR",
+      "BLOCKED_SECURITY_OR_AUTHORITY",
+      "DEFERRED_EXPLICIT_AUTHORIZATION_REQUIRED",
+      "UNASSESSED"
+    ],
+    "unassesed_or_unmapped_requirement_permitted_at_closure": false,
+    "blocked_or_deferred_required_behavior_counts_as_preserved": false
+  },
+  "g1_source_side_completion_amendment": {
+    "required_in_addition_to_existing_g1_rules": [
+      "Exact refreshed path universe and complete path ledger with no unclassified source or current-main path.",
+      "Exact requirement universe and complete requirement ledger with every requirement mapped to source entries and paths.",
+      "Explicit disposition and non-loss retention identity for every source-tree delta and current-main-only asset.",
+      "Complete current-main delta reconciliation independent of whether any PR or branch entry claims the path.",
+      "Independent review of ledger completeness and source identities."
+    ],
+    "candidate_presence_required_before_real_candidate_exists": false,
+    "candidate_fields_must_remain_explicitly_pending_not_fabricated": true,
+    "g1_complete_while_any_source_path_or_requirement_is_unaccounted": false,
+    "manuscript_counterexample_retroactively_disproves_prior_g1_completeness_claim": true
+  },
+  "g2_candidate_side_completion_amendment": {
+    "required_in_addition_to_existing_g2_rules": [
+      "Bind the complete path and requirement ledgers to one exact immutable candidate head and tree.",
+      "For every current-main path, prove identical candidate content or an authorized replacement/deletion receipt.",
+      "For every selected source delta, prove exact candidate content or validated requirement-equivalent content with provenance.",
+      "For every excluded, blocked, superseded, or deferred source delta, retain an explicit visible non-loss record and blocked dependents.",
+      "For every requirement, bind candidate paths, behavior, integration commits, and exact-candidate-head validation or an explicit non-passing disposition.",
+      "Recompute set differences and requirement coverage after every composition step and after any ref move.",
+      "Obtain independent exact-candidate-head review of both ledgers and all authorized changes."
+    ],
+    "empty_unclassified_path_set_required": true,
+    "empty_unmapped_requirement_set_required": true,
+    "missing_required_current_main_path_permitted": false,
+    "one_path_restoration_discharges_complete_candidate_ledger": false,
+    "focused_tests_may_substitute_for_path_comparison": false,
+    "path_comparison_may_substitute_for_behavioral_validation": false
+  },
+  "aggregation_invariants": {
+    "inventory_complete_is_distinct_from_path_ledger_complete": true,
+    "path_ledger_complete_is_distinct_from_requirement_ledger_complete": true,
+    "source_side_completeness_is_distinct_from_candidate_closure": true,
+    "all_current_main_paths_have_candidate_dispositions": "MUST_BE_TRUE_FOR_G2",
+    "all_source_path_deltas_have_candidate_dispositions": "MUST_BE_TRUE_FOR_G2",
+    "all_requirements_have_candidate_coverage_or_explicit_nonpassing_dispositions": "MUST_BE_TRUE_FOR_G2",
+    "all_required_release_behavior_is_present_and_validated": "MUST_REMAIN_REQUIRED_FOR_RELEASE",
+    "unknown_missing_or_collection_failure_may_be_converted_to_empty_set": false,
+    "count_equality_without_exact_set_and_object_comparison_is_sufficient": false,
+    "successful_unrelated_or_pr_head_checks_are_candidate_closure_evidence": false
+  },
+  "failure_states": [
+    "CORPUS_BLOCKED_STALE_REFS",
+    "CORPUS_BLOCKED_INCOMPLETE_PATH_UNIVERSE",
+    "CORPUS_BLOCKED_INCOMPLETE_REQUIREMENT_UNIVERSE",
+    "CORPUS_BLOCKED_UNCLASSIFIED_PATH",
+    "CORPUS_BLOCKED_UNMAPPED_REQUIREMENT",
+    "CORPUS_MAIN_PATH_MISSING",
+    "CORPUS_MAIN_CONTENT_DIVERGED_WITHOUT_AUTHORIZATION",
+    "CORPUS_SOURCE_DELTA_UNACCOUNTED",
+    "CORPUS_NONOVERLAPPING_CAPABILITY_LOST",
+    "CORPUS_AUTHORIZED_CHANGE_RECEIPT_INVALID",
+    "CORPUS_CANDIDATE_IDENTITY_MISMATCH",
+    "CORPUS_FOCUSED_VALIDATION_FAILED",
+    "CORPUS_INDEPENDENT_REVIEW_MISSING"
+  ],
+  "acceptance_evidence": [
+    "Ref-refresh receipt with exact main, entry heads, bases, merge bases, trees, timestamps, and source census identity.",
+    "Complete machine-readable path ledger with exact set-difference summaries and per-source ancestry/object observations.",
+    "Complete machine-readable requirement ledger with authoritative provenance and path/capability mappings.",
+    "Exact candidate commit and tree with per-path before/after object identities and integration provenance.",
+    "Explicit authorized-change, blocked, superseded, equivalent, and deferred receipts without silent omissions.",
+    "Exact-candidate-head focused and integration validation with run and job identities; skipped or stale jobs do not pass.",
+    "Independent review tied to the exact ledgers and candidate head."
+  ],
+  "current_boundary": {
+    "g0_gate_passed": false,
+    "g1_complete": false,
+    "g2_complete": false,
+    "source_path_ledger_complete": false,
+    "requirement_ledger_complete": false,
+    "candidate_path_closure_complete": false,
+    "candidate_requirement_closure_complete": false,
+    "candidate_composed": false,
+    "integrated_validated": false,
+    "main_merge": "NOT_PERFORMED",
+    "production_deploy": "NOT_PERFORMED",
+    "implementation_next": "SEPARATE_AGENT_REFRESHES_ALL_REFS_GENERATES_COMPLETE_PATH_AND_REQUIREMENT_LEDGERS_AND_RECONCILES_THEM_BEFORE_ANY_COMPLETENESS_CLAIM"
+  },
+  "non_authorization": {
+    "automatic_mass_merge_authorized": false,
+    "alternate_vm81_hash72_hash216_receipt_mutation_or_truth_authority_authorized": false,
+    "native_rejection_bypass_authorized": false,
+    "force_push_or_frozen_history_rewrite_authorized": false,
+    "untrusted_failed_malicious_secret_or_expired_dependency_bulk_merge_authorized": false,
+    "fixture_or_genesis_parent_reclassified_as_production_authority": false,
+    "administrator_capability_token_in_url_body_saved_project_log_or_receipt_authorized": false,
+    "browser_token_issuing_endpoint_authorized": false,
+    "main_merge_authorized": false,
+    "production_deploy_authorized": false
+  }
+}

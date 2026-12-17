@@ -7,6 +7,8 @@ on:
       - 'hhs_runtime/c/hhs_pass205_continuation.h'
       - 'hhs_runtime/c/hhs_pass205_continuation.c'
       - 'hhs_python/runtime/hhs_pass205_continuation_bridge.py'
+      - 'hhs_python/runtime/__init__.py'
+      - 'hhs_python/runtime/hhs_pass205_native_linked_build_v1.py'
       - 'hhs_backend/runtime/hhs_pass205_continuation_runtime_v1.py'
       - 'hhs_backend/runtime/hhs_pass205_accelerator_translation_v1.py'
       - 'hhs_backend/api/pass205_continuation_routes.py'
@@ -26,6 +28,8 @@ on:
       - 'hhs_runtime/c/hhs_pass205_continuation.h'
       - 'hhs_runtime/c/hhs_pass205_continuation.c'
       - 'hhs_python/runtime/hhs_pass205_continuation_bridge.py'
+      - 'hhs_python/runtime/__init__.py'
+      - 'hhs_python/runtime/hhs_pass205_native_linked_build_v1.py'
       - 'hhs_backend/runtime/hhs_pass205_continuation_runtime_v1.py'
       - 'hhs_backend/runtime/hhs_pass205_accelerator_translation_v1.py'
       - 'hhs_backend/api/pass205_continuation_routes.py'
@@ -131,8 +135,8 @@ jobs:
       - name: Build Pass 205 native continuation ABI
         run: |
           python - <<'PY'
-          from hhs_python.runtime.hhs_pass205_continuation_bridge import build_native_library
-          print(build_native_library(force=True))
+          from hhs_python.runtime.hhs_pass205_native_linked_build_v1 import build_pass205_native_linked_library
+          print(build_pass205_native_linked_library(force=True))
           PY
           nm -D hhs_runtime/builds/libhhs_pass205_continuation.so | grep -E 'hhs_pass205_q_address|hhs_pass205_apply_delta|hhs_pass205_project_sparse|hhs_pass205_build_token'
 
@@ -142,7 +146,7 @@ jobs:
       - name: Execute hosted Pass 205 production validation
         run: |
           mkdir -p evidence/pass205-ci
-          python scripts/pass205_production_validation.py \
+          PYTHONPATH="$PWD" python scripts/pass205_production_validation.py \
             --db "${HHS_PASS205_DB}" \
             --evidence evidence/pass205-ci/PASS205_PRODUCTION_VALIDATION_RECEIPT.json
 
@@ -168,7 +172,12 @@ jobs:
             evidence/pass205-ci/PASS205_PRODUCTION_VALIDATION_RECEIPT.json
           grep -Fq '1259712' evidence/pass205-ci/PASS205_PRODUCTION_VALIDATION_RECEIPT.json
           grep -Fq 'gpu_may_commit_hash72' hhs_backend/runtime/hhs_pass205_accelerator_translation_v1.py
-          grep -Fq '/api/runtime/continuation/studio' hhs_backend/api/pass205_continuation_routes.py
+          # Resolve the effective route instead of grepping the prefixed router source.
+          PYTHONPATH="$PWD" python - <<'PY'
+          from hhs_backend.application_ide_server import app
+          paths = {str(getattr(route, "path", "")) for route in app.router.routes}
+          assert "/api/runtime/continuation/studio" in paths, sorted(paths)
+          PY
 
       - name: Upload Pass 205 production evidence
         uses: actions/upload-artifact@v4

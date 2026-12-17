@@ -77,7 +77,7 @@ fi
 
 if [[ -f hhs_runtime/c/hhs_pass205_continuation.c ]]; then
   run_stage "Pass 205 native continuation build" "$PYTHON" -c \
-    'from hhs_python.runtime.hhs_pass205_continuation_bridge import build_native_library; print(build_native_library(force=True))'
+    'from hhs_python.runtime.hhs_pass205_native_linked_build_v1 import build_pass205_native_linked_library; print(build_pass205_native_linked_library(force=True))'
   [[ -s hhs_runtime/builds/libhhs_pass205_continuation.so ]] || {
     echo "Pass 205 continuation library was not produced" >&2
     exit 1

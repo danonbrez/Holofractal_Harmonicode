@@ -12,6 +12,22 @@ on:
       - 'tests/pass220/test_harmonicode_course_expansion_index_v1.py'
       - 'hhs_runtime/include/hhs_pass220_course_module_vm81_route_v1.h'
       - 'hhs_runtime/cpp/hhs_pass220_course_module_vm81_route_v1.cpp'
+      - 'hhs_runtime/include/hhs_pass219_hhcq_symbolic_phase_gear_1_32.h'
+      - 'hhs_runtime/c/hhs_pass219_hhcq_symbolic_phase_gear_1_32.inc'
+      - 'hhs_runtime/include/hhs_pass219_hhcq_structural_phase_lift_1_33.h'
+      - 'hhs_runtime/c/hhs_pass219_hhcq_structural_phase_lift_1_33.inc'
+      - 'tests/pass219/test_pass219_hhcq_symbolic_phase_gear_1_32.c'
+      - 'tests/pass219/test_pass219_hhcq_structural_phase_lift_1_33.c'
+      - 'hhs_runtime/c/hhs_runtime_exact_abi.c'
+      - 'hhs_runtime/include/hhs_runtime_exact_abi.h'
+      - 'hhs_runtime/include/hhs_pass220_course_ers_composition_v1.h'
+      - 'hhs_runtime/c/hhs_pass220_course_ers_composition_v1.c'
+      - 'tests/pass220/test_pass220_course_ers_composition_v1.c'
+      - 'formal/lean/HHS/Pass220/CourseERSComposition.lean'
+      - 'lean-toolchain'
+      - 'lakefile.lean'
+      - 'GNUmakefile'
+      - 'Makefile'
       - 'hhs_runtime/hhs_pass220_course_i081_exact_dependency_projection_v1.py'
       - '.github/workflows/harmonicode-course-proof-corpus-crosswalk.yml'
   push:
@@ -24,6 +40,22 @@ on:
       - 'tests/pass220/test_harmonicode_course_expansion_index_v1.py'
       - 'hhs_runtime/include/hhs_pass220_course_module_vm81_route_v1.h'
       - 'hhs_runtime/cpp/hhs_pass220_course_module_vm81_route_v1.cpp'
+      - 'hhs_runtime/include/hhs_pass219_hhcq_symbolic_phase_gear_1_32.h'
+      - 'hhs_runtime/c/hhs_pass219_hhcq_symbolic_phase_gear_1_32.inc'
+      - 'hhs_runtime/include/hhs_pass219_hhcq_structural_phase_lift_1_33.h'
+      - 'hhs_runtime/c/hhs_pass219_hhcq_structural_phase_lift_1_33.inc'
+      - 'tests/pass219/test_pass219_hhcq_symbolic_phase_gear_1_32.c'
+      - 'tests/pass219/test_pass219_hhcq_structural_phase_lift_1_33.c'
+      - 'hhs_runtime/c/hhs_runtime_exact_abi.c'
+      - 'hhs_runtime/include/hhs_runtime_exact_abi.h'
+      - 'hhs_runtime/include/hhs_pass220_course_ers_composition_v1.h'
+      - 'hhs_runtime/c/hhs_pass220_course_ers_composition_v1.c'
+      - 'tests/pass220/test_pass220_course_ers_composition_v1.c'
+      - 'formal/lean/HHS/Pass220/CourseERSComposition.lean'
+      - 'lean-toolchain'
+      - 'lakefile.lean'
+      - 'GNUmakefile'
+      - 'Makefile'
       - 'hhs_runtime/hhs_pass220_course_i081_exact_dependency_projection_v1.py'
       - '.github/workflows/harmonicode-course-proof-corpus-crosswalk.yml'
   workflow_dispatch:
@@ -67,3 +99,202 @@ jobs:
             -c hhs_runtime/cpp/hhs_pass220_course_module_vm81_route_v1.cpp \
             -o /tmp/hhs-course-module-vm81-route.o
           nm /tmp/hhs-course-module-vm81-route.o | grep -Fq hhs_exact_pass220_course_module_execute_route
+
+  expanded-course-native-relations:
+    name: Expanded course M004-M005 inherited native relations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify complete expanded course source and index
+        run: python tests/pass220/test_harmonicode_course_expansion_index_v1.py
+      - name: Build existing canonical native ABI
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y build-essential libssl-dev
+          make c-abi
+          test -s hhs_runtime/builds/libhhs_runtime.so
+      - name: Execute inherited native symbolic and structural phase regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/course-native-relations
+          for stem in test_pass219_hhcq_symbolic_phase_gear_1_32 test_pass219_hhcq_structural_phase_lift_1_33; do
+            cc -O2 -std=c11 -Wall -Wextra -Werror -pedantic \
+              -Ihhs_runtime/include "tests/pass219/$stem.c" \
+              -L"$PWD/hhs_runtime/builds" -Wl,-rpath,"$PWD/hhs_runtime/builds" \
+              -lhhs_runtime -lcrypto -lm -o "/tmp/course-native-relations/$stem"
+            "/tmp/course-native-relations/$stem"
+          done
+      - name: Execute source-specialized M005 native ERS composition
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          source = Path("docs/course/HARMONICODE_Algebra_Course_Expanded_0_190.md").read_bytes().splitlines(keepends=True)
+          index = json.loads(Path("contracts/pass220/HARMONICODE_COURSE_EXPANSION_INDEX_V1.json").read_bytes())
+          section = b"".join(source[index["modules"][5]["start_line"]-1:index["modules"][6]["start_line"]-1])
+          start = section.index(b"List(\n  List((x*y)")
+          end = section.index(b"\n)", start) + 2
+          Path("/tmp/course-native-relations/ers-source.harmonicode").write_bytes(section[start:end])
+          PY
+          cc -O2 -std=c11 -Wall -Wextra -Werror -pedantic \
+            -Ihhs_runtime/include tests/pass220/test_pass220_course_ers_composition_v1.c \
+            -L"$PWD/hhs_runtime/builds" -Wl,-rpath,"$PWD/hhs_runtime/builds" \
+            -lhhs_runtime -lcrypto -lm -o /tmp/course-native-relations/ers-test
+          /tmp/course-native-relations/ers-test /tmp/course-native-relations/ers-source.harmonicode /tmp/course-native-relations/ers-native-witness.txt \
+            | tee /tmp/course-native-relations/ers-execution.json
+      - name: Record exact source and inherited native execution scope
+        run: |
+          python - <<'PY'
+          from hashlib import sha256
+          import json
+          from pathlib import Path
+          import subprocess
+
+          contract = Path("contracts/pass220/HARMONICODE_COURSE_NATIVE_PROOF_EVIDENCE_BRIDGE_V1.json")
+          spec = json.loads(contract.read_bytes())["expanded_course_inherited_relation_execution"]
+          source = Path(spec["expanded_source"])
+          index = json.loads(Path(spec["expansion_index"]).read_bytes())
+          lines = source.read_bytes().splitlines(keepends=True)
+          modules = []
+          for number in spec["modules"]:
+              begin = index["modules"][number]["start_line"] - 1
+              end = index["modules"][number + 1]["start_line"] - 1
+              section = b"".join(lines[begin:end])
+              modules.append({"number": number, "section_sha256": sha256(section).hexdigest()})
+          def identity(name):
+              path = Path(name)
+              return {"path": name, "sha256": sha256(path.read_bytes()).hexdigest()}
+          report = {
+              "schema": "HHS_EXPANDED_COURSE_INHERITED_NATIVE_RELATION_EVIDENCE_V1",
+              "head": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+              "source": identity(spec["expanded_source"]),
+              "source_git_blob": spec["expanded_source_blob"],
+              "module_sections": modules,
+              "binding": identity(str(contract)),
+              "native_sources": [identity(name) for name in spec["native_sources"]],
+              "native_regressions": [dict(identity(name), exit_code=0) for name in spec["native_regressions"]],
+              "native_library": identity("hhs_runtime/builds/libhhs_runtime.so"),
+              "classification": spec["classification"],
+              "source_specialized_ers_composition": {
+                  "source_expression": identity("/tmp/course-native-relations/ers-source.harmonicode"),
+                  "implementation": identity("hhs_runtime/c/hhs_pass220_course_ers_composition_v1.c"),
+                  "header": identity("hhs_runtime/include/hhs_pass220_course_ers_composition_v1.h"),
+                  "regression": identity("tests/pass220/test_pass220_course_ers_composition_v1.c"),
+                  "execution": json.loads(Path("/tmp/course-native-relations/ers-execution.json").read_bytes()),
+                  "ordered_native_witness": identity("/tmp/course-native-relations/ers-native-witness.txt"),
+              },
+              "module_specific_lowering_verified": False,
+              "complete_ers_tensor_executed": False,
+              "whole_module_proof": False,
+              "canonical_vm81_admission": False,
+              "canonical_hash72_minted": False,
+              "canonical_hash216_minted": False,
+          }
+          output = Path("/tmp/course-native-relations/evidence.json")
+          output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+          print(output.read_text())
+          PY
+      - name: Bind native witness to exact head
+        run: git rev-parse HEAD > /tmp/course-native-relations/head.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: course-m004-m005-inherited-native-relations
+          path: |
+            /tmp/course-native-relations/evidence.json
+            /tmp/course-native-relations/ers-native-witness.txt
+            /tmp/course-native-relations/ers-source.harmonicode
+            /tmp/course-native-relations/head.txt
+          if-no-files-found: error
+
+  expanded-course-lean-ers:
+    name: Independent M005 Lean coefficient witness
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          use-mathlib-cache: false
+      - name: Bind independently encoded Lean expression to expanded course
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/course-lean-ers
+          python3 tests/pass220/test_harmonicode_course_expansion_index_v1.py
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          source = Path("docs/course/HARMONICODE_Algebra_Course_Expanded_0_190.md").read_bytes().splitlines(keepends=True)
+          index = json.loads(Path("contracts/pass220/HARMONICODE_COURSE_EXPANSION_INDEX_V1.json").read_bytes())
+          section = b"".join(source[index["modules"][5]["start_line"]-1:index["modules"][6]["start_line"]-1])
+          start = section.index(b"List(\n  List((x*y)")
+          end = section.index(b"\n)", start) + 2
+          Path("/tmp/course-lean-ers/ers-source.harmonicode").write_bytes(section[start:end])
+          PY
+          git rev-parse HEAD > /tmp/course-lean-ers/head.txt
+      - name: Check Lean proofs and execute independent formal witness
+        run: |
+          set -euo pipefail
+          lake env lean --run formal/lean/HHS/Pass220/CourseERSComposition.lean \
+            /tmp/course-lean-ers/ers-source.harmonicode /tmp/course-lean-ers/ers-lean-witness.txt
+          test -s /tmp/course-lean-ers/ers-lean-witness.txt
+          sha256sum formal/lean/HHS/Pass220/CourseERSComposition.lean lean-toolchain \
+            > /tmp/course-lean-ers/formal-source.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: course-m005-independent-lean-witness
+          path: /tmp/course-lean-ers/
+          if-no-files-found: error
+
+  expanded-course-ers-witness-comparison:
+    name: Reconcile M005 native and Lean witnesses
+    runs-on: ubuntu-24.04
+    needs: [expanded-course-native-relations, expanded-course-lean-ers]
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: course-m004-m005-inherited-native-relations
+          path: /tmp/ers-witness/native
+      - uses: actions/download-artifact@v4
+        with:
+          name: course-m005-independent-lean-witness
+          path: /tmp/ers-witness/lean
+      - name: Compare exact source, head, ordered terms and coefficients
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /tmp/ers-witness
+          cmp native/head.txt lean/head.txt
+          cmp native/ers-source.harmonicode lean/ers-source.harmonicode
+          cmp native/ers-native-witness.txt lean/ers-lean-witness.txt
+          test "$(wc -l < native/ers-native-witness.txt)" -eq 2349
+          mkdir receipt
+          cp native/head.txt receipt/head.txt
+          sha256sum native/ers-source.harmonicode native/ers-native-witness.txt \
+            lean/ers-lean-witness.txt native/evidence.json lean/formal-source.sha256 \
+            > receipt/evidence.sha256
+          printf '%s\n' 'M005 ordered term and formal coefficient witness parity: PASS' \
+            'Scope: local nine-cell relation composition only; no canonical admission or general lowering claimed.' \
+            > receipt/result.txt
+          cat receipt/result.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: course-m005-native-lean-witness-parity
+          path: /tmp/ers-witness/receipt/
+          if-no-files-found: error

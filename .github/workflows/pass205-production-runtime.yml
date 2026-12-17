@@ -5,7 +5,28 @@ on:
     paths:
       - 'hhs_runtime/c/hhs_pass205_continuation.h'
       - 'hhs_runtime/c/hhs_pass205_continuation.c'
+      - 'hhs_runtime/src/hhs_hash216.c'
+      - 'hhs_runtime/include/hhs_hash216_bytes.h'
+      - 'hhs_python/runtime/hhs_pass205_native_freshness_guard.py'
+      - 'tests/pass220/test_pass220_hash216_c_python_lineage_parity_v1.py'
+      - 'hhs_runtime/pass219/lane5_penrose8_hash216_loshu_bridge.py'
+      - 'hhs_runtime/src/hhs_hash216.c'
+      - 'hhs_runtime/include/hhs_hash216.h'
+      - 'tests/test_hhs_pass205_governed_continuation_v2.py'
+      - 'tests/test_hhs_pass205_transport_and_retrieval_v1.py'
+      - 'tools/hhs_pr914_pass206_live_diagnostic_receipt_v1.py'
+      - 'tools/hhs_pr914_pass205_bridge_ordered_history_v1.py'
+      - 'tools/hhs_pr914_pass205_bridge_scope_attestation_v1.py'
+      - 'tests/test_hhs_pr914_pass205_bridge_scope_attestation_v1.py'
+      - 'contracts/architecture/HHS_PR914_PASS205_BRIDGE_SUCCESSION_CANDIDATE_V1.json'
+      - 'hhs_runtime/hhs_pass206_cumulative_enforcement_v1.py'
+      - 'hhs_runtime/hhs_pass219_cumulative_pass_membrane_i118_pass206.py'
+      - 'hhs_runtime/hhs_pass219_cumulative_pass_membrane_i119_pass205.py'
+      - 'contracts/pass206/**'
+      - 'artifacts/pass206/**'
       - 'hhs_python/runtime/hhs_pass205_continuation_bridge.py'
+      - 'hhs_python/runtime/__init__.py'
+      - 'hhs_python/runtime/hhs_pass205_native_linked_build_v1.py'
       - 'hhs_backend/runtime/hhs_pass205_continuation_runtime_v1.py'
       - 'hhs_backend/runtime/hhs_pass205_accelerator_translation_v1.py'
       - 'hhs_backend/api/pass205_continuation_routes.py'
@@ -19,7 +40,28 @@ on:
     paths:
       - 'hhs_runtime/c/hhs_pass205_continuation.h'
       - 'hhs_runtime/c/hhs_pass205_continuation.c'
+      - 'hhs_runtime/src/hhs_hash216.c'
+      - 'hhs_runtime/include/hhs_hash216_bytes.h'
+      - 'hhs_python/runtime/hhs_pass205_native_freshness_guard.py'
+      - 'tests/pass220/test_pass220_hash216_c_python_lineage_parity_v1.py'
+      - 'hhs_runtime/pass219/lane5_penrose8_hash216_loshu_bridge.py'
+      - 'hhs_runtime/src/hhs_hash216.c'
+      - 'hhs_runtime/include/hhs_hash216.h'
+      - 'tests/test_hhs_pass205_governed_continuation_v2.py'
+      - 'tests/test_hhs_pass205_transport_and_retrieval_v1.py'
+      - 'tools/hhs_pr914_pass206_live_diagnostic_receipt_v1.py'
+      - 'tools/hhs_pr914_pass205_bridge_ordered_history_v1.py'
+      - 'tools/hhs_pr914_pass205_bridge_scope_attestation_v1.py'
+      - 'tests/test_hhs_pr914_pass205_bridge_scope_attestation_v1.py'
+      - 'contracts/architecture/HHS_PR914_PASS205_BRIDGE_SUCCESSION_CANDIDATE_V1.json'
+      - 'hhs_runtime/hhs_pass206_cumulative_enforcement_v1.py'
+      - 'hhs_runtime/hhs_pass219_cumulative_pass_membrane_i118_pass206.py'
+      - 'hhs_runtime/hhs_pass219_cumulative_pass_membrane_i119_pass205.py'
+      - 'contracts/pass206/**'
+      - 'artifacts/pass206/**'
       - 'hhs_python/runtime/hhs_pass205_continuation_bridge.py'
+      - 'hhs_python/runtime/__init__.py'
+      - 'hhs_python/runtime/hhs_pass205_native_linked_build_v1.py'
       - 'hhs_backend/runtime/hhs_pass205_continuation_runtime_v1.py'
       - 'hhs_backend/runtime/hhs_pass205_accelerator_translation_v1.py'
       - 'hhs_backend/api/pass205_continuation_routes.py'
@@ -46,8 +88,10 @@ jobs:
         shell: bash
         run: echo "HHS_PASS205_DB=$RUNNER_TEMP/pass205-continuation.sqlite3" >> "$GITHUB_ENV"
 
-      - name: Checkout exact tree
+      - name: Checkout exact tree and historical enforcement baseline
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -73,8 +117,8 @@ jobs:
       - name: Build Pass 205 native continuation ABI
         run: |
           python - <<'PY'
-          from hhs_python.runtime.hhs_pass205_continuation_bridge import build_native_library
-          print(build_native_library(force=True))
+          from hhs_python.runtime.hhs_pass205_native_linked_build_v1 import build_pass205_native_linked_library
+          print(build_pass205_native_linked_library(force=True))
           PY
           nm -D hhs_runtime/builds/libhhs_pass205_continuation.so | grep -E 'hhs_pass205_q_address|hhs_pass205_apply_delta|hhs_pass205_project_sparse|hhs_pass205_build_token'
 
@@ -84,20 +128,46 @@ jobs:
       - name: Validate Pass 219 I119 inherited Pass 205 exact ABI
         run: |
           mkdir -p /tmp/pass219-i119-pass205
-          gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
+          gcc -std=c11 -Wall -Wextra -Werror -pedantic -ffunction-sections -fdata-sections -Ihhs_runtime/include \
             -c hhs_runtime/c/hhs_runtime_exact_abi.c \
             -o /tmp/pass219-i119-pass205/exact.o
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219_inherited_pass205_1_19.c \
             /tmp/pass219-i119-pass205/exact.o \
-            -o /tmp/pass219-i119-pass205/pass205-c
+            -Wl,--gc-sections -o /tmp/pass219-i119-pass205/pass205-c -lcrypto
           /tmp/pass219-i119-pass205/pass205-c
           g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219_inherited_pass205_1_19.cpp \
             /tmp/pass219-i119-pass205/exact.o \
-            -o /tmp/pass219-i119-pass205/pass205-cpp
+            -Wl,--gc-sections -o /tmp/pass219-i119-pass205/pass205-cpp -lcrypto
           /tmp/pass219-i119-pass205/pass205-cpp
 
+      - name: Capture full Pass 206 enforcement decision and Git source binding
+        env:
+          HHS_PR_SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          PYTHONPATH="$PWD" python tools/hhs_pr914_pass206_live_diagnostic_receipt_v1.py \
+            --output evidence/pass205-ci/PASS206_LIVE_ENFORCEMENT_DECISION.json
+          PYTHONPATH="$PWD" python tools/hhs_pr914_pass205_bridge_ordered_history_v1.py \
+            --output evidence/pass205-ci/PASS205_BRIDGE_ORDERED_HISTORY.json
+          PYTHONPATH="$PWD" python tools/hhs_pr914_pass205_bridge_scope_attestation_v1.py \
+            --output evidence/pass205-ci/PASS205_BRIDGE_SCOPE_ATTESTATION.json
+      - name: Capture native Hash216 lineage parity and rejection evidence
+        run: |
+          mkdir -p evidence/pass205-ci
+          PYTHONPATH="$PWD" python -m pytest -q \
+            tests/pass220/test_pass220_hash216_c_python_lineage_parity_v1.py \
+            tests/test_hhs_pass205_governed_continuation_v2.py \
+            tests/test_hhs_pass205_transport_and_retrieval_v1.py \
+            --junitxml=evidence/pass205-ci/PASS205_NATIVE_LINEAGE_REJECTION_JUNIT.xml
+          readelf -d hhs_runtime/builds/libhhs_pass205_continuation.so \
+            > evidence/pass205-ci/PASS205_NATIVE_DYNAMIC_DEPENDENCIES.txt
+          grep -Eq 'NEEDED.*libcrypto[.]so' \
+            evidence/pass205-ci/PASS205_NATIVE_DYNAMIC_DEPENDENCIES.txt
+          nm -D hhs_runtime/builds/libhhs_pass205_continuation.so \
+            > evidence/pass205-ci/PASS205_NATIVE_EXPORTED_SYMBOLS.txt
+          grep -Fq 'hhs_pass205_build_token' \
+            evidence/pass205-ci/PASS205_NATIVE_EXPORTED_SYMBOLS.txt
       - name: Validate Pass 219 I119 kernel-derived membrane
         run: PYTHONPATH="$PWD" python tests/pass219/test_pass219_cumulative_pass205_membrane_i119.py
 
@@ -116,7 +186,7 @@ jobs:
 
       - name: Execute hosted Pass 205 production validation
         run: |
-          python scripts/pass205_production_validation.py \
+          PYTHONPATH="$PWD" python scripts/pass205_production_validation.py \
             --db "${HHS_PASS205_DB}" \
             --evidence evidence/pass205-ci/PASS205_PRODUCTION_VALIDATION_RECEIPT.json
 
@@ -141,7 +211,11 @@ jobs:
           grep -Fq 'HHS_PASS_205_DETERMINISTIC_MULTIMODAL_CONTINUATION_RUNTIME_VERIFIED' evidence/pass205-ci/PASS205_PRODUCTION_VALIDATION_RECEIPT.json
           grep -Fq '1259712' evidence/pass205-ci/PASS205_PRODUCTION_VALIDATION_RECEIPT.json
           grep -Fq 'gpu_may_commit_hash72' hhs_backend/runtime/hhs_pass205_accelerator_translation_v1.py
-          grep -Fq '/api/runtime/continuation/studio' hhs_backend/api/pass205_continuation_routes.py
+          PYTHONPATH="$PWD" python - <<'PY'
+          from hhs_backend.application_ide_server import app
+          paths = {str(getattr(route, "path", "")) for route in app.router.routes}
+          assert "/api/runtime/continuation/studio" in paths, sorted(paths)
+          PY
 
       - name: Upload Pass 205 production evidence
         uses: actions/upload-artifact@v4
@@ -150,3 +224,18 @@ jobs:
           path: evidence/pass205-ci/*.json
           if-no-files-found: error
           retention-days: 30
+
+      - name: Retain Pass 206 full diagnostic even when inherited membrane rejects
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pass205-pass206-live-enforcement-${{ github.sha }}
+          path: |
+            evidence/pass205-ci/PASS206_LIVE_ENFORCEMENT_DECISION.json
+            evidence/pass205-ci/PASS205_BRIDGE_ORDERED_HISTORY.json
+            evidence/pass205-ci/PASS205_BRIDGE_SCOPE_ATTESTATION.json
+            evidence/pass205-ci/PASS205_NATIVE_LINEAGE_REJECTION_JUNIT.xml
+            evidence/pass205-ci/PASS205_NATIVE_DYNAMIC_DEPENDENCIES.txt
+            evidence/pass205-ci/PASS205_NATIVE_EXPORTED_SYMBOLS.txt
+          if-no-files-found: warn
+          retention-days: 90

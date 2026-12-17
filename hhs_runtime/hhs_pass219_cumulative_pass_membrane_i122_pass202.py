@@ -60,13 +60,13 @@ CURRENT_SUCCESSOR_BLOBS = {
     SERVICE_PATH: "dedac12e79bbe84f1df9d363e14e31de6d469fa9",
     TIMER_PATH: "3a0749a71e085180f2e524f9e9fe3c6183bfe273",
     UPDATER_PATH: "444d8015a06444771d30bc8992c3881570c4bced",
-    ENV_PATH: "b63972db7da2497fd7ede8581644b597ff963862",
-    INSTALLER_PATH: "eb91cf2bc4019abf9db5ac7abd5ce7e375e9f43e",
-    VALIDATOR_PATH: "18febf52f56a794edb25bcd0ee18d0f3a9c1dcf5",
+    ENV_PATH: "f9951fe5c2452e4577079bf1ab2e5e2eb08537b2",
+    INSTALLER_PATH: "f6b4555b928ba4994a0f79fad83146242e253113",
+    VALIDATOR_PATH: "4687b4c932ab6fa2eb12ab03ebf1d684c909177d",
     RECOVERY_VERIFIER_PATH: "5327fa1ac832d48adf4389c19a0e45dac93a59b1",
     BUNDLE_PATH: "d8fc6406abfd0f9a3225993e4706919a21c3bc70",
-    NORMALIZER_PATH: "63aa752b53fcb0b9c5224329eb4fb5201b3e7fb8",
-    LANGUAGE_INSTALLER_PATH: "35de0676b137139554c20ee53d67be12aab65ac3",
+    NORMALIZER_PATH: "3050f42c03f448fa07e72591c7ad7ea7c1b210d4",
+    LANGUAGE_INSTALLER_PATH: "6f72e6ae9d279dbe1e2a5ccf273db08a538041c8",
 }
 
 REQUIRED_OPERATIONS = (
@@ -233,7 +233,12 @@ def pass202_membrane_source_evidence() -> Dict[str, Any]:
         LANGUAGE_INSTALLER_PATH,
         "HHS_PRODUCTION_LANGUAGE_STATUS_PATH",
         '"provider:hhs.local.text"',
-        "native HHS language provider contract",
+        'native = HHSNativeLiteRTLMTransport().installation_status()',
+        'native.get("ready")',
+        'and (native_causal.get("ready") or not native_required)',
+        'assistant_ready = bool(gemma.get("ready") or native_ready)',
+        'if require_assistant and not assistant_ready:',
+        '"fixture_substitution_allowed": False',
         '"status_path": str(STATUS_PATH)',
     )
     _require(
