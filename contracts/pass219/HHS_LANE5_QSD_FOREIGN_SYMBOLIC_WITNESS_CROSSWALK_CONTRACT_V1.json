@@ -1,0 +1,374 @@
+{
+  "schema": "HHS_LANE5_QSD_FOREIGN_SYMBOLIC_WITNESS_CROSSWALK_CONTRACT_V1",
+  "version": 1,
+  "status": "SPECIFIED_FOREIGN_SYMBOLIC_WITNESS_CROSSWALK_PENDING_COMPLETE_MAPPING_EXECUTION_PROOF_AND_CLEARANCE",
+  "contract_kind": "ADDITIVE_FOREIGN_WITNESS_ACCEPTANCE_BOUNDARY_WITHOUT_NEW_CANONICAL_AUTHORITY",
+  "source_specifications": [
+    "HARMONICODE x SophonticAI crosswalk report supplied for PR #914 integration",
+    "SophonticAI/Quantitative-Symbolic-Dynamics v0.13.0 and observed main source identities",
+    "SophonticAI/Geometric-Reasoner-124M observed main generator-principles source identity"
+  ],
+  "inherits": [
+    "HHS_LANE5_EXACT_RATIONAL_SYMBOLIC_TENSOR_NETWORKING_CONTRACT_V1",
+    "HHS_LANE5_ERSN_NATIVE_COMPOSITION_ACCEPTANCE_SPECIMEN_CONTRACT_V1",
+    "HHS_LANE5_BIDIRECTIONAL_SCHEDULING_UNIFIED_ARCHITECTURE_REFERENCE_V1",
+    "HHS_LANE5_DISTRIBUTED_COMMUTATIVE_CAUSAL_RECONCILIATION_CONTRACT_V1",
+    "HHS_LANE5_CONSTRAINT_BOUNDED_UNDERSTANDING_INHERITANCE_CONTRACT_V1",
+    "HHS_LANE5_DUAL_PERSPECTIVE_CONSTRAINT_COMPOSITION_CONTRACT_V1",
+    "HHS_PR914_FULL_RESOLUTION_HISTORICAL_PRESERVATION_CONTRACT_V1",
+    "HHS_PR914_ATTENTION_AUTHORITY_KNOWLEDGE_SCOPE_CONTRACT_V1",
+    "HHS_PR914_G1_G2_CORPUS_NONLOSS_RECONCILIATION_AMENDMENT_V1",
+    "HHS_PR914_CUMULATIVE_OPEN_BRANCH_INTEGRATION_GATE_V1"
+  ],
+  "normative_anchors": {
+    "repository_contract": {
+      "path": "AGENTS.md",
+      "blob_sha_at_observed_head": "29d2785c3bd8a0f222d3792290ebf42e2f3147a4",
+      "canonical_sequence": "SOURCE_PRESERVATION_AND_PARSING->TYPED_STATE_PROPOSAL->REGISTERED_RUNTIME->SINGLETON_VM81_ADMISSION->KERNEL_AND_INVARIANT_AUDIT->HASH72->HASH216->REPLAY_AND_PERSISTENCE"
+    },
+    "ersn_contract": {
+      "path": "contracts/pass219/HHS_LANE5_EXACT_RATIONAL_SYMBOLIC_TENSOR_NETWORKING_CONTRACT_V1.json",
+      "commit": "60bb184981565997a6828661d51c524d2b896e68",
+      "blob_sha": "0cec2433a7df902bdf759350473c5a60936d363b",
+      "requirements": "ERSN-R1 through ERSN-R20"
+    },
+    "native_specimen_contract": {
+      "path": "contracts/pass219/HHS_LANE5_ERSN_NATIVE_COMPOSITION_ACCEPTANCE_SPECIMEN_CONTRACT_V1.json",
+      "commit": "6519f3cf1e674a6d38ea3cf9efcf78bbce8a8119",
+      "blob_sha": "fe088ea9e054e1d782e7e84916583478712a4f9c",
+      "requirements": "Execution and witness binding only; no additional normative requirement family"
+    },
+    "unified_reference": {
+      "path": "contracts/pass219/HHS_LANE5_BIDIRECTIONAL_SCHEDULING_UNIFIED_ARCHITECTURE_REFERENCE_V1.json",
+      "commit": "42306a58abe0d079ad80c6eda6074220b32500e2",
+      "blob_sha": "131d795b4d581ef7dec5272e0f56b74d277d20f8",
+      "requirements": "UCI-R1 through UCI-R14, DCR-R1 through DCR-R20 and DPC-R1 through DPC-R16"
+    }
+  },
+  "observed_integration_context": {
+    "pr": 914,
+    "branch": "feature/admin-resumable-sql-staging-20261114",
+    "branch_head_observed_before_contract": "6519f3cf1e674a6d38ea3cf9efcf78bbce8a8119",
+    "base_ref": "main",
+    "base_sha": "26fc1403bfbc0a867371d2020c995d0c4e50c28c",
+    "pr_open_unmerged_non_draft": true,
+    "mergeable_state_at_observation": "clean",
+    "clean_textual_mergeability_is_semantic_compatibility_or_release_evidence": false,
+    "integration_target": "PR914",
+    "CompleteOperatorCrosswalk": "PENDING",
+    "FormalTransportEquivalence": "PENDING",
+    "HistoricalProvenanceReconciliation": "PENDING"
+  },
+  "role_boundary": {
+    "contract_authority": "NORMATIVE_SPECIFICATION_ONLY",
+    "implementation_execution": "SEPARATE_IMPLEMENTATION_AGENT",
+    "QSD_role": "INDEPENDENT_FOREIGN_SYMBOLIC_CANDIDATE_AND_WITNESS_SYSTEM",
+    "Sophontic_neural_candidate_architecture_role": "SEPARATE_GENERATOR_ARCHITECTURE_AND_FAILURE_PREVENTION_SPECIFICATION_NOT_QSD_SYMBOLIC_ALGEBRA_EVIDENCE",
+    "QSD_or_Sophontic_is_HHS_canonical_truth_mutation_admission_receipt_persistence_or_deployment_authority": false,
+    "contract_presence_is_equivalence_execution_proof_benchmark_or_release_evidence": false
+  },
+  "external_source_identities": {
+    "QSD": {
+      "repository": "SophonticAI/Quantitative-Symbolic-Dynamics",
+      "tag": "v0.13.0",
+      "tag_resolved_commit": "dd7cf3b93097a829739a71d1ccae90bcc66d1f68",
+      "observed_main_commit": "44a8e37df62830fc92d596b75d5e18fba7c22fa4",
+      "files": [
+        {"path": "qsd/epoch_i.py", "ref": "v0.13.0", "blob_sha": "aed1de6e665d5546d6b7d878543087f07f30993c"},
+        {"path": "qsd/registry.py", "ref": "v0.13.0", "blob_sha": "fa2808e6d4485b92af573b10b7ae5df614ba7019"},
+        {"path": "qsd/registry.py", "ref": "44a8e37df62830fc92d596b75d5e18fba7c22fa4", "blob_sha": "411e94cf469f2afc4f0d4439b1d2f748e4698c65"},
+        {"path": "qsd/sorts.json", "ref": "v0.13.0", "blob_sha": "4c8c2b6efa20d50831ef29da1a3e538e72245cbc"},
+        {"path": "qsd/sorts.json", "ref": "44a8e37df62830fc92d596b75d5e18fba7c22fa4", "blob_sha": "4c8c2b6efa20d50831ef29da1a3e538e72245cbc"},
+        {"path": "README.md", "ref": "v0.13.0", "blob_sha": "65c973c786840446d4e38506f91c367f680dc503"},
+        {"path": "README.md", "ref": "44a8e37df62830fc92d596b75d5e18fba7c22fa4", "blob_sha": "02dac7edb54e23e92a4bc572dda15777f1cb8b95"},
+        {"path": "docs/WEAVE_ALGEBRA.md", "ref": "44a8e37df62830fc92d596b75d5e18fba7c22fa4", "blob_sha": "c310aff72477f1062230a1f5e256b782ddbe3b85"},
+        {"path": "LICENSE", "ref": "v0.13.0", "blob_sha": "085c67d7eaca6983fec9128d8f7f39a9f4c2ddd1"},
+        {"path": "NOTICE", "ref": "v0.13.0", "blob_sha": "7c206e192253eb0a21f827cf2e1f55d5463b731b"},
+        {"path": "PROVENANCE.md", "ref": "v0.13.0", "blob_sha": "29640cb9991146d93f7abed800caf971fbeaeb05"}
+      ]
+    },
+    "Geometric_Reasoner": {
+      "repository": "SophonticAI/Geometric-Reasoner-124M",
+      "observed_main_commit": "df9caf53b5a0f43f6fa61e9fd96b1a74fd497b60",
+      "files": [
+        {"path": "generators/PRINCIPLES.md", "ref": "df9caf53b5a0f43f6fa61e9fd96b1a74fd497b60", "blob_sha": "cdad3ee446f73509526eb4e177d479ad78646702"}
+      ],
+      "repository_license_reviewed_or_cleared": false
+    },
+    "identity_rule": "Tag, observed main and every blob remain distinct evidence coordinates; a later source state may not be silently substituted for a pinned state. Refresh before execution and record any movement as a new observation, not as a rewrite of prior evidence.",
+    "review_method": "STATIC_SOURCE_AND_AST_OR_JSON_INSPECTION_ONLY_FOR_LISTED_QSD_COUNTS; NO_QSD_CODE_IMPORT_OR_EXECUTION_CLAIMED"
+  },
+  "observed_qsd_corpus": {
+    "operators": {
+      "count": 21,
+      "epoch_I": ["Cl", "neg", "inv", "nf", "pi", "match", "compare", "disj", "sat", "addr", "pol", "sup", "exists", "rho"],
+      "epoch_II": ["cpl", "comm", "transduce", "flux", "quad", "saddle", "cgr"]
+    },
+    "carrier_value_types": 22,
+    "schema_law_forms": 25,
+    "registry_entries": 54,
+    "claim_bearing_registry_entries": 53,
+    "baseline_only_entries": 1,
+    "baseline_identity": "NAF/naive",
+    "baseline_claim_bearing": false,
+    "constructive_single_operator_obligations": {
+      "total": 55,
+      "answer_moving_contrast_axes": 33,
+      "same_answer_invariances": 21,
+      "non_monotonic_support_transitions": 1
+    },
+    "dispatch_coordinate": "(operator,carrier,facet)",
+    "bare_operator_name_is_complete_dispatch_or_crosswalk_identity": false,
+    "constructive_completeness_scope": "RELATIVE_TO_THE_REGISTERED_IMPOSTOR_CLASS_NOT_UNIVERSAL_HHS_COVERAGE_OR_UNIVERSAL_SEMANTIC_COMPLETENESS",
+    "version_observation": {
+      "tagged_README_prose_law_form_count": 17,
+      "tagged_sorts_json_actual_law_form_count": 25,
+      "tagged_and_main_sorts_json_blob_identical": true,
+      "main_README_prose_law_form_count": 25,
+      "classification": "TAGGED_DOCUMENTATION_DRIFT_NOT_AN_OPERATOR_SCHEMA_CHANGE",
+      "registry_required_operator_law_forms_at_observed_main": 22,
+      "schema_law_forms_at_observed_main": 25,
+      "registry_required_and_schema_totals_are_interchangeable": false
+    },
+    "required_complete_ledgers": [
+      "Every operator with exact source identity and epoch",
+      "Every carrier value type with exact type and serialization identity",
+      "Every schema law form with exact statement, dependencies and proof/checker identity where present",
+      "All 54 unique (operator,carrier,facet) registry entries with claim-bearing or baseline-only status",
+      "All 55 constructive obligations with exact fixture, expected answer movement or invariance, negative controls and execution status"
+    ],
+    "counts_do_not_replace_itemized_payload_recovery": true
+  },
+  "trinary_candidate_bridge": {
+    "source_function": "qsd/epoch_i.py:apply_policy at v0.13.0 blob aed1de6e665d5546d6b7d878543087f07f30993c",
+    "fixed_deductive_closure_precondition": true,
+    "open_ternary_observations": [
+      {"condition": "positive only", "QSD_result": "True", "candidate_HHS_projection": "+1"},
+      {"condition": "neither positive nor negative", "QSD_result": "Unknown", "candidate_HHS_projection": "0"},
+      {"condition": "negative only", "QSD_result": "False", "candidate_HHS_projection": "-1"}
+    ],
+    "closed_binary_behavior": "True iff the query is in the fixed closure; otherwise False, unless inconsistent closure raises first",
+    "inconsistent_closure": "Positive and negative together raise an inconsistency error; preserve contradiction explicitly for reconciliation rather than collapsing it into ordinary False, Unknown, 0 or admitted state.",
+    "unsupported_mode": "Raises an error; no silent default policy",
+    "mapping_scope": "CANDIDATE_LOCAL_POLICY_PROJECTION_SUBJECT_TO_PER_ENTRY_TYPED_CROSSWALK_NOT_UNIVERSAL_SEMANTIC_EQUIVALENCE",
+    "True_is_VM81_admission": false,
+    "Unknown_is_HHS_inapplicability": false,
+    "False_is_automatic_native_rejection": false,
+    "contradiction_unresolved_inapplicable_rejected_and_admitted_states_are_interchangeable": false
+  },
+  "local_noncommutative_bridge": {
+    "QSD_definition": "[A,B]=AB-BA",
+    "HHS_ordered_relationships": ["AB=P^4", "BA=-P^4"],
+    "derived_candidate_identities": ["[A,B]=2P^4", "{A,B}=AB+BA=0", "S=(AB+BA)/2=0", "N=(AB-BA)/2=P^4"],
+    "typed_assumptions": [
+      "One common typed additive and multiplicative realization contains A, B and P^4",
+      "The same A, B, product order, additive inverse, zero and P^4 identities are bound on both sides",
+      "Division by 2 is admitted exactly in the declared domain",
+      "All applicable native domain guards, addresses, phase order and provenance are preserved"
+    ],
+    "xy_yx_and_AB_BA_may_be_commutatively_collapsed": false,
+    "scope": "DEDUCTIVELY_VALID_LOCAL_CANDIDATE_WITNESS_ONLY_UNDER_THE_DECLARED_COMMON_TYPED_REALIZATION",
+    "establishes_complete_operator_equivalence_homomorphism_or_formal_transport_equivalence": false
+  },
+  "sophontic_generator_invariants": {
+    "source": "SophonticAI/Geometric-Reasoner-124M/generators/PRINCIPLES.md at observed main",
+    "names": [
+      "Oracle-backed generation",
+      "Rejection-first corpus extraction",
+      "Held-out eval surfaces",
+      "Surface-extraction gates as first-class artifacts",
+      "Perturbation discipline",
+      "Staging discipline",
+      "Parser-gated open generation",
+      "Build instances precede frameworks",
+      "Progressive widening discipline"
+    ],
+    "appendix_A_rule": "Every promoted failure-prevention gate must be inherited, explicitly adapted, or explicitly exempted with justification; silent omission is not closure.",
+    "candidate_HHS_correspondence": "UCI failure memory and cumulative constraint preservation",
+    "correspondence_is_proven_contract_equivalence": false,
+    "neural_candidate_and_QSD_symbolic_algebra_must_be_witnessed_separately": true
+  },
+  "weave_and_extension_bridge": {
+    "coupling_grades": [
+      {"grade": 0, "name": "mixture", "definition_scope": "Disjoint standalone instances"},
+      {"grade": 1, "name": "parallel", "definition_scope": "Multiple components in one instance with zero cross-ports"},
+      {"grade": 2, "name": "dataflow", "definition_scope": "Acyclic monotone directed port graph"},
+      {"grade": 3, "name": "interlocked", "definition_scope": "Cyclic monotone or non-monotone cross-port composition"}
+    ],
+    "port_contracts": [
+      {"id": "P1", "name": "type soundness"},
+      {"id": "P2", "name": "port-grain uniqueness"},
+      {"id": "P3", "name": "fail-loud propagation"},
+      {"id": "P4", "name": "port exclusivity and inertness"}
+    ],
+    "candidate_mapping": "Map typed ports, dependencies, directed composition, non-monotone reconciliation and failure propagation onto applicable DCR/DPC/ERSN structures without replacing native guards.",
+    "extension_calculus_obligation": "Bind every admitted extension operation to exact typed domains, ordered operands, guards, constructive contrasts, theorem dependencies and HHS residual/replay witnesses before claiming correspondence.",
+    "weave_or_extension_presence_establishes_native_admission_or_equivalence": false
+  },
+  "crosswalk_record_schema": {
+    "record_identity": "(source_commit,source_blob,operator,carrier,facet,law_form_identities,HHS_operator_and_constructor_identities,crosswalk_version)",
+    "required_fields": [
+      "QSD typed signature, domain, codomain, policy mode and exact source identity",
+      "Claim-bearing or baseline-only status and all applicable constructive obligations",
+      "HHS typed domain, codomain, exact representation, native constructors and registered runtime path",
+      "Ordered operands, addresses, phase order, lexical encoding, provenance and domain guards",
+      "Candidate functional correspondence and explicit NON_EQUIVALENT, PARTIAL, UNKNOWN or VERIFIED_SCOPED disposition",
+      "Lean theorem and dependency identities with exact checker/toolchain evidence where claimed",
+      "Independent foreign and HHS execution witnesses with exact inputs, outputs and componentwise residuals",
+      "Negative controls, rejection behavior, replay/recovery evidence and unresolved frontier",
+      "Exact integrated HHS head, run/job identities and evidence scope"
+    ],
+    "completion_predicate": "CompleteOperatorCrosswalk iff all 54 registry entries and all 25 schema law forms have itemized records, all 55 constructive obligations are dispositioned with evidence, every record has an explicit HHS disposition, and no bare-name substitution or silent exclusion remains.",
+    "functional_correspondence_is_homomorphism_proof_equivalence_transport_equivalence_or_admission": false
+  },
+  "formal_transport_boundary": {
+    "required_identities": [
+      "phi_ij(T_i(s))=T_j(phi_ij(s)) over every applicable typed state and transformation",
+      "phi_jk o phi_ij=phi_ik wherever typed composition applies",
+      "phi_ji o phi_ij=id_Si AND phi_ij o phi_ji=id_Sj over declared domains",
+      "Ordered products and exact policy/contradiction states survive serialization, transport and replay"
+    ],
+    "independent_witnesses": [
+      "QSD Lean theorem/proof witness rebuilt under its pinned toolchain",
+      "QSD Python reference execution witness under isolated pinned source",
+      "HHS Lean independent theorem/proof witness where applicable",
+      "HHS Harmonicode lossless symbolic source/transformation witness",
+      "HHS Python typed execution/serialization witness",
+      "HHS C native Lane 5 execution/ABI witness",
+      "Singleton VM81 canonical admission and native continuity witness"
+    ],
+    "shared_wrapper_or_shared_misimplementation_is_independent_redundancy": false,
+    "one_local_identity_or_zero_round_trip_is_complete_transport_equivalence": false,
+    "current_status": "PENDING_NO_COMPLETE_PER_FACET_TRANSPORT_PROOF_OR_EXECUTION_EVIDENCE"
+  },
+  "security_legal_and_provenance_boundary": {
+    "external_execution": {
+      "prerequisites": ["EXACT_SOURCE_AND_DEPENDENCY_PINNING", "SOURCE_AND_LICENSE_REVIEW", "SECURITY_REVIEW", "ISOLATED_EXECUTION_APPROVAL"],
+      "requirements": "Preserve authenticated source bytes and identities; execute only in an isolated least-privilege environment with pinned dependency hashes, no ambient repository write authority, no production credentials and complete logs. Collection, authentication, permission, transport and infrastructure failures remain distinct from empty results or test failures.",
+      "external_repository_writes_authorized": false,
+      "QSD_code_import_modification_vendoring_or_distribution_authorized_by_this_contract": false,
+      "administrator_tokens_in_URLs_bodies_projects_messages_logs_or_receipts": false,
+      "browser_token_issuing_endpoint_may_be_introduced": false
+    },
+    "QSD_license_observation": {
+      "source": "LICENSE and NOTICE at v0.13.0",
+      "mathematical_prose_schemas_docs_and_Lean_proofs": "CC-BY-4.0; patent and trademark rights are not licensed",
+      "Python_kernels_examples_tests_and_pyproject_toml": "BSD 3-Clause with explicit Clause 4 patent reservation",
+      "patent_boundary": "No patent license is granted; commercial and industrial patent rights are reserved",
+      "interpretation_guard": "Do not paraphrase this as no copyright license or as categorical prohibition of all commercial use; exact attribution, NOTICE, patent and redistribution obligations require qualified review.",
+      "legal_patent_or_redistribution_clearance_granted": false
+    },
+    "Geometric_Reasoner_license": "SEPARATE_EXACT_LICENSE_NOTICE_AND_PATENT_REVIEW_REQUIRED_BEFORE_IMPORT_EXECUTION_OR_DISTRIBUTION_OF_ITS_MATERIAL",
+    "historical_provenance": {
+      "source_claims": "PROVENANCE.md records Sophontic lineage and attributions as source claims to preserve and verify",
+      "direction_of_influence_established": false,
+      "rule": "Reconcile exact dated artifacts, commits, dependencies and independent evidence without inferring direction of influence from similarity, chronology alone or repository prose.",
+      "status": "PENDING"
+    }
+  },
+  "inherited_acceptance_scope": {
+    "existing_families": [
+      {"family": "UCI", "range": "UCI-R1 through UCI-R14", "count": 14},
+      {"family": "DCR", "range": "DCR-R1 through DCR-R20", "count": 20},
+      {"family": "DPC", "range": "DPC-R1 through DPC-R16", "count": 16},
+      {"family": "ERSN", "range": "ERSN-R1 through ERSN-R20", "count": 20}
+    ],
+    "existing_total": 70,
+    "new_family": {"family": "QSDX", "range": "QSDX-R1 through QSDX-R18", "count": 18},
+    "combined_total": 88,
+    "arithmetic": "14+20+16+20+18=88",
+    "existing_requirements_relaxed_or_replaced": false,
+    "additional_canonical_authorities": 0,
+    "QSDX_obligations_are_HHS_acceptance_requirements_not_claims_that_QSD_already_satisfies_them": true
+  },
+  "acceptance_requirements": [
+    {"id": "QSDX-R1", "requirement": "Bind every QSD and Geometric-Reasoner observation to exact repository, ref, resolved commit, file and blob identities; refresh before execution, preserve prior observations and never mix tag and main evidence."},
+    {"id": "QSDX-R2", "requirement": "Recover itemized inventories for all 21 operators, 22 carriers, 25 schema law forms and 54 unique (operator,carrier,facet) entries; distinguish 53 claim-bearing entries from the NAF/naive baseline and retain complete source payloads rather than counts alone."},
+    {"id": "QSDX-R3", "requirement": "Recover and disposition all 55 constructive obligations: 33 answer-moving contrasts, 21 same-answer invariances and one non-monotonic support transition, with exact fixtures and fail-closed evidence; do not claim universal semantic completeness."},
+    {"id": "QSDX-R4", "requirement": "Produce the complete per-(operator,carrier,facet) HHS crosswalk with typed signatures, exact representations, native constructors, guards, ordered semantics, law and theorem dependencies, explicit scoped dispositions and no bare-operator-name substitution."},
+    {"id": "QSDX-R5", "requirement": "Preserve tagged documentation drift: tagged README prose says 17 law forms while tagged sorts.json already contains 25 and is blob-identical to observed main; distinguish 22 registry-required operator law forms from the 25-form schema without inventing a schema migration."},
+    {"id": "QSDX-R6", "requirement": "Verify the QSD trinary policy per typed entry, including closed-binary versus open-ternary behavior, unsupported modes and inconsistent closure; preserve contradiction, unresolved, inapplicable, rejected and admitted states as distinct and never treat candidate +1/0/-1 as VM81 admission."},
+    {"id": "QSDX-R7", "requirement": "Validate the local bridge [A,B]=2P^4, {A,B}=0, S=0 and N=P^4 only in a declared common typed exact realization; retain AB/BA and xy/yx order and do not infer global operator, homomorphism or transport equivalence."},
+    {"id": "QSDX-R8", "requirement": "Crosswalk every applicable schema law and Lean theorem/dependency to an exact HHS proposition or explicit non-equivalence; rebuild proofs under pinned toolchains and record checker evidence rather than treating theorem names or prose as proof."},
+    {"id": "QSDX-R9", "requirement": "Bind Extension Calculus and all four Weave coupling grades plus P1-P4 to applicable UCI/DCR/DPC/ERSN dependency and composition structures, preserving type soundness, uniqueness, fail-loud propagation, exclusivity, inertness, non-monotonicity and native guards."},
+    {"id": "QSDX-R10", "requirement": "Demonstrate formal typed transport per applicable registry entry and transformation with commutation, composition, reversibility, exact serialization, ordered-product preservation, contradiction preservation and independent heterogeneous witnesses; local parity is insufficient."},
+    {"id": "QSDX-R11", "requirement": "Keep QSD Lean/Python witnesses independent from HHS Lean/Harmonicode/Python/C witnesses and singleton VM81 admission; shared wrappers, shared misimplementation, missing representations or cross-representation residual compensation block closure."},
+    {"id": "QSDX-R12", "requirement": "Route any HHS canonical result through the existing registered runtime, singleton VM81 admission, componentwise invariant audit, Hash72, Hash216 and replay/persistence sequence; foreign candidates, proofs, hashes, policy truth or remote agreement create no canonical mutation or truth authority."},
+    {"id": "QSDX-R13", "requirement": "Apply all nine Sophontic generator invariants and Appendix A gate accounting where applicable, recording every promoted HHS failure-prevention gate as inherited, explicitly adapted or explicitly exempted with justification; keep neural candidate architecture evidence separate from QSD symbolic algebra evidence."},
+    {"id": "QSDX-R14", "requirement": "Execute foreign code only after exact source/dependency pinning, security and license acceptance in an isolated least-privilege environment with source preservation and no external repository writes or production credentials; keep infrastructure and access failures distinct from test outcomes."},
+    {"id": "QSDX-R15", "requirement": "Complete exact QSD license/NOTICE/attribution/patent review before import, modification, vendoring or distribution, and separately review Geometric-Reasoner licensing; this contract grants no legal, patent or redistribution clearance."},
+    {"id": "QSDX-R16", "requirement": "Reconcile historical provenance from exact dated artifacts, commits, dependencies and independent evidence without presuming direction of influence; preserve source claims as claims and leave unresolved provenance explicit."},
+    {"id": "QSDX-R17", "requirement": "Run negative controls for wrong carrier/facet dispatch, baseline-as-claim substitution, missing law or constructive obligation, binary/open-policy confusion, contradiction collapse, commutativity, stale source identity, wrapper-only parity, proof/toolchain drift, unauthorized mutation, token disclosure, replay drift and native-rejection bypass."},
+    {"id": "QSDX-R18", "requirement": "Bind all QSDX, ERSN, native, security, proof, replay, recovery and any benchmark evidence to one exact integrated PR #914 head; preserve corpus non-loss and complete G0-G6 and every inherited release gate before any main merge or production deployment."}
+  ],
+  "mandatory_negative_controls": [
+    "BARE_OPERATOR_OR_WRONG_CARRIER_FACET_DISPATCH",
+    "NAF_NAIVE_BASELINE_PROMOTED_TO_CLAIM_BEARING_EVIDENCE",
+    "MISSING_REGISTRY_LAW_OR_CONSTRUCTIVE_OBLIGATION",
+    "TAG_README_17_AS_TAGGED_SCHEMA_COUNT_OR_UNRECORDED_SCHEMA_MIGRATION",
+    "CLOSED_BINARY_FALSE_AS_OPEN_TERNARY_UNKNOWN",
+    "POSITIVE_AND_NEGATIVE_CLOSURE_COLLAPSED_TO_FALSE_ZERO_OR_ADMISSION",
+    "QSD_TRUE_AS_VM81_ADMISSION_OR_FALSE_AS_AUTOMATIC_NATIVE_REJECTION",
+    "COMMUTATIVE_AB_BA_OR_XY_YX_COLLAPSE",
+    "LOCAL_COMMUTATOR_IDENTITY_AS_GLOBAL_TRANSPORT_EQUIVALENCE",
+    "STALE_TAG_MAIN_OR_BLOB_SUBSTITUTION",
+    "THEOREM_NAME_WITHOUT_REBUILT_PROOF_AND_DEPENDENCY_EVIDENCE",
+    "WRAPPER_ONLY_PARITY_OR_SHARED_MISIMPLEMENTATION_AS_INDEPENDENCE",
+    "WEAVE_PORT_OR_EXTENSION_GUARD_REPLACES_NATIVE_GUARD",
+    "FOREIGN_HASH_POLICY_OR_AGREEMENT_AS_CANONICAL_MUTATION",
+    "UNREVIEWED_EXTERNAL_CODE_IMPORT_OR_EXECUTION",
+    "LICENSE_OR_PATENT_RESERVATION_OMISSION",
+    "NEURAL_GENERATOR_EVIDENCE_AS_QSD_ALGEBRA_EVIDENCE",
+    "SIMILARITY_OR_CHRONOLOGY_AS_PROVEN_HISTORICAL_INFLUENCE",
+    "NATIVE_REJECTION_BYPASS_OR_FROZEN_HISTORY_REWRITE",
+    "SKIPPED_STALE_FAILED_PENDING_OR_UNBOUND_JOB_AS_EXACT_HEAD_SUCCESS"
+  ],
+  "claim_to_witness_map": [
+    {"claim": "COMPLETE_QSD_OPERATOR_CORPUS_HAS_BEEN_RECONCILED_WITH_HHS", "witnesses": ["QSDX-R1", "QSDX-R2", "QSDX-R3", "QSDX-R4", "QSDX-R5"], "current_status": "PENDING"},
+    {"claim": "QSD_POLICY_AND_ORDERED_ALGEBRA_HAVE_SCOPED_HHS_WITNESSES", "witnesses": ["QSDX-R6", "QSDX-R7", "QSDX-R8", "QSDX-R17"], "current_status": "PENDING"},
+    {"claim": "FORMAL_TRANSPORT_EQUIVALENCE", "witnesses": ["QSDX-R9", "QSDX-R10", "QSDX-R11", "QSDX-R12", "QSDX-R17"], "current_status": "PENDING"},
+    {"claim": "EXTERNAL_EXECUTION_IMPORT_OR_DISTRIBUTION_IS_ACCEPTED", "witnesses": ["QSDX-R14", "QSDX-R15"], "current_status": "NOT_AUTHORIZED_OR_CLEARED"},
+    {"claim": "HISTORICAL_PROVENANCE_DIRECTION_IS_RESOLVED", "witnesses": ["QSDX-R16"], "current_status": "PENDING_NO_DIRECTION_INFERRED"},
+    {"claim": "PR914_RELEASE_OR_PRODUCTION_CLOSURE", "witnesses": ["QSDX-R18"], "current_status": "NOT_CLOSED"}
+  ],
+  "current_boundary": {
+    "static_QSD_source_counts_verified_at_listed_tag_and_main_identities": true,
+    "QSD_reference_tests_executed": false,
+    "QSD_Lean_proofs_rebuilt": false,
+    "complete_operator_crosswalk": false,
+    "formal_transport_equivalence": false,
+    "historical_provenance_reconciliation": false,
+    "external_code_imported_or_modified": false,
+    "external_repository_written": false,
+    "legal_security_or_patent_clearance": false,
+    "new_HHS_implementation_or_test_execution_claimed": false,
+    "benchmark_claimed": false,
+    "existing_70_requirement_closure": false,
+    "QSDX_18_requirement_closure": false,
+    "combined_88_requirement_closure": false,
+    "main_merge": "NOT_PERFORMED",
+    "production_deploy": "NOT_PERFORMED",
+    "implementation_next": "SEPARATE_AGENT_PRODUCES_COMPLETE_ITEMIZED_CROSSWALK_AND_EXECUTES_ONLY_AFTER_SOURCE_SECURITY_AND_LICENSE_ACCEPTANCE_ON_ONE_EXACT_INTEGRATED_HEAD"
+  },
+  "prohibited_shortcuts": [
+    "FOREIGN_WITNESS_AS_CANONICAL_VM81_HASH72_HASH216_TRUTH_OR_MUTATION_AUTHORITY",
+    "FUNCTIONAL_CORRESPONDENCE_AS_HOMOMORPHISM_PROOF_OR_TRANSPORT_EQUIVALENCE",
+    "OPERATOR_COUNT_AS_COMPLETE_ITEMIZED_CROSSWALK",
+    "CONSTRUCTIVE_COMPLETENESS_AS_UNIVERSAL_HHS_OR_SEMANTIC_COMPLETENESS",
+    "TAG_AND_MAIN_SOURCE_IDENTITY_MIXING",
+    "CONTRADICTION_UNKNOWN_INAPPLICABLE_REJECTED_AND_ADMITTED_STATE_COLLAPSE",
+    "QSD_OR_SOPHONTIC_SOURCE_PRESENCE_AS_EXECUTION_OR_RELEASE_EVIDENCE",
+    "UNREVIEWED_LICENSE_PATENT_SECURITY_OR_EXTERNAL_EXECUTION_ACCEPTANCE",
+    "HISTORICAL_DIRECTION_OF_INFLUENCE_WITHOUT_EXACT_PROVENANCE_EVIDENCE",
+    "NEW_QSD_RUNTIME_AS_COMPETING_HHS_AUTHORITY",
+    "NATIVE_REJECTION_BYPASS_OR_FROZEN_HISTORY_REWRITE",
+    "FABRICATED_PROVIDER_TEST_PROOF_RECEIPT_REPLAY_BENCHMARK_DEPLOYMENT_OR_COMPLETION_EVIDENCE"
+  ],
+  "closure_predicate": "QSD_FOREIGN_WITNESS_INTEGRATION_CLOSED iff QSDX-R1 through QSDX-R18 are satisfied with itemized corpus, scoped crosswalk, independent proof/execution/transport, security/legal/provenance, negative-control, native admission and replay evidence at one exact integrated head, while all inherited requirements and PR #914 G0-G6 remain independently satisfied",
+  "current_closure": false,
+  "contract_change_only": true,
+  "implementation_or_test_files_modified_by_this_contract": false,
+  "external_repository_modification_by_this_contract": false,
+  "main_merge_authorized": false,
+  "production_deployment_authorized": false
+}
