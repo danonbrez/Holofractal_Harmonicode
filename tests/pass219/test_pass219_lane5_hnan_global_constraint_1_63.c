@@ -21,6 +21,85 @@ static HHSExactPass219HNANClaimV1 claim_from_rule(uint32_t id) {
     return claim;
 }
 
+static void test_ordered_reconciliation(void) {
+    HHSExactPass219HNANClaimV1 claims[HHS_EXACT_PASS219_HNAN_GLOBAL_RULE_COUNT];
+    HHSExactPass219HNANResolutionV1 expected[6];
+    HHSExactPass219HNANGlobalReceiptV1 ordered;
+    HHSExactPass219HNANReconciliationV1 result;
+    uint32_t n, i, word, mask, cases = 0, differences = 0, words = 1;
+
+    /* All words over verified, unresolved and rejected, including repeated
+     * rules. Compare the inherited receipt independently of applicability. */
+    for (n = 1; n <= 6; ++n) {
+        words *= 3;
+        for (word = 0; word < words; ++word) {
+            uint32_t digits = word;
+            uint32_t unresolved = 0, rejected = 0;
+            for (i = 0; i < n; ++i) {
+                uint32_t kind = digits % 3;
+                digits /= 3;
+                claims[i] = claim_from_rule(kind + 1);
+                if (kind == 1) {
+                    claims[i].rule_id = 0;
+                    unresolved |= 1U << i;
+                } else if (kind == 2) {
+                    claims[i].commutation_requested = 1;
+                    rejected |= 1U << i;
+                }
+                assert(hhs_exact_pass219_hnan_resolve(&claims[i], &expected[i])
+                       == HHS_EXACT_STATUS_OK);
+            }
+            assert(hhs_exact_pass219_hnan_resolve_set(claims, n, &ordered)
+                   == HHS_EXACT_STATUS_OK);
+            for (mask = 0; mask < (1U << n); ++mask) {
+                assert(hhs_exact_pass219_hnan_reconcile_v1(claims, n, mask, &result)
+                       == HHS_EXACT_STATUS_OK);
+                assert(result.struct_size == sizeof(result));
+                assert(result.version == HHS_EXACT_PASS219_HNAN_RECONCILIATION_V1);
+                assert(result.applicability_mask == mask);
+                assert(memcmp(&ordered, &result.ordered_receipt, sizeof(ordered)) == 0);
+                assert(ordered.candidate_only && !ordered.canonical_vm81_mutation_authority);
+                assert(!ordered.canonical_hash72_authority && !ordered.canonical_hash216_authority);
+                for (i = 0; i < n; ++i) {
+                    uint32_t bit = 1U << i;
+                    assert(memcmp(&expected[i], &result.resolutions[i], sizeof(expected[i])) == 0);
+                    assert(result.values[i] == ((rejected & bit) ? -1 : (unresolved & bit) ? 0 : 1));
+                }
+                if (mask == 0) {
+                    assert(result.evaluation == HHS_EXACT_HNAN_NO_APPLICABLE_CONSTRAINT_EVALUATION);
+                } else {
+                    assert(result.evaluation == HHS_EXACT_HNAN_EVALUATED);
+                    assert(result.minimum == ((rejected & mask) ? -1 : (unresolved & mask) ? 0 : 1));
+                }
+                ++cases;
+            }
+            /* The last mask includes every position. */
+            if (ordered.decision == HHS_EXACT_HNAN_DECISION_UNRESOLVED && result.minimum == -1)
+                ++differences;
+        }
+    }
+    assert(cases == 55986 && differences == 423);
+
+    for (i = 0; i < HHS_EXACT_PASS219_HNAN_GLOBAL_RULE_COUNT; ++i)
+        claims[i] = claim_from_rule(i + 1);
+    assert(hhs_exact_pass219_hnan_reconcile_v1(claims, 15, 0x7fffU, &result) == HHS_EXACT_STATUS_OK);
+    assert(result.minimum == 1 && result.ordered_receipt.verified_rule_mask == 0x7fffU);
+
+    /* A malformed tail is still invalid after an early stop, even when masked.
+     * Neither a stale successful receipt nor a partial evaluation may escape. */
+    claims[0].rule_id = 0;
+    claims[14].version = 0;
+    assert(hhs_exact_pass219_hnan_reconcile_v1(claims, 15, 1, &result) == HHS_EXACT_STATUS_INVALID_ARGUMENT);
+    assert(result.evaluation == HHS_EXACT_HNAN_EVALUATION_INVALID);
+    assert(result.ordered_receipt.decision == HHS_EXACT_HNAN_DECISION_INVALID);
+    assert(result.ordered_receipt.request_count == 0);
+    assert(hhs_exact_pass219_hnan_reconcile_v1(claims, 1, 2, &result) == HHS_EXACT_STATUS_INVALID_ARGUMENT);
+    assert(hhs_exact_pass219_hnan_reconcile_v1(claims, 0, 0, &result) == HHS_EXACT_STATUS_INVALID_ARGUMENT);
+    assert(hhs_exact_pass219_hnan_reconcile_v1(claims, 16, 0, &result) == HHS_EXACT_STATUS_INVALID_ARGUMENT);
+    assert(hhs_exact_pass219_hnan_reconcile_v1(NULL, 1, 1, &result) == HHS_EXACT_STATUS_INVALID_ARGUMENT);
+    assert(hhs_exact_pass219_hnan_reconcile_v1(claims, 1, 1, NULL) == HHS_EXACT_STATUS_INVALID_ARGUMENT);
+}
+
 int main(void) {
     HHSExactPass219HNANAuthorityV1 authority;
     HHSExactPass219HNANGlobalReceiptV1 receipt;
@@ -128,5 +207,6 @@ int main(void) {
         assert(rule.commutation_authority == 0U);
         assert(rule.floating_infinity_authority == 0U);
     }
+    test_ordered_reconciliation();
     return 0;
 }

@@ -115,6 +115,7 @@
 #include "hhs_pass219_vm81_pqc_firewall_1_30.inc"
 #include "hhs_pass219_vm81_pqc_signature_1_31.inc"
 #include "hhs_pass219_lane5_hnan_global_constraint_1_63.inc"
+#include "hhs_pass219_lane5_hnan_reconciliation_v1.inc"
 #include "hhs_pass219_p_x2_global_reciprocal_manifold_1_64.inc"
 #include "hhs_pass219_polarity_s_half_turn_1_65.inc"
 #include "hhs_pass219_global_conservation_polarity_1_66.inc"
