@@ -4,7 +4,7 @@ This change extends the shared native ABI on main `8ee5dd22fcac29f99d70346c5e3b6
 
 ## Calling the shared runtime
 
-Include `hhs_runtime_exact_abi.h` and call `hhs_exact_pass219_hnan_reconcile_v1(claims, count, applicability_mask, &result)`. The header and implementation are in `hhs_runtime/include/hhs_pass219_lane5_hnan_reconciliation_v1.h` and `hhs_runtime/c/hhs_pass219_lane5_hnan_reconciliation_v1.inc`.
+Include `hhs_pass219_lane5_hnan_reconciliation_v1.h` and call `hhs_exact_pass219_hnan_reconcile_v1(claims, count, applicability_mask, &result)`. The header and implementation are in `hhs_runtime/include/hhs_pass219_lane5_hnan_reconciliation_v1.h` and `hhs_runtime/c/hhs_pass219_lane5_hnan_reconciliation_v1.c`.
 
 - Use the 1.63 range of 1 through 15 claims. Position zero is the low bit. Preserve input order, including duplicate rules. The caller supplies contextual applicability separately. It cannot remove any mandatory preflight rule.
 - Check API status first. An invalid claim, including one after a stop or at an excluded position, invalidates the output. An invalid count, null pointer or mask outside the vector is an API error.
@@ -17,6 +17,8 @@ Include `hhs_runtime_exact_abi.h` and call `hhs_exact_pass219_hnan_reconcile_v1(
 | Forbidden commutation, unknown rule | Both | Rejected | −1, 0 | −1 |
 | Unknown rule, forbidden commutation | First | Unresolved | 0, −1 | 0 |
 | Unknown rule, forbidden commutation | Neither | Unresolved | 0, −1 | Undefined |
+
+The GNUmakefile links the reconciliation object into libhhs_runtime alongside the inherited resolver. The standalone exact ABI translation unit and aggregate header retain their original bytes. Link callers against the shared runtime.
 
 ## Module 4 source custody
 
