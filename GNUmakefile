@@ -2,6 +2,19 @@
 # The complete inherited Makefile remains authoritative and is included unchanged.
 include Makefile
 
+# Resolve 1.63 claims through the shared ABI without modifying the frozen
+# implementation. Makefile reads ABI prerequisites before this overlay.
+PASS219_HNAN_RECONCILE_OBJ := $(RUNTIME_BUILD_DIR)/pass219/hhs_pass219_lane5_hnan_reconciliation_v1.o
+PASS169_RUNTIME_BINDING_SRCS += $(PASS219_HNAN_RECONCILE_OBJ)
+$(ABI_LIB): $(PASS219_HNAN_RECONCILE_OBJ)
+
+$(PASS219_HNAN_RECONCILE_OBJ): hhs_runtime/c/hhs_pass219_lane5_hnan_reconciliation_v1.c \
+        hhs_runtime/include/hhs_pass219_lane5_hnan_reconciliation_v1.h \
+        hhs_runtime/include/hhs_pass219_lane5_hnan_global_constraint_1_63.h \
+        hhs_runtime/include/hhs_runtime_exact_abi_v1_1_base.h | $(RUNTIME_BUILD_DIR)
+	mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -Werror -pedantic -fPIC -c $< -o $@
+
 # Pass 219 VM81 PQC firewall build overlay.  Keep the inherited Makefile
 # byte-identical while linking the C++ RNA cell-wall bridge into the exact ABI.
 CXX ?= c++

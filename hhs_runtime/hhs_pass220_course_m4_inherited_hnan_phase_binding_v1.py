@@ -6,8 +6,10 @@ properties, not every expression in Module 4 or the 70-file corpus.
 """
 from __future__ import annotations
 import ctypes as C
+from hashlib import sha256
+from tempfile import TemporaryDirectory
 from pathlib import Path
-from hhs_runtime.hhs_pass220_course_module_gate_provenance_v1 import course_module_gate_inventory
+from hhs_runtime.hhs_pass220_course_module_gate_provenance_v1 import SOURCE, course_module_gate_inventory
 from hhs_runtime.hhs_pass220_whitepaper_proof_dependency_binding_v1 import build_dependency_graph, _hash
 from hhs_runtime.hhs_pass220_recursive_hnan_native_rule_preflight_v1 import GlobalReceipt, Claim, Resolution, VERSION, MASK
 from hhs_runtime.hhs_pass220_whitepaper_corpus_ingress_v1 import ProofCorpusError
@@ -16,9 +18,57 @@ MODULE=4
 ORDERED_SOURCE_GATES=("xw = xy,  wx = wz,  yz = yx,  zy = zw",
                       "xy + zw = −(yx − wz)")
 
+# The 70-file proof graph addresses the original 13-module register. The
+# expanded course occupies the same path. Require both identities and retain
+# both section digests instead of attributing the old proof to a new file.
+FROZEN_COURSE = Path("contracts/pass220/source/HHS_COURSE_2744e9ec.txt")
+FROZEN_SHA256 = "f7cbecef61c909d1b9911f9eb32458af64eca7de71688adb89dfc924bfc81a41"
+EXPANDED_SHA256 = "f644fc9496433d046161be0dd2d58276ae3b29c41bf3a5e6673b409768d48c6a"
+
+
+def _course_evidence():
+    current = Path(SOURCE).read_bytes()
+    digest = sha256(current).hexdigest()
+    if digest == FROZEN_SHA256:
+        return course_module_gate_inventory(), build_dependency_graph(), {}
+    if digest != EXPANDED_SHA256:
+        raise ProofCorpusError("SOURCE_BLOB_CHANGED:" + SOURCE)
+
+    # Read only the two ordered gates from the successor's Module 4.
+    section = current.split(b"\n# Module 4 ", 1)
+    if len(section) != 2 or b"\n# Module 5 " not in section[1]:
+        raise ProofCorpusError("COURSE_M4_SUCCESSOR_BOUNDARY_DRIFT")
+    module = b"# Module 4 " + section[1].split(b"\n# Module 5 ", 1)[0] + b"\n"
+    if not all(gate.encode() in module for gate in ORDERED_SOURCE_GATES):
+        raise ProofCorpusError("COURSE_M4_SUCCESSOR_GATE_DRIFT")
+
+    frozen = FROZEN_COURSE.read_bytes()
+    if sha256(frozen).hexdigest() != FROZEN_SHA256:
+        raise ProofCorpusError("COURSE_M4_ARCHIVE_DRIFT")
+
+    # Replay the original graph in a private read view. The unchanged
+    # corpus checker still verifies coverage and all 70 manifest blob IDs.
+    with TemporaryDirectory() as directory:
+        root = Path(directory)
+        for name in ("contracts", "docs", "formal", "hhs_runtime"):
+            (root / name).symlink_to(Path(name).resolve(), target_is_directory=True)
+        (root / "whitepapers").mkdir()
+        for path in Path("whitepapers").iterdir():
+            if path != Path(SOURCE):
+                (root / path).symlink_to(path.resolve())
+        (root / SOURCE).write_bytes(frozen)
+        inventory = course_module_gate_inventory(root)
+        graph = build_dependency_graph(root)
+    return inventory, graph, {
+        "frozen_source_archive": str(FROZEN_COURSE),
+        "successor_source_sha256": digest,
+        "successor_module_four_sha256": sha256(module).hexdigest(),
+        "successor_ordered_gates_present": True,
+    }
+
+
 def bind_course_m4_inherited_native_phase_gate(library:str)->dict:
-    inventory=course_module_gate_inventory()
-    graph=build_dependency_graph()
+    inventory, graph, lineage = _course_evidence()
     module=inventory["ordered_modules"][MODULE]
     source=inventory["source"]
     match=[node for node in graph["nodes"] if node["source"]==source]
@@ -84,6 +134,7 @@ def bind_course_m4_inherited_native_phase_gate(library:str)->dict:
         if drift:
             raise ProofCorpusError("COURSE_M4_NATIVE_ORDERED_RULE_DRIFT: "+str(drift))
     result={
+        **lineage,
         "source":source,"source_sha256":inventory["source_sha256"],
         "module_index":MODULE,"module_sha256":module["byte_sha256"],
         "dependency_graph_sha256":graph["graph_sha256"],
