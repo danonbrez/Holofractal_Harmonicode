@@ -81,3 +81,23 @@ HHSExactStatus hhs_exact_pass219_hnan_resolve(
                         str(source),"-o",str(library)],check=True,timeout=60)
         with pytest.raises(ProofCorpusError,match=expected):
             bind_course_m4_inherited_native_phase_gate(str(library))
+
+
+def test_m4_dual_source_custody(monkeypatch, tmp_path):
+    from hhs_runtime import hhs_pass220_course_m4_inherited_hnan_phase_binding_v1 as m4
+    inventory, graph, lineage = m4._course_evidence()
+    assert inventory["source_sha256"] == m4.FROZEN_SHA256
+    assert graph["source_file_count"] == 70
+    assert lineage["successor_source_sha256"] == m4.EXPANDED_SHA256
+    assert lineage["successor_ordered_gates_present"]
+    assert lineage["successor_module_four_sha256"] != inventory["ordered_modules"][4]["byte_sha256"]
+
+    changed = tmp_path / "changed"
+    changed.write_bytes(m4.FROZEN_COURSE.read_bytes() + b"\n")
+    monkeypatch.setattr(m4, "FROZEN_COURSE", changed)
+    with pytest.raises(ProofCorpusError, match="COURSE_M4_ARCHIVE_DRIFT"):
+        m4._course_evidence()
+    changed.write_bytes(Path(m4.SOURCE).read_bytes() + b"\n")
+    monkeypatch.setattr(m4, "SOURCE", str(changed))
+    with pytest.raises(ProofCorpusError, match="SOURCE_BLOB_CHANGED"):
+        m4._course_evidence()
