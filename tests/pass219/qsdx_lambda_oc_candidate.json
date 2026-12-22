@@ -1,0 +1,58 @@
+{
+  "identity": "Lambda_OC",
+  "revision": 1,
+  "status": "LOCAL_CANDIDATE",
+  "cross_system_relation": "UNKNOWN",
+  "joint_executions": 0,
+  "vm81_admission": false,
+  "hhs": {
+    "repository": "danonbrez/Holofractal_Harmonicode",
+    "commit": "d916b8f57dcbb8fefe5b1ed514e39e714d634fc3",
+    "fixture": "tests/pass219/test_pass219_qsdx_ordered_products.c",
+    "blob": "28e65334b3c36a3f286a121f906a4eeff5affa7f",
+    "crosswalk_commit": "dd1cd6f80fe0668fcc8ee87cd75c763e4ec10a8f",
+    "crosswalk_blob": "a0e0b024f743d70065a446d29b1f8fd917fbde8d",
+    "crosswalk": "contracts/pass219/HHS_LANE5_QSD_FOREIGN_SYMBOLIC_WITNESS_CROSSWALK_CONTRACT_V1.json"
+  },
+  "qsd": {
+    "repository": "SophonticAI/Quantitative-Symbolic-Dynamics",
+    "commit": "dd7cf3b93097a829739a71d1ccae90bcc66d1f68",
+    "blobs": {
+      "qsd/registry.py": "fa2808e6d4485b92af573b10b7ae5df614ba7019",
+      "qsd/pointer_action.py": "a4b29be262fe9c26e01b4201eead874e0515ce29"
+    },
+    "entries": [
+      {
+        "operator": "comm", "carrier": "coupling_matrix", "facet": "operator/lie_and_resolvent_q",
+        "module": "pointer_action", "oracle": "commutator", "claim_bearing": true,
+        "arguments": ["a:Matrix", "b:Matrix"], "returns": "Matrix"
+      },
+      {
+        "operator": "cpl", "carrier": "pointer_pair", "facet": "channel/onsager_casimir_rank_q",
+        "module": "pointer_action", "oracle": "couple_pointers", "claim_bearing": true,
+        "arguments": ["readers:Matrix", "writers:Matrix", "channel_bound:int"],
+        "returns": "CouplingVerdict",
+        "fields": ["coupling:Matrix", "symmetric:Matrix", "skew:Matrix", "channel_bound:int", "rank:int", "relative_rank:int", "rank_feasible:bool"]
+      }
+    ]
+  },
+  "candidate_map": {
+    "domain": "End(Q^8) x End(Q^8)",
+    "codomain": "End(Q^16)",
+    "operations": "Column vectors, rightmost factor first, ordinary transpose T, entrywise addition and additive inverse, exact rational halves",
+    "inputs": ["X=A_HHS B_HHS=P_HHS^4", "Y=B_HHS A_HHS=-P_HHS^4", "P_HHS^4 != 0"],
+    "L": "[[0,X],[T(Y),0]]",
+    "commutator": "X-Y",
+    "S_HHS_local": "(X+Y)/2",
+    "N_HHS_local": "(X-Y)/2",
+    "R_QSD": "diag(A_HHS,T(A_HHS))",
+    "A_QSD": "L(B_HHS,B_HHS)",
+    "K_QSD": "R_QSD T(A_QSD)=L(X,Y)",
+    "S_QSD": "L(S_HHS_local,S_HHS_local)",
+    "N_QSD": "L(N_HHS_local,-N_HHS_local)",
+    "guards": ["matching 16x16 factors", "positive integer bound excluding bool", "rank(K_QSD) <= bound for feasibility"],
+    "local_checks": ["ordered", "coupling", "matches_pair", "asymmetric_probe", "fixture_rank", "rank_controls"],
+    "derivation": "docs/operations/restart/PASS_219_QSDX_ORDERED_PRODUCTS.md"
+  },
+  "pending": ["foreign execution clearance", "independent QSD verdicts", "native address and guard evidence", "joint theorem and negative-control receipts"]
+}
