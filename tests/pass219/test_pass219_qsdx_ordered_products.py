@@ -20,7 +20,8 @@ class OrderedProducts(unittest.TestCase):
             self.assertEqual(
                 result.stdout.strip(),
                 "HHS ordered products: 4096 cases, 16384 negative controls passed\n"
-                "Block lift: 4097 cases, 12289 negative controls passed",
+                "Block lift: 4097 cases, 12289 negative controls passed\n"
+                "Channel rank: 4096 cases, full=16 relative=14, bound 15 rejected",
             )
 
 
