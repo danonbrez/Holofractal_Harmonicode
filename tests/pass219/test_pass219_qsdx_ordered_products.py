@@ -19,7 +19,8 @@ class OrderedProducts(unittest.TestCase):
             result = subprocess.run([str(exe)], check=True, capture_output=True, text=True)
             self.assertEqual(
                 result.stdout.strip(),
-                "HHS ordered products: 4096 cases, 16384 negative controls passed",
+                "HHS ordered products: 4096 cases, 16384 negative controls passed\n"
+                "Block lift: 4097 cases, 12289 negative controls passed",
             )
 
 
