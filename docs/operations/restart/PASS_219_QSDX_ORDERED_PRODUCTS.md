@@ -37,3 +37,37 @@ This is standalone candidate evidence only. No product is routed through
 VM81, no foreign implementation runs, and no requirement changes status.
 A joint claim still needs the source and facet bindings, native guards,
 independent executions and equation witnesses specified for Lambda_OC.
+
+## Candidate for Lambda_OC on ordered pairs
+
+Continuation bases are main 137c9727648016515b26c587bf82b71cca80d22a
+and PR #914 at 7852b29a49c8b9019ac153e722261d81e077bb92. Same files,
+commands and crosswalk pin as above. Both runs passed with the additional
+block checks. This is a local construction using the coupling equation
+alone. QSD facet compatibility and the cross-system relation remain UNKNOWN.
+
+For X,Y in End(Q⁸), define L(X,Y) in End(Q¹⁶) by the block rows
+[0, X] and [Yᵀ, 0]. Recover X from the upper right and Y by transposing
+the lower left. Both diagonal blocks must vanish. Transpose exchanges
+the two inputs exactly. Thus L is an injective linear map on ordered pairs.
+
+With X=AB and Y=BA, take R=diag(A,Aᵀ) and C=L(B,B). Since Cᵀ=C,
+block multiplication gives K=RCᵀ=L(AB,BA). These factors are synthetic.
+For U=(AB+BA)/2 and V=(AB−BA)/2 the ordinary transpose split gives
+
+- S=(K+Kᵀ)/2=L(U,U)
+- N=(K−Kᵀ)/2=L(V,−V)
+
+Consequently S+N=K and Tr(SᵀN)=0 by pairwise cancellation. For the
+ordered HHS fixtures U=0 and V=P⁴. The skew matrix is 16 by 16 and
+its upper-right block is the original 8 by 8 V. The same-coordinate
+counterexample still holds. No multiplicative transport is asserted.
+
+The test forms RCᵀ independently of the two source products. It checks
+all block entries, doubled numerators and four times the trace using
+bounded integers. Each of 4,096 fixtures rejects reversed labels,
+collapsed order and diagonal contamination. One additional non-chiral
+pair exercises half-integral parts and rejects omission of the lower
+transpose. This totals 4,097 positive and 12,289 negative block checks.
+The extra pair tests linear algebra only. No QSD source, VM81 admission,
+native address mapping or verified joint adapter is claimed.
