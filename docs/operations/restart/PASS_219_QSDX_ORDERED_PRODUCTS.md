@@ -112,3 +112,37 @@ from infeasibility.
 These results cover a local typed fixture. Next compare independent
 foreign verdicts after source, security and license acceptance. No QSD
 code was imported or run. Lambda_OC and VM81 acceptance remain pending.
+
+## Lambda_OC source and facet audit
+
+Main d916b8f57dcbb8fefe5b1ed514e39e714d634fc3 and PR #914
+dd1cd6f80fe0668fcc8ee87cd75c763e4ec10a8f are the two bases.
+This section accompanies tests/pass219/qsdx_lambda_oc_candidate.json and
+tests/pass219/test_pass219_qsdx_lambda_oc.py. The JSON describes proposed
+bindings. The QSD names denote target slots, with local synthetic inputs.
+The map is linear on the stated ambient domain. The ordered equations
+restrict the HHS fixtures only.
+
+Run from the repository root with Python 3.10+ on Linux. For the third
+command set QSD_ROOT to a directory containing the two pinned source files
+from the commit above, preserving their qsd/ paths and exact bytes.
+
+```sh
+python3 -I tests/pass219/test_pass219_qsdx_ordered_products.py
+python3 -I tests/pass219/test_pass219_qsdx_lambda_oc.py
+python3 -I tests/pass219/test_pass219_qsdx_lambda_oc.py --source "$QSD_ROOT"
+```
+
+All three passed locally. The first replays the native fixture. The second
+checks the reviewed record digest and local Git blob, including nine record
+mutations and a changed source. The third independently checks the two
+Git blobs and parses declarations as data. Both registered triples, their
+claim flags, oracle signatures and the coupling verdict fields matched.
+Six deliberately mismatched bindings failed resolution. The source check
+verifies file content, not Git ancestry. The two files were fetched by
+commit for this run and are excluded from the repository.
+
+A change to the record requires review and a new digest. The first two
+commands alone do not establish foreign source correspondence. No result
+here enables execution, admission or equivalence. Independent foreign
+execution remains subject to QSDX-R14 and R15 on the integration branch.
