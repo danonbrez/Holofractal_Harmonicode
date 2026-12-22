@@ -71,3 +71,44 @@ pair exercises half-integral parts and rejects omission of the lower
 transpose. This totals 4,097 positive and 12,289 negative block checks.
 The extra pair tests linear algebra only. No QSD source, VM81 admission,
 native address mapping or verified joint adapter is claimed.
+
+## Exact channel and relative ranks
+
+Bases are main 60035ef3bf27b0de8c0fd349d83ade168159e91a (prior C test blob
+56d10479ace976c5806641a002b5495908e6e867) and PR #914 at
+4666a7820b589cd39fee6ff1470f622ca51a341f. Same three files, environment
+and commands as above. Both runs passed including all prior checks.
+
+Static source coordinates for SophonticAI/Quantitative-Symbolic-Dynamics
+v0.13.0 at dd7cf3b93097a829739a71d1ccae90bcc66d1f68:
+
+- [Registry](https://github.com/SophonticAI/Quantitative-Symbolic-Dynamics/blob/dd7cf3b93097a829739a71d1ccae90bcc66d1f68/qsd/registry.py)
+  fa2808e6d4485b92af573b10b7ae5df614ba7019.
+- [Pointer operations](https://github.com/SophonticAI/Quantitative-Symbolic-Dynamics/blob/dd7cf3b93097a829739a71d1ccae90bcc66d1f68/qsd/pointer_action.py#L273-L320)
+  a4b29be262fe9c26e01b4201eead874e0515ce29, also lines 531–533.
+
+The local 8 by 8 bracket targets only (comm, coupling_matrix,
+operator/lie_and_resolvent_q), specifically the commutator. The synthetic
+reader R and writer C above target (cpl, pointer_pair,
+channel/onsager_casimir_rank_q), specifically couple_pointers. Both are
+16 by 16 rational matrices in the same basis. Fixed dimensions and integer
+bounds are enforced by the C fixture types. Only positive bounds are valid.
+The test covers neither arbitrary input conversion nor the other facets.
+
+Let u be the all-ones vector and H the matrix of columns e_i−e_last.
+For the projector J onto u-perp, rank(JKH) equals rank(HᵀKH) because
+HᵀJ=Hᵀ and Hᵀ is injective on u-perp. Integer elimination on the latter
+avoids projector denominators. Each row operation preserves rational rank.
+
+In each chiral fixture K is an invertible skew signed permutation. Thus
+rank(K)=16. On u-perp the kernel of JK consists precisely of multiples
+of K⁻¹u, which lies in u-perp since K⁻¹ is skew. The relative rank is
+therefore 15−1=14. All 4,096 cases fit a bound of 16 and exceed 15.
+Substituting relative rank would incorrectly accept 15. Independent
+(full, relative) controls are identity (16,15), all ones (1,0) and the
+asymmetric probe (2,2). Invalid bounds and arithmetic errors stay separate
+from infeasibility.
+
+These results cover a local typed fixture. Next compare independent
+foreign verdicts after source, security and license acceptance. No QSD
+code was imported or run. Lambda_OC and VM81 acceptance remain pending.
