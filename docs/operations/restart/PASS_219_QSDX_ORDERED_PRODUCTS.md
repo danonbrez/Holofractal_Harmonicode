@@ -146,3 +146,66 @@ A change to the record requires review and a new digest. The first two
 commands alone do not establish foreign source correspondence. No result
 here enables execution, admission or equivalence. Independent foreign
 execution remains subject to QSDX-R14 and R15 on the integration branch.
+
+## HHS kernel proof of the ordered block construction
+
+Bases are main `88fa6910c626edbcb65a2b9aaa4404017cfc157f` and PR #914
+`a47ed097496970e72927e78b85aa579432bd7cab`. The existing revision 1
+[candidate](../../../tests/pass219/qsdx_lambda_oc_candidate.json)
+and C source pins remain unchanged. This adds an import in
+`formal/lean/HHS.lean`, the [proof](../../../formal/lean/HHS/Pass219/LambdaOC.lean),
+a [theorem audit](../../../tests/pass219/qsdx_lambda_oc_kernel.lean) and a
+[replay script](../../../tests/pass219/replay_qsdx_lambda_oc.sh).
+
+### What the proof establishes
+
+`HHS.Pass219.LambdaOC` imports `HHS.Mathlib.Rat.ValueAlgebra` and works on
+`ExactRatValue`. Its private scalar identities operate on values modulo
+cross-product equivalence. They preserve the order of matrix factors.
+For ordinary n by n matrices take the axis to be `List.finRange n`.
+A Boolean tag selects one of the two copies of that axis.
+
+| Scope | Theorems | Result |
+|---|---|---|
+| Arbitrary ordered pair | `recover`, `injective`, `image_iff`, `exchange`, `encode_add`, `encode_scale` | Linear embedding with inverse on precisely the matrices whose two diagonal blocks vanish. Transpose swaps X and Y. |
+| Arbitrary square input | `reconstruction`, `orthogonality`, `bracket_skew` | S+N=K, Tr(SᵀN)=0 and [A,B]+[B,A]=0. |
+| Doubled coordinates | `factorization`, `transport_sym`, `transport_skew` | RCᵀ=L(AB,BA). The symmetric part carries (U,U) and the skew part carries (V,−V). |
+| Separate AB and BA hypotheses | `ordered_products`, `ordered_coupling`, `distinct_orders` | Bracket 2P⁴, anticommutator zero, U=0 and V=P⁴. Distinct order needs P⁴ nonzero. |
+| Signed fixture | `Signed.fourth_shift`, `direct_mirror`, `mirror_direct`, `fourth_nonzero`, `no_direct_skew`, `no_order_collapse`, `signed_coupling` | The eight basis signs and four orientation signs are arbitrary. The product hypotheses follow from the weighted shifts for all 4,096 choices. |
+| Signed full space | `Signed.full_space`, `Signed.outside_image` | KᵀK=I₁₆. Both factors lie in the image but I₁₆ cannot be encoded. The image is not closed under ordinary multiplication. |
+
+### Scoped QSDX-R8 correspondence
+
+Static comparison only, at the same QSD v0.13.0 commit as the candidate.
+[EpochII.lean](https://github.com/SophonticAI/Quantitative-Symbolic-Dynamics/blob/dd7cf3b93097a829739a71d1ccae90bcc66d1f68/lean/QSD/EpochII.lean)
+has blob `5325034b7366c4ab1ed020e44ab99101c7f83191` and imports
+`QSD.Carriers` (blob `9b4214744a3ed1234e44991e51607f37e1e42e3d`).
+Its Lean pin is 4.32.2 (toolchain blob `0ec5999cc044e45c8e7c613fc6830e018b47d595`).
+
+| Registry law | QSD.EpochII statement | Independent HHS statement |
+|---|---|---|
+| cpl / bilinear_coupling | onsager_casimir_split_universal | reconstruction |
+| cpl / bilinear_coupling | sym_skew_frobenius_orthogonal_universal | orthogonality via trace of SᵀN |
+| comm / noncommutativity | lieBracket_skew_universal | bracket_skew |
+
+These are partial law correspondences. Neither the translation from QRat
+to ExactRatValue nor the QSD proof build is verified. Relative rank 14
+remains native test evidence. The C and Lean constructions are separate
+implementations, with no claim of compiler equivalence or VM81 admission.
+
+### Replay
+
+From the repository root on Linux with Bash and the pinned Lean 4.34.0
+(commit `293d5d0c0c3f3dded4688b3ccd6a33939ac5102b`), run
+
+```sh
+bash tests/pass219/replay_qsdx_lambda_oc.sh
+python3 -I tests/pass219/test_pass219_qsdx_ordered_products.py
+python3 -I tests/pass219/test_pass219_qsdx_lambda_oc.py
+```
+
+The local HHS build, leanchecker, native replay and record checks passed.
+The audit found 24 distinct theorems with dependencies limited to propext
+and Quot.sound. Temporary mutations exercise the lower transpose, mirror
+sign, duplicate theorem, definition substitution and unapproved axiom.
+Foreign execution, release credit and joint acceptance remain open.
