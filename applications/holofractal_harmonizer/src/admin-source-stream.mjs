@@ -149,3 +149,64 @@ export async function readStagedSource(
     writer.releaseLock();
   }
 }
+
+/** Create the IDE's witness-free candidate, then replay it from private custody.
+ * Arbitrary user files have no implicit UQCEL witness or current Hash216 parent.
+ */
+export async function replayStagedLane5Handoff(
+  staged,
+  { fetchImpl = fetch, baseUrl = '/api/runtime/admin-source-stream', signal, capabilityToken } = {},
+) {
+  const digest = /^[a-f0-9]{64}$/;
+  if (staged?.status !== 'STAGED_NONCANONICAL' || staged.canonical_hash216_admitted !== false ||
+      !/^[0-9a-f-]{36}$/.test(staged.upload_id) || !digest.test(staged.source_sha256) ||
+      !Number.isSafeInteger(staged.received_bytes) || staged.received_bytes < 0) {
+    throw new Error('HHS_ADMIN_STREAM_STAGED_RECEIPT_INVALID');
+  }
+  const url = baseUrl + '/uploads/' + staged.upload_id + '/handoffs';
+  const headers = { Accept: 'application/json' };
+  if (capabilityToken) headers.Authorization = 'HHS-Capability ' + capabilityToken;
+  const request = async (key) => {
+    const response = await fetchImpl(key ? url + '/' + key : url, {
+      credentials: 'same-origin', cache: 'no-store', signal,
+      ...(key ? { method: 'GET', headers } : {
+        method: 'POST', headers: { ...headers, 'Content-Type': 'application/json' }, body: '{}',
+      }),
+    });
+    if (!response.ok) throw new Error('HHS_LANE5_HANDOFF_REJECTED_' + response.status);
+    const row = await response.json();
+    const live = row?.preflight;
+    if (row?.schema !== 'HHS_ADMIN_SQL_LANE5_CANDIDATE_HANDOFF_V1' ||
+        !digest.test(row.handoff_sha256) || (key && row.handoff_sha256 !== key) ||
+        row.upload_id !== staged.upload_id || row.source_sha256 !== staged.source_sha256 ||
+        row.source_bytes !== staged.received_bytes || row.replayed !== Boolean(key) ||
+        live?.upload_id !== staged.upload_id || live.source_sha256 !== staged.source_sha256 ||
+        live.received_bytes !== staged.received_bytes ||
+        typeof row.selected_address !== 'string' || !/^\d+$/.test(row.selected_address) ||
+        typeof row.route_receipt_signature64 !== 'string' || !/^\d+$/.test(row.route_receipt_signature64)) {
+      throw new Error('HHS_LANE5_HANDOFF_IDENTITY_INVALID');
+    }
+    if (row.candidate_only !== true || row.admission !== 'OPEN' ||
+        row.candidate_association_sha256 !== null || row.native_uqcel_validated !== false ||
+        row.source_to_witness_authorized_provenance !== false ||
+        live.authorized_parent_hash216_bound !== false || live.typed_source_constructor_bound !== false ||
+        [row, live].some(r => r.canonical_hash216_admitted !== false || r.signed_vm81_admission_performed !== false)) {
+      throw new Error('HHS_LANE5_HANDOFF_AUTHORITY_INVALID');
+    }
+    return row;
+  };
+  const created = await request();
+  const replay = await request(created.handoff_sha256);
+  // Live provider/firewall state may change between the two calls.
+  for (const key of ['selected_address', 'route_receipt_signature64', 'matched_pillar',
+                     'core_inventory_complete', 'typed_frame_recognized']) {
+    if (created[key] !== replay[key]) throw new Error('HHS_LANE5_HANDOFF_REPLAY_DRIFT');
+  }
+  const file = replay.repository_file;
+  if (file?.state === 'MATCHED' &&
+      (!replay.matched_pillar || file.candidate_only !== true || file.execution_authority !== false ||
+       typeof file.file_hash216 !== 'string' || file.file_hash216.length !== 216)) {
+    throw new Error('HHS_LANE5_HANDOFF_PROJECTION_INVALID');
+  }
+  return replay;
+}

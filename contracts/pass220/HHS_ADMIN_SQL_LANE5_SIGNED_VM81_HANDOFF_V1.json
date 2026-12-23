@@ -64,8 +64,7 @@
       "signed environmental admission with production key authority",
       "Hash72 Hash216 canonical receipts and replay",
       "agent and IDE knowledge readback",
-      "exact-main production deployment",
-      "reconcile main Pantheon manuscript into PR branch without altering canonical text"
+      "exact-main production deployment"
     ],
     "state": "OPEN"
   },
@@ -124,7 +123,7 @@
     ],
     "identity": "exact staged original bytes verified against checked-out repository SHA256 and byte count",
     "source_discovery_destination": "hhs_backend.runtime.hhs_pass219_lane5_repository_hydration_knowledge_graph_1_69",
-    "source_tree_gap": "Pantheon manuscript present on main but absent in PR 914 branch: report missing; do not fabricate",
+    "source_tree_gap": "Resolved in both source trees at implementation. Recheck all four files by exact bytes on every replay.",
     "module194": "additional supplied HNAN local-symmetry artifact; not substituted for core sources",
     "candidate_only": true,
     "enrs_execution_performed": false,
@@ -132,5 +131,19 @@
     "canonical_hash216_admitted": false,
     "test": "tests/test_hhs_pass220_lane5_enrs_core_source_discovery_v1.py",
     "state": "COMMITTED_CI_PENDING"
+  },
+  "owner_candidate_handoff": {
+    "module": "hhs_backend.runtime.hhs_admin_sql_candidate_handoff_v1",
+    "create": "POST /api/runtime/admin-source-stream/uploads/{upload_id}/handoffs",
+    "replay": "GET /api/runtime/admin-source-stream/uploads/{upload_id}/handoffs/{handoff_sha256}",
+    "readback": "hhs_backend.runtime.hhs_admin_sql_lane5_readback_v1",
+    "scope": "admin.source.upload",
+    "candidate_only": true,
+    "storage": "private SQL staging metadata",
+    "canonical_persistence_performed": false,
+    "authorized_parent_hash216_bound": false,
+    "signed_vm81_admission_performed": false,
+    "canonical_hash216_admitted": false,
+    "test": "tests/test_hhs_admin_sql_candidate_handoff_v1.py"
   }
 }

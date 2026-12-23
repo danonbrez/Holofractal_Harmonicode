@@ -15,7 +15,7 @@ import {
 } from './visual-ide-state.mjs';
 import { renderFiles, activateFile, openBottomTab } from './visual-ide-ui.mjs';
 import { createStoredZip } from './project-zip.mjs';
-import { stageBrowserFile, continueStagedLane5Candidate } from './admin-source-stream.mjs';
+import { stageBrowserFile, replayStagedLane5Handoff } from './admin-source-stream.mjs';
 
 const encoder = new TextEncoder();
 const SUPPORTED_TARGETS = [
@@ -463,14 +463,19 @@ function mountControls() {
         log(`SQL source staged exactly; signed VM81 admission pending: ${file.name}.`, receipt);
         buildStatus(`STAGED · ${file.name} · Lane 5 candidate pending`, 'running');
         try {
-          const candidate = await continueStagedLane5Candidate(receipt.upload_id, {
+          const handoff = await replayStagedLane5Handoff(receipt, {
             capabilityToken: capabilityToken.trim(),
           });
-          log(`Lane 5 native candidate verified; canonical VM81 admission still required: ${file.name}.`, candidate);
-          buildStatus(`LANE 5 CANDIDATE · ${file.name} · VM81 admission pending`, 'complete');
+          const label = handoff.matched_pillar || (handoff.typed_frame_recognized ? 'VM81 frame' : 'source');
+          log(`Lane 5 replay verified for ${file.name} (${label}).`, {
+            upload_id: receipt.upload_id, handoff_sha256: handoff.handoff_sha256,
+            source_sha256: receipt.source_sha256, admission: handoff.admission,
+            repository_file: handoff.repository_file,
+          });
+          buildStatus(`LANE 5 REPLAYED · ${file.name} · VM81 admission pending`, 'complete');
         } catch (error) {
-          buildStatus(`STAGED · Lane 5 candidate rejected: ${error.message}`, 'failed');
-          log(`SQL source remains staged; Lane 5 candidate unavailable: ${error.message}`);
+          buildStatus(`STAGED · Lane 5 replay unavailable · ${error.message}`, 'failed');
+          log(`SQL source remains staged. Lane 5 replay unavailable. ${error.message}`);
         }
       }
     } catch (error) {

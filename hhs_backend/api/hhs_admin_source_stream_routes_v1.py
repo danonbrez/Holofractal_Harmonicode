@@ -8,12 +8,17 @@ from __future__ import annotations
 
 import asyncio
 import os
+import threading
+import sqlite3
 from hashlib import sha256
 from fastapi.responses import StreamingResponse
 from pathlib import Path
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 
+from hhs_backend.runtime.hhs_admin_sql_candidate_handoff_v1 import (
+    create_candidate_handoff, replay_candidate_handoff,
+)
 from hhs_backend.runtime.hhs_admin_sql_stream_staging_v1 import AdminStreamStaging, StagingError
 from hhs_backend.runtime.hhs_admin_sql_lane5_continuation_v1 import continue_staged_to_lane5, NativeContinuationError
 from hhs_backend.runtime.hhs_admin_sql_vm81_admission_preflight_v1 import inspect_staged_admission_prerequisites
@@ -21,6 +26,7 @@ from hhs_backend.runtime.hhs_admin_sql_typed_vm81_source_v1 import inspect_exact
 
 router = APIRouter(prefix="/api/runtime/admin-source-stream", tags=["admin-source-stream"])
 _STAGING: AdminStreamStaging | None = None
+_STAGING_LOCK = threading.Lock()
 
 
 class BeginBody(BaseModel):
@@ -29,6 +35,11 @@ class BeginBody(BaseModel):
 
 class FinalizeBody(BaseModel):
     expected_sha256: str | None = Field(default=None, min_length=64, max_length=64)
+
+
+class HandoffBody(BaseModel, extra="forbid"):
+    # Keep JSON types intact for the inherited exact-integer validator.
+    witness: dict[str, object] | None = None
 
 
 ADMIN_UPLOAD_SCOPE = "admin.source.upload"
@@ -75,11 +86,12 @@ def _principal(request: Request) -> str:
 
 def _staging() -> AdminStreamStaging:
     global _STAGING
-    if _STAGING is None:
-        _STAGING = AdminStreamStaging(
-            Path(os.environ.get("HHS_ADMIN_SQL_STAGING_ROOT", "data/private-admin-staging"))
-        )
-    return _STAGING
+    with _STAGING_LOCK:
+        if _STAGING is None:
+            _STAGING = AdminStreamStaging(
+                Path(os.environ.get("HHS_ADMIN_SQL_STAGING_ROOT", "data/private-admin-staging"))
+            )
+        return _STAGING
 
 
 def _call(fn, *args):
@@ -218,3 +230,25 @@ def inspect_existing_typed_vm81_source(upload_id: str, request: Request):
         return inspect_exact_typed_vm81_source(_staging(), upload_id, owner)
     except (StagingError, ValueError) as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+def _handoff(fn, upload_id, request, response, argument):
+    owner = _principal(request)
+    response.headers["Cache-Control"] = "no-store"
+    try:
+        return fn(_staging(), upload_id, owner, argument)
+    except (StagingError, NativeContinuationError, ValueError) as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except (OSError, RuntimeError, sqlite3.Error) as exc:
+        raise HTTPException(status_code=503, detail="CANDIDATE_HANDOFF_UNAVAILABLE") from exc
+
+
+@router.post("/uploads/{upload_id}/handoffs")
+def stage_handoff(upload_id: str, body: HandoffBody, request: Request, response: Response):
+    """Run candidate selection, discovery, optional native math and live preflight."""
+    return _handoff(create_candidate_handoff, upload_id, request, response, body.witness)
+
+
+@router.get("/uploads/{upload_id}/handoffs/{handoff_sha256}")
+def read_handoff(upload_id: str, handoff_sha256: str, request: Request, response: Response):
+    """Revalidate the owner's exact staged handoff before returning its projection."""
+    return _handoff(replay_candidate_handoff, upload_id, request, response, handoff_sha256)

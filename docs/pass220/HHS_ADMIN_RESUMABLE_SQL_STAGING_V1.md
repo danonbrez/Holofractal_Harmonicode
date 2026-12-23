@@ -1,5 +1,43 @@
 # Administrator Resumable SQL Staging v1 — additive native integration record
 
+## Current handoff and replay
+
+This integration carries the staging path from PR #914 at `ce8b648e6799d29492b66a0c3b9d417813f3bc25` to the main baseline `e9449134ed9dcabd74214d10f54654a12ae1f7cb`. Both trees now include the Pantheon manuscript. The dated entries below record earlier branch states. Main retains its existing project build settings. Deployment is outside this change.
+
+The IDE **Stage + Lane 5 (Admin)** action uses the signed Pass 190 `admin.source.upload` capability. It stages the file in slices, finalizes it, creates a candidate and requests independent replay. The existing single-process staging store owns the handoff metadata. A repeated request for the same observation returns the same key. The key alone grants no access.
+
+All paths below are relative to `/api/runtime/admin-source-stream/uploads/{upload_id}`.
+
+| Request | Behavior |
+| --- | --- |
+| `POST /handoffs` with `{}` | Run native Lane 5, match core sources by exact content, inspect the VM81 encoding and query live admission prerequisites. Ordinary files stay usable. |
+| `POST /handoffs` with `{"witness": …}` | Require an existing typed frame and explicit exact UQCEL fields. Only the native validator can accept the math. The IDE never supplies a default witness. |
+| `GET /handoffs/{handoff_sha256}` | Require the same owner and upload, verify stored evidence, rerun native selection, replay discovery and any UQCEL association, then read current preflight and repository metadata. |
+| `GET /source` | Stream the verified original bytes independently of the candidate outcome. |
+
+The selected address and 64-bit route signature travel as decimal strings. The private snapshot excludes tokens, source bytes and volatile provider state. A source match and a mathematically valid witness leave admission `OPEN`. Only the existing environmental VM81 entrypoint can issue a signed transition with authorized witness provenance and a current parent. The test-root fixture is isolated from both routes.
+
+### Repository file readback
+
+An operator can point `HHS_LANE5_REPOSITORY_HYDRATION_DB` at the read-only 1.69 database produced by the existing repository dependency index workflow for this checkout. Keep the matching database receipt in `artifacts/repository_index`. The reader never opens a client-supplied path or creates a database. It compares the commit, tree, receipt roots, candidate authority, file bytes and Git blob, and replays the indexer's ordered file Hash216 using the inherited constructor. A match identifies a repository file for discovery only. A historical, absent or unverifiable projection returns no file identity. The original staged source and replay remain available.
+
+### Reproduction
+
+Use Python 3.12 with FastAPI, httpx and websockets, Node 22 and the repository C/C++ toolchain. From the repository root run
+
+```sh
+make c-abi
+HHS_DISABLE_C_AUTOBUILD=1 python3 -m unittest discover -s tests -p 'test_hhs_admin_*v1.py'
+python3 -m unittest discover -s tests -p 'test_hhs_pass220_lane5_enrs_core_source_discovery_v1.py'
+node --test applications/holofractal_harmonizer/tests/admin-source-stream.test.mjs
+```
+
+The native signed fixture also needs the repository bigint probe executables and OpenSSL 3.5. To exercise database readback, run the deep scan in a disposable checkout, then set the database path above and rerun the handoff test. Do not replace the historical tracked index with local test output.
+
+Local integration exercised 12 existing typed frames with explicit fixture math, reopening staging before each replay. A separate loopback run connected the Node client through the host gateway to the complete IDE app. All four core files retained their SHA-256 digests and byte counts across 30 mediated requests. This establishes candidate replay and source egress. The outstanding production handoff needs a trusted source-to-witness binding and current authorized Hash216 parent from the running authority before signed admission, canonical persistence and RAG retrieval.
+
+## Earlier integration record
+
 ## Scope
 
 This change adds an **untrusted, administrator-private SQL intake library**, not a replacement for Pass 194, Hash216, or VM81. It permits arbitrary byte lengths and formats through incremental `append(upload_id, authenticated_owner, offset, bytes)` calls, writes exact source bytes to a private spool, and persists SQL offset/state metadata. Once finalized, source files become content-addressed blobs with SHA-256 identity. Hash216 admission is always **false** at this layer.

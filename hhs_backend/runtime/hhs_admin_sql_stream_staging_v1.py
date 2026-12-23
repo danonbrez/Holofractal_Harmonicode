@@ -46,7 +46,45 @@ class AdminStreamStaging:
             sha256 TEXT,
             UNIQUE(upload_id,owner)
         )""")
+        self.db.execute("""CREATE TABLE IF NOT EXISTS candidate_handoffs (
+            upload_id TEXT NOT NULL,
+            handoff_sha256 TEXT NOT NULL,
+            evidence BLOB NOT NULL,
+            PRIMARY KEY(upload_id, handoff_sha256),
+            FOREIGN KEY(upload_id) REFERENCES intake(upload_id)
+        )""")
         self.db.commit()
+
+    def save_handoff(self, upload_id: str, owner: str, evidence: bytes) -> str:
+        """Idempotent private custody only. Never overwrite a prior observation."""
+        key = sha256(evidence).hexdigest()
+        with self._lock, self.db:
+            if self._get(upload_id, owner)["state"] != "STAGED":
+                raise StagingError("UPLOAD_NOT_STAGED")
+            self.db.execute(
+                "INSERT INTO candidate_handoffs VALUES (?,?,?) "
+                "ON CONFLICT(upload_id, handoff_sha256) DO NOTHING",
+                (upload_id, key, evidence),
+            )
+            if self.read_handoff(upload_id, owner, key) != evidence:
+                raise StagingError("STAGED_HANDOFF_DRIFT")
+        return key
+
+    def read_handoff(self, upload_id: str, owner: str, key: str) -> bytes:
+        """Look up by authenticated intake, even for uploads sharing identical bytes."""
+        with self._lock:
+            if self._get(upload_id, owner)["state"] != "STAGED":
+                raise StagingError("UPLOAD_NOT_STAGED")
+            row = self.db.execute(
+                "SELECT evidence FROM candidate_handoffs WHERE upload_id=? AND handoff_sha256=?",
+                (upload_id, key),
+            ).fetchone()
+            if row is None:
+                raise StagingError("STAGED_HANDOFF_NOT_FOUND")
+            evidence = row["evidence"]
+            if not isinstance(evidence, bytes) or sha256(evidence).hexdigest() != key:
+                raise StagingError("STAGED_HANDOFF_DRIFT")
+            return evidence
 
     @staticmethod
     def _fsync_directory(path: Path) -> None:

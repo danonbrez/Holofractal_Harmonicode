@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Blob } from 'node:buffer';
 import { readFileSync } from 'node:fs';
-import { stageBrowserFile, continueStagedLane5Candidate, readStagedSource } from '../src/admin-source-stream.mjs';
+import { stageBrowserFile, continueStagedLane5Candidate, readStagedSource, replayStagedLane5Handoff } from '../src/admin-source-stream.mjs';
 
 test('file streaming uses slices and never entire-file arrayBuffer', async () => {
   const source = new Blob([Uint8Array.from({length: 1459}, (_, i) => i % 256)]);
@@ -70,7 +70,7 @@ test('existing IDE retains conventional controls and offers separate administrat
   }
   assert.match(code, /STAGED ·/);
   assert.match(code, /VM81 admission pending/);
-  assert.match(code, /continueStagedLane5Candidate\(receipt\.upload_id/);
+  assert.match(code, /replayStagedLane5Handoff\(receipt,/);
 });
 
 test('signed Pass190 credential is forwarded to every transport request, never in URL or body', async () => {
@@ -209,4 +209,63 @@ test('destination write failure cancels staged-source response before releasing 
   );
   assert.equal(cancelled, true, 'upstream response must be cancelled');
   assert.ok(abortCount <= 1, 'writer abort remains best effort');
+});
+
+const staged = {
+  status: 'STAGED_NONCANONICAL', upload_id: '00000000-1111-2222-3333-444444444444',
+  source_sha256: 'a'.repeat(64), received_bytes: 732, canonical_hash216_admitted: false,
+};
+const handoff = {
+  schema: 'HHS_ADMIN_SQL_LANE5_CANDIDATE_HANDOFF_V1', handoff_sha256: 'b'.repeat(64),
+  upload_id: staged.upload_id, source_sha256: staged.source_sha256, source_bytes: staged.received_bytes,
+  candidate_only: true, admission: 'OPEN', replayed: false,
+  selected_address: '52997587477710177336649846412830979380427195274413701607375100872885477640439',
+  route_receipt_signature64: '16279117826933173623', matched_pillar: null,
+  core_inventory_complete: true, typed_frame_recognized: false,
+  candidate_association_sha256: null, native_uqcel_validated: false,
+  source_to_witness_authorized_provenance: false,
+  signed_vm81_admission_performed: false, canonical_hash216_admitted: false,
+  preflight: {
+    upload_id: staged.upload_id, source_sha256: staged.source_sha256, received_bytes: staged.received_bytes,
+    authorized_parent_hash216_bound: false, typed_source_constructor_bound: false,
+    signed_vm81_admission_performed: false, canonical_hash216_admitted: false, environment_state: 1,
+  },
+};
+
+test('IDE reads the owner handoff again and preserves exact large integers and fresh preflight', async () => {
+  const calls = [];
+  const fetchImpl = async (url, init) => {
+    assert.equal(init.cache, 'no-store');
+    assert.equal(init.headers.Authorization, 'HHS-Capability example');
+    assert.equal(init.credentials, 'same-origin');
+    const creating = calls.length === 0;
+    calls.push([init.method, url]);
+    assert.equal(init.body, creating ? '{}' : undefined);
+    return {ok: true, json: async () => ({
+      ...handoff, replayed: !creating, preflight: {...handoff.preflight, environment_state: calls.length},
+    })};
+  };
+  const result = await replayStagedLane5Handoff(staged, {fetchImpl, capabilityToken: 'example'});
+  const base = '/api/runtime/admin-source-stream/uploads/' + staged.upload_id + '/handoffs';
+  assert.deepEqual(calls, [['POST', base], ['GET', base + '/' + handoff.handoff_sha256]]);
+  assert.equal(result.preflight.environment_state, 2);
+  assert.equal(result.selected_address, handoff.selected_address);
+  assert.equal(result.route_receipt_signature64, handoff.route_receipt_signature64);
+});
+
+test('IDE rejects replay substitution, rounded addresses and unearned authority', async () => {
+  for (const change of [
+    {replayed: false}, {handoff_sha256: 'c'.repeat(64)}, {upload_id: 'other'},
+    {source_sha256: '0'.repeat(64)}, {source_bytes: 731},
+    {selected_address: Number(handoff.selected_address)}, {route_receipt_signature64: '0'},
+    {canonical_hash216_admitted: true}, {signed_vm81_admission_performed: true},
+    {preflight: {...handoff.preflight, authorized_parent_hash216_bound: true}},
+    {preflight: {...handoff.preflight, source_sha256: '0'.repeat(64)}},
+    {native_uqcel_validated: true}, {matched_pillar: 'NARRATIVE_COGNITION'},
+  ]) {
+    const fetchImpl = async (_, init) => ({
+      ok: true, json: async () => init.method === 'POST' ? handoff : {...handoff, replayed: true, ...change},
+    });
+    await assert.rejects(replayStagedLane5Handoff(staged, {fetchImpl}), /HHS_LANE5_HANDOFF_/);
+  }
 });
