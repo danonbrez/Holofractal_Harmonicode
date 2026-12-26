@@ -117,6 +117,36 @@ def test_lane5_host_mediator_rejects_authority_drift(overrides) -> None:
         mediator.health()
 
 
+@pytest.mark.parametrize(
+    "payload",
+    [
+        b"",
+        b"legacy request without native Hash216 vectors",
+        bytes(range(256)) * 37,
+        b"\\x00" * 648,
+    ],
+)
+def test_real_native_lane5_routes_supported_raw_ingress_without_new_correction_service(payload: bytes) -> None:
+    """Exercise the existing compiled native selector, not a mocked Python gate."""
+    mediator = Lane5IngressMediator()
+    exact = serialize_environmental_ingress(
+        transport=b"http",
+        method_or_opcode=b"POST",
+        raw_path=b"/api/legacy-compat",
+        query_string=b"",
+        headers=(),
+        payload=payload,
+    )
+    receipt = mediator.mediate(exact, provenance="native-route-compatibility")
+    assert receipt["admitted_candidates"] == 1
+    assert receipt["native_rejected_candidates"] == 0
+    assert receipt["candidate_only"] is True
+    assert receipt["canonical_vm81_mutation_authority"] is False
+    assert receipt["canonical_hash216_authority"] is False
+    assert receipt["requires_signed_environmental_vm81_admission"] is True
+    assert receipt["workload_sha256"] == sha256(exact).hexdigest()
+
+
 def test_nginx_migration_replaces_public_backend_bypass_only() -> None:
     source = """
 server {
