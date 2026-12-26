@@ -281,3 +281,47 @@ Per the forward-progress policy, the repair is repository-visible and
 restartable without waiting indefinitely for external runners. Do not mark
 PR #528 ready or merge until all four runs are terminal green on the same PR
 head (or a repair-forward successor head).
+
+## December 16, 2026 — PR #914 successor reconciliation candidate
+
+Status: PENDING EXACT-HEAD AND SYNTHETIC VALIDATION. The earlier frozen historical
+receipts and all HISTORICAL_BLOBS remain unchanged. This is a read-only current
+successor reseal candidate under the existing I122 mechanism, not production
+promotion or authorization to change any deployment implementation.
+
+Observed integrated parent: `ca19b57c418df041937d5e5a7bdb4ce52aff1f7f`. Observed main:
+`8ee5dd22fcac29f99d70346c5e3b6b01842672eb`.
+At that parent, 62 of 64 returned workflows succeeded, one was skipped, and
+I122 alone failed (run 49718635888, exact and synthetic identity stage).
+Four differing files are byte-identical to the PR base and observed main;
+the candidate validator has one additional PR #914 linker compatibility change.
+
+The following six direct first-parent source edges were independently read from
+Git; both endpoint blobs matched and the introducing commits are ancestors of
+main (first five) or the integrated PR head (last). The workflow now checks
+these exact parent relationships, source blobs and ancestry before the current
+successor pins. The earlier eight historical blob checks remain unchanged.
+
+| Path | Parent | Successor commit | Previous blob | Successor blob |
+|---|---|---|---|---|
+| `deployment/digitalocean/guarded_auto_update/hhs-guarded-update.env.example` | `1b037ec46b69b363d3718a7251b3582b28a3be05` | `3d50a0fbb54394b99ee538e35b3e7375631b6c74` | `b63972db7da2497fd7ede8581644b597ff963862` | `f9951fe5c2452e4577079bf1ab2e5e2eb08537b2` |
+| `deployment/digitalocean/guarded_auto_update/install.sh` | `3532245625a86f65047d164f4802e866957bbc97` | `1b037ec46b69b363d3718a7251b3582b28a3be05` | `eb91cf2bc4019abf9db5ac7abd5ce7e375e9f43e` | `f6b4555b928ba4994a0f79fad83146242e253113` |
+| `deployment/digitalocean/guarded_auto_update/normalize-service-permissions.py` | `fbe7d820f8e35c36a4cb2e5c61f38b8c711882b8` | `41d194d2a319408cf0c44a8cf503134ea90ed57e` | `63aa752b53fcb0b9c5224329eb4fb5201b3e7fb8` | `3050f42c03f448fa07e72591c7ad7ea7c1b210d4` |
+| `tools/install_production_language_assets.py` | `bb8756d4646966378d6f5b665778897ff052bb1f` | `5b078ab0c69b0138f95295ff83f4219dfda2436c` | `35de0676b137139554c20ee53d67be12aab65ac3` | `ca9f802bd4caf5fa472d3d5c13d4505fd25ca283` |
+| `tools/install_production_language_assets.py` | `b59a6774936b1392d2a4b99aec33be0a9e8b746d` | `4ecb6ac08e70cf83c0dd78a083d71e7472d405a3` | `ca9f802bd4caf5fa472d3d5c13d4505fd25ca283` | `6f72e6ae9d279dbe1e2a5ccf273db08a538041c8` |
+| `deployment/digitalocean/guarded_auto_update/validate-candidate.sh` | `3640f69a57b5409213a7a7500bcbab9c7ffef513` | `6bc2791829cf28dd0f85d4f3f544785e41fd8d42` | `18febf52f56a794edb25bcd0ee18d0f3a9c1dcf5` | `4687b4c932ab6fa2eb12ab03ebf1d684c909177d` |
+
+The inherited changes document and require the existing causal language model,
+retain provisioner failure diagnostics, and narrowly repair the Python
+`typing_extensions` import permission boundary. The PR-only validator change
+reuses the existing explicit-libcrypto Pass 205 build helper. Source inspection
+confirmed all existing required fragments on the four deployment files. The
+language installer replaced an old diagnostic sentence with actual causal
+readiness predicates; the membrane binds the provider invocation, readiness
+conjunction, assistant requirement, and no-fixture substitution explicitly.
+Existing dry-run, recovery, fast-forward, rollback, health, receipt and
+no-new-authority requirements are retained. Existing causal provision and
+exact-file/symlink-refusal permission regression tests are included in I122.
+No deployment source, native computation, existing test file, historical pin,
+or admission authority changes. No I122 acceptance or production readiness is
+claimed until the new exact and synthetic jobs and inherited gates succeed.

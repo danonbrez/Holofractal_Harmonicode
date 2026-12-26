@@ -1,0 +1,257 @@
+{
+  "schema": "HHS_PR914_FULL_RESOLUTION_HISTORICAL_PRESERVATION_CONTRACT_V1",
+  "contract_date": "2026-11-30",
+  "repository": "danonbrez/Holofractal_Harmonicode",
+  "coordinating_pr": 914,
+  "coordinating_branch": "feature/admin-resumable-sql-staging-20261114",
+  "specified_at_head": "1de437d31947e3fedfab2f2fad9a37e2717ef1f7",
+  "status": "SPECIFIED_FULL_HISTORY_RETENTION_AND_RECOVERY_PENDING",
+  "role_boundary": {
+    "contract_authority": "NORMATIVE_SPECIFICATION_ONLY",
+    "implementation_execution": "SEPARATE_IMPLEMENTATION_AGENT",
+    "contract_presence_is_retention_evidence": false,
+    "contract_presence_is_recovery_or_release_evidence": false
+  },
+  "amends_without_relaxing": {
+    "parent_gate": {
+      "path": "contracts/architecture/HHS_PR914_CUMULATIVE_OPEN_BRANCH_INTEGRATION_GATE_V1.json",
+      "blob_sha": "a7a505d6dd43ddbdc23331bdf2a7521b179e8fc8"
+    },
+    "corpus_nonloss_amendment": {
+      "path": "contracts/architecture/HHS_PR914_G1_G2_CORPUS_NONLOSS_RECONCILIATION_AMENDMENT_V1.json",
+      "commit": "1de437d31947e3fedfab2f2fad9a37e2717ef1f7",
+      "blob_sha": "a03ce349f2751bfbee23df0857dd510ace9ee6e5"
+    },
+    "alternate_or_competing_preservation_authority_created": false,
+    "existing_path_requirement_dependency_conflict_security_and_release_rules_relaxed": false
+  },
+  "purpose": "Require every valid integrated future state to retain full-resolution recoverability of every inherited source state and transformation, not merely the latest candidate bytes. Preserve exact original content, ordered structure, provenance, dependencies, and causal relationships through lossless history extension.",
+  "formal_invariant": {
+    "state": "S_k denotes the complete system state at historical index k at its original representation resolution Omega_k.",
+    "history": "H_t denotes the complete retained historical record through index t, including states, ordered transformations, dependencies, provenance, and causal edges.",
+    "transformation": "T_{t+1} denotes an authorized, exactly recorded transformation producing S_{t+1} from its identified parent state or states.",
+    "history_extension": "H_{t+1} = H_t append_only T_{t+1}",
+    "present_transition": "S_{t+1} = Apply(S_t, T_{t+1}) for a single-parent transition; multi-parent integrations retain an ordered complete parent-state list.",
+    "recovery_condition": "ForAll k <= t+1: Recover(H_{t+1}, k) =_{Omega_k} S_k",
+    "valid_future_rule": "ValidFuture(H_{t+1}) iff CompleteRecoverablePast(H_{t+1}) AND ExactPresent(S_{t+1}) AND AuthorizedTransformation(T_{t+1}).",
+    "append_only_operator_meaning": "Lossless extension of the retained record. It never overwrites, prunes, flattens, or substitutes a prior state or transformation.",
+    "recovery_equality_meaning": "Exact equality at Omega_k, covering original bytes, ordered and nested structure, object and ref identities, dependencies, causal parent order, transformation order, and provenance; not similarity or semantic approximation.",
+    "current_tree_equality_alone_is_sufficient": false,
+    "historical_retention_substitutes_for_exact_present_or_authorization": false
+  },
+  "preservation_consequences": {
+    "no_silent_deletion": "Earlier source files, equations, manuscripts, states, and execution receipts retain their original identities and recoverable content even when absent from the latest tree.",
+    "no_lossy_substitution": "Summaries, embeddings, hashes, reconstructed approximations, generated inventories, and semantic descriptions are indexes or evidence, never replacements for original information.",
+    "no_destructive_correction": "A correction appends a new traceable transformation and resulting state; it does not rewrite the corrected historical state.",
+    "no_historical_flattening": "Branch ancestry, ordered operations, nested structures, reciprocal relationships, and causal parent order remain recoverable.",
+    "no_untraceable_supersession": "A replacement retains its source, provenance, nonoverlapping requirement disposition, and explicit successor relationship.",
+    "no_incomplete_cumulative_state": "Inherited information remains accounted for even when outside active computational paths or excluded from the candidate for an explicit authorized reason.",
+    "authorized_current_deletion_erases_history": false,
+    "security_quarantine_permits_content_destruction_or_secret_disclosure": false
+  },
+  "historical_scope": {
+    "included": [
+      "Every retained PR, un-PR'd branch, snapshot-only branch, external base ref, and newly discovered source state in the authoritative census and refresh records.",
+      "Every original commit, tree, blob, mode, symlink, submodule identity, tag or ref observation, ordered parent list, commit metadata, and source provenance needed to reconstruct each included state.",
+      "Every integration, transplantation, conflict resolution, generated-artifact reconstruction, replacement, correction, exclusion, deferral, and candidate-composition transformation.",
+      "Every authoritative contract, requirement ledger, protected asset, validation receipt, and authorized transformation receipt at its original exact bytes.",
+      "Externally stored or generated content required for full recovery, including large objects and release artifacts when referenced by an included state."
+    ],
+    "unobserved_states_may_be_fabricated": false,
+    "collection_failure_is_empty_history": false,
+    "source_ref_deletion_or_move_erases_retention_obligation": false,
+    "git_reachability_alone_is_durable_retention_proof": false,
+    "unreachable_or_security_quarantined_content_requires_controlled_durable_retention": true,
+    "secret_values_may_be_copied_into_ledgers_or_receipts": false
+  },
+  "state_record_schema": {
+    "required_fields": [
+      "state_id",
+      "historical_index_or_partial_order_identity",
+      "source_repository_and_exact_ref_observation",
+      "original_commit_tree_and_ordered_parent_identities",
+      "original_resolution_manifest",
+      "exact_content_retention_locator",
+      "content_byte_lengths_and_hashes",
+      "dependency_identities",
+      "causal_parent_state_ids",
+      "provenance_and_original_authorship_metadata",
+      "observed_at_and_source_timestamps",
+      "retention_class_and_access_control",
+      "recovery_receipt",
+      "review_authority"
+    ],
+    "original_resolution_manifest_required": [
+      "Exact raw Git object identities and retained object bytes needed to reconstruct the state.",
+      "Exact path bytes, object types, modes, symlink targets, and submodule commits.",
+      "Ordered commit parent identities and original commit metadata without authorship reassignment.",
+      "Ordered nested and relational structures that are not fully represented by Git objects.",
+      "External-content identities and durable content locators where applicable."
+    ],
+    "hash_without_retained_underlying_content_is_recovery_proof": false,
+    "content_without_causal_and_provenance_record_is_full_recovery_proof": false
+  },
+  "transformation_ledger_record_schema": {
+    "required_fields": [
+      "transformation_id",
+      "ordered_parent_state_ids",
+      "source_entry_and_requirement_ids",
+      "operation_class",
+      "exact_operation_payload_retention_locator",
+      "source_commit_tree_and_blob_identities",
+      "resulting_state_commit_and_tree_identities",
+      "ordered_suboperations",
+      "dependency_and_topological_scheduling_record",
+      "path_and_requirement_before_after_maps",
+      "conflict_and_nonoverlapping_content_dispositions",
+      "authorization_and_review_receipts",
+      "validation_receipts",
+      "resulting_history_id",
+      "recovery_receipt"
+    ],
+    "operation_classes": [
+      "SOURCE_OBSERVATION",
+      "MERGE",
+      "CHERRY_PICK",
+      "PATCH_APPLICATION",
+      "MANUAL_REQUIREMENT_PRESERVING_RESOLUTION",
+      "AUTHORIZED_REPLACEMENT",
+      "AUTHORIZED_CURRENT_DELETION",
+      "GENERATED_ARTIFACT_RECONSTRUCTION",
+      "EQUIVALENT_REUSE",
+      "BLOCKED_WITH_RETENTION",
+      "DEFERRED_WITH_RETENTION",
+      "CORRECTION",
+      "CANDIDATE_RECONSTRUCTION"
+    ],
+    "original_commits_preferred_when_compatible": true,
+    "transplanted_or_reauthored_resolution_may_be_attributed_to_original_author": false,
+    "topological_tie_break_replaces_original_causal_history": false,
+    "summary_of_operation_may_replace_exact_operation_payload": false,
+    "unrecorded_manual_transformation_permitted": false
+  },
+  "retention_requirements": {
+    "durable_content_retention": "Retain the underlying exact bytes in durable repository objects or an immutable content-addressed archive with a resolvable controlled locator. A hash, URL, branch name, or receipt without retrievable content is insufficient.",
+    "causal_retention": "Retain ordered parent-state and transformation edges independently of the latest ref tips so source branch movement or deletion cannot flatten ancestry.",
+    "snapshot_retention": "Retain exact original source snapshots and ref observations; a newly reconstructed equivalent tree does not erase the original state record.",
+    "restricted_content": "Security-quarantined content remains under authorized controlled retention. Receipts expose identity, location class, and authorization without disclosing secrets.",
+    "history_rewrite": "Force-push, frozen-history rewrite, garbage collection, pruning, or archive deletion must not make an included historical state unrecoverable.",
+    "infrastructure_failure": "Unavailable storage, transport failure, permission failure, or incomplete collection remains an explicit blocker and is never recorded as successful empty retention."
+  },
+  "recovery_proof_schema": {
+    "required_for_every_included_state_and_transformation": true,
+    "required_fields": [
+      "history_id",
+      "state_or_transformation_id",
+      "exact_retention_locators",
+      "recovered_object_and_content_identities",
+      "recovery_procedure_identity",
+      "original_resolution_equality_checks",
+      "ordered_parent_and_dependency_checks",
+      "provenance_equality_checks",
+      "exact_present_candidate_head_when_applicable",
+      "verification_timestamp",
+      "run_job_or_replay_receipts_when_applicable",
+      "review_authority",
+      "status"
+    ],
+    "permitted_statuses": [
+      "RECOVERED_EXACT_ORIGINAL_RESOLUTION_VALIDATED",
+      "RECOVERY_PENDING",
+      "BLOCKED_CONTENT_UNAVAILABLE",
+      "BLOCKED_CAUSAL_OR_PROVENANCE_GAP",
+      "BLOCKED_AUTHORIZATION_OR_SECURITY",
+      "RECOVERY_FAILED"
+    ],
+    "sampled_recovery_may_prove_universal_recovery": false,
+    "hash_comparison_without_content_retrieval_is_full_recovery": false,
+    "recovery_pending_or_failed_is_passing_evidence": false,
+    "recovery_proof_must_be_rebound_after_history_or_candidate_change": true
+  },
+  "g1_source_history_completion_amendment": {
+    "required_in_addition_to_existing_g1_and_corpus_rules": [
+      "Assign a stable state identity to every included source and ref observation without collapsing duplicate tips or moving refs.",
+      "Retain exact original content and causal provenance for every included source state at its original resolution.",
+      "Record every source-state dependency and ordered parent relationship needed for recovery.",
+      "Produce a per-state full-resolution recovery receipt or an explicit blocking disposition.",
+      "Preserve superseded, blocked, deferred, equivalent, and snapshot-only sources rather than retaining only their dispositions."
+    ],
+    "entry_disposition_without_retained_source_history_is_complete": false,
+    "g1_complete_with_unrecoverable_included_source_state": false
+  },
+  "g2_integrated_history_completion_amendment": {
+    "required_in_addition_to_existing_g2_and_corpus_rules": [
+      "Append one exact transformation-ledger record for every composition and correction operation.",
+      "Bind every resulting candidate state to ordered parent states, exact operation payload, resulting commit/tree, and requirement/path effects.",
+      "Prove recovery of every inherited source state and every integration transformation at original resolution against the exact resulting history.",
+      "Preserve exact present-tree and requirement closure independently from historical recovery.",
+      "Invalidate and rerun affected recovery evidence after any source, transformation, retention location, or candidate change."
+    ],
+    "candidate_tree_with_broken_source_history_is_lossless": false,
+    "g2_complete_with_unrecorded_or_unrecoverable_transformation": false,
+    "historical_recovery_substitutes_for_focused_or_integration_validation": false
+  },
+  "aggregation_invariants": {
+    "complete_recoverable_past_is_distinct_from_exact_present": true,
+    "exact_present_is_distinct_from_authorized_transformation": true,
+    "all_three_valid_future_components_are_required": true,
+    "every_included_state_has_retained_content_and_recovery_receipt": "MUST_BE_TRUE",
+    "every_transformation_has_ordered_parents_payload_and_result": "MUST_BE_TRUE",
+    "every_correction_appends_without_rewriting_corrected_state": "MUST_BE_TRUE",
+    "every_authorized_current_deletion_retains_before_state": "MUST_BE_TRUE",
+    "unknown_missing_or_inaccessible_history_may_be_omitted": false,
+    "universal_recovery_may_be_inferred_from_latest_candidate_tree": false
+  },
+  "failure_states": [
+    "HISTORY_INCOMPLETE_STATE_UNIVERSE",
+    "HISTORY_STATE_UNRECOVERABLE",
+    "HISTORY_UNDERLYING_BYTES_NOT_RETAINED",
+    "HISTORY_CAUSAL_CHAIN_BROKEN",
+    "HISTORY_ORDERED_STRUCTURE_FLATTENED",
+    "HISTORY_TRANSFORMATION_UNACCOUNTED",
+    "HISTORY_OPERATION_PAYLOAD_NOT_RETAINED",
+    "HISTORY_LOSSY_SUBSTITUTION",
+    "HISTORY_UNTRACEABLE_SUPERSESSION",
+    "HISTORY_DESTRUCTIVE_CORRECTION",
+    "HISTORY_REWRITE_OR_PRUNE_DETECTED",
+    "HISTORY_UNAUTHORIZED_TRANSFORMATION",
+    "HISTORY_RECOVERY_VALIDATION_FAILED",
+    "HISTORY_RECOVERY_EVIDENCE_STALE",
+    "HISTORY_INDEPENDENT_REVIEW_MISSING"
+  ],
+  "acceptance_evidence": [
+    "Complete historical state register with exact source identities, original-resolution manifests, and durable content locators.",
+    "Complete transformation ledger with ordered parents, exact retained operation payloads, resulting states, authorization, and provenance.",
+    "Per-state and per-transformation recovery receipts demonstrating exact original-resolution equality rather than hash-only or sampled checks.",
+    "Current-main and candidate path/requirement ledgers required by the corpus amendment, independently satisfied.",
+    "Exact-head validation and replay receipts where applicable, with skipped or stale jobs excluded from passing evidence.",
+    "Independent review bound to the exact history, candidate head, retention records, and recovery results."
+  ],
+  "current_boundary": {
+    "g0_gate_passed": false,
+    "g1_complete": false,
+    "g2_complete": false,
+    "historical_state_register_complete": false,
+    "transformation_ledger_complete": false,
+    "full_resolution_recovery_validated": false,
+    "candidate_path_closure_complete": false,
+    "candidate_requirement_closure_complete": false,
+    "candidate_composed": false,
+    "integrated_validated": false,
+    "main_merge": "NOT_PERFORMED",
+    "production_deploy": "NOT_PERFORMED",
+    "implementation_next": "SEPARATE_AGENT_EXTENDS_COMPLETE_CORPUS_LEDGERS_WITH_DURABLE_STATE_RETENTION_TRANSFORMATION_HISTORY_AND_UNIVERSAL_RECOVERY_PROOFS"
+  },
+  "non_authorization": {
+    "automatic_mass_merge_authorized": false,
+    "alternate_vm81_hash72_hash216_receipt_mutation_or_truth_authority_authorized": false,
+    "native_rejection_bypass_authorized": false,
+    "force_push_frozen_history_rewrite_or_inherited_history_pruning_authorized": false,
+    "untrusted_failed_malicious_secret_or_expired_dependency_bulk_merge_authorized": false,
+    "fixture_or_genesis_parent_reclassified_as_production_authority": false,
+    "administrator_capability_token_in_url_body_saved_project_log_or_receipt_authorized": false,
+    "browser_token_issuing_endpoint_authorized": false,
+    "main_merge_authorized": false,
+    "production_deploy_authorized": false
+  }
+}

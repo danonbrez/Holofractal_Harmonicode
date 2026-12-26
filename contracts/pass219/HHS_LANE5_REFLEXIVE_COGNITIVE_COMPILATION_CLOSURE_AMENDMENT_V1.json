@@ -1,0 +1,261 @@
+{
+  "schema": "HHS_LANE5_REFLEXIVE_COGNITIVE_COMPILATION_CLOSURE_AMENDMENT_V1",
+  "version": 1,
+  "status": "SPECIFIED_FULL_CYCLE_CLOSURE_PENDING_EXACT_HEAD_CI",
+  "amendment_kind": "ADDITIVE_ACCEPTANCE_BOUNDARY_ONLY",
+  "source_specification": "HARMONICODE — Reflexive Cognitive Compilation",
+  "parent_contract": {
+    "path": "contracts/pass219/HHS_LANE5_REFLEXIVE_COGNITIVE_COMPILATION_V1.json",
+    "observed_blob": "149743a2d84f4de943439afe2ebfcc9f71154401"
+  },
+  "inherits": [
+    "HHS_LANE5_REFLEXIVE_COGNITIVE_COMPILATION_V1",
+    "HHS_LANE5_ATOMIC_CONSTRAINT_HETEROGENEOUS_REDUNDANCY_V1",
+    "HHS_PR914_CUMULATIVE_OPEN_BRANCH_INTEGRATION_GATE_V1",
+    "HHS_PR914_G1_G2_CORPUS_NONLOSS_RECONCILIATION_AMENDMENT_V1",
+    "HHS_PR914_FULL_RESOLUTION_HISTORICAL_PRESERVATION_CONTRACT_V1",
+    "HHS_PR914_ATTENTION_AUTHORITY_KNOWLEDGE_SCOPE_CONTRACT_V1",
+    "HHS_PR914_PASS205_LEGACY_CLOSURE_RECONCILIATION_CONTRACT_V1"
+  ],
+  "reviewed_implementation_baseline": {
+    "head": "09ec85098be7ce3a12d9218f22c0208b279bc6dd",
+    "python_source_blob": "cba31e4f95bc0272e1b189f689d5e772321c90fc",
+    "native_source_blob": "dcaa8c517c2608e9c52b293737429b9bcb19a5d5",
+    "native_header_blob": "3549fa7b2e7aa9a4c03cceaca6b6b1892efbe560",
+    "test_blob": "10140e8eb16a14b5c49ac5743d5bf1d7c93cfe6a",
+    "workflow_blob": "e09c3c66f613d855bdeacbd36e7c422c14733f40",
+    "focused_workflow_run": 49190814720,
+    "focused_workflow_observation": "QUEUED_NO_SUCCESS_CREDIT",
+    "later_branch_changes_require_independent_exact_head_review": true
+  },
+  "authority_boundary": {
+    "candidate_discovery_is_not_admission": true,
+    "structural_retrieval_is_not_semantic_entailment": true,
+    "parallel_execution_is_not_branch_multiplication": true,
+    "heterogeneous_agreement_is_not_constraint_satisfaction": true,
+    "local_witness_reuse_is_not_composition_certification": true,
+    "lane5_hydration_is_operation_local_projection": true,
+    "ethical_membrane": "EXISTING_E01_E18_ONLY",
+    "canonical_transition": "VM81_SINGLETON_ONLY",
+    "commitment_order": "HASH72_BEFORE_HASH216",
+    "integration_admission_is_not_a_competing_vm81_runtime_authority": true,
+    "new_opcode_authority": false,
+    "new_scheduler_authority": false,
+    "new_receipt_authority": false,
+    "new_mutation_path": false,
+    "new_truth_authority": false
+  },
+  "system_register_contract": {
+    "system_tuple": "S=(X,T,B,I,G,H)",
+    "registers": {
+      "X": "STATE_SPACE",
+      "T": "TRANSITION_DYNAMICS",
+      "B": "BOUNDARY_CONDITIONS",
+      "I": "CONSERVED_INVARIANTS",
+      "G": "GOALS_AND_ATTRACTORS",
+      "H": "HISTORICAL_EVOLUTION"
+    },
+    "admissible_manifold": "M_adm={x in X:C(x)=0}",
+    "teleology_supplies_candidate_constraint_field_not_action_authority": true,
+    "deduction_constructs_trajectories_inside_the_admissible_manifold": true,
+    "signature": "Sigma(S)=Encode(T,B,I,G,H)",
+    "signature_is_retrieval_index_not_lossless_state_replacement": true,
+    "state_space_typing_must_remain_bound_to_signature_interpretation": true,
+    "authority_distribution_and_irreversible_transitions_require_explicit_typed_fields_when_applicable": true
+  },
+  "cognitive_cycle_order": [
+    "TELEOLOGICAL_PERCEPTION",
+    "CONSTRAINT_GEOMETRY",
+    "CROSS_DOMAIN_CANDIDATE_RECOGNITION",
+    "GENERATIVE_CANDIDATE_SYNTHESIS",
+    "PARALLEL_HETEROGENEOUS_FORMAL_DEDUCTION",
+    "EXACT_INVARIANT_CLOSURE",
+    "INHERITED_VM81_ADMISSION_WHEN_CANONICAL_MUTATION_IS_PROPOSED",
+    "HASH72_COMMITMENT_THEN_HASH216_KNOWLEDGE_HYDRATION",
+    "ADMITTED_KNOWLEDGE_FEEDS_LATER_CYCLES"
+  ],
+  "mapping_closure": {
+    "candidate_mapping": "phi:S_A->S_B",
+    "transition_commutation": "phi(T_A(s))=T_B(phi(s)) for every s in X_A",
+    "required_preservation_dimensions": [
+      "STATE_TOTALITY_AND_TYPE",
+      "TRANSITION",
+      "BOUNDARY",
+      "COMPONENTWISE_INVARIANT",
+      "GOAL_AND_ATTRACTOR",
+      "CAUSAL_DIRECTION",
+      "FEEDBACK_STRUCTURE",
+      "AUTHORITY_DISTRIBUTION_WHEN_APPLICABLE",
+      "IRREVERSIBLE_TRANSITION_WHEN_APPLICABLE",
+      "HISTORICAL_EVOLUTION_AND_PROVENANCE"
+    ],
+    "isomorphism_requires_bijection": true,
+    "homomorphism_may_be_nonbijective_but_may_not_impersonate_isomorphism": true,
+    "coarse_signature_match_is_candidate_only": true,
+    "all_discrepancies_and_counterexamples_must_remain_retrievable": true,
+    "native_c_transition_structural_isomorphism_is_not_full_system_isomorphism": true,
+    "full_system_mapping_requires_history_recovery_not_only_distinct_history_references": true
+  },
+  "candidate_and_committed_state_separation": {
+    "runtime_tuple": "V_t=(K_t,S_t,M_t,R_t,L_t)",
+    "reasoning_functions": "F_t",
+    "candidate_state": "Vhat_{t+1}=F_t(V_t)",
+    "candidate_reasoning_revision": "Fhat_{t+1}=R(F_t,V_t)",
+    "constitutional_candidate_evaluation": "A(Fhat_{t+1})=A_Delta_e AND A_Psi AND A_Theta_15 AND A_Omega",
+    "committed_state_rule": "commit Vhat_{t+1} only through inherited admission; otherwise preserve V_t and retain rejection or blockage evidence",
+    "committed_reasoning_rule": "replace F_t only through the same constitutional, authority, history, scope and receipt boundaries; otherwise preserve F_t",
+    "self_observation_does_not_authorize_self_modification": true,
+    "diagnostic_or_compiler_revision_is_not_self_authorizing": true,
+    "rejected_candidates_remain_representable_in_quarantine_with_grounds": true
+  },
+  "attention_authority_knowledge_binding": {
+    "effective_scope": "Theta_t_eff=Theta_t_act intersect Theta_t_auth subset A_t",
+    "mutation_support": "Supp(DeltaMutation(K_t)) subset Theta_t_eff",
+    "complement_preservation": "for x outside Theta_t_eff, Project(K_{t+1},x)=Omega_x Project(K_t,x)",
+    "attention_narrowing_does_not_redefine_authoritative_corpus": true,
+    "compaction_does_not_authorize_historical_or_residual_erasure": true,
+    "hydration_does_not_replace_canonical_knowledge": true
+  },
+  "lossless_insight_compression": {
+    "shared_representation": "K_shared xor {phi_1,...,phi_n} xor {rho_1,...,rho_n}",
+    "domain_residual_rho_k_is_mandatory_whenever_phi_k_is_not_lossless": true,
+    "recovery_requirement": "Recover(K_shared,phi_k,rho_k)=Omega_k S_k for every k",
+    "original_representation_resolution_must_be_retained": true,
+    "ordered_nested_structures_dependencies_and_provenance_must_be_retained": true,
+    "hash_only_storage_is_insufficient_without_retrievable_underlying_content": true,
+    "shared_kernel_discovery_does_not_eliminate_domain_specific_residuals": true
+  },
+  "reusable_knowledge_object": {
+    "required_fields": [
+      "RELATIONSHIP_AND_FUNCTION_IDENTITY",
+      "EXACT_FUNCTION_AND_REPRESENTATION_VERSIONS",
+      "INPUT_AND_STATE_IDENTITY",
+      "AUTHORITY_AND_ATTENTION_SCOPE",
+      "PROVENANCE_AND_HISTORY",
+      "DEPENDENCY_CLOSURE",
+      "REQUIRED_MODALITY_WITNESSES",
+      "RESIDUALS_AND_UNRESOLVED_BRANCHES",
+      "PROOFS_AND_COUNTEREXAMPLES",
+      "INHERITED_ADMISSION_AND_COMMITMENT_RECEIPTS"
+    ],
+    "reuse_requires_exact_applicability_match": true,
+    "changed_dependency_invalidates_only_dependency_descendants_but_preserves_history": true,
+    "previously_admitted_local_witness_does_not_certify_new_composition": true,
+    "hash216_persistence_requires_actual_inherited_storage_and_replay_evidence": true
+  },
+  "heterogeneous_deduction": {
+    "required_modality_set_is_declared_per_constraint": true,
+    "every_required_modality_must_supply_an_independent_valid_witness": true,
+    "independent_reconstruction_required_not_wrapper_only_parity": true,
+    "cross_modal_discrepancy_blocks_full_closure": true,
+    "missing_timeout_unavailable_or_unresolved_modality_remains_visible": true,
+    "no_fallback_may_impersonate_a_missing_modality": true,
+    "majority_vote_is_not_exact_reconciliation": true,
+    "c_and_python_transition_parity_does_not_complete_all_required_modalities": true,
+    "candidate_specific_lean_proofs_are_required_when_lean_is_in_the_required_set": true
+  },
+  "terminal_recursion_closure": {
+    "close_recursion_must_emit_explicit_terminal_receipt": true,
+    "terminal_classes": [
+      "ADMITTED",
+      "REJECTED",
+      "BLOCKED",
+      "UNRESOLVED"
+    ],
+    "unresolved_is_preserved_not_false_not_erased_not_successfully_closed": true,
+    "cycle_detection_or_resource_bound_must_not_silently_truncate_open_branches": true,
+    "terminal_receipt_binds_candidate_reasoning_revision_scope_history_modalities_counterexamples_and_inherited_decision": true,
+    "rejection_or_blocked_terminal_state_does_not_grant_good_closed": true
+  },
+  "observed_slice_coverage_at_reviewed_baseline": {
+    "finite_goal_reachability": "PRESENT_PYTHON",
+    "finite_feedback_orbits": "PRESENT_PYTHON",
+    "componentwise_transition_conservation_residuals": "PRESENT_PYTHON",
+    "coarse_structural_candidate_retrieval": "PRESENT_PYTHON_NO_HASH216_PERSISTENCE",
+    "caller_supplied_mapping_deduction": "PRESENT_PYTHON",
+    "finite_transition_commutation": "PRESENT_INDEPENDENT_C_AND_PYTHON",
+    "typed_boundary_goal_and_invariant_mapping": "PRESENT_PYTHON_ONLY",
+    "negative_fixtures": "PRESENT_LIMITED",
+    "generative_mapping_synthesis": "NOT_ESTABLISHED",
+    "externality_detection": "NOT_ESTABLISHED",
+    "symmetry_detection": "NOT_ESTABLISHED",
+    "general_counterexample_generation": "NOT_ESTABLISHED",
+    "full_history_mapping_and_recovery": "NOT_ESTABLISHED",
+    "lossless_shared_kernel_compression": "NOT_ESTABLISHED",
+    "reflexive_reasoning_function_revision_admission": "NOT_ESTABLISHED",
+    "complete_required_modality_reconciliation": "NOT_ESTABLISHED",
+    "terminal_recursive_closure_receipts": "NOT_ESTABLISHED",
+    "hash216_relationship_hydration_and_replay": "NOT_ESTABLISHED",
+    "vm81_admission_or_good_closed": "NOT_CLAIMED"
+  },
+  "closure_requirements": [
+    {
+      "id": "RCC-R1",
+      "requirement": "Execute the focused cognitive compiler tests, native ABI linkage checks, and inherited ethical membrane successfully on one exact integrated head; queued, skipped, stale, or unbound runs grant no credit."
+    },
+    {
+      "id": "RCC-R2",
+      "requirement": "Preserve complete typed register coverage, including externality, symmetry, authority distribution, causal direction, irreversibility, and unresolved branches wherever applicable."
+    },
+    {
+      "id": "RCC-R3",
+      "requirement": "Specify and validate deterministic candidate synthesis and counterexample generation with provenance; caller-supplied pairs and fixed negative fixtures alone do not discharge generative synthesis."
+    },
+    {
+      "id": "RCC-R4",
+      "requirement": "Validate full mapping preservation and historical recovery; distinct history references and transition commutation alone are insufficient."
+    },
+    {
+      "id": "RCC-R5",
+      "requirement": "Complete every required heterogeneous representation and exact reconciliation; native C transition-only output must never stand in for Python typed fields or other modalities."
+    },
+    {
+      "id": "RCC-R6",
+      "requirement": "Demonstrate lossless shared-kernel compression with per-domain mappings, residuals, original-resolution recovery, and negative non-loss controls."
+    },
+    {
+      "id": "RCC-R7",
+      "requirement": "Subject every reasoning-function or compiler revision to the same constitutional, scope, authorization, complement, history, receipt, and inherited admission boundaries as its operands."
+    },
+    {
+      "id": "RCC-R8",
+      "requirement": "Bind knowledge mutation and hydration to effective attention and authority scope while preserving the entire complement and historical corpus."
+    },
+    {
+      "id": "RCC-R9",
+      "requirement": "When canonical continuation or reusable hydration is claimed, obtain singleton VM81 admission followed by Hash72 commitment and actual Hash216 persistence, deterministic retrieval, invalidation, and replay evidence in inherited order."
+    },
+    {
+      "id": "RCC-R10",
+      "requirement": "Emit explicit terminal recursion receipts for admitted, rejected, blocked, and unresolved paths without converting non-admission into successful closure."
+    },
+    {
+      "id": "RCC-R11",
+      "requirement": "Retain negative controls proving that coarse matches, majority agreement, native transition-only success, cached witnesses, compiler self-observation, and missing modalities cannot authorize canonical mutation."
+    },
+    {
+      "id": "RCC-R12",
+      "requirement": "Complete PR #914 path, requirement, dependency, semantic-conflict, history, recovery, review, trusted-base, Pass 160 terminal, Pass 205 legacy, and release-gate reconciliation independently of this feature's focused success."
+    }
+  ],
+  "prohibited_closure_shortcuts": [
+    "TREATING_STRUCTURAL_SIMILARITY_AS_SEMANTIC_EQUIVALENCE",
+    "TREATING_C_TRANSITION_ISOMORPHISM_AS_FULL_SYSTEM_ISOMORPHISM",
+    "DROPPING_DOMAIN_RESIDUALS_AFTER_SHARED_KERNEL_COMPRESSION",
+    "REPLACING_HISTORICAL_CONTENT_WITH_HASH_ONLY_REFERENCES",
+    "USING_ATTENTION_OR_CACHE_SCOPE_AS_AUTHORITY",
+    "USING_REUSED_LOCAL_WITNESSES_TO_LAUNDER_NEW_COMPOSITIONS",
+    "ALLOWING_COMPILER_OR_REASONING_REVISIONS_TO_SELF_AUTHORIZE",
+    "INTRODUCING_A_SECOND_VM81_HASH72_HASH216_RECEIPT_OR_MUTATION_AUTHORITY",
+    "COUNTING_QUEUED_SKIPPED_STALE_OR_UNBOUND_CI_AS_PASS",
+    "CLAIMING_MEASURED_SPEEDUP_MEMORY_OR_ENERGY_WITHOUT_PAIRED_DEPENDENCY_SCOPED_BENCHMARKS",
+    "BYPASSING_NATIVE_REJECTION_OR_REWRITING_FROZEN_IDENTITIES"
+  ],
+  "closure_predicate": "FULL_CYCLE_CLOSED iff RCC-R1 through RCC-R12 and every inherited parent gate are satisfied on one exact integrated head with complete recoverable evidence",
+  "current_closure": false,
+  "implementation_claim": "ADDITIVE_FINITE_STATE_CANDIDATE_COMPILER_SLICE_ONLY",
+  "contract_change_only": true,
+  "implementation_or_test_files_modified_by_this_amendment": false,
+  "main_merge_authorized": false,
+  "production_deployment_authorized": false
+}

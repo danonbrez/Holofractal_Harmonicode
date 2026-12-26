@@ -63,6 +63,67 @@
       "proof_receipt_status": "SOURCE_PATH_ONLY"
     }
   ],
+  "expanded_course_inherited_relation_execution": {
+    "expanded_source": "docs/course/HARMONICODE_Algebra_Course_Expanded_0_190.md",
+    "expanded_source_blob": "24a05483083d8aebde1b781db12ecbac8adc0d20",
+    "expansion_index": "contracts/pass220/HARMONICODE_COURSE_EXPANSION_INDEX_V1.json",
+    "modules": [
+      4,
+      5
+    ],
+    "classification": "INHERITED_NATIVE_RELATION_EXECUTION_EVIDENCE_ONLY",
+    "native_sources": [
+      "hhs_runtime/include/hhs_pass219_hhcq_symbolic_phase_gear_1_32.h",
+      "hhs_runtime/c/hhs_pass219_hhcq_symbolic_phase_gear_1_32.inc",
+      "hhs_runtime/include/hhs_pass219_hhcq_structural_phase_lift_1_33.h",
+      "hhs_runtime/c/hhs_pass219_hhcq_structural_phase_lift_1_33.inc"
+    ],
+    "native_regressions": [
+      "tests/pass219/test_pass219_hhcq_symbolic_phase_gear_1_32.c",
+      "tests/pass219/test_pass219_hhcq_structural_phase_lift_1_33.c"
+    ],
+    "scope": [
+      "ordered product symbols and reciprocal opposition",
+      "structural ring and relation-role identity",
+      "81 phase origins and deterministic replay",
+      "negative structural and projection fixtures"
+    ],
+    "workflow": ".github/workflows/harmonicode-course-proof-corpus-crosswalk.yml",
+    "receipt_artifact": "course-m004-m005-inherited-native-relations",
+    "module_specific_lowering_verified": false,
+    "complete_ers_tensor_executed": false,
+    "whole_module_proof": false,
+    "canonical_vm81_admission": false,
+    "canonical_hash72_minted": false,
+    "canonical_hash216_minted": false
+  },
+  "source_specialized_ers_composition": {
+    "source_expression_bytes": 127,
+    "source_module": 5,
+    "constructor": "hhs_runtime/c/hhs_pass220_course_ers_composition_v1.c",
+    "header": "hhs_runtime/include/hhs_pass220_course_ers_composition_v1.h",
+    "regression": "tests/pass220/test_pass220_course_ers_composition_v1.c",
+    "scope": "EXACT_SOURCE_SPECIALIZED_NINE_CELL_ORDERED_ADDITIVE_COMPOSITION_OVER_INHERITED_HHCQ_RELATIONS",
+    "term_occurrences": 20,
+    "general_source_lowering_verified": false,
+    "whole_module_proof": false,
+    "canonical_admission": false
+  },
+  "source_specialized_ers_lean_witness": {
+    "source_module": 5,
+    "formal_source": "formal/lean/HHS/Pass220/CourseERSComposition.lean",
+    "native_regression": "tests/pass220/test_pass220_course_ers_composition_v1.c",
+    "scope": "INDEPENDENT_ORDERED_TERM_AND_FORMAL_ADDITIVE_COEFFICIENT_WITNESS",
+    "role_identity": "distinct ordered products",
+    "compared_records": 2349,
+    "phase_origin_labels": 81,
+    "formal_scope": "phase-independent logical statement; native phase topology verified by inherited native tests",
+    "reconciliation_artifact": "course-m005-native-lean-witness-parity",
+    "status": "IMPLEMENTED_PENDING_EXACT_HEAD_CI",
+    "general_source_lowering_verified": false,
+    "canonical_admission": false,
+    "hash216_persistence": false
+  },
   "policy": {
     "original_source_does_not_limit_validated_native_constructor": true,
     "exact_source_and_statement_binding_required_for_specific_receipt": true,
