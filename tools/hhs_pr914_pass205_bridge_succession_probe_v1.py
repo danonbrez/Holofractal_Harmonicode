@@ -19,7 +19,7 @@ OID = re.compile(r"^[0-9a-f]{40}$")
 
 
 def git(root: Path, *args: str) -> str:
-    result = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True)
+    result = subprocess.run(["git", "--no-replace-objects", "-C", str(root), *args], capture_output=True, text=True)
     if result.returncode:
         raise RuntimeError("PASS205_GIT_IDENTITY_UNAVAILABLE:" + result.stderr[:180])
     return result.stdout.strip()
@@ -66,7 +66,7 @@ def observe(root: Path, record: dict) -> dict:
         reasons.append("PASS205_CURRENT_BRIDGE_NOT_FROZEN_BLOB"
                        if restoration else "PASS205_CURRENT_BRIDGE_NOT_PROPOSED_BLOB")
     ancestor = subprocess.run(
-        ["git", "-C", str(root), "merge-base", "--is-ancestor",
+        ["git", "--no-replace-objects", "-C", str(root), "merge-base", "--is-ancestor",
          record["approved_repair_merge_commit"], "HEAD"], capture_output=True
     )
     if ancestor.returncode not in (0, 1):

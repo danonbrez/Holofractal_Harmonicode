@@ -23,7 +23,7 @@ spec.loader.exec_module(recovery)
 
 
 def _run(*args: str) -> bytes:
-    result = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    result = subprocess.run((args[0], "--no-replace-objects", *args[1:]), stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     if result.returncode:
         raise recovery.RecoveryError("RECOVERY_BUNDLE_RECONSTRUCTION_FAILED:" +
                                      result.stderr.decode("utf-8", "replace")[:300])

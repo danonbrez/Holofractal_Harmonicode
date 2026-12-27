@@ -38,7 +38,7 @@ def _isolated_git_env() -> dict[str, str]:
 
 
 def git(repo: Path, *args: str) -> bytes:
-    process = subprocess.run(["git", "-C", str(repo), *args],
+    process = subprocess.run(["git", "--no-replace-objects", "-C", str(repo), *args],
                              stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                              env=_isolated_git_env())
     if process.returncode:
@@ -65,7 +65,7 @@ def verify_object(repo: Path, oid: str, kind: str, algorithm: str) -> dict:
     # Stream exact bytes to avoid materializing large source files in RAM.
     digest = hashlib.new(algorithm)
     digest.update(f"{kind} {expected_size}\0".encode("ascii"))
-    process = subprocess.Popen(["git", "-C", str(repo), "cat-file", kind, oid],
+    process = subprocess.Popen(["git", "--no-replace-objects", "-C", str(repo), "cat-file", kind, oid],
                                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                env=_isolated_git_env())
     read = 0

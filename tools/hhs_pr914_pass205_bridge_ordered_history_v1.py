@@ -22,7 +22,7 @@ OID = re.compile(r"^[0-9a-f]{40}$")
 
 
 def _run(root: Path, *args: str, allow_missing: bool = False) -> str | None:
-    proc = subprocess.run(["git", "-C", str(root), *args],
+    proc = subprocess.run(["git", "--no-replace-objects", "-C", str(root), *args],
                           capture_output=True, text=True, check=False)
     if proc.returncode != 0:
         if allow_missing and proc.returncode == 128:
@@ -79,13 +79,13 @@ def collect(root: Path, *, baseline: str, source_head: str, path: str,
         if modified_against_parents:
             changes.append(entry)
     check = subprocess.run(
-        ["git", "-C", str(root), "merge-base", "--is-ancestor",
+        ["git", "--no-replace-objects", "-C", str(root), "merge-base", "--is-ancestor",
          baseline, source_head], capture_output=True, check=False,
     )
     if check.returncode not in (0, 1):
         raise RuntimeError("PASS205_BRIDGE_HISTORY_ANCESTRY_UNAVAILABLE")
     tested = subprocess.run(
-        ["git", "-C", str(root), "merge-base", "--is-ancestor",
+        ["git", "--no-replace-objects", "-C", str(root), "merge-base", "--is-ancestor",
          source_head, checkout], capture_output=True, check=False,
     )
     if tested.returncode not in (0, 1):

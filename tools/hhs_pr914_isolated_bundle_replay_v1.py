@@ -41,7 +41,7 @@ def run(*cmd: str) -> bytes:
             env.pop(name, None)
     env.update({"GIT_CONFIG_NOSYSTEM": "1", "GIT_TERMINAL_PROMPT": "0",
                 "GIT_NO_LAZY_FETCH": "1", "GIT_ALLOW_PROTOCOL": "file"})
-    p = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
+    p = subprocess.run((cmd[0], "--no-replace-objects", *cmd[1:]), stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
     if p.returncode:
         fail("RECOVERY_REPLAY_GIT_FAILURE:" + p.stderr.decode("utf-8", "replace")[:200])
     return p.stdout

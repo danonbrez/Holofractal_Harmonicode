@@ -87,6 +87,33 @@ class ScopeComplementTest(unittest.TestCase):
         self.git("replace", merge, substitute)
         self.assertEqual(self.assess(before_commit=first), expected)
 
+    def test_other_collectors_preserve_original_tree_and_object_bytes(self):
+        from tools import hhs_pr914_git_state_recovery_v1 as recovery
+        from tools import hhs_pr914_git_bundle_reconstruction_v1 as reconstruction
+        from tools import hhs_pr914_isolated_bundle_replay_v1 as replay
+        from tools import hhs_pr914_pass205_bridge_ordered_history_v1 as history
+        from tools import hhs_pr914_pass205_bridge_scope_attestation_v1 as attestation
+        from tools import hhs_pr914_pass205_bridge_succession_probe_v1 as succession
+        from tools import hhs_pr914_pass206_live_diagnostic_receipt_v1 as diagnostic
+
+        (self.repo / "manuscript.md").write_bytes(b"changed manuscript\n")
+        child = self.commit()
+        expected = self.git("rev-parse", child + ":manuscript.md").strip()
+        sibling = self.git("commit-tree", self.before + "^{tree}", "-p", self.before,
+                           "-m", "unchanged sibling").strip()
+        self.git("replace", child, sibling)
+        for read in (history._run, attestation._git, succession.git, diagnostic._git,
+                     recovery.git, reconstruction._run, replay.run):
+            with self.subTest(collector=read.__module__):
+                prefix = ("git", "-C", str(self.repo)) if read in (reconstruction._run, replay.run) else (self.repo,)
+                observed = read(*prefix, "rev-parse", child + ":manuscript.md")
+                if isinstance(observed, bytes):
+                    observed = observed.decode("ascii")
+                self.assertEqual(observed.strip(), expected)
+        algorithm = self.git("rev-parse", "--show-object-format").strip()
+        self.assertTrue(recovery.verify_object(self.repo, child, "commit", algorithm)["exact_bytes_rehashed"])
+        self.assertEqual(self.git("rev-parse", "refs/replace/" + child).strip(), sibling)
+
     def test_authorized_mutation_preserves_full_complement(self):
         (self.repo / "native.c").write_bytes(b"int x = 2;\n")
         self.commit()

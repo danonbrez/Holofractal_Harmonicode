@@ -25,7 +25,7 @@ OID = re.compile(r"^[0-9a-f]{40}$")
 
 
 def _git(root: Path, *args: str) -> str:
-    cmd = subprocess.run(["git", "-C", str(root), *args], capture_output=True,
+    cmd = subprocess.run(["git", "--no-replace-objects", "-C", str(root), *args], capture_output=True,
                          text=True, check=False)
     if cmd.returncode:
         raise RuntimeError("PASS205_SCOPE_GIT_UNAVAILABLE:" + cmd.stderr[:240])
@@ -168,7 +168,7 @@ def collect(root: Path, contract: dict[str, Any], *, source_head: str) -> dict[s
         reasons.append("PASS205_SCOPE_TESTED_TREE_BRIDGE_NOT_FROZEN")
     if source_head_id != checked_out_id:
         reasons.append("PASS205_SCOPE_SOURCE_AND_TESTED_BRIDGE_DIFFER")
-    rev = subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor",
+    rev = subprocess.run(["git", "--no-replace-objects", "-C", str(root), "merge-base", "--is-ancestor",
                           source_head, tested], capture_output=True, check=False)
     if rev.returncode not in (0, 1):
         raise RuntimeError("PASS205_SCOPE_SOURCE_HEAD_UNAVAILABLE")

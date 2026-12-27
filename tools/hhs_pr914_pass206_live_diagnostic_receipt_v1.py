@@ -24,7 +24,7 @@ SCHEMA = "HHS_PR914_PASS206_LIVE_ENFORCEMENT_RECEIPT_V1"
 
 def _git(root: Path, *args: str) -> str:
     proc = subprocess.run(
-        ["git", "-C", str(root), *args],
+        ["git", "--no-replace-objects", "-C", str(root), *args],
         capture_output=True, text=True, check=False,
     )
     if proc.returncode != 0:
@@ -50,7 +50,7 @@ def capture(
     if not OID.fullmatch(source_head) or not OID.fullmatch(tested_commit):
         raise ValueError("PASS206_RECEIPT_INVALID_COMMIT_IDENTITY")
     ancestor_status = subprocess.run(
-        ["git", "-C", str(root), "merge-base", "--is-ancestor",
+        ["git", "--no-replace-objects", "-C", str(root), "merge-base", "--is-ancestor",
          source_head, tested_commit],
         capture_output=True, check=False,
     ).returncode

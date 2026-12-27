@@ -82,6 +82,36 @@ class ContinuationReader:
             return {}
 
 
+def _reviewed_association(staging, owner, upload_id, snapshot):
+    """Replay host-pinned candidate evidence. A Pass205 index is not a native
+    Hash216 registry reference and cannot authorize signed admission.
+    """
+    from hhs_backend.runtime.hhs_admin_sql_uqcel_source_association_v1 import (
+        replay_candidate_source_witness_association,
+    )
+
+    review = snapshot["uqcel_review"]
+    source = snapshot["staged_source"]
+    binding = snapshot["pass205"]
+    index = review["parent_generation"]
+    if (type(index) is not int or index != len(binding["ordered_roots216"]) - 1
+            or review["parent_root216"] != binding["ordered_roots216"][index]
+            or review["parent_receipt_hash72"] != binding["ordered_receipts_hash72"][index]
+            or source["upload_id"] != upload_id or source["owner"] != owner):
+        raise ValueError("UQCEL_PARENT_OR_OWNER_DRIFT")
+    record = review["association"]
+    if (record["upload_id"] != upload_id or record["source_sha256"] != source["sha256"]
+            or record["candidate_association_sha256"] != review["expected_association_sha256"]):
+        raise ValueError("UQCEL_REVIEW_DRIFT")
+    evidence = replay_candidate_source_witness_association(staging, owner, record)
+    if (evidence["exact_source_witness_association_replayed"] is not True
+            or evidence["native_uqcel_revalidated"] is not True
+            or evidence["candidate_association_sha256"] != review["expected_association_sha256"]
+            or evidence["source_sha256"] != source["sha256"]):
+        raise ValueError("UQCEL_REPLAY_DRIFT")
+    return evidence
+
+
 def stage_authenticated_candidate(request, *, repo, read_review, read_current,
                                   operation, lineage, upload_id):
     """Internal worker entry. Authenticate via the existing admin transport.
@@ -98,9 +128,22 @@ def stage_authenticated_candidate(request, *, repo, read_review, read_current,
     owner = _principal(request)
     reader = ContinuationReader(GOVERNED_PASS205_CONTINUATION_RUNTIME, owner,
                                 read_review, read_current)
-    result = AgentCustody(repo, reader).stage_candidate(
-        operation, lineage, staging=_staging(), upload_id=upload_id, owner=owner)
+    staging = _staging()
+    association = None
+
+    def checked(identity):
+        nonlocal association
+        snapshot = reader(identity)
+        if "uqcel_review" in snapshot:
+            association = _reviewed_association(staging, owner, upload_id, snapshot)
+        return snapshot
+
+    result = AgentCustody(repo, checked).stage_candidate(
+        operation, lineage, staging=staging, upload_id=upload_id, owner=owner)
     if result["status"] == "CANDIDATE_ONLY":
+        if association is not None:
+            result["uqcel_replay"] = association
+            result["admission"] = "CANDIDATE_READY_ADMISSION_OPEN"
         result["parent_root216"] = reader.last_binding["ordered_roots216"][-1]
         result["parent_receipt_hash72"] = reader.last_binding["ordered_receipts_hash72"][-1]
     return result
