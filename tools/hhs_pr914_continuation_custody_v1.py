@@ -5,6 +5,7 @@ Neither lookup accepts a proposed root. Invoke on the trusted worker, never
 with a client-supplied reader. Recheck the revision before any later use.
 """
 from copy import deepcopy
+import ctypes
 import sqlite3
 
 
@@ -37,6 +38,48 @@ def replay_bound_parent(runtime, binding):
             and replay["ordered_receipts_hash72"] == receipts)
 
 
+class _RegistryEntry(ctypes.Structure):
+    # HHSExactPass219VM81Hash216RegistryEntryV1, environmental recovery 1.32
+    _fields_ = [("position", ctypes.c_uint32), ("tombstoned", ctypes.c_uint8),
+                ("reserved0", ctypes.c_uint8 * 3), ("identity_sha256", ctypes.c_uint8 * 32),
+                ("lineage_sha256", ctypes.c_uint8 * 32)]
+
+
+def _registry_matches(pin, rows):
+    """Reconcile host evidence only. Never construct a transition or grant authority."""
+    if not isinstance(pin, dict) or not isinstance(rows, list) or not 1 <= len(rows) <= 216:
+        return False
+    index = pin["position"]
+    if type(index) is not int or not 0 <= index < len(rows):
+        return False
+    entries = (_RegistryEntry * len(rows))()
+    for i, row in enumerate(rows):
+        if (not isinstance(row, dict) or type(row["position"]) is not int
+                or row["position"] != i or type(row["tombstoned"]) is not bool):
+            return False
+        entries[i].position = i
+        entries[i].tombstoned = row["tombstoned"]
+        for field in ("identity_sha256", "lineage_sha256"):
+            value = row[field]
+            if not isinstance(value, str) or len(value) != 64 or bytes.fromhex(value).hex() != value:
+                return False
+            if i == index and (pin[field] != value or value == "0" * 64):
+                return False
+            getattr(entries[i], field)[:] = bytes.fromhex(value)
+    if rows[index]["tombstoned"]:
+        return False
+
+    from hhs_python.runtime.hhs_pass219_lane5_unbounded_workload_scaling_bridge import _load_runtime
+
+    root = getattr(_load_runtime(), "hhs_exact_pass219_vm81_environment_hash216_registry_root", None)
+    if root is None:
+        return False
+    root.argtypes = [ctypes.POINTER(_RegistryEntry), ctypes.c_size_t, ctypes.POINTER(ctypes.c_uint8)]
+    root.restype = ctypes.c_int
+    digest = (ctypes.c_uint8 * 32)()
+    return root(entries, len(rows), digest) == 0 and bytes(digest).hex() == pin["root_sha256"]
+
+
 class ContinuationReader:
     """Supply a new owner-scoped snapshot on every AgentCustody read.
 
@@ -67,6 +110,11 @@ class ContinuationReader:
             live = deepcopy(self.current(*key))
             if any(binding[k] != live[k] for k in ("ordered_roots216", "ordered_receipts_hash72")):
                 return {}
+            # Require both independent publications whenever either declares a registry.
+            # Registry position is independent of Pass205 generation.
+            if "hash216_parent_pin" in snapshot or "hash216_registry" in live:
+                if not _registry_matches(snapshot["hash216_parent_pin"], live["hash216_registry"]):
+                    return {}
             revoked = live["revoked_roots216"]
             if (not isinstance(revoked, list)
                     or not all(isinstance(x, str) and len(x) == 216 for x in revoked)
@@ -78,7 +126,7 @@ class ContinuationReader:
                 return {}
             self.last_binding = deepcopy(binding)
             return snapshot
-        except (KeyError, TypeError, ValueError, RuntimeError, OSError, sqlite3.Error):
+        except (ImportError, KeyError, TypeError, ValueError, RuntimeError, OSError, sqlite3.Error):
             return {}
 
 

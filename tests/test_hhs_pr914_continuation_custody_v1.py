@@ -62,6 +62,55 @@ class ContinuationTest(unittest.TestCase):
         self.read = ContinuationReader(self.runtime, "owner", lambda *_: self.review,
                                        lambda *_: self.live)
 
+    def _registry(self):
+        import hashlib
+        rows = [dict(position=i, tombstoned=False, identity_sha256=str(i+1)*64,
+                     lineage_sha256=str(i+3)*64) for i in range(2)]
+        self.live["hash216_registry"] = rows
+        digest = hashlib.sha256(b"HHS-P219-VM81-HASH216-REGISTRY-V1")
+        digest.update(len(rows).to_bytes(4, "big"))
+        for row in rows:
+            digest.update(row["position"].to_bytes(4, "big"))
+            digest.update(bytes([row["tombstoned"]]))
+            digest.update(bytes.fromhex(row["identity_sha256"] + row["lineage_sha256"]))
+        self.review["hash216_parent_pin"] = dict(position=1, root_sha256=digest.hexdigest(),
+                                                identity_sha256=rows[1]["identity_sha256"],
+                                                lineage_sha256=rows[1]["lineage_sha256"])
+        return rows, self.review["hash216_parent_pin"]
+
+    def test_native_ordered_registry_reconciliation(self):
+        rows, pin = self._registry()
+        self.assertEqual(self.read("op"), self.review)
+        rows[0]["lineage_sha256"] = "a"*64
+        self.assertEqual(self.read("op"), {})
+        self.assertIsNone(self.read.last_binding)
+        rows, pin = self._registry()
+        pin["root_sha256"] = "0"*64
+        self.assertEqual(self.read("op"), {})
+
+    def test_registry_requires_both_publications(self):
+        self._registry()
+        del self.review["hash216_parent_pin"]
+        self.assertEqual(self.read("op"), {})
+        self._registry()
+        del self.live["hash216_registry"]
+        self.assertEqual(self.read("op"), {})
+
+    def test_registry_rejects_invalid_selection(self):
+        for change in ({"position": True}, {"position": -1}, {"position": 2},
+                       {"position": 0}, {"identity_sha256": "b"*64}, {"lineage_sha256": "c"*64}):
+            rows, pin = self._registry()
+            pin.update(change)
+            self.assertEqual(self.read("op"), {})
+        for change in ({"tombstoned": True}, {"tombstoned": 0}, {"position": 0},
+                       {"identity_sha256": "?"*64}):
+            rows, pin = self._registry()
+            rows[1].update(change)
+            self.assertEqual(self.read("op"), {})
+        for rows in ([], None, [{}]*217):
+            self.live["hash216_registry"] = rows
+            self.assertEqual(self.read("op"), {})
+
     def test_current_path_read_only(self):
         before = self.runtime.status()["snapshot_count"]
         self.assertEqual(self.read("op"), self.review)
