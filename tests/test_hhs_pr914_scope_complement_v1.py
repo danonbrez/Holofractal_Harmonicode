@@ -52,6 +52,41 @@ class ScopeComplementTest(unittest.TestCase):
         op = {**self.base_op, "after_commit": self.git("rev-parse", "HEAD").strip(), **kwargs}
         return scope.evaluate(self.repo, op)
 
+    def test_replacement_commit_cannot_hide_protected_edit(self):
+        (self.repo / "manuscript.md").write_bytes(b"altered manuscript\n")
+        child = self.commit()
+        expected = self.assess()
+        self.assertIn("SCOPE_COMPLEMENT_MUTATED", expected["blockers"])
+        sibling = self.git("commit-tree", self.before + "^{tree}", "-p", self.before,
+                           "-m", "unchanged sibling").strip()
+        self.git("replace", child, sibling)
+        self.assertEqual(self.assess(), expected)
+        self.assertEqual(self.git("rev-parse", "refs/replace/" + child).strip(), sibling)
+
+    def test_replacement_tree_cannot_hide_protected_deletion(self):
+        (self.repo / "manuscript.md").unlink()
+        child = self.commit()
+        expected = self.assess()
+        self.assertIn("SCOPE_COMPLEMENT_MUTATED", expected["blockers"])
+        self.git("replace", child + "^{tree}", self.before + "^{tree}")
+        self.assertEqual(self.assess(), expected)
+
+    def test_replacement_cannot_collapse_ordered_merge_parents(self):
+        self.git("checkout", "-qb", "other")
+        (self.repo / "manuscript.md").write_bytes(b"other branch\n")
+        other = self.commit()
+        self.git("checkout", "-q", self.default_branch)
+        (self.repo / "native.c").write_bytes(b"int x = 2;\n")
+        first = self.commit()
+        self.git("merge", "--no-ff", "-qm", "merge", "other")
+        merge = self.git("rev-parse", "HEAD").strip()
+        expected = self.assess(before_commit=first)
+        self.assertEqual(expected["after_parent_commits_ordered"], [first, other])
+        substitute = self.git("commit-tree", merge + "^{tree}", "-p", first,
+                              "-m", "single parent").strip()
+        self.git("replace", merge, substitute)
+        self.assertEqual(self.assess(before_commit=first), expected)
+
     def test_authorized_mutation_preserves_full_complement(self):
         (self.repo / "native.c").write_bytes(b"int x = 2;\n")
         self.commit()

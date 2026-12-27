@@ -24,7 +24,7 @@ class ScopeError(ValueError):
 
 
 def _git(repo: Path, *args: str) -> bytes:
-    p = subprocess.run(["git", "-C", str(repo), *args], capture_output=True)
+    p = subprocess.run(["git", "--no-replace-objects", "-C", str(repo), *args], capture_output=True)
     if p.returncode:
         raise ScopeError("SCOPE_GIT_COLLECTION_FAILED: " + p.stderr.decode("utf-8", "replace")[:500])
     return p.stdout
