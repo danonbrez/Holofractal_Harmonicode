@@ -395,3 +395,11 @@ If a genuine external blocker prevents full completion, preserve the completed c
 - Keep verified implementation claims separate from user-supplied architectural specifications and unexecuted proof obligations. Resolve integration gaps cumulatively without reopening prior mathematics unless new concrete conflicting evidence is found.
 
 **Agent decision rule:** Failed integration requires root-cause diagnosis and full contract repair, not agent-authored capability suppression. Preserve frozen-layer guards and protected VM81 authority while restoring all compatible native capabilities through Pass 219/220.
+
+## 16. PR #914 implementation checkpoints
+
+Read the [HHS specification implementation report](https://github.com/danonbrez/Holofractal_Harmonicode/blob/checkpoint/pr914-spec-checkpoints/docs/operations/checkpoints/PR914_IMPLEMENTATION_STATUS.md) before assessing remaining work or claiming closure. Check the latest entry against the current PR head. The report is evidence and confers no authority.
+
+For each material implementation or validation change, append a numbered, dated checkpoint to `docs/operations/checkpoints/PR914_IMPLEMENTATION_STATUS.md` on `checkpoint/pr914-spec-checkpoints`. Start from the current checkpoint tip. Preserve every existing byte as a prefix, verify the diff contains only the new entry, and fast-forward without rewriting history. If the tip moves, reread it and reapply only the new entry. Record corrections in a later entry and retain the original.
+
+Bind each entry to the assessed branch and full SHA, affected requirements, changes, commands or workflow IDs, actual checkout SHA, executed results, evidence links, blockers and next action. Distinguish fixture, synthetic merge, exact-head and production evidence. Preserve prior dispositions, source custody and G0–G7. Keep checkpoint updates separate from implementation commits.
