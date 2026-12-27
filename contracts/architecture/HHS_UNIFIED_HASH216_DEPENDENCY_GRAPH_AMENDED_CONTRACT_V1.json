@@ -1,0 +1,5469 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hhs:contract:unified-hash216-dependency-graph:v1",
+  "title": "HHS Unified Hash216 Dependency Graph — Amended Generation Contract V1",
+  "description": "Read-only candidate graph schema and semantic validation contract. It preserves one VM81/Hash72/Hash216 authority spine and creates no mutation, receipt, scheduler, persistence, deployment, or truth authority.",
+  "x-hhs-contract-status": "PROPOSED_AMENDMENT_NOT_YET_REPOSITORY_CANONICAL",
+  "x-hhs-review": {
+    "review_type": "READ_ONLY_CONTRACT_REVIEW",
+    "disposition": "SOURCE_CORRECTED_COMPLETE_ARTIFACT_VALIDATED_REPOSITORY_COMMIT_OPEN",
+    "repository": "danonbrez/Holofractal_Harmonicode",
+    "pull_request": 914,
+    "head_commit": "27402246e5f97ff8411ae8eecb2c44c25abe6af3",
+    "base_commit": "26fc1403bfbc0a867371d2020c995d0c4e50c28c",
+    "source_bindings": {
+      "AGENTS.md_blob": "7d598f1a69c9f6a92ace4fcf0d9e78b20bc8ec91",
+      "continuation_custody_path": "tools/hhs_pr914_continuation_custody_v1.py",
+      "continuation_custody_blob": "7868731bf5c04c450ae94789b3e535b1ae1868eb",
+      "compatibility_shim_path": "hhs_general_runtime_layer_v1.py",
+      "compatibility_shim_blob": "2dddf9d47e1b846b0799a5b6dafa8cff887566aa",
+      "AGENTS.md_ref": "27402246e5f97ff8411ae8eecb2c44c25abe6af3",
+      "AGENTS.md_required_sections": [
+        7,
+        16
+      ]
+    },
+    "existing_generated_graph": {
+      "path": "artifacts/repository_index/REPOSITORY_HASH216_DEPENDENCY_GRAPH.json",
+      "blob": "f792ccc595aca04c708623a2a913f8ca3687d9f8",
+      "schema": "HHS_REPOSITORY_HASH216_FILE_DEPENDENCY_INDEX_V1",
+      "source_commit": "a581c431579a8cc7d19eeb337dcf3fa0087c0958",
+      "source_tree": "8252bd837a0e7f998240841679e48a8c9f63d87c",
+      "hash72_symbol_length": 72,
+      "hash216_symbol_length": 216,
+      "candidate_only": true,
+      "read_only_discovery": true,
+      "canonical_authority": false,
+      "current_head_coverage": "NOT_CURRENT_HEAD; exact-source rebinding required"
+    },
+    "checkpoint_reconciliation": {
+      "implementation_branch_reachable_commits": [
+        "884744e282457d15d5c617db6ea021b030e30540",
+        "848ee12a912d414f16dff1e706701bae7a1d2e9c"
+      ],
+      "implementation_head_parent": "848ee12a912d414f16dff1e706701bae7a1d2e9c",
+      "checkpoint_branch": "checkpoint/pr914-spec-checkpoints",
+      "checkpoint_tip": "99342afa5492abd69aa2de1c4a72d9ef800833ed",
+      "checkpoint_report_path": "docs/operations/checkpoints/PR914_IMPLEMENTATION_STATUS.md",
+      "checkpoint_report_blob": "6f4c85792429955e814023ca4797ae76715225e3",
+      "checkpoint_0006_assessed_head": "27402246e5f97ff8411ae8eecb2c44c25abe6af3",
+      "latest_entry_matches_current_head": true,
+      "checkpoint_history": [
+        "9b5d8f45af58cb615986036fad06d039d4b94349",
+        "e03cf2621396a3406a129ea933adaaf4a475c194",
+        "e369ef6dd23dd3336aa0172ed3fa4f92e2f36b45",
+        "99342afa5492abd69aa2de1c4a72d9ef800833ed"
+      ],
+      "checkpoint_directory_present_at_implementation_head": false,
+      "classification": "INTENTIONAL_COMPLIANT_SEPARATE_APPEND_ONLY_HISTORY",
+      "integration_defect": false,
+      "authority": "Evidence only; no admission, merge, deployment, or production authority."
+    },
+    "current_custody_boundary": {
+      "ordered_root216_length": 216,
+      "ordered_receipt_hash72_length": 72,
+      "registry_identity_and_lineage": "Separate lowercase 64-character SHA-256 values",
+      "transition_image_verification": "Native TransitionViewV1 size, SHA-256 identity, and native verifier checked as custody evidence",
+      "candidate_result": "CANDIDATE_READY_ADMISSION_OPEN",
+      "public_endpoint_or_vm81_write": false,
+      "reader_toctou": "Final independent current/review reread only; future VM81 handoff revalidation remains open"
+    },
+    "raw_pr_associated_checks": {
+      "total": 111,
+      "completed": 111,
+      "success": 105,
+      "skipped": 6,
+      "failure": 0,
+      "cancelled": 0,
+      "pending": 0,
+      "legacy_commit_status_contexts": 0,
+      "skipped_names": [
+        "evidence-closure",
+        "aarch64-canonical-replay",
+        "bounded-final-gate",
+        "deploy-exact-main",
+        "merge",
+        "validate"
+      ],
+      "scope": "Raw PR-associated check-run listing at the recorded head; not an exact-head/synthetic/stale/duplicate-filtered acceptance archive.",
+      "release_gates_closed": false
+    },
+    "open_loci_preserved": [
+      "PUBLISHER_PROVISIONING",
+      "AUTHORIZED_TRANSITION_REFERENCE",
+      "SIGNED_VM81_ADMISSION",
+      "HASH72_RECEIPT",
+      "HASH216_PERSISTENCE",
+      "INDEPENDENT_EGRESS_REPLAY",
+      "REGISTRY_LINEAGE_TOCTOU",
+      "REPOSITORY_CONTRACT_COMMIT",
+      "RELEASE_GATE"
+    ],
+    "not_performed": [
+      "No repository write",
+      "No native or QSD execution",
+      "No signed VM81 admission",
+      "No canonical Hash72 receipt mint",
+      "No canonical Hash216 persistence",
+      "No independent native egress replay",
+      "No merge",
+      "No deployment",
+      "No production authorization"
+    ],
+    "exact_source_correction": {
+      "prior_incorrect_binding": {
+        "ref": "main",
+        "blob": "267a867cd96655f0547654e618979a17dad57730"
+      },
+      "correct_binding": {
+        "ref": "27402246e5f97ff8411ae8eecb2c44c25abe6af3",
+        "blob": "7d598f1a69c9f6a92ace4fcf0d9e78b20bc8ec91"
+      },
+      "section_16": "PR #914 implementation checkpoints are append-only on checkpoint/pr914-spec-checkpoints, separate from implementation commits; corrections are later entries and original bytes are retained.",
+      "prior_checkpoint_integration_defect_framing": "WITHDRAWN"
+    },
+    "repository_commit_requirement": {
+      "required": true,
+      "required_repository_path": "contracts/architecture/HHS_UNIFIED_HASH216_DEPENDENCY_GRAPH_AMENDED_CONTRACT_V1.json",
+      "committed": false,
+      "repository_canonical": false,
+      "rule": "Artifact-library persistence and schema validation do not satisfy repository commitment. No repository write is claimed or authorized by this correction."
+    },
+    "pass190_source_census": {
+      "source_commit": "27402246e5f97ff8411ae8eecb2c44c25abe6af3",
+      "method": "Read-only JSON parsing and Python AST literal extraction; no repository code execution.",
+      "base": {
+        "pure": 9,
+        "mutation": 1,
+        "total": 10
+      },
+      "iteration6_additions": {
+        "pure": 10,
+        "mutation": 11,
+        "total": 21
+      },
+      "iteration7_additions": {
+        "pure": 2,
+        "mutation": 9,
+        "total": 11
+      },
+      "total": {
+        "pure": 21,
+        "mutation": 21,
+        "operations": 42,
+        "distinct_operation_ids": 42
+      },
+      "worker_eligibility": "Only the 21 effect_class=pure operations satisfy the registered purity prerequisite; all other applicable runtime gates remain.",
+      "sources": [
+        {
+          "path": "native_projects/hhs_pass190_operation_fabric/registry/HHS_OPERATION_REGISTRY_V1.json",
+          "blob": "44528eed4df67cf2051ad922c5b5f1e408823ee6",
+          "sha256": "bc8b320241b2a457c265379cb2e887a0d7a491e96ee004ceff1639eea2cdc4b1"
+        },
+        {
+          "path": "native_projects/hhs_pass190_operation_fabric/python/hhs_pass190_iteration6_registry.py",
+          "blob": "8e3ac6dd50fffcc6bac49df580fd4021a7a68202",
+          "sha256": "a676ca09cb70ae2b0e8b5400135dd2fe144d5615486c79afc2db9daaabf4304b"
+        },
+        {
+          "path": "native_projects/hhs_pass190_operation_fabric/python/hhs_pass190_iteration7_registry.py",
+          "blob": "d5604223b053c7ad1b30fac1df79d9f57fd83a4a",
+          "sha256": "487ae77c9493aa9d152c0a49a558d7be702fe273dd28778e2067ddb65132af2d"
+        }
+      ]
+    }
+  },
+  "x-hhs-relation-precedence": {
+    "depends_on": "TO_BEFORE_FROM",
+    "submits_to_vm81": "FROM_BEFORE_TO",
+    "emits_hash72": "FROM_BEFORE_TO",
+    "commits_hash216": "FROM_BEFORE_TO",
+    "replays_via": "TO_BEFORE_FROM",
+    "wraps_shim": "TO_BEFORE_FROM",
+    "propagates_constraint": "FROM_BEFORE_TO",
+    "projects_to": "FROM_BEFORE_TO"
+  },
+  "x-hhs-validation-rules": [
+    {
+      "id": "T0",
+      "name": "PRECEDENCE_DAG_AND_FIXED_POINT_COMPILATION",
+      "rule": "Build a derived precedence graph only from edges whose precedence is not NONE. For TO_BEFORE_FROM orient to→from; for FROM_BEFORE_TO orient from→to. The compiled precedence graph must be acyclic. A bounded fixed-point cycle must be represented inside one FIXED_POINT_REGION node with validated entry, exit, internal edges, exact iteration bound, convergence, rejection, and exact-time contracts; its internal cycle must not remain in the compiled precedence graph. No implicit SCC collapse is permitted.",
+      "reject": [
+        "EXECUTION_CYCLE_UNCOLLAPSED",
+        "FIXED_POINT_CONTRACT_INVALID",
+        "PRECEDENCE_SEMANTICS_MISSING"
+      ]
+    },
+    {
+      "id": "T1",
+      "name": "STRATUM_AND_RELATION_LEGALITY",
+      "rule": "For depends_on, stratum(from) must be greater than or equal to stratum(to). submits_to_vm81 is a higher-or-equal-stratum flow into the unique S1 VM81 authority and is not a reverse dependency. projects_to and propagates_constraint are non-mutating flows and cannot create canonical authority. wraps_shim must point from the shim to its canonical implementation. Every relation must use its declared precedence semantics; mixed subject/object direction must not be topologically interpreted by relation name alone.",
+      "reject": [
+        "STRATUM_DEPENDENCY_INVERSION",
+        "RELATION_ENDPOINT_INVALID",
+        "RELATION_PRECEDENCE_MISMATCH"
+      ]
+    },
+    {
+      "id": "T2",
+      "name": "SINGLE_CANONICAL_MUTATION_AND_RECEIPT_SPINE",
+      "rule": "Require exactly one source-bound node for each role CANONICAL_VM81_ADMISSION, CANONICAL_HASH72_MINT, and CANONICAL_HASH216_PERSISTENCE, all on the same inherited authority spine. Only the canonical VM81 node may have mutation_capability=CANONICAL. Candidate S2/S3/S4/S5 nodes may submit proposals but acquire no mutation, receipt, persistence, scheduler, or truth authority from having a path to VM81. A singleton_vm81 label or pathname alone is not evidence; native contract and implementation bindings are mandatory.",
+      "reject": [
+        "DUPLICATE_VM81_AUTHORITY",
+        "DUPLICATE_HASH72_AUTHORITY",
+        "DUPLICATE_HASH216_AUTHORITY",
+        "CANDIDATE_PROMOTED_TO_MUTATOR",
+        "AUTHORITY_BINDING_UNVERIFIED"
+      ]
+    },
+    {
+      "id": "T3",
+      "name": "ORDERED_HASH72_BEFORE_HASH216",
+      "rule": "Every canonical Hash216 commitment must reference an ordered, nonempty, gap-free sequence of verified Hash72 receipt identities for the same transition and parent lineage. The applicable native receipt contract determines the required receipt count, including a three-Hash72 profile only where that profile is explicitly bound. Hash72 evidence must precede Hash216 commitment in the derived precedence graph. Candidate/projection Hash216 roots must use projects_to or equivalent read-only binding, never a canonical commits_hash216 edge.",
+      "reject": [
+        "HASH216_WITHOUT_HASH72",
+        "RECEIPT_SEQUENCE_GAP",
+        "RECEIPT_TRANSITION_MISMATCH",
+        "PROJECTION_PROMOTED_TO_COMMITMENT"
+      ]
+    },
+    {
+      "id": "T4",
+      "name": "PASS190_REGISTRATION_PURITY_AND_EXACT_TIME",
+      "rule": "Preserve every registered Pass 190 operation, but set execution_eligibility=ELIGIBLE only when the exact registered effect_class is the string pure. Other registered operations remain present as REGISTERED_NOT_WORKER_EXECUTABLE, BLOCKED, or UNVERIFIED according to evidence; registration alone never implies purity or execution. All schedule, heartbeat, retry, lease, start, completion, and iteration-time coordinates are exact decimal integer nanoseconds. No worker-local canonical queue or second scheduler is permitted.",
+      "reject": [
+        "PASS190_PURITY_INFERRED",
+        "NONPURE_WORKER_EXECUTION",
+        "FLOAT_TIME_AUTHORITY",
+        "DUPLICATE_SCHEDULER"
+      ],
+      "source_bound_census": {
+        "source_commit": "27402246e5f97ff8411ae8eecb2c44c25abe6af3",
+        "registered": 42,
+        "pure_prerequisite": 21,
+        "mutation": 21,
+        "all_operation_ids_distinct": true,
+        "all_must_survive_compilation": true
+      }
+    },
+    {
+      "id": "T5",
+      "name": "SHIM_DELEGATION_AND_CARDINALITY",
+      "rule": "Classify a compatibility shim only from actual delegation source evidence, not from its path. Use from=shim, to=canonical implementation, relation=wraps_shim, precedence=TO_BEFORE_FROM. Each shim ABI-entry node must resolve to exactly one primary canonical target; multi-symbol wrappers must be split per exported entry or governed by a separate composition contract. The shim must not contain execution logic, admission, mutation, receipt, scheduler, or persistence authority.",
+      "reject": [
+        "SHIM_INFERRED_FROM_PATH",
+        "SHIM_TARGET_CARDINALITY_INVALID",
+        "SHIM_CONTAINS_AUTHORITY",
+        "SHIM_DIRECTION_INVALID"
+      ]
+    },
+    {
+      "id": "T6",
+      "name": "IDENTITY_AND_ORDERED_SEMANTICS_PRESERVATION",
+      "rule": "Node identity must use a typed canonical key bound to exact source and symbol, never title similarity. Preserve object/cell identity, ordered products, demarcation/fold structure, List positions, lexical widths, leading zeros, source provenance, native equality LHS/RHS mediation, and open guards. No commutative reordering, reassociation, scalar projection, or object aliasing may be introduced by graph compaction. Re-keying requires an explicit alias/non-loss record.",
+      "reject": [
+        "TITLE_BASED_MERGE",
+        "ORDERED_IDENTITY_COLLAPSE",
+        "LEXICAL_IDENTITY_LOSS",
+        "NATIVE_EQUALITY_REINTERPRETED"
+      ]
+    },
+    {
+      "id": "T7",
+      "name": "SCOPED_EXACT_HEAD_EVIDENCE_AND_MONOTONICITY",
+      "rule": "VERIFIED applies only to an explicit verification scope and profile. Each verified claim must bind a full 40-character commit, source tree/digest, checkout class, evidence identity, and applicable run/receipt/replay identities. EXACT_HEAD requires checkout_commit=head_commit and matching source digest; SYNTHETIC_MERGE success is separate. SKIPPED, PENDING, CANCELLED, stale, failed, or unbound evidence never counts as a pass. A replay reference alone does not establish current-head evidence. For every dependency required for scope S, the dependency must carry evidence covering S; otherwise the dependent claim is narrowed, OPEN, or UNVERIFIED. Contract presence and fixture values are not runtime evidence.",
+      "reject": [
+        "VERIFIED_WITHOUT_EXACT_IDENTITY",
+        "SKIPPED_COUNTED_AS_PASS",
+        "SYNTHETIC_COUNTED_AS_EXACT_HEAD",
+        "EVIDENCE_SCOPE_OVERCLAIM",
+        "DEPENDENCY_EVIDENCE_INSUFFICIENT"
+      ]
+    },
+    {
+      "id": "T8",
+      "name": "OPEN_LOCUS_AND_COMPACTION_NON_LOSS",
+      "rule": "Every known open obligation must have an open_locus record and every inventory entry must survive compilation as a node or an assessed disposition with a non_loss_record. Graph compaction must prove that the union of emitted nodes, aliases, non-loss records, and open loci covers the pre-compaction inventory. Blocked, security-risk, superseded, duplicate, obsolete, unresolved, and foreign entries must never be silently omitted.",
+      "reject": [
+        "OPEN_LOCUS_OMITTED",
+        "COMPACTION_NON_LOSS_FAILURE",
+        "UNASSESSED_INVENTORY_ENTRY"
+      ]
+    },
+    {
+      "id": "T9",
+      "name": "NATIVE_ADDRESS_REPRESENTATION_BINDING",
+      "rule": "PASS191_SYMBOL72 values are exactly 72 native symbols and PASS191_SYMBOL216 values are exactly 216 native symbols. Do not replace them with 18- or 54-character hexadecimal patterns. SHA-256 identities remain separate 64-lowercase-hex evidence fields. PINNED_NATIVE_OTHER is allowed only with an exact native contract, representation, length, and equivalence witness; no conversion or encoding is silently authoritative.",
+      "reject": [
+        "NATIVE_ADDRESS_WIDTH_MISMATCH",
+        "HEX_DIGEST_RECLASSIFIED_AS_NATIVE_ADDRESS",
+        "UNBOUND_ADDRESS_CONVERSION"
+      ]
+    },
+    {
+      "id": "T10",
+      "name": "COMPLETE_TYPED_INVENTORY_COVERAGE",
+      "rule": "Compile the union of canonical registries and repository-wide discovery for every C/C++ ABI entry, every registered Pass 190 operation, every Lane 5 service/capability, and every Module 61 through 142 circuit. Modules 61–142 are inclusive. For each inventory, expected_keys must equal the set of disposition keys; missing_keys and unexpected_keys must be empty before COMPLETE. Existing indices aid discovery but do not bound the inventory. Every non-NODE disposition requires an assessed non-loss record.",
+      "reject": [
+        "INVENTORY_INCOMPLETE",
+        "INVENTORY_UNEXPECTED_ENTRY",
+        "MODULE_RANGE_GAP",
+        "NON_LOSS_RECORD_MISSING"
+      ]
+    },
+    {
+      "id": "T11",
+      "name": "REGISTRY_LINEAGE_TOCTOU_AT_VM81_HANDOFF",
+      "rule": "The future signed VM81 handoff must revalidate, under the native admission serialization/lock, the exact registry root, parent position, identity digest, lineage digest, transition-image SHA-256, ordered roots/receipts, registry and revocation revisions, and review/current publication revisions used during candidate custody. Any change, tombstone, revocation, or unavailable fresh witness must reject with REGISTRY_LINEAGE_TOCTOU or restart reconciliation before admission. The custody-reader final reread alone does not close this handoff obligation. No accept-then-repair path is permitted.",
+      "reject": [
+        "REGISTRY_LINEAGE_TOCTOU",
+        "PARENT_TOMBSTONED_OR_REVOKED",
+        "STALE_TRANSITION_REFERENCE",
+        "HANDOFF_REVALIDATION_MISSING"
+      ]
+    },
+    {
+      "id": "T12",
+      "name": "PROJECTION_AND_FOREIGN_WITNESS_BOUNDARY",
+      "rule": "The compiled graph and its Hash72/Hash216-looking fields are read-only candidate projections with no inherent VM81, receipt, persistence, scheduler, deployment, or truth authority. Existing repository indices remain discovery surfaces and must be rebound to the exact source before current-head use. External/QSD/formal witnesses remain foreign unless the applicable native comparison and execution gates are separately satisfied; no external repository write or execution is authorized by this schema.",
+      "reject": [
+        "GRAPH_AUTHORITY_PROMOTION",
+        "STALE_INDEX_USED_AS_CURRENT_HEAD",
+        "FOREIGN_WITNESS_PROMOTED_TO_NATIVE"
+      ]
+    },
+    {
+      "id": "T13",
+      "name": "SECRET_AND_CAPABILITY_TOKEN_EXCLUSION",
+      "rule": "Administrator capability tokens, credentials, private keys, and bearer material must not appear in graph values, URLs, request bodies, evidence locators, logs, receipts, fixtures, messages, or persisted projects. Evidence locators must be non-secret references. No browser token-issuing endpoint or alternate admission route may be introduced. Suspected secret material must be rejected and handled through the authorized security process, not copied into evidence.",
+      "reject": [
+        "SECRET_MATERIAL_IN_GRAPH",
+        "CAPABILITY_TOKEN_IN_URL",
+        "BROWSER_TOKEN_ISSUANCE_AUTHORITY"
+      ]
+    }
+  ],
+  "x-hhs-release-boundary": {
+    "gates": [
+      "G0",
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "G5",
+      "G6",
+      "G7"
+    ],
+    "rule": "No schema validation, local check, hosted check, checkpoint, candidate computation, or synthetic merge independently closes G0–G7. Exact-head approval, rollback checkpoint, durable evidence, authorized merge, exact-main rerun, and deployment remain separate."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "contract_id",
+    "generation_time_ns",
+    "fixture",
+    "authority",
+    "source",
+    "native_contracts",
+    "inventories",
+    "nodes",
+    "edges",
+    "open_loci",
+    "non_loss_records",
+    "evidence"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "HHS_UNIFIED_HASH216_DEPENDENCY_GRAPH_V1"
+    },
+    "contract_id": {
+      "const": "HHS-UNIFIED-HASH216-DEPENDENCY-GRAPH-CONTRACT-V1"
+    },
+    "generation_time_ns": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)$"
+    },
+    "fixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "is_fixture",
+        "evidence_value",
+        "description"
+      ],
+      "properties": {
+        "is_fixture": {
+          "type": "boolean"
+        },
+        "evidence_value": {
+          "enum": [
+            "NON_EVIDENCE_FIXTURE",
+            "LIVE_GRAPH_NO_INHERENT_EVIDENCE"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "read_only",
+        "candidate_only",
+        "canonical_vm81_mutation_authority",
+        "canonical_hash72_mint_authority",
+        "canonical_hash216_persistence_authority",
+        "canonical_scheduler_authority"
+      ],
+      "properties": {
+        "read_only": {
+          "const": true
+        },
+        "candidate_only": {
+          "const": true
+        },
+        "canonical_vm81_mutation_authority": {
+          "const": false
+        },
+        "canonical_hash72_mint_authority": {
+          "const": false
+        },
+        "canonical_hash216_persistence_authority": {
+          "const": false
+        },
+        "canonical_scheduler_authority": {
+          "const": false
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "base_commit",
+        "head_commit",
+        "checkout_commit",
+        "source_tree",
+        "checkout_class",
+        "source_digest",
+        "contract_refs"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string",
+          "minLength": 1
+        },
+        "base_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "head_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "checkout_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "source_tree": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "checkout_class": {
+          "enum": [
+            "EXACT_HEAD",
+            "SYNTHETIC_MERGE",
+            "EXACT_MAIN",
+            "HISTORICAL_COMMIT",
+            "DIRTY_WORKTREE",
+            "UNKNOWN"
+          ]
+        },
+        "source_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "diff_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "contract_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "blob_sha"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "blob_sha": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "symbol": {
+                "type": "string",
+                "minLength": 1
+              },
+              "contract_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "native_contracts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "contract_id",
+          "address_kind",
+          "representation",
+          "symbol_length",
+          "contract_ref",
+          "authority_class"
+        ],
+        "properties": {
+          "contract_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "address_kind": {
+            "enum": [
+              "HASH72",
+              "HASH216"
+            ]
+          },
+          "representation": {
+            "enum": [
+              "PASS191_SYMBOL72",
+              "PASS191_SYMBOL216",
+              "PINNED_NATIVE_OTHER"
+            ]
+          },
+          "symbol_length": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "contract_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "authority_class": {
+            "enum": [
+              "NATIVE_CONTRACT",
+              "FOREIGN_WITNESS",
+              "ILLUSTRATIVE_NON_EVIDENCE",
+              "UNVERIFIED"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "representation": {
+                  "const": "PASS191_SYMBOL72"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "address_kind": {
+                  "const": "HASH72"
+                },
+                "symbol_length": {
+                  "const": 72
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "representation": {
+                  "const": "PASS191_SYMBOL216"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "address_kind": {
+                  "const": "HASH216"
+                },
+                "symbol_length": {
+                  "const": 216
+                }
+              }
+            }
+          }
+        ]
+      },
+      "uniqueItems": true
+    },
+    "inventories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "inventory_id",
+          "kind",
+          "source_refs",
+          "expected_keys",
+          "dispositions",
+          "coverage"
+        ],
+        "properties": {
+          "inventory_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "C_CPP_ABI",
+              "PASS190_OPERATION",
+              "LANE5_SERVICE",
+              "MODULE_61_142_CIRCUIT",
+              "OTHER_PINNED_CONTRACT"
+            ]
+          },
+          "source_refs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "path",
+                "blob_sha"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "blob_sha": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{40}$"
+                },
+                "symbol": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "contract_id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "expected_keys": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "dispositions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "inventory_key",
+                "node_id",
+                "disposition",
+                "non_loss_record_id",
+                "evidence_refs"
+              ],
+              "properties": {
+                "inventory_key": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "node_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "disposition": {
+                  "enum": [
+                    "NODE",
+                    "ALIAS",
+                    "DUPLICATE",
+                    "BLOCKED",
+                    "SECURITY_RISK",
+                    "SUPERSEDED",
+                    "OBSOLETE",
+                    "OPEN",
+                    "UNVERIFIED"
+                  ]
+                },
+                "non_loss_record_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "evidence_refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "uniqueItems": true
+                }
+              }
+            }
+          },
+          "coverage": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "expected_count",
+              "disposition_count",
+              "missing_keys",
+              "unexpected_keys",
+              "status"
+            ],
+            "properties": {
+              "expected_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "disposition_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "missing_keys": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              },
+              "unexpected_keys": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              },
+              "status": {
+                "enum": [
+                  "COMPLETE",
+                  "INCOMPLETE",
+                  "UNVERIFIED"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "node_id",
+          "kind",
+          "stratum",
+          "canonical_key",
+          "source_refs",
+          "contract_refs",
+          "evidence_status",
+          "verification_claims",
+          "authority_roles",
+          "mutation_capability",
+          "candidate_only",
+          "native_addresses",
+          "open_obligation_ids",
+          "implementation_attrs"
+        ],
+        "properties": {
+          "node_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "FROZEN_ALGEBRAIC_CORE",
+              "C_CPP_ABI",
+              "PASS190_OPERATION",
+              "LANE5_SERVICE",
+              "MODULE_CIRCUIT",
+              "VM81_ADMISSION",
+              "HASH72_RECEIPT",
+              "HASH216_COMMITMENT",
+              "COMPATIBILITY_SHIM",
+              "RELATIONAL_REASONING",
+              "KNOWLEDGE_INDEX",
+              "WORKSPACE_MODALITY",
+              "FIXED_POINT_REGION",
+              "REPLAY_VERIFIER",
+              "PROJECTION"
+            ]
+          },
+          "stratum": {
+            "enum": [
+              "S0",
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5"
+            ]
+          },
+          "canonical_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_refs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "path",
+                "blob_sha"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "blob_sha": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{40}$"
+                },
+                "symbol": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "contract_id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "uniqueItems": true
+          },
+          "contract_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "evidence_status": {
+            "enum": [
+              "VERIFIED",
+              "IMPLEMENTED_UNRECEIPTED",
+              "CONTRACTED",
+              "OPEN",
+              "UNVERIFIED"
+            ]
+          },
+          "verification_claims": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "claim_id",
+                "scope",
+                "status",
+                "verification_profile",
+                "source_commit",
+                "checkout_class",
+                "source_digest",
+                "evidence_ids",
+                "run_ids",
+                "receipt_ids",
+                "replay_ids"
+              ],
+              "properties": {
+                "claim_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "scope": {
+                  "enum": [
+                    "SOURCE_CONFORMANCE",
+                    "NATIVE_EXECUTION",
+                    "EXACT_HEAD_CI",
+                    "VM81_ADMISSION",
+                    "HASH72_RECEIPT",
+                    "HASH216_PERSISTENCE",
+                    "INDEPENDENT_REPLAY",
+                    "PRODUCTION_DEPLOYMENT",
+                    "INTERFACE_PARITY",
+                    "FOREIGN_WITNESS"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "VERIFIED",
+                    "IMPLEMENTED_UNRECEIPTED",
+                    "CONTRACTED",
+                    "OPEN",
+                    "UNVERIFIED",
+                    "FAILED"
+                  ]
+                },
+                "verification_profile": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_commit": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{40}$"
+                },
+                "checkout_class": {
+                  "enum": [
+                    "EXACT_HEAD",
+                    "SYNTHETIC_MERGE",
+                    "EXACT_MAIN",
+                    "HISTORICAL_COMMIT",
+                    "DIRTY_WORKTREE",
+                    "UNKNOWN"
+                  ]
+                },
+                "source_digest": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "uniqueItems": true
+                },
+                "run_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "uniqueItems": true
+                },
+                "receipt_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "uniqueItems": true
+                },
+                "replay_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "uniqueItems": true
+                }
+              },
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "status": {
+                        "const": "VERIFIED"
+                      }
+                    }
+                  },
+                  "then": {
+                    "anyOf": [
+                      {
+                        "properties": {
+                          "evidence_ids": {
+                            "minItems": 1
+                          }
+                        }
+                      },
+                      {
+                        "properties": {
+                          "run_ids": {
+                            "minItems": 1
+                          }
+                        }
+                      },
+                      {
+                        "properties": {
+                          "receipt_ids": {
+                            "minItems": 1
+                          }
+                        }
+                      },
+                      {
+                        "properties": {
+                          "replay_ids": {
+                            "minItems": 1
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "authority_roles": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "CANONICAL_VM81_ADMISSION",
+                "CANONICAL_HASH72_MINT",
+                "CANONICAL_HASH216_PERSISTENCE"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "mutation_capability": {
+            "enum": [
+              "CANONICAL",
+              "CANDIDATE",
+              "NONE"
+            ]
+          },
+          "candidate_only": {
+            "type": "boolean"
+          },
+          "native_addresses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "representation",
+                "value",
+                "contract_ref",
+                "authority_class"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "HASH72",
+                    "HASH216"
+                  ]
+                },
+                "representation": {
+                  "enum": [
+                    "PASS191_SYMBOL72",
+                    "PASS191_SYMBOL216",
+                    "PINNED_NATIVE_OTHER"
+                  ]
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "contract_ref": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "authority_class": {
+                  "enum": [
+                    "CANONICAL",
+                    "CANDIDATE_PROJECTION",
+                    "HISTORICAL",
+                    "ILLUSTRATIVE_NON_EVIDENCE",
+                    "UNVERIFIED"
+                  ]
+                }
+              },
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "representation": {
+                        "const": "PASS191_SYMBOL72"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "kind": {
+                        "const": "HASH72"
+                      },
+                      "value": {
+                        "minLength": 72,
+                        "maxLength": 72
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "representation": {
+                        "const": "PASS191_SYMBOL216"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "kind": {
+                        "const": "HASH216"
+                      },
+                      "value": {
+                        "minLength": 216,
+                        "maxLength": 216
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "open_obligation_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "implementation_attrs": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "effect_class": {
+                "type": "string",
+                "minLength": 1
+              },
+              "execution_eligibility": {
+                "enum": [
+                  "ELIGIBLE",
+                  "REGISTERED_NOT_WORKER_EXECUTABLE",
+                  "BLOCKED",
+                  "UNVERIFIED",
+                  "NOT_APPLICABLE"
+                ]
+              },
+              "registered": {
+                "type": "boolean"
+              },
+              "scheduler_authority": {
+                "type": "boolean"
+              },
+              "exact_time_ns": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]*)$"
+                }
+              },
+              "fixed_point": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "region_id",
+                  "entry_node_ids",
+                  "exit_node_ids",
+                  "internal_edge_ids",
+                  "iteration_bound",
+                  "convergence_contract_ref",
+                  "rejection_contract_ref",
+                  "exact_time_scope",
+                  "scc_validation_status"
+                ],
+                "properties": {
+                  "region_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "entry_node_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "exit_node_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "internal_edge_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "iteration_bound": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]*)$"
+                  },
+                  "convergence_contract_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rejection_contract_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "exact_time_scope": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "scc_validation_status": {
+                    "enum": [
+                      "VALIDATED",
+                      "OPEN",
+                      "UNVERIFIED"
+                    ]
+                  }
+                }
+              },
+              "shim_delegation_validated": {
+                "type": "boolean"
+              },
+              "module_number": {
+                "type": "integer",
+                "minimum": 61,
+                "maximum": 142
+              },
+              "abi_signature": {
+                "type": "string",
+                "minLength": 1
+              },
+              "native_semantics_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ordered_expression": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_digest": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "custom_extension_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "evidence_status": {
+                  "const": "VERIFIED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "verification_claims": {
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "evidence_status": {
+                  "const": "IMPLEMENTED_UNRECEIPTED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "source_refs": {
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "evidence_status": {
+                  "const": "CONTRACTED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "contract_refs": {
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "evidence_status": {
+                  "const": "OPEN"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "open_obligation_ids": {
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "edge_id",
+          "relation",
+          "from",
+          "to",
+          "precedence",
+          "required_for_scopes",
+          "authority_class",
+          "source_refs",
+          "binding"
+        ],
+        "properties": {
+          "edge_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relation": {
+            "enum": [
+              "depends_on",
+              "submits_to_vm81",
+              "emits_hash72",
+              "commits_hash216",
+              "replays_via",
+              "wraps_shim",
+              "propagates_constraint",
+              "projects_to"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1
+          },
+          "precedence": {
+            "enum": [
+              "TO_BEFORE_FROM",
+              "FROM_BEFORE_TO",
+              "NONE"
+            ]
+          },
+          "required_for_scopes": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "SOURCE_CONFORMANCE",
+                "NATIVE_EXECUTION",
+                "EXACT_HEAD_CI",
+                "VM81_ADMISSION",
+                "HASH72_RECEIPT",
+                "HASH216_PERSISTENCE",
+                "INDEPENDENT_REPLAY",
+                "PRODUCTION_DEPLOYMENT",
+                "INTERFACE_PARITY",
+                "FOREIGN_WITNESS"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "authority_class": {
+            "enum": [
+              "CANONICAL",
+              "CANDIDATE_ONLY",
+              "READ_ONLY",
+              "FOREIGN_WITNESS",
+              "ILLUSTRATIVE_NON_EVIDENCE",
+              "UNVERIFIED"
+            ]
+          },
+          "source_refs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "path",
+                "blob_sha"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "blob_sha": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{40}$"
+                },
+                "symbol": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "contract_id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "uniqueItems": true
+          },
+          "binding": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "transition_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "order": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "receipt_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              },
+              "commitment_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "parent_registry_root_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "parent_position": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 215
+              },
+              "identity_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "lineage_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "transition_image_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "registry_revision": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]*)$"
+              },
+              "revocation_revision": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]*)$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "open_loci": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "locus_id",
+          "category",
+          "status",
+          "node_ids",
+          "required_for_scopes",
+          "evidence_refs",
+          "unresolved_obligation",
+          "next_action"
+        ],
+        "properties": {
+          "locus_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "enum": [
+              "PUBLISHER_PROVISIONING",
+              "AUTHORIZED_TRANSITION_REFERENCE",
+              "SIGNED_VM81_ADMISSION",
+              "HASH72_RECEIPT",
+              "HASH216_PERSISTENCE",
+              "INDEPENDENT_EGRESS_REPLAY",
+              "REGISTRY_LINEAGE_TOCTOU",
+              "CHECKPOINT_INTEGRATION",
+              "EXACT_HEAD_CI",
+              "NATIVE_CROSSWALK",
+              "FOREIGN_EXECUTION",
+              "RELEASE_GATE",
+              "OTHER"
+            ]
+          },
+          "status": {
+            "enum": [
+              "OPEN",
+              "BLOCKED",
+              "UNVERIFIED",
+              "RESOLVED_WITH_EVIDENCE"
+            ]
+          },
+          "node_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "required_for_scopes": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "SOURCE_CONFORMANCE",
+                "NATIVE_EXECUTION",
+                "EXACT_HEAD_CI",
+                "VM81_ADMISSION",
+                "HASH72_RECEIPT",
+                "HASH216_PERSISTENCE",
+                "INDEPENDENT_REPLAY",
+                "PRODUCTION_DEPLOYMENT",
+                "INTERFACE_PARITY",
+                "FOREIGN_WITNESS"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "unresolved_obligation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "next_action": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "non_loss_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "record_id",
+          "inventory_id",
+          "original_key",
+          "disposition",
+          "source_refs",
+          "reason",
+          "preserved_capabilities",
+          "surviving_node_ids",
+          "unresolved_obligation_ids",
+          "evidence_refs",
+          "review_status"
+        ],
+        "properties": {
+          "record_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "inventory_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "original_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "disposition": {
+            "enum": [
+              "NODE",
+              "ALIAS",
+              "DUPLICATE",
+              "BLOCKED",
+              "SECURITY_RISK",
+              "SUPERSEDED",
+              "OBSOLETE",
+              "OPEN",
+              "UNVERIFIED"
+            ]
+          },
+          "source_refs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "path",
+                "blob_sha"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "blob_sha": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{40}$"
+                },
+                "symbol": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "contract_id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "preserved_capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "surviving_node_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "unresolved_obligation_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "review_status": {
+            "enum": [
+              "ASSESSED",
+              "PENDING_REVIEW",
+              "BLOCKED"
+            ]
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runs",
+        "receipts",
+        "hash216_commitments",
+        "replays",
+        "artifacts"
+      ],
+      "properties": {
+        "runs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "run_id",
+              "job_id",
+              "run_attempt",
+              "workflow_path",
+              "head_commit",
+              "checkout_commit",
+              "checkout_class",
+              "conclusion",
+              "source_digest",
+              "scope",
+              "evidence_locator"
+            ],
+            "properties": {
+              "run_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "job_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "run_attempt": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "workflow_path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "head_commit": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "checkout_commit": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "checkout_class": {
+                "enum": [
+                  "EXACT_HEAD",
+                  "SYNTHETIC_MERGE",
+                  "EXACT_MAIN",
+                  "HISTORICAL_COMMIT",
+                  "DIRTY_WORKTREE",
+                  "UNKNOWN"
+                ]
+              },
+              "conclusion": {
+                "enum": [
+                  "SUCCESS",
+                  "FAILURE",
+                  "SKIPPED",
+                  "CANCELLED",
+                  "PENDING",
+                  "UNKNOWN"
+                ]
+              },
+              "source_digest": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "scope": {
+                "type": "string",
+                "minLength": 1
+              },
+              "log_archive_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "evidence_locator": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "receipts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "receipt_id",
+              "native_address",
+              "transition_id",
+              "parent_receipt_id",
+              "parent_transition_id",
+              "sequence",
+              "source_commit",
+              "verification_status",
+              "evidence_locator"
+            ],
+            "properties": {
+              "receipt_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "native_address": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "representation",
+                  "value",
+                  "contract_ref",
+                  "authority_class"
+                ],
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "HASH72",
+                      "HASH216"
+                    ]
+                  },
+                  "representation": {
+                    "enum": [
+                      "PASS191_SYMBOL72",
+                      "PASS191_SYMBOL216",
+                      "PINNED_NATIVE_OTHER"
+                    ]
+                  },
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "contract_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "authority_class": {
+                    "enum": [
+                      "CANONICAL",
+                      "CANDIDATE_PROJECTION",
+                      "HISTORICAL",
+                      "ILLUSTRATIVE_NON_EVIDENCE",
+                      "UNVERIFIED"
+                    ]
+                  }
+                },
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "representation": {
+                          "const": "PASS191_SYMBOL72"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "kind": {
+                          "const": "HASH72"
+                        },
+                        "value": {
+                          "minLength": 72,
+                          "maxLength": 72
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "representation": {
+                          "const": "PASS191_SYMBOL216"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "kind": {
+                          "const": "HASH216"
+                        },
+                        "value": {
+                          "minLength": 216,
+                          "maxLength": 216
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "transition_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "parent_receipt_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "parent_transition_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "source_commit": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "hash216_commitment_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "verification_status": {
+                "enum": [
+                  "VERIFIED",
+                  "UNVERIFIED",
+                  "REJECTED",
+                  "OPEN"
+                ]
+              },
+              "evidence_locator": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "hash216_commitments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "commitment_id",
+              "native_address",
+              "transition_id",
+              "hash72_receipt_ids",
+              "ordered",
+              "parent_commitment_id",
+              "persistence_status",
+              "replay_evidence_ids",
+              "source_commit",
+              "evidence_locator"
+            ],
+            "properties": {
+              "commitment_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "native_address": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "representation",
+                  "value",
+                  "contract_ref",
+                  "authority_class"
+                ],
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "HASH72",
+                      "HASH216"
+                    ]
+                  },
+                  "representation": {
+                    "enum": [
+                      "PASS191_SYMBOL72",
+                      "PASS191_SYMBOL216",
+                      "PINNED_NATIVE_OTHER"
+                    ]
+                  },
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "contract_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "authority_class": {
+                    "enum": [
+                      "CANONICAL",
+                      "CANDIDATE_PROJECTION",
+                      "HISTORICAL",
+                      "ILLUSTRATIVE_NON_EVIDENCE",
+                      "UNVERIFIED"
+                    ]
+                  }
+                },
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "representation": {
+                          "const": "PASS191_SYMBOL72"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "kind": {
+                          "const": "HASH72"
+                        },
+                        "value": {
+                          "minLength": 72,
+                          "maxLength": 72
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "representation": {
+                          "const": "PASS191_SYMBOL216"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "kind": {
+                          "const": "HASH216"
+                        },
+                        "value": {
+                          "minLength": 216,
+                          "maxLength": 216
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "transition_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "hash72_receipt_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "ordered": {
+                "const": true
+              },
+              "parent_commitment_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "persistence_status": {
+                "enum": [
+                  "PERSISTED",
+                  "CANDIDATE_ONLY",
+                  "OPEN",
+                  "UNVERIFIED",
+                  "REJECTED"
+                ]
+              },
+              "replay_evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              },
+              "source_commit": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "evidence_locator": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "replays": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "replay_id",
+              "source_commit",
+              "checkout_class",
+              "target_hash216_id",
+              "independent",
+              "result",
+              "failures",
+              "source_digest",
+              "evidence_locator"
+            ],
+            "properties": {
+              "replay_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_commit": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "checkout_class": {
+                "enum": [
+                  "EXACT_HEAD",
+                  "SYNTHETIC_MERGE",
+                  "EXACT_MAIN",
+                  "HISTORICAL_COMMIT",
+                  "DIRTY_WORKTREE",
+                  "UNKNOWN"
+                ]
+              },
+              "target_hash216_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "independent": {
+                "type": "boolean"
+              },
+              "result": {
+                "enum": [
+                  "PASS",
+                  "FAIL",
+                  "OPEN",
+                  "UNVERIFIED"
+                ]
+              },
+              "failures": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              },
+              "source_digest": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "evidence_locator": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "evidence_id",
+              "kind",
+              "source_commit",
+              "source_digest",
+              "scope",
+              "result",
+              "evidence_locator"
+            ],
+            "properties": {
+              "evidence_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_commit": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "source_digest": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "scope": {
+                "type": "string",
+                "minLength": 1
+              },
+              "result": {
+                "enum": [
+                  "PASS",
+                  "FAIL",
+                  "SKIPPED",
+                  "PENDING",
+                  "OPEN",
+                  "UNVERIFIED"
+                ]
+              },
+              "evidence_locator": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "fixture": {
+            "properties": {
+              "is_fixture": {
+                "const": false
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "inventories": {
+            "minItems": 4
+          },
+          "native_contracts": {
+            "minItems": 2
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "commitSha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "decimalInteger": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)$"
+    },
+    "sourceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "blob_sha"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "blob_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contract_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "fixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "is_fixture",
+        "evidence_value",
+        "description"
+      ],
+      "properties": {
+        "is_fixture": {
+          "type": "boolean"
+        },
+        "evidence_value": {
+          "enum": [
+            "NON_EVIDENCE_FIXTURE",
+            "LIVE_GRAPH_NO_INHERENT_EVIDENCE"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "read_only",
+        "candidate_only",
+        "canonical_vm81_mutation_authority",
+        "canonical_hash72_mint_authority",
+        "canonical_hash216_persistence_authority",
+        "canonical_scheduler_authority"
+      ],
+      "properties": {
+        "read_only": {
+          "const": true
+        },
+        "candidate_only": {
+          "const": true
+        },
+        "canonical_vm81_mutation_authority": {
+          "const": false
+        },
+        "canonical_hash72_mint_authority": {
+          "const": false
+        },
+        "canonical_hash216_persistence_authority": {
+          "const": false
+        },
+        "canonical_scheduler_authority": {
+          "const": false
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "base_commit",
+        "head_commit",
+        "checkout_commit",
+        "source_tree",
+        "checkout_class",
+        "source_digest",
+        "contract_refs"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string",
+          "minLength": 1
+        },
+        "base_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "head_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "checkout_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "source_tree": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "checkout_class": {
+          "enum": [
+            "EXACT_HEAD",
+            "SYNTHETIC_MERGE",
+            "EXACT_MAIN",
+            "HISTORICAL_COMMIT",
+            "DIRTY_WORKTREE",
+            "UNKNOWN"
+          ]
+        },
+        "source_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "diff_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "contract_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "blob_sha"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "blob_sha": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "symbol": {
+                "type": "string",
+                "minLength": 1
+              },
+              "contract_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "nativeContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract_id",
+        "address_kind",
+        "representation",
+        "symbol_length",
+        "contract_ref",
+        "authority_class"
+      ],
+      "properties": {
+        "contract_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "address_kind": {
+          "enum": [
+            "HASH72",
+            "HASH216"
+          ]
+        },
+        "representation": {
+          "enum": [
+            "PASS191_SYMBOL72",
+            "PASS191_SYMBOL216",
+            "PINNED_NATIVE_OTHER"
+          ]
+        },
+        "symbol_length": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "contract_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authority_class": {
+          "enum": [
+            "NATIVE_CONTRACT",
+            "FOREIGN_WITNESS",
+            "ILLUSTRATIVE_NON_EVIDENCE",
+            "UNVERIFIED"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "representation": {
+                "const": "PASS191_SYMBOL72"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "address_kind": {
+                "const": "HASH72"
+              },
+              "symbol_length": {
+                "const": 72
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "representation": {
+                "const": "PASS191_SYMBOL216"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "address_kind": {
+                "const": "HASH216"
+              },
+              "symbol_length": {
+                "const": 216
+              }
+            }
+          }
+        }
+      ]
+    },
+    "nativeAddress": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "representation",
+        "value",
+        "contract_ref",
+        "authority_class"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "HASH72",
+            "HASH216"
+          ]
+        },
+        "representation": {
+          "enum": [
+            "PASS191_SYMBOL72",
+            "PASS191_SYMBOL216",
+            "PINNED_NATIVE_OTHER"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contract_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authority_class": {
+          "enum": [
+            "CANONICAL",
+            "CANDIDATE_PROJECTION",
+            "HISTORICAL",
+            "ILLUSTRATIVE_NON_EVIDENCE",
+            "UNVERIFIED"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "representation": {
+                "const": "PASS191_SYMBOL72"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": "HASH72"
+              },
+              "value": {
+                "minLength": 72,
+                "maxLength": 72
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "representation": {
+                "const": "PASS191_SYMBOL216"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": "HASH216"
+              },
+              "value": {
+                "minLength": 216,
+                "maxLength": 216
+              }
+            }
+          }
+        }
+      ]
+    },
+    "fixedPointContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "region_id",
+        "entry_node_ids",
+        "exit_node_ids",
+        "internal_edge_ids",
+        "iteration_bound",
+        "convergence_contract_ref",
+        "rejection_contract_ref",
+        "exact_time_scope",
+        "scc_validation_status"
+      ],
+      "properties": {
+        "region_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entry_node_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "exit_node_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "internal_edge_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "iteration_bound": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "convergence_contract_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rejection_contract_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exact_time_scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scc_validation_status": {
+          "enum": [
+            "VALIDATED",
+            "OPEN",
+            "UNVERIFIED"
+          ]
+        }
+      }
+    },
+    "implementationAttrs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "effect_class": {
+          "type": "string",
+          "minLength": 1
+        },
+        "execution_eligibility": {
+          "enum": [
+            "ELIGIBLE",
+            "REGISTERED_NOT_WORKER_EXECUTABLE",
+            "BLOCKED",
+            "UNVERIFIED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "registered": {
+          "type": "boolean"
+        },
+        "scheduler_authority": {
+          "type": "boolean"
+        },
+        "exact_time_ns": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)$"
+          }
+        },
+        "fixed_point": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "region_id",
+            "entry_node_ids",
+            "exit_node_ids",
+            "internal_edge_ids",
+            "iteration_bound",
+            "convergence_contract_ref",
+            "rejection_contract_ref",
+            "exact_time_scope",
+            "scc_validation_status"
+          ],
+          "properties": {
+            "region_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "entry_node_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "exit_node_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "internal_edge_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "iteration_bound": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)$"
+            },
+            "convergence_contract_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rejection_contract_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "exact_time_scope": {
+              "type": "string",
+              "minLength": 1
+            },
+            "scc_validation_status": {
+              "enum": [
+                "VALIDATED",
+                "OPEN",
+                "UNVERIFIED"
+              ]
+            }
+          }
+        },
+        "shim_delegation_validated": {
+          "type": "boolean"
+        },
+        "module_number": {
+          "type": "integer",
+          "minimum": 61,
+          "maximum": 142
+        },
+        "abi_signature": {
+          "type": "string",
+          "minLength": 1
+        },
+        "native_semantics_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ordered_expression": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "custom_extension_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "verificationClaim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim_id",
+        "scope",
+        "status",
+        "verification_profile",
+        "source_commit",
+        "checkout_class",
+        "source_digest",
+        "evidence_ids",
+        "run_ids",
+        "receipt_ids",
+        "replay_ids"
+      ],
+      "properties": {
+        "claim_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "enum": [
+            "SOURCE_CONFORMANCE",
+            "NATIVE_EXECUTION",
+            "EXACT_HEAD_CI",
+            "VM81_ADMISSION",
+            "HASH72_RECEIPT",
+            "HASH216_PERSISTENCE",
+            "INDEPENDENT_REPLAY",
+            "PRODUCTION_DEPLOYMENT",
+            "INTERFACE_PARITY",
+            "FOREIGN_WITNESS"
+          ]
+        },
+        "status": {
+          "enum": [
+            "VERIFIED",
+            "IMPLEMENTED_UNRECEIPTED",
+            "CONTRACTED",
+            "OPEN",
+            "UNVERIFIED",
+            "FAILED"
+          ]
+        },
+        "verification_profile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "checkout_class": {
+          "enum": [
+            "EXACT_HEAD",
+            "SYNTHETIC_MERGE",
+            "EXACT_MAIN",
+            "HISTORICAL_COMMIT",
+            "DIRTY_WORKTREE",
+            "UNKNOWN"
+          ]
+        },
+        "source_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "run_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "receipt_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "replay_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "VERIFIED"
+              }
+            }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "properties": {
+                  "evidence_ids": {
+                    "minItems": 1
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "run_ids": {
+                    "minItems": 1
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "receipt_ids": {
+                    "minItems": 1
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "replay_ids": {
+                    "minItems": 1
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node_id",
+        "kind",
+        "stratum",
+        "canonical_key",
+        "source_refs",
+        "contract_refs",
+        "evidence_status",
+        "verification_claims",
+        "authority_roles",
+        "mutation_capability",
+        "candidate_only",
+        "native_addresses",
+        "open_obligation_ids",
+        "implementation_attrs"
+      ],
+      "properties": {
+        "node_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "FROZEN_ALGEBRAIC_CORE",
+            "C_CPP_ABI",
+            "PASS190_OPERATION",
+            "LANE5_SERVICE",
+            "MODULE_CIRCUIT",
+            "VM81_ADMISSION",
+            "HASH72_RECEIPT",
+            "HASH216_COMMITMENT",
+            "COMPATIBILITY_SHIM",
+            "RELATIONAL_REASONING",
+            "KNOWLEDGE_INDEX",
+            "WORKSPACE_MODALITY",
+            "FIXED_POINT_REGION",
+            "REPLAY_VERIFIER",
+            "PROJECTION"
+          ]
+        },
+        "stratum": {
+          "enum": [
+            "S0",
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ]
+        },
+        "canonical_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "blob_sha"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "blob_sha": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "symbol": {
+                "type": "string",
+                "minLength": 1
+              },
+              "contract_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "uniqueItems": true
+        },
+        "contract_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "evidence_status": {
+          "enum": [
+            "VERIFIED",
+            "IMPLEMENTED_UNRECEIPTED",
+            "CONTRACTED",
+            "OPEN",
+            "UNVERIFIED"
+          ]
+        },
+        "verification_claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "claim_id",
+              "scope",
+              "status",
+              "verification_profile",
+              "source_commit",
+              "checkout_class",
+              "source_digest",
+              "evidence_ids",
+              "run_ids",
+              "receipt_ids",
+              "replay_ids"
+            ],
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scope": {
+                "enum": [
+                  "SOURCE_CONFORMANCE",
+                  "NATIVE_EXECUTION",
+                  "EXACT_HEAD_CI",
+                  "VM81_ADMISSION",
+                  "HASH72_RECEIPT",
+                  "HASH216_PERSISTENCE",
+                  "INDEPENDENT_REPLAY",
+                  "PRODUCTION_DEPLOYMENT",
+                  "INTERFACE_PARITY",
+                  "FOREIGN_WITNESS"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "VERIFIED",
+                  "IMPLEMENTED_UNRECEIPTED",
+                  "CONTRACTED",
+                  "OPEN",
+                  "UNVERIFIED",
+                  "FAILED"
+                ]
+              },
+              "verification_profile": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_commit": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "checkout_class": {
+                "enum": [
+                  "EXACT_HEAD",
+                  "SYNTHETIC_MERGE",
+                  "EXACT_MAIN",
+                  "HISTORICAL_COMMIT",
+                  "DIRTY_WORKTREE",
+                  "UNKNOWN"
+                ]
+              },
+              "source_digest": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              },
+              "run_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              },
+              "receipt_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              },
+              "replay_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "VERIFIED"
+                    }
+                  }
+                },
+                "then": {
+                  "anyOf": [
+                    {
+                      "properties": {
+                        "evidence_ids": {
+                          "minItems": 1
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "run_ids": {
+                          "minItems": 1
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "receipt_ids": {
+                          "minItems": 1
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "replay_ids": {
+                          "minItems": 1
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "authority_roles": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "CANONICAL_VM81_ADMISSION",
+              "CANONICAL_HASH72_MINT",
+              "CANONICAL_HASH216_PERSISTENCE"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "mutation_capability": {
+          "enum": [
+            "CANONICAL",
+            "CANDIDATE",
+            "NONE"
+          ]
+        },
+        "candidate_only": {
+          "type": "boolean"
+        },
+        "native_addresses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "representation",
+              "value",
+              "contract_ref",
+              "authority_class"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "HASH72",
+                  "HASH216"
+                ]
+              },
+              "representation": {
+                "enum": [
+                  "PASS191_SYMBOL72",
+                  "PASS191_SYMBOL216",
+                  "PINNED_NATIVE_OTHER"
+                ]
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1
+              },
+              "contract_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "authority_class": {
+                "enum": [
+                  "CANONICAL",
+                  "CANDIDATE_PROJECTION",
+                  "HISTORICAL",
+                  "ILLUSTRATIVE_NON_EVIDENCE",
+                  "UNVERIFIED"
+                ]
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "representation": {
+                      "const": "PASS191_SYMBOL72"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "kind": {
+                      "const": "HASH72"
+                    },
+                    "value": {
+                      "minLength": 72,
+                      "maxLength": 72
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "representation": {
+                      "const": "PASS191_SYMBOL216"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "kind": {
+                      "const": "HASH216"
+                    },
+                    "value": {
+                      "minLength": 216,
+                      "maxLength": 216
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "open_obligation_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "implementation_attrs": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "effect_class": {
+              "type": "string",
+              "minLength": 1
+            },
+            "execution_eligibility": {
+              "enum": [
+                "ELIGIBLE",
+                "REGISTERED_NOT_WORKER_EXECUTABLE",
+                "BLOCKED",
+                "UNVERIFIED",
+                "NOT_APPLICABLE"
+              ]
+            },
+            "registered": {
+              "type": "boolean"
+            },
+            "scheduler_authority": {
+              "type": "boolean"
+            },
+            "exact_time_ns": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]*)$"
+              }
+            },
+            "fixed_point": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "region_id",
+                "entry_node_ids",
+                "exit_node_ids",
+                "internal_edge_ids",
+                "iteration_bound",
+                "convergence_contract_ref",
+                "rejection_contract_ref",
+                "exact_time_scope",
+                "scc_validation_status"
+              ],
+              "properties": {
+                "region_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "entry_node_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "exit_node_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "internal_edge_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "iteration_bound": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]*)$"
+                },
+                "convergence_contract_ref": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rejection_contract_ref": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "exact_time_scope": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "scc_validation_status": {
+                  "enum": [
+                    "VALIDATED",
+                    "OPEN",
+                    "UNVERIFIED"
+                  ]
+                }
+              }
+            },
+            "shim_delegation_validated": {
+              "type": "boolean"
+            },
+            "module_number": {
+              "type": "integer",
+              "minimum": 61,
+              "maximum": 142
+            },
+            "abi_signature": {
+              "type": "string",
+              "minLength": 1
+            },
+            "native_semantics_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "ordered_expression": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_digest": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "custom_extension_refs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "evidence_status": {
+                "const": "VERIFIED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "verification_claims": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evidence_status": {
+                "const": "IMPLEMENTED_UNRECEIPTED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evidence_status": {
+                "const": "CONTRACTED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "contract_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evidence_status": {
+                "const": "OPEN"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "open_obligation_ids": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "edgeBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "transition_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "receipt_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "commitment_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parent_registry_root_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "parent_position": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 215
+        },
+        "identity_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "lineage_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "transition_image_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "registry_revision": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "revocation_revision": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "edge_id",
+        "relation",
+        "from",
+        "to",
+        "precedence",
+        "required_for_scopes",
+        "authority_class",
+        "source_refs",
+        "binding"
+      ],
+      "properties": {
+        "edge_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "relation": {
+          "enum": [
+            "depends_on",
+            "submits_to_vm81",
+            "emits_hash72",
+            "commits_hash216",
+            "replays_via",
+            "wraps_shim",
+            "propagates_constraint",
+            "projects_to"
+          ]
+        },
+        "from": {
+          "type": "string",
+          "minLength": 1
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1
+        },
+        "precedence": {
+          "enum": [
+            "TO_BEFORE_FROM",
+            "FROM_BEFORE_TO",
+            "NONE"
+          ]
+        },
+        "required_for_scopes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "SOURCE_CONFORMANCE",
+              "NATIVE_EXECUTION",
+              "EXACT_HEAD_CI",
+              "VM81_ADMISSION",
+              "HASH72_RECEIPT",
+              "HASH216_PERSISTENCE",
+              "INDEPENDENT_REPLAY",
+              "PRODUCTION_DEPLOYMENT",
+              "INTERFACE_PARITY",
+              "FOREIGN_WITNESS"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "authority_class": {
+          "enum": [
+            "CANONICAL",
+            "CANDIDATE_ONLY",
+            "READ_ONLY",
+            "FOREIGN_WITNESS",
+            "ILLUSTRATIVE_NON_EVIDENCE",
+            "UNVERIFIED"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "blob_sha"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "blob_sha": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "symbol": {
+                "type": "string",
+                "minLength": 1
+              },
+              "contract_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "uniqueItems": true
+        },
+        "binding": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "transition_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "order": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "receipt_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "commitment_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "parent_registry_root_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "parent_position": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 215
+            },
+            "identity_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "lineage_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "transition_image_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "registry_revision": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)$"
+            },
+            "revocation_revision": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)$"
+            }
+          }
+        }
+      }
+    },
+    "inventoryDisposition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "inventory_key",
+        "node_id",
+        "disposition",
+        "non_loss_record_id",
+        "evidence_refs"
+      ],
+      "properties": {
+        "inventory_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "node_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "disposition": {
+          "enum": [
+            "NODE",
+            "ALIAS",
+            "DUPLICATE",
+            "BLOCKED",
+            "SECURITY_RISK",
+            "SUPERSEDED",
+            "OBSOLETE",
+            "OPEN",
+            "UNVERIFIED"
+          ]
+        },
+        "non_loss_record_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "inventory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "inventory_id",
+        "kind",
+        "source_refs",
+        "expected_keys",
+        "dispositions",
+        "coverage"
+      ],
+      "properties": {
+        "inventory_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "C_CPP_ABI",
+            "PASS190_OPERATION",
+            "LANE5_SERVICE",
+            "MODULE_61_142_CIRCUIT",
+            "OTHER_PINNED_CONTRACT"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "blob_sha"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "blob_sha": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "symbol": {
+                "type": "string",
+                "minLength": 1
+              },
+              "contract_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "expected_keys": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "dispositions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "inventory_key",
+              "node_id",
+              "disposition",
+              "non_loss_record_id",
+              "evidence_refs"
+            ],
+            "properties": {
+              "inventory_key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "node_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "disposition": {
+                "enum": [
+                  "NODE",
+                  "ALIAS",
+                  "DUPLICATE",
+                  "BLOCKED",
+                  "SECURITY_RISK",
+                  "SUPERSEDED",
+                  "OBSOLETE",
+                  "OPEN",
+                  "UNVERIFIED"
+                ]
+              },
+              "non_loss_record_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              }
+            }
+          }
+        },
+        "coverage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "expected_count",
+            "disposition_count",
+            "missing_keys",
+            "unexpected_keys",
+            "status"
+          ],
+          "properties": {
+            "expected_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "disposition_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "missing_keys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "unexpected_keys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "status": {
+              "enum": [
+                "COMPLETE",
+                "INCOMPLETE",
+                "UNVERIFIED"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "openLocus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "locus_id",
+        "category",
+        "status",
+        "node_ids",
+        "required_for_scopes",
+        "evidence_refs",
+        "unresolved_obligation",
+        "next_action"
+      ],
+      "properties": {
+        "locus_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "enum": [
+            "PUBLISHER_PROVISIONING",
+            "AUTHORIZED_TRANSITION_REFERENCE",
+            "SIGNED_VM81_ADMISSION",
+            "HASH72_RECEIPT",
+            "HASH216_PERSISTENCE",
+            "INDEPENDENT_EGRESS_REPLAY",
+            "REGISTRY_LINEAGE_TOCTOU",
+            "CHECKPOINT_INTEGRATION",
+            "EXACT_HEAD_CI",
+            "NATIVE_CROSSWALK",
+            "FOREIGN_EXECUTION",
+            "RELEASE_GATE",
+            "OTHER",
+            "REPOSITORY_CONTRACT_COMMIT"
+          ]
+        },
+        "status": {
+          "enum": [
+            "OPEN",
+            "BLOCKED",
+            "UNVERIFIED",
+            "RESOLVED_WITH_EVIDENCE"
+          ]
+        },
+        "node_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "required_for_scopes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "SOURCE_CONFORMANCE",
+              "NATIVE_EXECUTION",
+              "EXACT_HEAD_CI",
+              "VM81_ADMISSION",
+              "HASH72_RECEIPT",
+              "HASH216_PERSISTENCE",
+              "INDEPENDENT_REPLAY",
+              "PRODUCTION_DEPLOYMENT",
+              "INTERFACE_PARITY",
+              "FOREIGN_WITNESS"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "unresolved_obligation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "next_action": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "nonLossRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_id",
+        "inventory_id",
+        "original_key",
+        "disposition",
+        "source_refs",
+        "reason",
+        "preserved_capabilities",
+        "surviving_node_ids",
+        "unresolved_obligation_ids",
+        "evidence_refs",
+        "review_status"
+      ],
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inventory_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "original_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "disposition": {
+          "enum": [
+            "NODE",
+            "ALIAS",
+            "DUPLICATE",
+            "BLOCKED",
+            "SECURITY_RISK",
+            "SUPERSEDED",
+            "OBSOLETE",
+            "OPEN",
+            "UNVERIFIED"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "blob_sha"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "blob_sha": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "symbol": {
+                "type": "string",
+                "minLength": 1
+              },
+              "contract_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "preserved_capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "surviving_node_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "unresolved_obligation_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "review_status": {
+          "enum": [
+            "ASSESSED",
+            "PENDING_REVIEW",
+            "BLOCKED"
+          ]
+        }
+      }
+    },
+    "runEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "job_id",
+        "run_attempt",
+        "workflow_path",
+        "head_commit",
+        "checkout_commit",
+        "checkout_class",
+        "conclusion",
+        "source_digest",
+        "scope",
+        "evidence_locator"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "job_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_attempt": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "workflow_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "head_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "checkout_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "checkout_class": {
+          "enum": [
+            "EXACT_HEAD",
+            "SYNTHETIC_MERGE",
+            "EXACT_MAIN",
+            "HISTORICAL_COMMIT",
+            "DIRTY_WORKTREE",
+            "UNKNOWN"
+          ]
+        },
+        "conclusion": {
+          "enum": [
+            "SUCCESS",
+            "FAILURE",
+            "SKIPPED",
+            "CANCELLED",
+            "PENDING",
+            "UNKNOWN"
+          ]
+        },
+        "source_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "log_archive_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "evidence_locator": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "receiptEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "receipt_id",
+        "native_address",
+        "transition_id",
+        "parent_receipt_id",
+        "parent_transition_id",
+        "sequence",
+        "source_commit",
+        "verification_status",
+        "evidence_locator"
+      ],
+      "properties": {
+        "receipt_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "native_address": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "representation",
+            "value",
+            "contract_ref",
+            "authority_class"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "HASH72",
+                "HASH216"
+              ]
+            },
+            "representation": {
+              "enum": [
+                "PASS191_SYMBOL72",
+                "PASS191_SYMBOL216",
+                "PINNED_NATIVE_OTHER"
+              ]
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1
+            },
+            "contract_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "authority_class": {
+              "enum": [
+                "CANONICAL",
+                "CANDIDATE_PROJECTION",
+                "HISTORICAL",
+                "ILLUSTRATIVE_NON_EVIDENCE",
+                "UNVERIFIED"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "representation": {
+                    "const": "PASS191_SYMBOL72"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "kind": {
+                    "const": "HASH72"
+                  },
+                  "value": {
+                    "minLength": 72,
+                    "maxLength": 72
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "representation": {
+                    "const": "PASS191_SYMBOL216"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "kind": {
+                    "const": "HASH216"
+                  },
+                  "value": {
+                    "minLength": 216,
+                    "maxLength": 216
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "transition_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parent_receipt_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parent_transition_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "hash216_commitment_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "verification_status": {
+          "enum": [
+            "VERIFIED",
+            "UNVERIFIED",
+            "REJECTED",
+            "OPEN"
+          ]
+        },
+        "evidence_locator": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "hash216Evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "commitment_id",
+        "native_address",
+        "transition_id",
+        "hash72_receipt_ids",
+        "ordered",
+        "parent_commitment_id",
+        "persistence_status",
+        "replay_evidence_ids",
+        "source_commit",
+        "evidence_locator"
+      ],
+      "properties": {
+        "commitment_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "native_address": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "representation",
+            "value",
+            "contract_ref",
+            "authority_class"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "HASH72",
+                "HASH216"
+              ]
+            },
+            "representation": {
+              "enum": [
+                "PASS191_SYMBOL72",
+                "PASS191_SYMBOL216",
+                "PINNED_NATIVE_OTHER"
+              ]
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1
+            },
+            "contract_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "authority_class": {
+              "enum": [
+                "CANONICAL",
+                "CANDIDATE_PROJECTION",
+                "HISTORICAL",
+                "ILLUSTRATIVE_NON_EVIDENCE",
+                "UNVERIFIED"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "representation": {
+                    "const": "PASS191_SYMBOL72"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "kind": {
+                    "const": "HASH72"
+                  },
+                  "value": {
+                    "minLength": 72,
+                    "maxLength": 72
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "representation": {
+                    "const": "PASS191_SYMBOL216"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "kind": {
+                    "const": "HASH216"
+                  },
+                  "value": {
+                    "minLength": 216,
+                    "maxLength": 216
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "transition_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hash72_receipt_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "ordered": {
+          "const": true
+        },
+        "parent_commitment_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "persistence_status": {
+          "enum": [
+            "PERSISTED",
+            "CANDIDATE_ONLY",
+            "OPEN",
+            "UNVERIFIED",
+            "REJECTED"
+          ]
+        },
+        "replay_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "source_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "evidence_locator": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "replayEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "replay_id",
+        "source_commit",
+        "checkout_class",
+        "target_hash216_id",
+        "independent",
+        "result",
+        "failures",
+        "source_digest",
+        "evidence_locator"
+      ],
+      "properties": {
+        "replay_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "checkout_class": {
+          "enum": [
+            "EXACT_HEAD",
+            "SYNTHETIC_MERGE",
+            "EXACT_MAIN",
+            "HISTORICAL_COMMIT",
+            "DIRTY_WORKTREE",
+            "UNKNOWN"
+          ]
+        },
+        "target_hash216_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "independent": {
+          "type": "boolean"
+        },
+        "result": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "OPEN",
+            "UNVERIFIED"
+          ]
+        },
+        "failures": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "source_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "evidence_locator": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "artifactEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "kind",
+        "source_commit",
+        "source_digest",
+        "scope",
+        "result",
+        "evidence_locator"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "source_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "SKIPPED",
+            "PENDING",
+            "OPEN",
+            "UNVERIFIED"
+          ]
+        },
+        "evidence_locator": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runs",
+        "receipts",
+        "hash216_commitments",
+        "replays",
+        "artifacts"
+      ],
+      "properties": {
+        "runs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "run_id",
+              "job_id",
+              "run_attempt",
+              "workflow_path",
+              "head_commit",
+              "checkout_commit",
+              "checkout_class",
+              "conclusion",
+              "source_digest",
+              "scope",
+              "evidence_locator"
+            ],
+            "properties": {
+              "run_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "job_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "run_attempt": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "workflow_path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "head_commit": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "checkout_commit": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "checkout_class": {
+                "enum": [
+                  "EXACT_HEAD",
+                  "SYNTHETIC_MERGE",
+                  "EXACT_MAIN",
+                  "HISTORICAL_COMMIT",
+                  "DIRTY_WORKTREE",
+                  "UNKNOWN"
+                ]
+              },
+              "conclusion": {
+                "enum": [
+                  "SUCCESS",
+                  "FAILURE",
+                  "SKIPPED",
+                  "CANCELLED",
+                  "PENDING",
+                  "UNKNOWN"
+                ]
+              },
+              "source_digest": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "scope": {
+                "type": "string",
+                "minLength": 1
+              },
+              "log_archive_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "evidence_locator": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "receipts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "receipt_id",
+              "native_address",
+              "transition_id",
+              "parent_receipt_id",
+              "parent_transition_id",
+              "sequence",
+              "source_commit",
+              "verification_status",
+              "evidence_locator"
+            ],
+            "properties": {
+              "receipt_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "native_address": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "representation",
+                  "value",
+                  "contract_ref",
+                  "authority_class"
+                ],
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "HASH72",
+                      "HASH216"
+                    ]
+                  },
+                  "representation": {
+                    "enum": [
+                      "PASS191_SYMBOL72",
+                      "PASS191_SYMBOL216",
+                      "PINNED_NATIVE_OTHER"
+                    ]
+                  },
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "contract_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "authority_class": {
+                    "enum": [
+                      "CANONICAL",
+                      "CANDIDATE_PROJECTION",
+                      "HISTORICAL",
+                      "ILLUSTRATIVE_NON_EVIDENCE",
+                      "UNVERIFIED"
+                    ]
+                  }
+                },
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "representation": {
+                          "const": "PASS191_SYMBOL72"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "kind": {
+                          "const": "HASH72"
+                        },
+                        "value": {
+                          "minLength": 72,
+                          "maxLength": 72
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "representation": {
+                          "const": "PASS191_SYMBOL216"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "kind": {
+                          "const": "HASH216"
+                        },
+                        "value": {
+                          "minLength": 216,
+                          "maxLength": 216
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "transition_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "parent_receipt_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "parent_transition_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "source_commit": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "hash216_commitment_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "verification_status": {
+                "enum": [
+                  "VERIFIED",
+                  "UNVERIFIED",
+                  "REJECTED",
+                  "OPEN"
+                ]
+              },
+              "evidence_locator": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "hash216_commitments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "commitment_id",
+              "native_address",
+              "transition_id",
+              "hash72_receipt_ids",
+              "ordered",
+              "parent_commitment_id",
+              "persistence_status",
+              "replay_evidence_ids",
+              "source_commit",
+              "evidence_locator"
+            ],
+            "properties": {
+              "commitment_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "native_address": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "representation",
+                  "value",
+                  "contract_ref",
+                  "authority_class"
+                ],
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "HASH72",
+                      "HASH216"
+                    ]
+                  },
+                  "representation": {
+                    "enum": [
+                      "PASS191_SYMBOL72",
+                      "PASS191_SYMBOL216",
+                      "PINNED_NATIVE_OTHER"
+                    ]
+                  },
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "contract_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "authority_class": {
+                    "enum": [
+                      "CANONICAL",
+                      "CANDIDATE_PROJECTION",
+                      "HISTORICAL",
+                      "ILLUSTRATIVE_NON_EVIDENCE",
+                      "UNVERIFIED"
+                    ]
+                  }
+                },
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "representation": {
+                          "const": "PASS191_SYMBOL72"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "kind": {
+                          "const": "HASH72"
+                        },
+                        "value": {
+                          "minLength": 72,
+                          "maxLength": 72
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "representation": {
+                          "const": "PASS191_SYMBOL216"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "kind": {
+                          "const": "HASH216"
+                        },
+                        "value": {
+                          "minLength": 216,
+                          "maxLength": 216
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "transition_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "hash72_receipt_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "ordered": {
+                "const": true
+              },
+              "parent_commitment_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "persistence_status": {
+                "enum": [
+                  "PERSISTED",
+                  "CANDIDATE_ONLY",
+                  "OPEN",
+                  "UNVERIFIED",
+                  "REJECTED"
+                ]
+              },
+              "replay_evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              },
+              "source_commit": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "evidence_locator": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "replays": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "replay_id",
+              "source_commit",
+              "checkout_class",
+              "target_hash216_id",
+              "independent",
+              "result",
+              "failures",
+              "source_digest",
+              "evidence_locator"
+            ],
+            "properties": {
+              "replay_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_commit": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "checkout_class": {
+                "enum": [
+                  "EXACT_HEAD",
+                  "SYNTHETIC_MERGE",
+                  "EXACT_MAIN",
+                  "HISTORICAL_COMMIT",
+                  "DIRTY_WORKTREE",
+                  "UNKNOWN"
+                ]
+              },
+              "target_hash216_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "independent": {
+                "type": "boolean"
+              },
+              "result": {
+                "enum": [
+                  "PASS",
+                  "FAIL",
+                  "OPEN",
+                  "UNVERIFIED"
+                ]
+              },
+              "failures": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              },
+              "source_digest": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "evidence_locator": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "evidence_id",
+              "kind",
+              "source_commit",
+              "source_digest",
+              "scope",
+              "result",
+              "evidence_locator"
+            ],
+            "properties": {
+              "evidence_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_commit": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "source_digest": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "scope": {
+                "type": "string",
+                "minLength": 1
+              },
+              "result": {
+                "enum": [
+                  "PASS",
+                  "FAIL",
+                  "SKIPPED",
+                  "PENDING",
+                  "OPEN",
+                  "UNVERIFIED"
+                ]
+              },
+              "evidence_locator": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "schema_version": "HHS_UNIFIED_HASH216_DEPENDENCY_GRAPH_V1",
+      "contract_id": "HHS-UNIFIED-HASH216-DEPENDENCY-GRAPH-CONTRACT-V1",
+      "generation_time_ns": "0",
+      "fixture": {
+        "is_fixture": true,
+        "evidence_value": "NON_EVIDENCE_FIXTURE",
+        "description": "Illustrative compiled-spine structure only. All identities, paths, values, roles, and open loci are non-evidence fixtures; no native admission, receipt, persistence, replay, deployment, or production claim is made."
+      },
+      "authority": {
+        "read_only": true,
+        "candidate_only": true,
+        "canonical_vm81_mutation_authority": false,
+        "canonical_hash72_mint_authority": false,
+        "canonical_hash216_persistence_authority": false,
+        "canonical_scheduler_authority": false
+      },
+      "source": {
+        "repository": "fixture://non-evidence",
+        "base_commit": "0000000000000000000000000000000000000000",
+        "head_commit": "0000000000000000000000000000000000000000",
+        "checkout_commit": "0000000000000000000000000000000000000000",
+        "source_tree": "0000000000000000000000000000000000000000",
+        "checkout_class": "UNKNOWN",
+        "source_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "contract_refs": []
+      },
+      "native_contracts": [
+        {
+          "contract_id": "FIXTURE-HASH72",
+          "address_kind": "HASH72",
+          "representation": "PASS191_SYMBOL72",
+          "symbol_length": 72,
+          "contract_ref": "fixture://pass191-symbol72",
+          "authority_class": "ILLUSTRATIVE_NON_EVIDENCE"
+        },
+        {
+          "contract_id": "FIXTURE-HASH216",
+          "address_kind": "HASH216",
+          "representation": "PASS191_SYMBOL216",
+          "symbol_length": 216,
+          "contract_ref": "fixture://pass191-symbol216",
+          "authority_class": "ILLUSTRATIVE_NON_EVIDENCE"
+        }
+      ],
+      "inventories": [],
+      "nodes": [
+        {
+          "node_id": "fixture.core",
+          "kind": "FROZEN_ALGEBRAIC_CORE",
+          "stratum": "S0",
+          "canonical_key": "fixture/core",
+          "source_refs": [],
+          "contract_refs": [
+            "fixture://non-evidence/fixture/core"
+          ],
+          "evidence_status": "UNVERIFIED",
+          "verification_claims": [],
+          "authority_roles": [],
+          "mutation_capability": "NONE",
+          "candidate_only": false,
+          "native_addresses": [],
+          "open_obligation_ids": [],
+          "implementation_attrs": {}
+        },
+        {
+          "node_id": "fixture.pass190.pure",
+          "kind": "PASS190_OPERATION",
+          "stratum": "S2",
+          "canonical_key": "fixture/pass190/pure",
+          "source_refs": [],
+          "contract_refs": [
+            "fixture://non-evidence/fixture/pass190/pure"
+          ],
+          "evidence_status": "UNVERIFIED",
+          "verification_claims": [],
+          "authority_roles": [],
+          "mutation_capability": "NONE",
+          "candidate_only": true,
+          "native_addresses": [],
+          "open_obligation_ids": [],
+          "implementation_attrs": {
+            "effect_class": "pure",
+            "execution_eligibility": "ELIGIBLE",
+            "registered": true,
+            "scheduler_authority": false,
+            "exact_time_ns": {
+              "start": "0",
+              "completion": "0"
+            }
+          }
+        },
+        {
+          "node_id": "fixture.reasoning.candidate",
+          "kind": "RELATIONAL_REASONING",
+          "stratum": "S3",
+          "canonical_key": "fixture/reasoning/candidate",
+          "source_refs": [],
+          "contract_refs": [
+            "fixture://non-evidence/fixture/reasoning/candidate"
+          ],
+          "evidence_status": "UNVERIFIED",
+          "verification_claims": [],
+          "authority_roles": [],
+          "mutation_capability": "CANDIDATE",
+          "candidate_only": true,
+          "native_addresses": [],
+          "open_obligation_ids": [
+            "FIXTURE-OPEN-ADMISSION"
+          ],
+          "implementation_attrs": {}
+        },
+        {
+          "node_id": "fixture.vm81",
+          "kind": "VM81_ADMISSION",
+          "stratum": "S1",
+          "canonical_key": "fixture/vm81/singleton",
+          "source_refs": [],
+          "contract_refs": [
+            "fixture://non-evidence/fixture/vm81/singleton"
+          ],
+          "evidence_status": "UNVERIFIED",
+          "verification_claims": [],
+          "authority_roles": [
+            "CANONICAL_VM81_ADMISSION",
+            "CANONICAL_HASH72_MINT",
+            "CANONICAL_HASH216_PERSISTENCE"
+          ],
+          "mutation_capability": "CANONICAL",
+          "candidate_only": false,
+          "native_addresses": [],
+          "open_obligation_ids": [
+            "FIXTURE-OPEN-ADMISSION"
+          ],
+          "implementation_attrs": {}
+        },
+        {
+          "node_id": "fixture.receipt.hash72",
+          "kind": "HASH72_RECEIPT",
+          "stratum": "S1",
+          "canonical_key": "fixture/receipt/hash72",
+          "source_refs": [],
+          "contract_refs": [
+            "fixture://non-evidence/fixture/receipt/hash72"
+          ],
+          "evidence_status": "UNVERIFIED",
+          "verification_claims": [],
+          "authority_roles": [],
+          "mutation_capability": "NONE",
+          "candidate_only": false,
+          "native_addresses": [
+            {
+              "kind": "HASH72",
+              "representation": "PASS191_SYMBOL72",
+              "value": "000000000000000000000000000000000000000000000000000000000000000000000000",
+              "contract_ref": "fixture://pass191-symbol72",
+              "authority_class": "ILLUSTRATIVE_NON_EVIDENCE"
+            }
+          ],
+          "open_obligation_ids": [
+            "FIXTURE-OPEN-ADMISSION"
+          ],
+          "implementation_attrs": {}
+        },
+        {
+          "node_id": "fixture.commit.hash216",
+          "kind": "HASH216_COMMITMENT",
+          "stratum": "S1",
+          "canonical_key": "fixture/commit/hash216",
+          "source_refs": [],
+          "contract_refs": [
+            "fixture://non-evidence/fixture/commit/hash216"
+          ],
+          "evidence_status": "UNVERIFIED",
+          "verification_claims": [],
+          "authority_roles": [],
+          "mutation_capability": "NONE",
+          "candidate_only": false,
+          "native_addresses": [
+            {
+              "kind": "HASH216",
+              "representation": "PASS191_SYMBOL216",
+              "value": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "contract_ref": "fixture://pass191-symbol216",
+              "authority_class": "ILLUSTRATIVE_NON_EVIDENCE"
+            }
+          ],
+          "open_obligation_ids": [
+            "FIXTURE-OPEN-ADMISSION"
+          ],
+          "implementation_attrs": {}
+        }
+      ],
+      "edges": [
+        {
+          "edge_id": "fixture.e0",
+          "relation": "depends_on",
+          "from": "fixture.pass190.pure",
+          "to": "fixture.core",
+          "precedence": "TO_BEFORE_FROM",
+          "required_for_scopes": [],
+          "authority_class": "ILLUSTRATIVE_NON_EVIDENCE",
+          "source_refs": [],
+          "binding": {}
+        },
+        {
+          "edge_id": "fixture.e1",
+          "relation": "depends_on",
+          "from": "fixture.reasoning.candidate",
+          "to": "fixture.pass190.pure",
+          "precedence": "TO_BEFORE_FROM",
+          "required_for_scopes": [],
+          "authority_class": "ILLUSTRATIVE_NON_EVIDENCE",
+          "source_refs": [],
+          "binding": {}
+        },
+        {
+          "edge_id": "fixture.e2",
+          "relation": "submits_to_vm81",
+          "from": "fixture.reasoning.candidate",
+          "to": "fixture.vm81",
+          "precedence": "FROM_BEFORE_TO",
+          "required_for_scopes": [],
+          "authority_class": "ILLUSTRATIVE_NON_EVIDENCE",
+          "source_refs": [],
+          "binding": {
+            "transition_id": "fixture-transition",
+            "parent_registry_root_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "parent_position": 0,
+            "identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "lineage_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "transition_image_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "registry_revision": "0",
+            "revocation_revision": "0"
+          }
+        },
+        {
+          "edge_id": "fixture.e3",
+          "relation": "emits_hash72",
+          "from": "fixture.vm81",
+          "to": "fixture.receipt.hash72",
+          "precedence": "FROM_BEFORE_TO",
+          "required_for_scopes": [],
+          "authority_class": "ILLUSTRATIVE_NON_EVIDENCE",
+          "source_refs": [],
+          "binding": {
+            "transition_id": "fixture-transition",
+            "order": 1,
+            "receipt_ids": [
+              "fixture-receipt-1"
+            ]
+          }
+        },
+        {
+          "edge_id": "fixture.e4",
+          "relation": "commits_hash216",
+          "from": "fixture.receipt.hash72",
+          "to": "fixture.commit.hash216",
+          "precedence": "FROM_BEFORE_TO",
+          "required_for_scopes": [],
+          "authority_class": "ILLUSTRATIVE_NON_EVIDENCE",
+          "source_refs": [],
+          "binding": {
+            "transition_id": "fixture-transition",
+            "order": 2,
+            "receipt_ids": [
+              "fixture-receipt-1"
+            ],
+            "commitment_id": "fixture-commitment-1"
+          }
+        }
+      ],
+      "open_loci": [
+        {
+          "locus_id": "FIXTURE-OPEN-ADMISSION",
+          "category": "SIGNED_VM81_ADMISSION",
+          "status": "OPEN",
+          "node_ids": [
+            "fixture.reasoning.candidate",
+            "fixture.vm81",
+            "fixture.receipt.hash72",
+            "fixture.commit.hash216"
+          ],
+          "required_for_scopes": [
+            "VM81_ADMISSION",
+            "HASH72_RECEIPT",
+            "HASH216_PERSISTENCE",
+            "INDEPENDENT_REPLAY"
+          ],
+          "evidence_refs": [],
+          "unresolved_obligation": "The fixture deliberately has no signed admission, canonical receipt, persistence, or independent replay evidence.",
+          "next_action": "Replace the fixture with exact-source, native, exact-head evidence through the authorized implementation and admission process."
+        }
+      ],
+      "non_loss_records": [],
+      "evidence": {
+        "runs": [],
+        "receipts": [],
+        "hash216_commitments": [],
+        "replays": [],
+        "artifacts": []
+      }
+    }
+  ],
+  "x-hhs-supersession": {
+    "original_artifact_id": "1a2b9b8d-42b2-83b5-8000-1b56aabe062e",
+    "original_revision": 1,
+    "original_filename": "HHS_Unified_Hash216_Graph_Amended_Contract_V1.json",
+    "original_size_bytes": 152454,
+    "original_sha256": "6a58ed768d4edf9b7347527b4814abf25054a4543288f9331b2f765fcc3e07a5",
+    "correction": "Exact-source AGENTS.md binding and intentional append-only checkpoint disposition corrected; original revision retained in artifact history.",
+    "separate_correction_record": "HHS_Unified_Hash216_Graph_Exact_Source_Correction_V1.json"
+  }
+}
