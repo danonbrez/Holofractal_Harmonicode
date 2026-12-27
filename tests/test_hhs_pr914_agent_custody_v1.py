@@ -181,3 +181,37 @@ class AgentCustodyTest(unittest.TestCase):
         result = self.host.stage_candidate(self.op, self.record, **args)
         self.assertEqual(result["status"], "CUSTODY_CHANGED")
         self.assertNotIn("candidate", result)
+
+    def test_authenticated_pass205_candidate(self):
+        from fastapi import HTTPException, Request
+        from hhs_backend.api import hhs_admin_source_stream_routes_v1 as routes
+        from hhs_backend.runtime import hhs_pass205_governed_continuation_v3 as governed
+        from test_hhs_pr914_continuation_custody_v1 import fixture
+        from tools.hhs_pr914_continuation_custody_v1 import stage_authenticated_candidate
+
+        args = self.stage(self.payload)
+        with tempfile.TemporaryDirectory() as folder:
+            runtime, binding = fixture(folder)
+            self.snapshot["pass205"] = binding
+            live = dict(binding, revoked_roots216=[])
+            request = Request({"type": "http", "headers": []})
+            kwargs = dict(repo=self.git.repo, read_review=self.reader,
+                          read_current=lambda *_: live, operation=self.op,
+                          lineage=self.record, upload_id=args["upload_id"])
+            with patch.object(routes, "_STAGING", args["staging"]), patch.object(
+                    governed, "GOVERNED_PASS205_CONTINUATION_RUNTIME", runtime):
+                with self.assertRaises(HTTPException) as denied:
+                    stage_authenticated_candidate(request, **kwargs)
+                self.assertEqual(denied.exception.status_code, 403)
+                self.reader.assert_not_called()
+                request.scope["hhs_authenticated_principal"] = {
+                    "subject": "owner", "admin_source_upload": True}
+                result = stage_authenticated_candidate(request, **kwargs)
+                self.assertEqual(result["status"], "CANDIDATE_ONLY")
+                self.assertEqual(result["parent_root216"], binding["ordered_roots216"][-1])
+                self.assertEqual(result["parent_receipt_hash72"], binding["ordered_receipts_hash72"][-1])
+                self.assertFalse(result["canonical_hash216_admitted"])
+                live["revoked_roots216"] = [binding["ordered_roots216"][1]]
+                with patch.object(custody, "continue_staged_to_lane5") as bridge:
+                    self.assertNotIn("candidate", stage_authenticated_candidate(request, **kwargs))
+                    bridge.assert_not_called()
