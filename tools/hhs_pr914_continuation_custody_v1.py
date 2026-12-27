@@ -6,6 +6,7 @@ with a client-supplied reader. Recheck the revision before any later use.
 """
 from copy import deepcopy
 import ctypes
+import hashlib
 import sqlite3
 
 
@@ -80,6 +81,40 @@ def _registry_matches(pin, rows):
     return root(entries, len(rows), digest) == 0 and bytes(digest).hex() == pin["root_sha256"]
 
 
+def _transition_matches(pin, publication):
+    """Verify the publisher's native V1 image without deriving a parent from SQL.
+
+    The independent review binds the exact image digest to one registry tuple.
+    This is custody evidence only. Never retain a pointer or grant mutation.
+    """
+    if not isinstance(publication, dict) or not isinstance(pin, dict):
+        return False
+    if (type(publication["position"]) is not int
+            or any(publication[k] != pin[k] for k in
+                   ("position", "root_sha256", "identity_sha256", "lineage_sha256"))):
+        return False
+    encoded = publication["reference_hex"]
+    # Native TransitionViewV1 has a uint32 size prefix and no pointers.
+    # Require the exact local ABI image. The verifier checks sizeof before
+    # reading fields and independently reconstructs every ordered occurrence.
+    if not isinstance(encoded, str) or not 8 <= len(encoded) <= 32768:
+        return False
+    image = bytes.fromhex(encoded)
+    if (image.hex() != encoded or len(image) % 4
+            or ctypes.c_uint32.from_buffer_copy(image).value != len(image)
+            or hashlib.sha256(image).hexdigest() != pin["reference_sha256"]):
+        return False
+    from hhs_python.runtime.hhs_pass219_lane5_unbounded_workload_scaling_bridge import _load_runtime
+
+    verify = getattr(_load_runtime(), "hhs_exact_pass219_vm81_pqc_hash216_reference_verify", None)
+    if verify is None:
+        return False
+    verify.argtypes = [ctypes.c_void_p]
+    verify.restype = ctypes.c_int
+    aligned = (ctypes.c_uint32 * (len(image) // 4)).from_buffer_copy(image)
+    return verify(aligned) == 0
+
+
 class ContinuationReader:
     """Supply a new owner-scoped snapshot on every AgentCustody read.
 
@@ -114,6 +149,10 @@ class ContinuationReader:
             # Registry position is independent of Pass205 generation.
             if "hash216_parent_pin" in snapshot or "hash216_registry" in live:
                 if not _registry_matches(snapshot["hash216_parent_pin"], live["hash216_registry"]):
+                    return {}
+            pin = snapshot.get("hash216_parent_pin", {})
+            if "hash216_transition" in live or "reference_sha256" in pin:
+                if not _transition_matches(pin, live["hash216_transition"]):
                     return {}
             revoked = live["revoked_roots216"]
             if (not isinstance(revoked, list)

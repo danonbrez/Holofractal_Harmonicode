@@ -111,6 +111,62 @@ class ContinuationTest(unittest.TestCase):
             self.live["hash216_registry"] = rows
             self.assertEqual(self.read("op"), {})
 
+    def _published_transition(self):
+        import ctypes
+        import hashlib
+        from hhs_python.runtime.hhs_pass219_lane5_unbounded_workload_scaling_bridge import _load_runtime
+
+        rows, pin = self._registry()
+        genesis = _load_runtime().hhs_exact_pass219_vm81_pqc_hash216_genesis_reference
+        genesis.argtypes = [ctypes.c_void_p]
+        genesis.restype = ctypes.c_int
+        buffer = (ctypes.c_uint32 * 4096)()
+        self.assertEqual(genesis(buffer), 0)
+        image = bytes(buffer)[:buffer[0]]
+        self.live["hash216_transition"] = dict(pin, reference_hex=image.hex())
+        pin["reference_sha256"] = hashlib.sha256(image).hexdigest()
+        return self.live["hash216_transition"], pin
+
+    def test_native_transition_requires_independent_pin_and_registry(self):
+        publication, pin = self._published_transition()
+        self.assertEqual(self.read("op"), self.review)
+        for key in ("root_sha256", "identity_sha256", "lineage_sha256", "position"):
+            original = publication[key]
+            publication[key] = 0 if key == "position" else "f"*64
+            self.assertFalse(self.read("op"))
+            publication[key] = original
+        del pin["reference_sha256"]
+        self.assertFalse(self.read("op"))
+        del self.review["hash216_parent_pin"]
+        del self.live["hash216_registry"]
+        self.assertFalse(self.read("op"))
+
+    def test_native_transition_rechecks_even_repinned_image(self):
+        import hashlib
+        publication, pin = self._published_transition()
+        image = bytearray.fromhex(publication["reference_hex"])
+        image[8] ^= 1  # previous_hash72, leaving the ordered indexes unchanged
+        publication["reference_hex"] = image.hex()
+        self.assertFalse(self.read("op"))
+        pin["reference_sha256"] = hashlib.sha256(image).hexdigest()
+        self.assertFalse(self.read("op"))
+        del self.live["hash216_transition"]
+        self.assertFalse(self.read("op"))
+
+    def test_registry_changes_during_transition_replay(self):
+        self._published_transition()
+        for key in ("hash216_registry", "hash216_transition"):
+            changed = deepcopy(self.live)
+            if key == "hash216_registry":
+                changed[key][1]["tombstoned"] = True
+            else:
+                del changed[key]
+            sequence = iter([self.live, changed])
+            self.read.current = lambda *_: next(sequence)
+            self.assertEqual(self.read("op"), {})
+            self.assertIsNone(self.read.last_binding)
+            self.assertIsNone(next(sequence, None))
+
     def test_current_path_read_only(self):
         before = self.runtime.status()["snapshot_count"]
         self.assertEqual(self.read("op"), self.review)
