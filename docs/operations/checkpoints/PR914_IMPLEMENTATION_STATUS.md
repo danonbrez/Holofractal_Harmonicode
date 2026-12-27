@@ -139,3 +139,18 @@ For uploads with a host-supplied `uqcel_review`, the custody adapter checks the 
 ### Admission boundary
 
 `CANDIDATE_READY_ADMISSION_OPEN` remains in effect. Step 2 still requires an authorized typed witness and ordered Hash216 parent registry binding under the [signed handoff contract](https://github.com/danonbrez/Holofractal_Harmonicode/blob/884744e282457d15d5c617db6ea021b030e30540/contracts/pass220/HHS_ADMIN_SQL_LANE5_SIGNED_VM81_HANDOFF_V1.json). A Pass 205 replay position alone cannot supply this authority. Publisher provisioning remains open. Steps 3 and 4 require signed VM81 admission, canonical Hash72 and Hash216 persistence and independent egress replay against that state. Downstream acceptance without matching evidence remains `UNVERIFIED`. Prior PR #915 dispositions and G0–G7 remain unchanged. No production signing, canonical mutation, merge or deployment occurred.
+
+## Checkpoint 0005 · 2026-12-27 · Ordered Hash216 registry reconciliation
+
+[PR #914](https://github.com/danonbrez/Holofractal_Harmonicode/pull/914) on `feature/admin-resumable-sql-staging-20261114` advanced from `884744e282457d15d5c617db6ea021b030e30540` to [`848ee12a912d414f16dff1e706701bae7a1d2e9c`](https://github.com/danonbrez/Holofractal_Harmonicode/commit/848ee12a912d414f16dff1e706701bae7a1d2e9c). The previous head finished with 85 successful workflows and Guarded Continuous Integration skipped.
+
+Step 2 adds a read-only check in `tools/hhs_pr914_continuation_custody_v1.py`. When either host publication declares registry evidence, both the review's `hash216_parent_pin` and live `hash216_registry` are required. The review pins root_sha256, position, identity_sha256 and lineage_sha256. The live ordered entries carry position, tombstoned, identity_sha256 and lineage_sha256. The reader checks the selected entry and recomputes the full registry root through the Pass 219 environmental recovery 1.32 ABI. Missing counterparts, invalid positions, tombstoned selection and digest drift fail closed. Without either declaration, the existing candidate path remains available with no registry credit.
+
+Local selected sources passed 20/20 using unittest discovery for `tests/test_hhs_pr914_continuation_custody_v1.py` with the repository registry function compiled separately via gcc and OpenSSL and an isolated loader. The scratch checkout lacked the full Pass 219 Python bridge.
+
+Hosted synthetic merge `7674b03880f3685d4c416591783f78154d801fa6` had parents `e9449134ed9dcabd74214d10f54654a12ae1f7cb` and `848ee12a912d414f16dff1e706701bae7a1d2e9c`. Both job logs confirm this checkout.
+
+- [Admin SQL staging](https://github.com/danonbrez/Holofractal_Harmonicode/actions/runs/52176690305/job/161344292336) succeeded with the full native build. Agent custody passed 17/17 and continuation custody passed 20/20 including the native ordered registry test with fixture entries.
+- [Review Repair](https://github.com/danonbrez/Holofractal_Harmonicode/actions/runs/52176690108/job/161344291875) succeeded. The head snapshot recorded 29 successes, 38 queued, 18 running and one skipped. Broader acceptance remains unverified.
+
+`CANDIDATE_READY_ADMISSION_OPEN` remains in effect. Next bind the authorized publisher's current typed transition view to the selected identity and lineage under the native contract. Neither a matching registry root nor Pass 205 generation grants this authority. Production publisher provisioning and source-to-witness authority remain open. No signed production admission, canonical Hash72/Hash216 persistence, independent production egress replay, merge or deployment occurred. Downstream acceptance without matching receipts remains `UNVERIFIED`. Prior dispositions and G0–G7 remain in force.
