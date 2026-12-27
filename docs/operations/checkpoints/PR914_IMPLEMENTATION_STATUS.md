@@ -80,3 +80,42 @@ The [hosted custody job](https://github.com/danonbrez/Holofractal_Harmonicode/ac
 Same assessed head as 0001. The PR API returned **377 commits and 182 changed files**. A later refresh of 86 runs returned **83 successful, one skipped and two in progress**. The [Pass 205 production runtime](https://github.com/danonbrez/Holofractal_Harmonicode/actions/runs/52149192132) and [reciprocal XYZW check](https://github.com/danonbrez/Holofractal_Harmonicode/actions/runs/52149192066) were in progress. [Guarded CI](https://github.com/danonbrez/Holofractal_Harmonicode/actions/runs/52149194526) was skipped. The cause of the differing snapshots was not established. Preserve both observations and refresh before any acceptance decision.
 
 No whole-system acceptance, merge or production deployment is established. The next checkpoint should bind outstanding requirements to current implementation and exact checkout evidence, starting with the integrity finding and signed handoff.
+
+## Checkpoint 0003 · 2026-12-27 · Git object custody and downstream evidence
+
+[PR #914 repair](https://github.com/danonbrez/Holofractal_Harmonicode/commit/821522bbde9b6ace0121b8c9b9fdb330318f14c6) on `feature/admin-resumable-sql-staging-20261114` at `821522bbde9b6ace0121b8c9b9fdb330318f14c6`, direct parent `c399ac580a2a6cdb5b9e7e1198e3d47ba034b422`. Supersedes the open implementation finding in 0001 for this collector only. Review disposition and broader release clearance are separate.
+
+The [collector](https://github.com/danonbrez/Holofractal_Harmonicode/blob/821522bbde9b6ace0121b8c9b9fdb330318f14c6/tools/hhs_pr914_scope_complement_v1.py) invokes Git with `--no-replace-objects` for commit resolution, ordered parents, tree identity and path inventory. The [controls](https://github.com/danonbrez/Holofractal_Harmonicode/blob/821522bbde9b6ace0121b8c9b9fdb330318f14c6/tests/test_hhs_pr914_scope_complement_v1.py) require unchanged observations after replacement of a commit, a tree or a merge commit. The fixtures preserve local replacement refs.
+
+Git 2.56.1, isolated local files, `python -m unittest discover -s tests -p test_hhs_pr914_scope_complement_v1.py -v`. Original 19 passed. All three added controls failed against the parent and all 22 passed after repair. Local replay log SHA-256 `83d51c7f08289c68271353cf4a10b5c2a1315d4edabe6b73508c591593dcc662`. Both tested blobs match the exact PR head and synthetic checkout. This was a scoped replay, not a full checkout run.
+
+The following executed jobs checked out synthetic merge `61de7f171fded6531804c45b7b6caffb94b753c4` with parents `e9449134ed9dcabd74214d10f54654a12ae1f7cb` and `821522bbde9b6ace0121b8c9b9fdb330318f14c6`.
+
+- [Review repair](https://github.com/danonbrez/Holofractal_Harmonicode/actions/runs/52151090689/job/161261944053) passed all 22 scope tests including the three replacement controls.
+- [SQL staging and custody](https://github.com/danonbrez/Holofractal_Harmonicode/actions/runs/52151090723/job/161261943912) passed, including 16 agent custody tests and 17 Pass 205 continuation custody tests. Fixture admission and candidate replay only.
+- [G2 graph](https://github.com/danonbrez/Holofractal_Harmonicode/actions/runs/52151090693/job/161261943998) passed. [Guarded CI](https://github.com/danonbrez/Holofractal_Harmonicode/actions/runs/52151091131) skipped. Broader CI still in flight at this cut.
+
+### PR #915 evidence reconciliation · all 38 entries
+
+[Checklist at 830ccf63df3abe9ccc2bbf1b72c21943e6570b40](https://github.com/danonbrez/Holofractal_Harmonicode/blob/830ccf63df3abe9ccc2bbf1b72c21943e6570b40/contracts/architecture/hhs_gbrain_harness_cumulative_mergeability_checklist_v1.json) retains its 38 formal OPEN states. The table is a crosswalk for #914. It does not change #915 or convert a component result into item acceptance. Historical workflow links below belong to [75932c3eef9a55afb8b47d1cc35161607c5d66cf](https://github.com/danonbrez/Holofractal_Harmonicode/commit/75932c3eef9a55afb8b47d1cc35161607c5d66cf) and establish only the named checks. The [historical custody job](https://github.com/danonbrez/Holofractal_Harmonicode/actions/runs/52149192070/job/161255871689) used synthetic checkout b918f569b1fdac398f967a5fd629095a0fc740dc.
+
+| Checklist IDs | Evidence disposition | Remaining proof or work |
+| --- | --- | --- |
+| P0.1–P0.3 | Implemented components with scoped test evidence. End-to-end acceptance UNVERIFIED | [Host ingress](https://github.com/danonbrez/Holofractal_Harmonicode/actions/runs/52149192058), staged custody and replay cover parts of the path. Bind the same agent task through signed admission, persistence, retrieval and independent byte-identical egress. |
+| P0.4–P0.6 | UNVERIFIED | [IDE usability](https://github.com/danonbrez/Holofractal_Harmonicode/actions/runs/52149191925) does not establish the complete IDE, streaming archive interoperability, HC-64, particle or platformer parity. |
+| P0.7 | OPEN | Reconcile thread PRs and exact delivery lineage. |
+| P1.1–P1.3 | UNVERIFIED at current cutoff | Refresh refs, merge bases, inventory, approvals and source dependencies. Preserve deferred entries. |
+| P1.4 | Implemented graph tooling, reconciliation UNVERIFIED | [G2 check](https://github.com/danonbrez/Holofractal_Harmonicode/actions/runs/52149191990) is narrower than cumulative conflict resolution. |
+| P2.1–P2.3 | UNVERIFIED | Obtain linked-symbol, ABI layout, exact dyadic and ingress compatibility receipts for the specified refs. |
+| P3.1–P3.4 | UNVERIFIED | [Course crosswalk](https://github.com/danonbrez/Holofractal_Harmonicode/actions/runs/52149191912) does not close ordered M000–196 custody, lowering, M195 or M196 execution. |
+| P3.5–P3.6 | OPEN for integrated acceptance | Bind shared executor, signed VM81, canonical receipts and egress. Resolve inherited executor and source findings. |
+| P4.1–P4.4 | Scoped checks verified, integrated acceptance UNVERIFIED | [I021](https://github.com/danonbrez/Holofractal_Harmonicode/actions/runs/52149191789), [frozen guard](https://github.com/danonbrez/Holofractal_Harmonicode/actions/runs/52149191946) and [PQC boundary](https://github.com/danonbrez/Holofractal_Harmonicode/actions/runs/52149194449) do not certify all carriers, successor lineage or signed composition. |
+| P5.1–P5.4 | UNVERIFIED | Reconcile frontend lineages and bind native buffers, 1:1 cadence, browser artifacts and documentation. |
+| P6.1–P6.3 | OPEN | Complete the cumulative head, same-head test matrix and review dispositions. The replacement-object repair addresses one finding only. |
+| P6.4 | BLOCKED | No merge authorization. |
+| P7.1–P7.4 | DEFERRED | Preserve prior deployment evidence. Reconcile retired infrastructure and authorized successor target before any live acceptance. |
+| P8.1–P8.2 | UNVERIFIED | Retain all forensic checks and require independent clearance. |
+
+**Admission dependency order.** [Source association](https://github.com/danonbrez/Holofractal_Harmonicode/blob/821522bbde9b6ace0121b8c9b9fdb330318f14c6/hhs_backend/runtime/hhs_admin_sql_uqcel_source_association_v1.py) explicitly withholds source-to-witness authority and canonical writes. The [handoff contract](https://github.com/danonbrez/Holofractal_Harmonicode/blob/821522bbde9b6ace0121b8c9b9fdb330318f14c6/contracts/pass220/HHS_ADMIN_SQL_LANE5_SIGNED_VM81_HANDOFF_V1.json) stays `CANDIDATE_READY_ADMISSION_OPEN`. First bind the authorized source, typed witness and current ordered parent. Next obtain independent signed VM81 admission, canonical Hash72 and Hash216 receipts, then replay egress independently against that same state. Production publisher provisioning remains open. No production keys, admission, deployment or merge are authorized by this checkpoint.
+
+**Provenance rule.** For each downstream delta record the affected requirement, exact source and destination identities, custody evidence, admission receipt or replay test and its result. Where that evidence is absent mark acceptance `UNVERIFIED`. Preserve any implemented code or prior verified subchecks separately. [DuckDB analytics](https://github.com/danonbrez/Holofractal_Harmonicode/blob/821522bbde9b6ace0121b8c9b9fdb330318f14c6/contracts/architecture/HHS_GBRAIN_UNIFIED_PRODUCTION_IDE_THREAD_SPEC_V1.json) remains implementation-open. No workspace freeze, scope removal or cross-PR rewrite was made.
