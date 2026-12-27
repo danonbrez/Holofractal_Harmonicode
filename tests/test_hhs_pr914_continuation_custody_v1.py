@@ -108,3 +108,83 @@ class ContinuationTest(unittest.TestCase):
             conn.execute("UPDATE snapshots SET state_json=? WHERE continuation_root216=?",
                          (json.dumps(words), root))
         self.assertFalse(self.read("op"))
+
+
+def host_fixture(case, review, live):
+    import os
+    import time
+    from tools.hhs_pr914_host_custody_v1 import HostCustody, record_name
+
+    folders = [tempfile.TemporaryDirectory() for _ in range(2)]
+    for folder in folders:
+        case.addCleanup(folder.cleanup)
+    owner = review["staged_source"]["owner"]
+    op = review["operation_id"]
+    paths = []
+    descriptors = []
+    for folder, payload in zip(folders, (review, live)):
+        fd = os.open(folder.name, os.O_RDONLY | os.O_DIRECTORY)
+        case.addCleanup(os.close, fd)
+        descriptors.append(fd)
+        path = Path(folder.name) / record_name(owner, op)
+        path.write_text(json.dumps(dict(owner=owner, operation_id=op,
+                                        revision=review["revision"], expires_at=int(time.time()) + 600,
+                                        payload=payload)))
+        path.chmod(0o600)
+        paths.append(path)
+    return HostCustody(repo=case.git.repo if hasattr(case, "git") else Path(folders[0].name),
+                       review_fd=descriptors[0], current_fd=descriptors[1]), paths
+
+
+class HostCustodyTest(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        runtime, binding = fixture(directory.name)
+        self.review = dict(operation_id="op", revision="r1", authorized=True,
+                           staged_source={"owner": "owner"}, pass205=binding)
+        live = dict(binding, revoked_roots216=[])
+        self.host, self.paths = host_fixture(self, self.review, live)
+        self.reader = ContinuationReader(runtime, "owner", self.host.read_review, self.host.read_current)
+
+    def test_real_files_and_immediate_revocation(self):
+        self.assertEqual(self.reader("op"), self.review)
+        path = self.paths[1]
+        record = json.loads(path.read_text())
+        record["payload"]["revoked_roots216"] = record["payload"]["ordered_roots216"][:1]
+        replacement = path.with_suffix(".tmp")
+        replacement.write_text(json.dumps(record))
+        replacement.chmod(0o600)
+        replacement.replace(path)
+        self.assertFalse(self.reader("op"))
+
+    def test_unbound_envelopes(self):
+        for path in self.paths:
+            original = json.loads(path.read_text())
+            for change in ({"owner": "other"}, {"operation_id": "elsewhere"},
+                           {"expires_at": 0}, {"revision": "r2"}):
+                with self.subTest(change=change, path=path):
+                    path.write_text(json.dumps(dict(original, **change)))
+                    self.assertFalse(self.reader("op"))
+            path.write_text(json.dumps(original))
+
+    def test_missing_and_symlinked_current(self):
+        path = self.paths[1]
+        original = path.with_suffix(".old")
+        path.rename(original)
+        self.assertFalse(self.reader("op"))
+        path.symlink_to(original)
+        self.assertFalse(self.reader("op"))
+
+    def test_duplicate_keys_and_writable_file(self):
+        path = self.paths[0]
+        path.chmod(0o666)
+        self.assertFalse(self.reader("op"))
+        path.chmod(0o600)
+        path.write_text('{"revision":"duplicate",' + path.read_text()[1:])
+        self.assertFalse(self.reader("op"))
+
+    def test_shared_directory_rejected(self):
+        with self.assertRaises(ValueError):
+            type(self.host)(repo=self.host.repo, review_fd=self.host.review_fd,
+                            current_fd=self.host.review_fd)
