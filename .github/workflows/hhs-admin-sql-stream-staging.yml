@@ -50,5 +50,9 @@ jobs:
         env:
           HHS_DISABLE_C_AUTOBUILD: "1"
         run: python -m unittest discover -s tests -p test_hhs_admin_sql_vm81_admission_preflight_v1.py -v
+      - name: Verify agent custody and descendant quarantine with compiled Lane 5
+        env:
+          HHS_DISABLE_C_AUTOBUILD: "1"
+        run: python -m unittest discover -s tests -p test_hhs_pr914_agent_custody_v1.py -v
       - name: Validate conventional browser streaming client
         run: node --test applications/holofractal_harmonizer/tests/admin-source-stream.test.mjs

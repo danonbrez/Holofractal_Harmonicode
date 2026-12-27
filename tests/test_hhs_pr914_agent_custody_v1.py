@@ -1,0 +1,183 @@
+"""PR914 agent custody, using the compiled Hash72 and Lane 5 runtime."""
+from copy import deepcopy
+import hashlib
+import json
+import os
+import secrets
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import Mock, patch
+
+import test_hhs_pr914_scope_complement_v1 as scope_tests
+from hhs_backend.runtime.hhs_admin_sql_stream_staging_v1 import AdminStreamStaging
+from hhs_backend.runtime.hhs_universal_artifact_pipeline_v1 import run_universal_artifact_pipeline
+from hhs_backend.runtime.immutable_agent_sql_index_v1 import (
+    HHSImmutableAgentAuditReader, HHSImmutableAgentSQLIndex,
+)
+from tools import hhs_pr914_agent_custody_v1 as custody
+
+
+def digest(record):
+    return hashlib.sha256(json.dumps(record, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+class AgentCustodyTest(unittest.TestCase):
+    def setUp(self):
+        git = scope_tests.ScopeComplementTest()
+        self.addCleanup(git.doCleanups)
+        git.setUp()
+        self.payload = "int x = 2;\n"
+        (git.repo / "native.c").write_text(self.payload)
+        self.op = dict(git.base_op, after_commit=git.commit())
+        run = run_universal_artifact_pipeline(
+            project_id="review", source_name="native.c", payload=self.payload,
+            source_modality="TEXT", projection_type="TEXT_PROJECTION",
+            target_modality="HARMONICODE_SOURCE", target_artifact_type="HHS_SOURCE_DRAFT")
+        self.assertTrue(run["ok"])
+        self.record = r = run["lineage"]
+        self.source = s = r["source_commitment_id"]
+        p, = r["projection_ids"]
+        t, a = r["transformation_plan_id"], r["artifact_id"]
+        self.snapshot = {
+            "operation_id": self.op["operation_id"], "revision": "independent-review-1",
+            "authorized": True, "observation_sha256": git.assess()["observation_sha256"],
+            "lineage_sha256": digest(r), "complete": True, "requested": ["receipt"],
+            "nodes": [s, p, t, a, "receipt", "other", "sibling"],
+            "edges": [[s, p], [p, t], [t, a], [a, "receipt"], ["other", "sibling"]],
+            "records": {s: run["adaptation"]["source_commitment"], p: run["projection"],
+                        t: run["transformation_plan"], a: run["artifact"]},
+            "revoked": [],
+        }
+        self.reader = Mock(return_value=self.snapshot)
+        self.host = custody.AgentCustody(git.repo, self.reader)
+        self.git = git
+
+    def check(self, status):
+        result = self.host.inspect(self.op, self.record)
+        self.assertEqual(result["status"], status)
+        self.assertFalse(result["promotion_authorized"])
+        self.assertFalse(result["canonical_hash216_admitted"])
+        return result
+
+    def test_audit_event_cannot_authorize(self):
+        self.op["authorized"] = True
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "events.sqlite"
+            writer = HHSImmutableAgentSQLIndex(path)
+            try:
+                writer.initialize()
+                writer.append_agent_event("PROPOSAL", {"operation_id": self.op["operation_id"]},
+                                          input_payload={"id": 1, "payload": "ABCDE"},
+                                          output_payload={"id": 1, "payload": "     "})
+            finally:
+                writer.close()
+            token = secrets.token_hex()
+            with patch.dict(os.environ, HHS_AGENT_AUDIT_TOKEN_SHA256=hashlib.sha256(token.encode()).hexdigest()):
+                audit = HHSImmutableAgentAuditReader.open(path, token)
+                try:
+                    chain = audit.verify_chains()
+                finally:
+                    audit.close()
+            self.assertTrue(chain["ok"])
+            self.reader.return_value = dict(chain, operation_id=self.op["operation_id"])
+        self.check("AUTHORITY_UNBOUND")
+
+    def test_same_length_changed_content_in_allowed_path(self):
+        (self.git.repo / "native.c").write_text("int x = 3;\n")
+        self.git.git("commit", "-qam", "changed", "--amend")
+        self.op["after_commit"] = self.git.git("rev-parse", "HEAD").strip()
+        self.check("MUTATION_UNBOUND")
+
+    def test_guard_scope_cannot_expand(self):
+        self.op["authorized_free_parameters_Theta_auth_t"].append("manuscript.md")
+        self.check("MUTATION_UNBOUND")
+
+    def test_unknown_revocation_and_unbound_request(self):
+        self.snapshot["revoked"] = ["absent"]
+        self.check("LINEAGE_UNBOUND")
+        self.snapshot.update(revoked=[], requested=["absent"])
+        self.check("LINEAGE_UNBOUND")
+
+    def test_incomplete_or_disconnected_graph(self):
+        self.snapshot["complete"] = False
+        self.check("LINEAGE_UNBOUND")
+        self.snapshot["complete"] = True
+        self.snapshot["edges"].pop(0)
+        self.check("LINEAGE_UNBOUND")
+
+    def test_cycle(self):
+        self.snapshot["edges"].append(["receipt", self.source])
+        self.check("LINEAGE_UNBOUND")
+
+    def test_transitive_hold_and_restore_does_not_release(self):
+        self.snapshot["revoked"] = [self.source]
+        for _ in range(2):
+            result = self.check("QUARANTINE_PENDING_REVALIDATION")
+            self.assertEqual(set(result["quarantine"]), set(self.snapshot["nodes"]) - {"other", "sibling"})
+
+    def test_known_leaf_and_unaffected_sibling(self):
+        self.snapshot["revoked"] = ["sibling"]
+        self.assertEqual(self.check("CONTINUE_NATIVE_CHECKS")["quarantine"], ["sibling"])
+        self.snapshot["revoked"] = ["receipt"]
+        self.check("QUARANTINE_PENDING_REVALIDATION")
+
+    def test_missing_lineage_identity_even_with_matching_digest(self):
+        self.record.pop("lineage_id")
+        self.snapshot["lineage_sha256"] = digest(self.record)
+        self.check("LINEAGE_UNBOUND")
+
+    def test_placeholder_root_and_changed_native_record(self):
+        self.snapshot["records"][self.source]["source_name"] = "substitution.c"
+        self.check("LINEAGE_UNBOUND")
+        self.snapshot["records"][self.source]["source_name"] = "native.c"
+        self.record["source_root_hash72"] = "0" * 72
+        self.snapshot["lineage_sha256"] = digest(self.record)
+        self.check("LINEAGE_UNBOUND")
+
+    def test_changed_lineage_and_unrelated_request(self):
+        self.snapshot["requested"] = ["sibling"]
+        self.check("LINEAGE_UNBOUND")
+        self.snapshot["requested"] = ["receipt"]
+        self.record["lineage_id"] += "-drift"
+        self.check("LINEAGE_UNBOUND")
+
+    def stage(self, payload):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        store = AdminStreamStaging(Path(temp.name))
+        self.addCleanup(store.close)
+        uid = store.create("owner", "native.c")["upload_id"]
+        store.append(uid, "owner", 0, payload.encode())
+        store.finalize(uid, "owner")
+        self.snapshot["staged_source"] = {
+            "owner": "owner", "upload_id": uid, "source_commitment_id": self.source,
+            "sha256": hashlib.sha256(self.payload.encode()).hexdigest(),
+        }
+        return dict(staging=store, owner="owner", upload_id=uid)
+
+    def test_real_native_candidate_only(self):
+        result = self.host.stage_candidate(self.op, self.record, **self.stage(self.payload))
+        self.assertEqual(result["status"], "CANDIDATE_ONLY")
+        self.assertTrue(result["candidate"]["native_candidate_receipt"]["candidate_only"])
+        self.assertTrue(result["candidate"]["signed_vm81_admission_required"])
+        self.assertFalse(result["promotion_authorized"])
+        self.assertFalse(result["canonical_hash216_admitted"])
+
+    def test_substitution_and_revocation_before_native_call(self):
+        args = self.stage("int x = 3;\n")
+        with patch.object(custody, "continue_staged_to_lane5") as bridge:
+            self.assertEqual(self.host.stage_candidate(self.op, self.record, **args)["status"], "SOURCE_UNBOUND")
+            self.snapshot["revoked"] = [self.source]
+            self.assertEqual(self.host.stage_candidate(self.op, self.record, **args)["status"],
+                             "QUARANTINE_PENDING_REVALIDATION")
+            bridge.assert_not_called()
+
+    def test_changed_custody_withholds_native_result(self):
+        args = self.stage(self.payload)
+        changed = deepcopy(self.snapshot)
+        changed["revoked"] = [self.source]
+        self.reader.side_effect = [self.snapshot, self.snapshot, changed]
+        result = self.host.stage_candidate(self.op, self.record, **args)
+        self.assertEqual(result["status"], "CUSTODY_CHANGED")
+        self.assertNotIn("candidate", result)
