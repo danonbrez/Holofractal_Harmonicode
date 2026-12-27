@@ -188,3 +188,43 @@ class HostCustodyTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             type(self.host)(repo=self.host.repo, review_fd=self.host.review_fd,
                             current_fd=self.host.review_fd)
+
+    def test_directory_protection_rechecked_after_open(self):
+        directory = self.paths[1].parent
+        directory.chmod(0o770)
+        self.assertFalse(self.reader("op"))
+
+    def test_review_replaced_while_current_is_read(self):
+        from unittest.mock import patch
+        from tools import hhs_pr914_host_custody_v1 as host
+        original = host._read
+
+        def replace(directory, *args):
+            value = original(directory, *args)
+            if directory == self.host.current_fd:
+                self._republish(self.paths[0])
+            return value
+
+        with patch.object(host, "_read", replace):
+            with self.assertRaises(ValueError):
+                self.host.read_review("owner", "op")
+
+    def _republish(self, path):
+        tmp = path.with_suffix(".next")
+        tmp.write_bytes(path.read_bytes())
+        tmp.chmod(0o600)
+        tmp.replace(path)
+
+    def test_identical_republication_during_native_work(self):
+        from unittest.mock import patch
+        from tools import hhs_pr914_host_custody_v1 as host
+
+        def worker(request, *, read_review, read_current, **kwargs):
+            reader = ContinuationReader(self.reader.runtime, "owner", read_review, read_current)
+            self.assertTrue(reader("op"))
+            self._republish(self.paths[1])
+            return reader("op")
+
+        with patch.object(host, "stage_authenticated_candidate", worker):
+            for _ in range(2):
+                self.assertFalse(self.host.stage(None, operation={}, lineage={}, upload_id="fixture"))

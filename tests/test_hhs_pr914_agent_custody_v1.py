@@ -236,6 +236,25 @@ class AgentCustodyTest(unittest.TestCase):
                 self.assertEqual(result["status"], "CANDIDATE_ONLY")
                 self.assertFalse(result["promotion_authorized"])
                 self.assertEqual(result["parent_root216"], binding["ordered_roots216"][-1])
+
+                # Even an identical replacement invalidates the in-flight
+                # candidate. The next request can independently bind it.
+                native = custody.continue_staged_to_lane5
+
+                def republish(*a, **kw):
+                    candidate = native(*a, **kw)
+                    temp = paths[1].with_suffix(".next")
+                    temp.write_bytes(paths[1].read_bytes())
+                    temp.chmod(0o600)
+                    temp.replace(paths[1])
+                    return candidate
+
+                with patch.object(custody, "continue_staged_to_lane5", side_effect=republish) as bridge:
+                    held = host.stage(request, **kwargs)
+                    bridge.assert_called_once()
+                    self.assertEqual(held["status"], "CUSTODY_CHANGED")
+                    self.assertNotIn("candidate", held)
+                self.assertEqual(host.stage(request, **kwargs)["status"], "CANDIDATE_ONLY")
                 paths[1].unlink()
                 with patch.object(custody, "continue_staged_to_lane5") as bridge:
                     self.assertNotIn("candidate", host.stage(request, **kwargs))
