@@ -21,6 +21,8 @@ int main(void) {
     assert(memcmp(receipt.current_receipt, state.receipt_hash72, sizeof(HHSHash72)) == 0);
     assert(receipt.current_receipt[72] == 0 && receipt.parent_receipt[72] == 0);
 
+    /* Legacy vector scaling and SRCG tolerance are approximate compatibility
+       surfaces. Neither establishes exact equality or VM81 admission. */
     HHSHash72 input = {0};
     float vector[HHS_HASH72_LEN];
     input[1] = 1;

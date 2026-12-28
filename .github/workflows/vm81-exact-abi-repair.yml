@@ -6,6 +6,8 @@ on:
       - agent/vm81-kernel-exact-phase-hash72-repair
     paths:
       - 'hhs_runtime/HARMONICODE_VM_RUNTIME.c'
+      - 'tests/hhs_vm81_carrier.c'
+      - 'tests/hhs_abi_boundaries.c'
       - 'hhs_runtime/c/hhs_runtime_abi.c'
       - 'hhs_runtime/c/hhs_runtime_exact_abi.c'
       - 'hhs_runtime/include/hhs_runtime_exact_abi.h'
@@ -19,6 +21,8 @@ on:
       - main
     paths:
       - 'hhs_runtime/HARMONICODE_VM_RUNTIME.c'
+      - 'tests/hhs_vm81_carrier.c'
+      - 'tests/hhs_abi_boundaries.c'
       - 'hhs_runtime/c/hhs_runtime_abi.c'
       - 'hhs_runtime/c/hhs_runtime_exact_abi.c'
       - 'hhs_runtime/include/hhs_runtime_exact_abi.h'

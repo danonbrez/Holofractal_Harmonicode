@@ -134,3 +134,15 @@
 #include "hhs_pass219_lane5_direct_witness_routing_1_46.inc"
 #include "hhs_pass219_lane5_unbounded_workload_scaling_1_48.inc"
 #include "hhs_pass220_i077_vm81_exact_matrix_power_execution_1_0.inc"
+
+/* Also compiled standalone. Check the legacy layout only when included
+ * from the Pass 206 pinned public ABI translation unit. */
+#ifdef HHS_RUNTIME_ABI_H
+_Static_assert(HHS_HASH72_LEN == 72, "Hash72 has 72 positions");
+_Static_assert(sizeof(HHSHash72) == HHS_HASH72_LEN + 1, "Hash72 needs a terminator");
+_Static_assert(sizeof(((HHSReceipt *)0)->witness_flags) == 8, "ABI witness width");
+#if defined(__x86_64__) || defined(_M_X64)
+_Static_assert(offsetof(HHSReceipt, step) == 152, "x86-64 receipt header layout");
+_Static_assert(sizeof(HHSReceipt) == 192, "x86-64 receipt size");
+#endif
+#endif
