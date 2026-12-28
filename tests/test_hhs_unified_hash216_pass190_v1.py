@@ -105,3 +105,46 @@ class Pass190Inventory(unittest.TestCase):
             self.assertNotEqual(rejected.returncode, 0)
             self.assertEqual(rejected.stdout, b"")
             self.assertNotIn(b"changed registry", rejected.stderr)
+
+class NativeInventory(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.commit = graph.git("rev-parse", "HEAD").decode().strip()
+        cls.doc = graph.native_slice(cls.commit)
+
+    def test_native_non_loss(self):
+        registered = graph.compile_slice(self.commit)
+        self.assertEqual(self.doc["nodes"][:42], registered["nodes"])
+        self.assertEqual(self.doc["inventories"][0], registered["inventories"][0])
+        self.assertFalse(self.doc["graph_complete"])
+        abi = self.doc["nodes"][42:]
+        self.assertEqual(len(abi), 14)
+        self.assertEqual(len(self.doc["edges"]), 10)
+        helpers = {n["node_id"] for n in abi} - {e["to"] for e in self.doc["edges"]}
+        self.assertEqual(helpers, {"pass190.abi.hhs_p190_" + s for s in
+                                   ("context_init", "operation_table", "find_operation", "result_string")})
+        for n in abi:
+            self.assertEqual(n["authority_roles"], [])
+            self.assertEqual(n["evidence_status"], "UNVERIFIED")
+            self.assertEqual(n["mutation_capability"], "NONE")
+        self.assertIn("const char *const *values", abi[8]["implementation_attrs"]["abi_signature"])
+
+    def test_native_order(self):
+        order = self.doc["precedence_order"]
+        self.assertEqual(len(set(order)), 56)
+        for i, (binding, edge) in enumerate(zip(self.doc["native_bindings"], self.doc["edges"], strict=True)):
+            self.assertEqual(binding["slot"], i)
+            self.assertEqual(edge["binding"]["order"], i + 1)
+            self.assertLess(order.index(edge["to"]), order.index(edge["from"]))
+            self.assertEqual(binding["mutates_state"], i == 9)
+
+    def test_reject_altered_projection(self):
+        for field, key, value in (("edges", "precedence", "FROM_BEFORE_TO"),
+                                  ("native_bindings", "mutates_state", False),
+                                  ("native_bindings", "aliases", ["unreviewed"]),
+                                  ("nodes", "implementation_attrs", {"abi_signature": "void omitted();"})):
+            with self.subTest(key=key):
+                altered = deepcopy(self.doc)
+                altered[field][-1][key] = value
+                with self.assertRaisesRegex(ValueError, "SOURCE_INVENTORY_MISMATCH"):
+                    graph.validate(self.commit, graph.encode(altered), native_abi=True)

@@ -1,7 +1,7 @@
 """Compile a read-only Pass 190 registry slice, never a live execution graph.
 
 Run from the repository root with Python 3.11+ and jsonschema 4:
-python tools/hhs_unified_hash216_pass190_v1.py FULL_COMMIT [--check FILE]
+python tools/hhs_unified_hash216_pass190_v1.py FULL_COMMIT [--native-abi] [--check FILE]
 Only validated output goes to stdout. A rejected input is never republished.
 """
 import argparse
@@ -47,12 +47,12 @@ def git(*args):
     return subprocess.check_output(["git", "--no-replace-objects", *args], stderr=subprocess.PIPE)
 
 
-def snapshot(commit):
+def snapshot(commit, pins=PINS):
     require(re.fullmatch("[a-f0-9]{40}", commit), "FULL_COMMIT_REQUIRED")
     require(git("cat-file", "-t", commit) == b"commit\n", "COMMIT_REQUIRED")
     tree = git("rev-parse", "--verify", commit + "^{tree}").decode().strip()
     sources = {}
-    for path, pin in PINS.items():
+    for path, pin in pins.items():
         entry = git("ls-tree", "-z", tree, "--", path)
         require(entry == f"100644 blob {pin}\t{path}\0".encode(), "SOURCE_REVIEW_REQUIRED")
         raw = git("cat-file", "blob", pin)
@@ -120,14 +120,101 @@ def compile_slice(commit):
                 contract_blob=PINS[contract], inventories=[inventory], nodes=nodes)
 
 
+NATIVE = ROOT + "native/"
+ABI_PINS = {
+    NATIVE + "include/hhs_pass190_abi.h": "04bdb4da479ead98ef72b7c23458eb447be2ec6f",
+    NATIVE + "src/hhs_pass190_abi.c": "0f06c1e28bba9e0edfb1fc7184bfeff27d3c294f",
+    NATIVE + "generated/HHS_NATIVE_ABI_MANIFEST_V1.json": "c1a743b584dc4652e1300d8fc9886afeda45d8a9",
+    NATIVE + "generated/hhs_pass190_operation_table.inc": "67485bf14af2381e6f6b7cd4b50a2538f7ae0401",
+}
+
+
+def native_slice(commit):
+    """Extend the registered inventory with the pinned C ABI shared by C and C++."""
+    from graphlib import TopologicalSorter
+    from jsonschema import Draft202012Validator
+
+    result = compile_slice(commit)
+    tree, sources = snapshot(commit, {**PINS, **ABI_PINS})
+    require(tree == result["source_tree"], "TREE_DRIFT")
+    header, implementation, manifest, table = ABI_PINS
+    schema = parse(sources[CONTRACT])
+    registry = parse(sources[ROOT + "registry/HHS_OPERATION_REGISTRY_V1.json"])["operations"]
+    metadata = parse(sources[manifest])
+    slots = metadata["operations"]
+    require(metadata["operation_count"] == len(slots) == len(registry) == 10, "SLOT_COUNT")
+    refs = [dict(path=p, blob_sha=b) for p, b in ABI_PINS.items()]
+
+    # This grammar is scoped to the reviewed header, never arbitrary C++.
+    pattern = r"^([^\n();{}]+?\b(hhs_p190_\w+)\([^\n;{}]*\))"
+    declarations = re.findall(pattern + ";$", sources[header].decode(), re.M)
+    definitions = re.findall(pattern + r" \{$", sources[implementation].decode(), re.M)
+    symbols = [name for _, name in declarations]
+    require(len(set(symbols)) == len(declarations) == 14
+            and sorted(declarations) == sorted(definitions), "DECLARATION_DRIFT")
+    nodes, dispositions, edges, links = [], [], [], []
+    for signature, name in declarations:
+        key = "pass190.abi." + name
+        nodes.append(dict(node_id=key, kind="C_CPP_ABI", stratum="S2",
+                          canonical_key=header + "#" + name,
+                          source_refs=[dict(ref, symbol=name) for ref in refs[:2]],
+                          contract_refs=[CONTRACT], evidence_status="UNVERIFIED",
+                          verification_claims=[], authority_roles=[], mutation_capability="NONE",
+                          candidate_only=True, native_addresses=[], open_obligation_ids=[],
+                          implementation_attrs=dict(abi_signature=signature + ";")))
+        dispositions.append(dict(inventory_key=name, node_id=key, disposition="NODE",
+                                 non_loss_record_id=None, evidence_refs=[]))
+
+    rows = re.findall(r'^    \{(.*)\},?$', sources[table].decode(), re.M)
+    require(len(rows) == len(slots) == len({s["native_symbol"] for s in slots}), "TABLE_DRIFT")
+    for i, (op, slot, row) in enumerate(zip(registry, slots, rows, strict=True)):
+        name = slot["native_symbol"]
+        require(name in symbols and slot["operation_id"] == op["operation_id"]
+                and slot["vm81_binding"] == op["VM81_binding"] and slot["slot"] == i
+                and slot["mutates_state"] is (op["effect_class"] == "mutation"), "BINDING_DRIFT")
+        fields = [op["operation_id"], name, op["VM81_binding"], slot["native_profile"]]
+        expected = [json.dumps(x) for x in fields] + [f"{i}u", f"{int(slot['mutates_state'])}u"]
+        require(row == ", ".join(expected), "TABLE_DRIFT")
+        # Association is a dependency of the native interface profile only.
+        links.append(dict(slot, aliases=op["aliases"], deprecated_aliases=op["deprecated_aliases"]))
+        edges.append({"edge_id": f"pass190.native.{i}", "relation": "depends_on",
+                      "from": "pass190." + op["operation_id"], "to": "pass190.abi." + name,
+                      "precedence": "TO_BEFORE_FROM", "required_for_scopes": ["INTERFACE_PARITY"],
+                      "authority_class": "UNVERIFIED", "source_refs": refs[2:],
+                      "binding": {"order": i + 1}})
+    inventory = dict(inventory_id="pass190.iteration3.native", kind="C_CPP_ABI",
+                     source_refs=refs, expected_keys=symbols, dispositions=dispositions,
+                     coverage=dict(expected_count=len(symbols), disposition_count=len(dispositions),
+                                   missing_keys=[], unexpected_keys=[], status="COMPLETE"))
+    for kind, items in (("inventory", [inventory]), ("node", nodes), ("edge", edges)):
+        validator = Draft202012Validator(schema["$defs"][kind])
+        require(all(validator.is_valid(item) for item in items), "ABI_SCHEMA_INVALID")
+    result["inventories"].append(inventory)
+    result["nodes"].extend(nodes)
+    indexed = {n["node_id"]: n for n in result["nodes"]}
+    require(len(indexed) == len(result["nodes"]), "DUPLICATE_NODE")
+    dag = TopologicalSorter()
+    for key in indexed:
+        dag.add(key)
+    for edge in edges:
+        start, end = edge["from"], edge["to"]
+        require(indexed[start]["stratum"] >= indexed[end]["stratum"]
+                and schema["x-hhs-relation-precedence"][edge["relation"]] == edge["precedence"],
+                "PRECEDENCE_DRIFT")
+        dag.add(start, end)
+    result.update(profile="PASS190_REGISTRY_AND_NATIVE_ABI_V1", edges=edges,
+                  native_bindings=links, precedence_order=list(dag.static_order()))
+    return result
+
+
 def encode(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
 
-def validate(commit, raw):
+def validate(commit, raw, *, native_abi=False):
     # Rebuild independently of declared expected keys. Compare JSON types, order,
     # bindings, evidence and dispositions, including simultaneous omissions.
-    expected = compile_slice(commit)
+    expected = native_slice(commit) if native_abi else compile_slice(commit)
     require(encode(parse(raw)) == encode(expected), "SOURCE_INVENTORY_MISMATCH")
     return expected
 
@@ -136,12 +223,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("commit")
     parser.add_argument("--check", type=Path)
+    parser.add_argument("--native-abi", action="store_true")
     args = parser.parse_args()
     try:
         if args.check is None:
-            print(encode(compile_slice(args.commit)))
+            compile_profile = native_slice if args.native_abi else compile_slice
+            print(encode(compile_profile(args.commit)))
         else:
-            validate(args.commit, args.check.read_bytes())
+            validate(args.commit, args.check.read_bytes(), native_abi=args.native_abi)
     except Exception as error:
         # Do not echo untrusted manifest content or Git diagnostics.
         print("Pass 190 inventory rejected:", type(error).__name__, file=sys.stderr)

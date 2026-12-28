@@ -243,3 +243,7 @@ python -m unittest discover -s tests -p 'test_hhs_unified_hash216_pass190_v1.py'
 ```
 
 Registry or contract blob changes require explicit source review and reconciliation before updating the pins and census. Preserve operation order, identities and dispositions. Full repository discovery, graph composition and native acceptance remain separate.
+
+### Pass 190 native ABI projection
+
+Add `--native-abi` to both the compile and check commands above to include the [C header](native_projects/hhs_pass190_operation_fabric/native/include/hhs_pass190_abi.h), implementation, generated descriptor table and [ABI manifest](native_projects/hhs_pass190_operation_fabric/native/generated/HHS_NATIVE_ABI_MANIFEST_V1.json). This profile preserves the 42 registration nodes, all 14 public declarations in header order, ten native operation bindings in zero-based slot order and four independent support functions. The one-based dependency order is for interface parity only. It makes no runtime dispatch or authority claim. COMPLETE covers only the pinned Pass 190 inventories. Other C/C++ surfaces remain outside this profile.
