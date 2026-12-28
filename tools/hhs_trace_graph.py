@@ -93,6 +93,17 @@ def collect(folder):
         require(tree[f["id"]]["blob"] == f["blob"], "source drift")
         add("file:"+f["id"], f)
     require(len(nodes) == len(tree) == summary["files"], "missing tracked path")
+    add("repository:", dict(commit=head, tree=scope["tree"]))
+    for path in sorted(tree):
+        parent = "repository:"
+        parts = path.split("/")
+        for i in range(1, len(parts)):
+            directory = "current_directory:" + "/".join(parts[:i])
+            if directory not in nodes:
+                add(directory, dict(path=directory.split(":", 1)[1]))
+                edge(parent, "contains_directory", directory)
+            parent = directory
+        edge(parent, "contains_file", "file:"+path)
     for s in scan("symbols"):
         add("symbol:"+s["id"], s)
         edge("file:"+s["path"], "defines", "symbol:"+s["id"])
@@ -136,6 +147,11 @@ def collect(folder):
     for family in ("containment_edges", "dependency_edges"):
         for e in index[family]:
             edge(old(e["from"]), family, old(e["to"]), e)
+    for external in index.get("external_dependencies", []):
+        key = "external:"+external["module"]
+        if key not in nodes:
+            add(key, dict(module=external["module"], binding="UNVERIFIED"))
+        edge(old(external["source"]), "external_observation", key, external)
     for family in ("capabilities", "constructors"):
         for n in lane[family]:
             key = "lane5:"+n["node_id"]
@@ -160,12 +176,28 @@ def collect(folder):
     return scope, nodes, links
 
 
+def replay(path, args, grid):
+    source = rows(path)
+
+    def check(expected):
+        actual = next(source, None)
+        require(json.dumps(expected, sort_keys=True, allow_nan=False) ==
+                json.dumps(actual, sort_keys=True, allow_nan=False), "graph replay mismatch")
+
+    compose(*args, grid, check)
+    sentinel = object()
+    require(next(source, sentinel) is sentinel, "trailing data")
+
+
 def main(folder):
     grid = list(rows(folder/"genesis.jsonl"))
     args = collect(folder)
     path = folder/"graph.jsonl"
     with path.with_suffix(".tmp").open("w") as stream:
         result = compose(*args, grid, lambda row: print(json.dumps(row, separators=(",", ":")), file=stream))
+    # Replay against the source inventory, including all serialized endpoint
+    # identities. Reject omitted, reordered, modified or trailing records.
+    replay(path.with_suffix(".tmp"), args, grid)
     path.with_suffix(".tmp").replace(path)
     print(json.dumps(result))
 

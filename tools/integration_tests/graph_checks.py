@@ -1,7 +1,9 @@
 import unittest
+import json
+import tempfile
 from pathlib import Path
 import os
-from tools.hhs_trace_graph import compose, rows
+from tools.hhs_trace_graph import compose, rows, replay
 
 
 class Composition(unittest.TestCase):
@@ -21,6 +23,15 @@ class Composition(unittest.TestCase):
         self.assertNotEqual(result[-1], build("first", edges={})[-1])
         with self.assertRaises(ValueError):
             build("first", {"a": {}})
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)/"test.jsonl"
+            payload = "".join(json.dumps(r)+"\n" for r in result)
+            path.write_text(payload)
+            replay(path, ("first", nodes, links), grid)
+            for bad in [payload+"null\n", payload.replace("one", "two"), payload.splitlines()[0]]:
+                path.write_text(bad)
+                with self.assertRaises(ValueError):
+                    replay(path, ("first", nodes, links), grid)
         grid[0] = grid[1]
         with self.assertRaises(ValueError):
             build("first")
