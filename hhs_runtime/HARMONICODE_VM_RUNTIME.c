@@ -346,6 +346,9 @@ typedef struct {
 typedef struct {
     // Canonical raw carrier: 81 x 64-bit x86_64-aligned words = 5184 bits.
     uint64_t cells[GRID_SIZE];
+    // Derived transport state. Raw648 imports start a new projection.
+    uint8_t phase_cells[GRID_SIZE];
+    uint8_t phases_active;
 
     uint64_t step;
     uint64_t sweep;
@@ -448,6 +451,25 @@ static uint8_t fold_word72(uint64_t word) {
     return (uint8_t)(acc % 72u);
 }
 
+static uint8_t phase_at(const VM81 *vm, unsigned i) {
+    return vm->phases_active ? vm->phase_cells[i] : fold_word72(vm->cells[i]);
+}
+
+static void begin_transport(VM81 *vm) {
+    if (vm->phases_active)
+        return;
+    for (unsigned i = 0; i < GRID_SIZE; ++i)
+        vm->phase_cells[i] = fold_word72(vm->cells[i]);
+    vm->phases_active = 1;
+}
+
+// Only explicit destination writes replace a raw word and rebase its phase.
+static void write_cell(VM81 *vm, uint64_t *dst, uint64_t word) {
+    *dst = word;
+    if (vm->phases_active)
+        vm->phase_cells[dst - vm->cells] = fold_word72(word);
+}
+
 static void vm81_serialize_frame_le(const VM81 *vm, uint8_t out[VM81_FRAME_BYTES]) {
     for (uint16_t c = 0; c < GRID_SIZE; c++) {
         uint64_t w = vm->cells[c];
@@ -457,6 +479,7 @@ static void vm81_serialize_frame_le(const VM81 *vm, uint8_t out[VM81_FRAME_BYTES
 }
 
 static void vm81_deserialize_frame_le(VM81 *vm, const uint8_t in[VM81_FRAME_BYTES]) {
+    vm->phases_active = 0;
     for (uint16_t c = 0; c < GRID_SIZE; c++) {
         uint64_t w = 0;
         for (uint8_t b = 0; b < 8; b++)
@@ -686,32 +709,33 @@ static void constraint_compete(VM81 *vm) {
 // ============================================================
 
 static void propagate_phase_transport(VM81 *vm, uint8_t origin, uint8_t energy, uint8_t cg) {
+    begin_transport(vm);
     origin = (uint8_t)(origin % 72u);
-    uint8_t origin_phase = fold_word72(vm->cells[origin]);
-    vm->cells[origin] = wrap72_i64((int64_t)origin_phase + energy + cg +
+    uint8_t origin_phase = phase_at(vm, origin);
+    vm->phase_cells[origin] = wrap72_i64((int64_t)origin_phase + energy + cg +
                                    constraint_bias_at(vm, origin));
     uint8_t r0 = reciprocal_phase(origin);
-    vm->cells[r0] = reciprocal_phase(fold_word72(vm->cells[origin]));
+    vm->phase_cells[r0] = reciprocal_phase(phase_at(vm, origin));
 
     for (int radius = 1; radius < 6; radius++) {
         uint8_t l = wrap72_i64((int64_t)origin - radius);
         uint8_t r = wrap72_i64((int64_t)origin + radius);
-        vm->cells[l] = wrap72_i64((int64_t)fold_word72(vm->cells[l]) + energy + cg + radius +
+        vm->phase_cells[l] = wrap72_i64((int64_t)phase_at(vm, l) + energy + cg + radius +
                                   constraint_bias_at(vm, l));
-        vm->cells[r] = wrap72_i64((int64_t)fold_word72(vm->cells[r]) + energy + cg + radius + 1 +
+        vm->phase_cells[r] = wrap72_i64((int64_t)phase_at(vm, r) + energy + cg + radius + 1 +
                                   constraint_bias_at(vm, r));
-        vm->cells[reciprocal_phase(l)] = reciprocal_phase(fold_word72(vm->cells[l]));
-        vm->cells[reciprocal_phase(r)] = reciprocal_phase(fold_word72(vm->cells[r]));
+        vm->phase_cells[reciprocal_phase(l)] = reciprocal_phase(phase_at(vm, l));
+        vm->phase_cells[reciprocal_phase(r)] = reciprocal_phase(phase_at(vm, r));
     }
 
     for (int i = 0; i < 72; i++) {
         uint8_t delta = wrap72_i64((int64_t)i - origin);
         uint8_t h = (uint8_t)((energy + cg + delta) % 9u);
-        vm->cells[i] = wrap72_i64((int64_t)fold_word72(vm->cells[i]) + h);
+        vm->phase_cells[i] = wrap72_i64((int64_t)phase_at(vm, i) + h);
     }
     for (int i = 72; i < GRID_SIZE; i++) {
         uint8_t t = (uint8_t)((energy + cg + i + origin) % 72u);
-        vm->cells[i] = wrap72_i64((int64_t)fold_word72(vm->cells[i]) + (t % 5u));
+        vm->phase_cells[i] = wrap72_i64((int64_t)phase_at(vm, i) + (t % 5u));
     }
 }
 
@@ -734,29 +758,31 @@ static void apply_xyzw_state(VM81 *vm, uint8_t a, uint8_t b, int xy_order) {
 // ============================================================
 
 static void sweep81(VM81 *vm) {
-    uint64_t next[GRID_SIZE];
+    uint8_t next[GRID_SIZE];
     for (int r = 0; r < 9; r++) {
         for (int c = 0; c < 9; c++) {
             int i = r * 9 + c;
-            uint64_t acc = fold_word72(vm->cells[i]);
-            acc += fold_word72(vm->cells[((r + 8) % 9) * 9 + c]);
-            acc += fold_word72(vm->cells[((r + 1) % 9) * 9 + c]);
-            acc += fold_word72(vm->cells[r * 9 + ((c + 8) % 9)]);
-            acc += fold_word72(vm->cells[r * 9 + ((c + 1) % 9)]);
+            uint64_t acc = phase_at(vm, i);
+            acc += phase_at(vm, ((r + 8) % 9) * 9 + c);
+            acc += phase_at(vm, ((r + 1) % 9) * 9 + c);
+            acc += phase_at(vm, r * 9 + ((c + 8) % 9));
+            acc += phase_at(vm, r * 9 + ((c + 1) % 9));
             next[i] = wrap72_u64(acc * 29ULL);
         }
     }
-    memcpy(vm->cells, next, sizeof(next));
+    vm->phases_active = 1;
+    memcpy(vm->phase_cells, next, sizeof(next));
 }
 
 static void close81(VM81 *vm) {
+    begin_transport(vm);
     for (int k = 0; k < 9; k++) {
         int idx = 72 + k;
-        vm->cells[idx] = wrap72_i64((int64_t)fold_word72(vm->cells[idx]) + LOSHU[k]);
+        vm->phase_cells[idx] = wrap72_i64((int64_t)phase_at(vm, idx) + LOSHU[k]);
     }
     for (int k = 0; k < 9; k++) {
         int idx = 63 + k;
-        vm->cells[idx] = wrap72_i64((int64_t)fold_word72(vm->cells[idx]) + LOSHU[k]);
+        vm->phase_cells[idx] = wrap72_i64((int64_t)phase_at(vm, idx) + LOSHU[k]);
     }
 }
 
@@ -798,13 +824,13 @@ static void project_hash72(VM81 *vm, char out[HASH_LEN + 1]) {
         uint8_t h_contrib = 0;
         if (hidden_for_slot[i] != 0xFFu) {
             uint8_t hc = hidden_for_slot[i];
-            h_contrib = wrap72_i64((int64_t)fold_word72(vm->cells[hc]) +
+            h_contrib = wrap72_i64((int64_t)phase_at(vm, hc) +
                                     ((int64_t)hc - 72) * 7);
         }
 
-        // Preserve the historical Hash72 projection law.  The VM carrier is
-        // now 64-bit/cell, so phase projection folds the carrier word to Z72.
-        uint8_t v = wrap72_i64((int64_t)fold_word72(vm->cells[i]) +
+        // Preserve the historical Hash72 projection law.  Transport starts
+        // from the folded raw words and subsequently evolves in Z72.
+        uint8_t v = wrap72_i64((int64_t)phase_at(vm, i) +
                                genesis.digit[i] + h_contrib +
                                (int64_t)(i * 3u));
 
@@ -851,7 +877,8 @@ static uint64_t detect_orbit(VM81 *vm, const char *hash, uint64_t cur) {
             return cur - vm->seen[i].step;
     }
     if (vm->seen_count < MAX_SEEN) {
-        strcpy(vm->seen[vm->seen_count].hash, hash);
+        memcpy(vm->seen[vm->seen_count].hash, hash, HASH_LEN);
+        vm->seen[vm->seen_count].hash[HASH_LEN] = 0;
         vm->seen[vm->seen_count].step = cur;
         vm->seen_count++;
     }
@@ -878,18 +905,21 @@ static int close_constraint(VM81 *vm) {
 // ============================================================
 
 static int check_gate_apb(VM81 *vm, uint8_t a, uint8_t p, uint8_t b) {
+    if (vm->phases_active)
+        return phase_at(vm, a % GRID_SIZE) == phase_at(vm, p % GRID_SIZE) &&
+               phase_at(vm, p % GRID_SIZE) == phase_at(vm, b % GRID_SIZE);
     return vm->cells[a % GRID_SIZE] == vm->cells[p % GRID_SIZE] &&
            vm->cells[p % GRID_SIZE] == vm->cells[b % GRID_SIZE];
 }
 
 static int check_gate_closure(VM81 *vm, uint8_t Pc, uint8_t pc, uint8_t qc,
                               uint8_t nc, uint8_t xc, uint8_t yc) {
-    uint8_t P = fold_word72(vm->cells[Pc % GRID_SIZE]);
-    uint8_t p = fold_word72(vm->cells[pc % GRID_SIZE]);
-    uint8_t q = fold_word72(vm->cells[qc % GRID_SIZE]);
-    uint8_t n = fold_word72(vm->cells[nc % GRID_SIZE]);
-    uint8_t x = fold_word72(vm->cells[xc % GRID_SIZE]);
-    uint8_t y = fold_word72(vm->cells[yc % GRID_SIZE]);
+    uint8_t P = phase_at(vm, Pc % GRID_SIZE);
+    uint8_t p = phase_at(vm, pc % GRID_SIZE);
+    uint8_t q = phase_at(vm, qc % GRID_SIZE);
+    uint8_t n = phase_at(vm, nc % GRID_SIZE);
+    uint8_t x = phase_at(vm, xc % GRID_SIZE);
+    uint8_t y = phase_at(vm, yc % GRID_SIZE);
     uint8_t P2 = wrap72_i64((int64_t)P * P);
     uint8_t pq = wrap72_i64((int64_t)p * q);
     uint8_t lhs = wrap72_i64((int64_t)P2 - pq);
@@ -906,9 +936,9 @@ static int check_gate_closure(VM81 *vm, uint8_t Pc, uint8_t pc, uint8_t qc,
 // typed unresolved/degenerate verdict (-1) rather than approximating a proof.
 static int check_gate_identity_exact(VM81 *vm, uint8_t xc, uint8_t yc, uint8_t uc,
                                      uint64_t *witness_out) {
-    uint8_t x = fold_word72(vm->cells[xc % GRID_SIZE]);
-    uint8_t y = fold_word72(vm->cells[yc % GRID_SIZE]);
-    uint8_t u = fold_word72(vm->cells[uc % GRID_SIZE]);
+    uint8_t x = phase_at(vm, xc % GRID_SIZE);
+    uint8_t y = phase_at(vm, yc % GRID_SIZE);
+    uint8_t u = phase_at(vm, uc % GRID_SIZE);
     uint8_t xy = hhs_dynamic_pair_phase(HHS_PHASE_X, HHS_PHASE_Y, x, y);
     uint8_t yx = hhs_dynamic_pair_phase(HHS_PHASE_Y, HHS_PHASE_X, y, x);
     uint64_t witness = ((uint64_t)x << 24) | ((uint64_t)y << 16) |
@@ -1304,8 +1334,8 @@ static void apply_instruction(VM81 *vm, Instruction *ins, uint32_t *witness,
     uint64_t *A = &vm->cells[ins->a % GRID_SIZE];
     uint64_t *B = &vm->cells[ins->b % GRID_SIZE];
     uint64_t *C = &vm->cells[ins->c % GRID_SIZE];
-    uint8_t pa = fold_word72(*A);
-    uint8_t pb = fold_word72(*B);
+    uint8_t pa = phase_at(vm, ins->a % GRID_SIZE);
+    uint8_t pb = phase_at(vm, ins->b % GRID_SIZE);
     uint8_t energy = 0;
     int branched = 0;
     uint64_t new_pc = vm->pc + 1;
@@ -1315,40 +1345,40 @@ static void apply_instruction(VM81 *vm, Instruction *ins, uint32_t *witness,
             energy = ins->cg_id;
             break;
         case OP_ADD:
-            *C = *A + *B;
+            write_cell(vm, C, *A + *B);
             energy = fold_word72(*C);
             break;
         case OP_SUB:
-            *C = *A - *B;
+            write_cell(vm, C, *A - *B);
             energy = fold_word72(*C);
             break;
         case OP_ROT:
-            *C = (uint64_t)wrap72_i64((int64_t)pa + ins->phase);
+            write_cell(vm, C, (uint64_t)wrap72_i64((int64_t)pa + ins->phase));
             energy = fold_word72(*C);
             break;
         case OP_XOR:
-            *C = *A ^ *B;
+            write_cell(vm, C, *A ^ *B);
             energy = wrap72_i64((int64_t)fold_word72(*C) + ins->phase + ins->cg_id);
             break;
         case OP_AND:
-            *C = *A & *B;
+            write_cell(vm, C, *A & *B);
             energy = wrap72_i64((int64_t)fold_word72(*C) + ins->phase);
             break;
         case OP_OR:
-            *C = *A | *B;
+            write_cell(vm, C, *A | *B);
             energy = wrap72_i64((int64_t)fold_word72(*C) + ins->phase);
             break;
         case OP_LOAD:
-            *C = (uint64_t)ins->a;
+            write_cell(vm, C, (uint64_t)ins->a);
             energy = fold_word72(*C);
             break;
         case OP_STORE:
-            *C = *A;
+            write_cell(vm, C, *A);
             energy = fold_word72(*C);
             break;
         case OP_MULXY: {
             HHSOrderedPhaseProduct p = hhs_phase_product_anchor(HHS_PHASE_X, HHS_PHASE_Y);
-            *C = p.phase;
+            write_cell(vm, C, p.phase);
             apply_xyzw_state(vm, pa, pb, 1);
             propagate_phase_transport(vm, pa, p.phase, ins->cg_id);
             propagate_phase_transport(vm, pb, p.phase, ins->cg_id);
@@ -1358,7 +1388,7 @@ static void apply_instruction(VM81 *vm, Instruction *ins, uint32_t *witness,
         }
         case OP_MULYX: {
             HHSOrderedPhaseProduct p = hhs_phase_product_anchor(HHS_PHASE_Y, HHS_PHASE_X);
-            *C = p.phase;
+            write_cell(vm, C, p.phase);
             apply_xyzw_state(vm, pa, pb, 0);
             propagate_phase_transport(vm, pb, p.phase, ins->cg_id);
             propagate_phase_transport(vm, pa, p.phase, ins->cg_id);
@@ -1367,9 +1397,9 @@ static void apply_instruction(VM81 *vm, Instruction *ins, uint32_t *witness,
             goto finalize;
         }
         case OP_QGU: {
-            uint8_t d = fold_word72(vm->cells[ins->cg_id % GRID_SIZE]);
+            uint8_t d = phase_at(vm, ins->cg_id % GRID_SIZE);
             uint8_t delta = qgu_delta(pa, pb, d);
-            *C = wrap72_i64((int64_t)fold_word72(*C) + delta);
+            write_cell(vm, C, wrap72_i64((int64_t)phase_at(vm, ins->c % GRID_SIZE) + delta));
             energy = fold_word72(*C);
             *witness |= W_QGU_APPLIED;
             break;
@@ -1419,7 +1449,7 @@ static void apply_instruction(VM81 *vm, Instruction *ins, uint32_t *witness,
             break;
         }
         case OP_CONSTRAIN:
-            constraint_add(vm, ins->a, fold_word72(vm->cells[ins->b % GRID_SIZE]), ins->c);
+            constraint_add(vm, ins->a, phase_at(vm, ins->b % GRID_SIZE), ins->c);
             *witness |= W_CONSTRAINT_FIRED;
             energy = wrap72_i64((int64_t)ins->cg_id + ins->c);
             break;
@@ -1443,7 +1473,7 @@ static void apply_instruction(VM81 *vm, Instruction *ins, uint32_t *witness,
                 vm->halted = 1;
                 return;
             }
-            *C = vm->g3.ieee_in_bits;
+            write_cell(vm, C, vm->g3.ieee_in_bits);
             *witness |= W_G3_IEEE_INGRESS;
             energy = fold_word72(*C);
             goto finalize;
@@ -1454,7 +1484,7 @@ static void apply_instruction(VM81 *vm, Instruction *ins, uint32_t *witness,
                 vm->halted = 1;
                 return;
             }
-            *C = vm->g3.palindrome_forward;
+            write_cell(vm, C, vm->g3.palindrome_forward);
             *witness |= W_G3_PAL_FOLD;
             energy = fold_word72(*C);
             goto finalize;
@@ -1465,7 +1495,7 @@ static void apply_instruction(VM81 *vm, Instruction *ins, uint32_t *witness,
                 vm->halted = 1;
                 return;
             }
-            *C = vm->g3.rna_carrier;
+            write_cell(vm, C, vm->g3.rna_carrier);
             *witness |= W_G3_RNA_TRANSCRIBE;
             energy = fold_word72(*C);
             goto finalize;
@@ -1476,7 +1506,7 @@ static void apply_instruction(VM81 *vm, Instruction *ins, uint32_t *witness,
                 vm->halted = 1;
                 return;
             }
-            *C = vm->g3.p4_value;
+            write_cell(vm, C, vm->g3.p4_value);
             *witness |= W_G3_BIND_P4_C4;
             energy = fold_word72(*C);
             goto finalize;
@@ -1487,7 +1517,7 @@ static void apply_instruction(VM81 *vm, Instruction *ins, uint32_t *witness,
                 vm->halted = 1;
                 return;
             }
-            *C = 5u;
+            write_cell(vm, C, 5u);
             *witness |= W_G3_CONSTRAIN_C5;
             energy = 5u;
             goto finalize;
@@ -1498,7 +1528,7 @@ static void apply_instruction(VM81 *vm, Instruction *ins, uint32_t *witness,
                 vm->halted = 1;
                 return;
             }
-            *C = 7u;
+            write_cell(vm, C, 7u);
             *witness |= W_G3_CONSTRAIN_C7;
             energy = 7u;
             goto finalize;
@@ -1509,7 +1539,7 @@ static void apply_instruction(VM81 *vm, Instruction *ins, uint32_t *witness,
                 vm->halted = 1;
                 return;
             }
-            *C = vm->g3.bigint_register;
+            write_cell(vm, C, vm->g3.bigint_register);
             *witness |= W_G3_SERIALIZE_A2_C1;
             energy = fold_word72(*C);
             goto finalize;
@@ -1520,7 +1550,7 @@ static void apply_instruction(VM81 *vm, Instruction *ins, uint32_t *witness,
                 vm->halted = 1;
                 return;
             }
-            *C = 0u;
+            write_cell(vm, C, 0u);
             *witness |= W_G3_ZERO_SUM_CLOSE;
             energy = 0u;
             goto finalize;
@@ -1531,7 +1561,7 @@ static void apply_instruction(VM81 *vm, Instruction *ins, uint32_t *witness,
                 vm->halted = 1;
                 return;
             }
-            *C = vm->g3.reverse_rna;
+            write_cell(vm, C, vm->g3.reverse_rna);
             *witness |= W_G3_RNA_REVERSE;
             energy = fold_word72(*C);
             goto finalize;
@@ -1542,7 +1572,7 @@ static void apply_instruction(VM81 *vm, Instruction *ins, uint32_t *witness,
                 vm->halted = 1;
                 return;
             }
-            *C = vm->g3.ieee_out_bits;
+            write_cell(vm, C, vm->g3.ieee_out_bits);
             *witness |= W_G3_IEEE_EGRESS;
             energy = fold_word72(*C);
             goto finalize;
@@ -1553,7 +1583,7 @@ static void apply_instruction(VM81 *vm, Instruction *ins, uint32_t *witness,
                 vm->halted = 1;
                 return;
             }
-            *A = vm->g3.ieee_out_bits;
+            write_cell(vm, A, vm->g3.ieee_out_bits);
             *witness |= W_G3_IEEE_INGRESS |
                         W_G3_PAL_FOLD |
                         W_G3_RNA_TRANSCRIBE |
@@ -1693,9 +1723,12 @@ static void vm81_step(VM81 *vm) {
     }
 
     compose_receipt_hash(prev, ins->cg_id, witness, state, rec);
-    strcpy(vm->last_receipt.prev_h72, prev);
-    strcpy(vm->last_receipt.state_h72, state);
-    strcpy(vm->last_receipt.receipt_h72, rec);
+    memcpy(vm->last_receipt.prev_h72, prev, HASH_LEN);
+    vm->last_receipt.prev_h72[HASH_LEN] = 0;
+    memcpy(vm->last_receipt.state_h72, state, HASH_LEN);
+    vm->last_receipt.state_h72[HASH_LEN] = 0;
+    memcpy(vm->last_receipt.receipt_h72, rec, HASH_LEN);
+    vm->last_receipt.receipt_h72[HASH_LEN] = 0;
     vm->last_receipt.cg_id = ins->cg_id;
     vm->last_receipt.witness = witness;
     vm->last_receipt.step = vm->step;
@@ -1863,9 +1896,9 @@ static int verify_kernel_invariants(VM81 *vm) {
 
 static void load_demo(VM81 *vm) {
     vm->program_len = 0;
-    vm->cells[10] = 36;
-    vm->cells[11] = 54;
-    vm->cells[12] = 40;
+    write_cell(vm, &vm->cells[10], 36);
+    write_cell(vm, &vm->cells[11], 54);
+    write_cell(vm, &vm->cells[12], 40);
     vm->program[vm->program_len++] = instruction_make(OP_ADD,0,1,2,21,3);
     vm->program[vm->program_len++] = instruction_make(OP_MULXY,2,1,3,16,7);
     vm->program[vm->program_len++] = instruction_make(OP_QGU,3,1,4,2,11);
@@ -1981,8 +2014,8 @@ static void hhs_ir_project_hash72(VM81 *vm, char out[HASH_LEN + 1]) {
 }
 
 static void hhs_vm_native_add(VM81 *vm, uint64_t a, uint64_t b, uint64_t *out) {
-    vm->cells[0] = a;
-    vm->cells[1] = b;
+    write_cell(vm, &vm->cells[0], a);
+    write_cell(vm, &vm->cells[1], b);
     Instruction ins = instruction_make(OP_ADD,0,1,2,31,7);
     uint32_t witness = 0;
     uint64_t idw = 0;
@@ -1992,14 +2025,15 @@ static void hhs_vm_native_add(VM81 *vm, uint64_t a, uint64_t b, uint64_t *out) {
 }
 
 static void hhs_vm_native_mul(VM81 *vm, uint64_t a, uint64_t b, uint64_t *out) {
-    vm->cells[0] = a;
-    vm->cells[1] = b;
+    write_cell(vm, &vm->cells[0], a);
+    write_cell(vm, &vm->cells[1], b);
     Instruction ins = instruction_make(OP_MULXY,0,1,2,32,9);
     uint32_t witness = 0;
     uint64_t idw = 0;
     int idh = 0;
     apply_instruction(vm, &ins, &witness, &idw, &idh);
-    *out = vm->cells[2];
+    // IR_MUL exposes the ordered product after both transport passes.
+    *out = phase_at(vm, 2);
 }
 
 static int hhs_execute_ir_node(VM81 *vm, HHS_VM_Frame *frame, HHS_IR_Node *node) {
