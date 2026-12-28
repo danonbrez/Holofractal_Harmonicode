@@ -247,3 +247,9 @@ Registry or contract blob changes require explicit source review and reconciliat
 ### Pass 190 native ABI projection
 
 Add `--native-abi` to both the compile and check commands above to include the [C header](native_projects/hhs_pass190_operation_fabric/native/include/hhs_pass190_abi.h), implementation, generated descriptor table and [ABI manifest](native_projects/hhs_pass190_operation_fabric/native/generated/HHS_NATIVE_ABI_MANIFEST_V1.json). This profile preserves the 42 registration nodes, all 14 public declarations in header order, ten native operation bindings in zero-based slot order and four independent support functions. The one-based dependency order is for interface parity only. It makes no runtime dispatch or authority claim. COMPLETE covers only the pinned Pass 190 inventories. Other C/C++ surfaces remain outside this profile.
+
+### Native source and export discovery
+
+The [repository scanner](tools/hhs_unified_native_discovery_v1.py) extends the Pass 190 profile. See the [read-only CI job](.github/workflows/hhs-native-inventory.yml) for pinned parser versions. From the root run `python -m tools.hhs_unified_native_discovery_v1 FULL_COMMIT --summary`. Omit --summary to obtain the discovery document. Use --elf with a local built runtime for optional nm observations and --check FILE to compare an independent rebuild.
+
+Resolve each candidate key through the SHA-256 of the exact Git path bytes, blob ID and byte offsets. Signature spans are half-open. Ordered declarations remain distinct. PARSED describes syntax only. PARTIAL retains gaps including aliases and macro definitions. The scan uses extension-based C/C++ grammars without preprocessing. Conditional code, template instantiations, assembly, generated exports, indirect aliases and mangled names require additional reconciliation. Export matches are name-only and never establish source provenance, typed parity or canonical authority.
