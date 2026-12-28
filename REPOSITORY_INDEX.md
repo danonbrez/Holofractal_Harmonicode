@@ -228,3 +228,18 @@ The read-only corpus CI validator checks these three module-presence and boundar
 The M000–M190 module selector is exposed by `hhs_exact_pass220_course_module_execute_route` in [the additive native C ABI](hhs_runtime/include/hhs_pass220_course_module_vm81_route_v1.h). Its implementation executes a caller-supplied VM81 opcode program through the existing C VM81 candidate executor, then forwards the resulting exact 81×64-bit frame through `hhs_exact_pass219_rna_vm5184_route` to the existing Pass 219 C++ cell wall. [GNUmakefile](GNUmakefile) links the exported entrypoint into the native runtime. The [native smoke test](tests/pass220/test_pass220_course_module_native_port_v1.py) checks all 191 selectors in the linked ABI.
 
 Module selection and prelowered opcode execution are not the same as generating each module's opcode program. Source-equation lowering for M000–M190 remains to be implemented through the existing C/Pass159 ingress pipeline, preserving the course's ordered expressions and existing VM81 egress.
+
+## Unified Hash216 graph · Pass 190 registration inventory
+
+The [read-only compiler](tools/hhs_unified_hash216_pass190_v1.py) implements the registration slice of the [amended contract](contracts/architecture/HHS_UNIFIED_HASH216_DEPENDENCY_GRAPH_AMENDED_CONTRACT_V1.json). It reads four pinned Git blobs without importing registry code. COMPLETE applies only to the base and Iteration 6–7 registrations. All 42 nodes remain unverified. The 21 pure registrations still require runtime eligibility checks. The other 21 remain outside the worker path. No graph authority, native address or receipt is issued.
+
+Use Python 3.11+ with jsonschema 4 from the repository root. Select a full reviewed commit and capture stdout only on success. Keep generated output outside tracked source.
+
+```bash
+commit=$(git --no-replace-objects rev-parse HEAD)
+python tools/hhs_unified_hash216_pass190_v1.py "$commit"
+python tools/hhs_unified_hash216_pass190_v1.py "$commit" --check /path/to/inventory.json
+python -m unittest discover -s tests -p 'test_hhs_unified_hash216_pass190_v1.py' -v
+```
+
+Registry or contract blob changes require explicit source review and reconciliation before updating the pins and census. Preserve operation order, identities and dispositions. Full repository discovery, graph composition and native acceptance remain separate.
