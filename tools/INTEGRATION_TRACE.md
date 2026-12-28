@@ -51,3 +51,23 @@ No new authority, canonical admission or gate decision is created.
 
 A green scan means evidence was generated. It cannot certify zero orphans,
 full native linkage, complete language coverage or live execution.
+
+## One scoped candidate graph
+
+The workflow builds graph.jsonl from the same scan, the existing Pass 190 ABI
+slice, the tracked dependency index and Lane 5 hydration projection. Use the
+workflow's Genesis and composition steps to reproduce it. The first line binds
+the commit, tree, contract, original index epoch and native Pass 219 geometry.
+The last line commits to the ordered record list. Between them each node has a
+Pass 191 identity and a scoped Hash216 over its payload and outgoing relations.
+Each relation preserves order, target key, target identity and evidence. Resolve
+a target by matching scope, key and identity. This two-stage construction handles
+cycles without recursion. Unresolved calls remain evidence on their owner.
+File and indexed records preserve separate epochs connected by blob comparison.
+
+Sorted keys are paginated for storage over the 5,184 native addresses. Resolve
+(page, address) only within this snapshot. Placement confers no execution rights
+and does not choose an operation. Changes in membership can shift addresses.
+Use the key for cross-version comparison. Never promote an indexed relation,
+a spelling match or this graph root to VM81 admission or deployment approval.
+This is input to the unified contract, not a conformant release receipt.
