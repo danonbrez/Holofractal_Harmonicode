@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import sys
 
+from tools.hhs_trace_equivalence import integrate
 from tools.hhs_integration_trace import GRAPH, git, inventory
 from tools.hhs_unified_hash216_pass190_v1 import native_slice, CONTRACT
 from hhs_runtime.pass191.repository_hydration import _hash216
@@ -170,6 +171,7 @@ def collect(folder):
             edge(key, "source", "file:"+ref["path"], ref)
     for e in fabric["edges"]:
         edge("fabric:"+e["from"], e["relation"], "fabric:"+e["to"], e)
+    integrate(folder, add, edge)
     kinds = Counter(k.split(":", 1)[0] for k in nodes)
     require(kinds["symbol"] == summary["symbols"] and kinds["trigger"] == summary["triggers"]
             and kinds["automation"] == sum(summary["automation"].values()), "trace inventory loss")
