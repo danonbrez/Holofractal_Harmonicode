@@ -47,7 +47,14 @@ vm81: $(VM81_BIN)
 $(VM81_BIN): hhs_runtime/HARMONICODE_VM_RUNTIME.c hhs_runtime/include/HARMONICODE_VM_RUNTIME.h | $(RUNTIME_BUILD_DIR)
 	$(CC) $(CFLAGS) hhs_runtime/HARMONICODE_VM_RUNTIME.c -o $(VM81_BIN) $(LDFLAGS)
 
-verify-c: c-kernel
+.PHONY: verify-vm81-boundaries
+verify-vm81-boundaries: c-abi
+	$(CC) $(CFLAGS) -UNDEBUG tests/hhs_vm81_carrier.c -o $(RUNTIME_BUILD_DIR)/test_vm81_carrier $(LDFLAGS)
+	$(RUNTIME_BUILD_DIR)/test_vm81_carrier
+	$(CC) $(CFLAGS) -UNDEBUG tests/hhs_abi_boundaries.c $(ABI_LIB) -o $(RUNTIME_BUILD_DIR)/test_abi_boundaries $(LDFLAGS)
+	$(RUNTIME_BUILD_DIR)/test_abi_boundaries
+
+verify-c: c-kernel verify-vm81-boundaries
 	$(VM81_BIN) --verify
 	test -f $(ABI_LIB)
 	nm -D $(ABI_LIB) | grep -E 'hhs_runtime_init|hhs_runtime_step|hhs_validate_abi|hhs_hash216_compute'

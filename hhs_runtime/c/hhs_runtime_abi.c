@@ -25,6 +25,14 @@
 #include <stdlib.h>
 #include <math.h>
 
+_Static_assert(HHS_HASH72_LEN == 72, "Hash72 has 72 positions");
+_Static_assert(sizeof(HHSHash72) == HHS_HASH72_LEN + 1, "Hash72 needs a terminator");
+_Static_assert(sizeof(((HHSReceipt *)0)->witness_flags) == 8, "ABI witness width");
+#if defined(__x86_64__) || defined(_M_X64)
+_Static_assert(offsetof(HHSReceipt, step) == 152, "x86-64 receipt header layout");
+_Static_assert(sizeof(HHSReceipt) == 192, "x86-64 receipt size");
+#endif
+
 // ============================================================================
 // INTERNAL CONSTANTS
 // ============================================================================
@@ -67,7 +75,7 @@ void hhs_hash72_project(
         out_hash[i] = HASH72_ALPHABET[v];
     }
 
-    out_hash[72] = 0;
+    out_hash[HHS_HASH72_LEN] = 0;
 }
 
 // ============================================================================
@@ -162,9 +170,9 @@ void hhs_runtime_init(
     state->genomic.genomic[2] = 5;
     state->genomic.genomic[3] = 7;
 
-    memset(state->prev_hash72, 0, 73);
-    memset(state->state_hash72, 0, 73);
-    memset(state->receipt_hash72, 0, 73);
+    memset(state->prev_hash72, 0, sizeof(HHSHash72));
+    memset(state->state_hash72, 0, sizeof(HHSHash72));
+    memset(state->receipt_hash72, 0, sizeof(HHSHash72));
 }
 
 // ============================================================================
@@ -289,7 +297,7 @@ void hhs_runtime_step(
     memcpy(
         state->prev_hash72,
         state->state_hash72,
-        73
+        sizeof(HHSHash72)
     );
 
     hhs_hash72_project(
@@ -310,7 +318,7 @@ void hhs_runtime_step(
             HASH72_ALPHABET[v];
     }
 
-    state->receipt_hash72[72] = 0;
+    state->receipt_hash72[HHS_HASH72_LEN] = 0;
 }
 
 // ============================================================================
@@ -362,13 +370,13 @@ void hhs_receipt_commit(
     memcpy(
         receipt->parent_receipt,
         state->prev_hash72,
-        73
+        sizeof(HHSHash72)
     );
 
     memcpy(
         receipt->current_receipt,
         state->receipt_hash72,
-        73
+        sizeof(HHSHash72)
     );
 
     receipt->step =
@@ -388,6 +396,7 @@ void hhs_receipt_commit(
 // VECTORIZE HASH72
 // ============================================================================
 
+// Legacy float projection for vector consumers. Keep outside exact admission.
 void hhs_vectorize_hash72(
     const HHSHash72 hash72,
     float out_vector[72]
@@ -491,7 +500,7 @@ static void hhs_hash72_ring_refresh(HHSHash72RingState* ring) {
         sum = (sum + v) % 72;
     }
 
-    ring->dna[72] = 0;
+    ring->dna[HHS_HASH72_LEN] = 0;
     ring->zero_sum = (uint8_t)(sum == 0);
 }
 
@@ -622,6 +631,7 @@ size_t hhs_sizeof_hash72_ring_state(void) {
 // SRCG SELF-SOLVING RECURSIVE CONSTRAINT GATE PRIMITIVE
 // ============================================================================
 
+// Legacy SRCG uses double, sqrt and a ratio tolerance. It cannot certify exact equality.
 static double hhs_srcg_abs(double v) {
     return v < 0.0 ? -v : v;
 }
