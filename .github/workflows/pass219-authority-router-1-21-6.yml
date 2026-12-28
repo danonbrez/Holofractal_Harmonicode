@@ -106,6 +106,7 @@ jobs:
             -Ihhs_runtime/include \
             -c hhs_runtime/c/hhs_runtime_exact_abi.c \
             -o /tmp/pass219-authority-router-1-21-6/exact.o
+          bash tools/pass219/build_exact_abi_link_support.sh /tmp/pass219-authority-router-1-21-6 full
 
       - name: Diagnostic C authority routing conformance
         run: |
@@ -113,6 +114,9 @@ jobs:
             -Ihhs_runtime/include \
             tests/pass219/test_pass219_authority_router_1_21_6.c \
             /tmp/pass219-authority-router-1-21-6/exact.o \
+            /tmp/pass219-authority-router-1-21-6/hhs_hash216.o \
+            /tmp/pass219-authority-router-1-21-6/hhs_pass219_vm81_pqc_cell_wall.o \
+            -lcrypto -lstdc++ -pthread -lm \
             -o /tmp/pass219-authority-router-1-21-6/test-router-c
           /tmp/pass219-authority-router-1-21-6/test-router-c
 
@@ -122,6 +126,9 @@ jobs:
             -Ihhs_runtime/include \
             tests/pass219/test_pass219_authority_router_1_21_6.cpp \
             /tmp/pass219-authority-router-1-21-6/exact.o \
+            /tmp/pass219-authority-router-1-21-6/hhs_hash216.o \
+            /tmp/pass219-authority-router-1-21-6/hhs_pass219_vm81_pqc_cell_wall.o \
+            -lcrypto -lstdc++ -pthread -lm \
             -o /tmp/pass219-authority-router-1-21-6/test-router-cpp
           /tmp/pass219-authority-router-1-21-6/test-router-cpp
 
