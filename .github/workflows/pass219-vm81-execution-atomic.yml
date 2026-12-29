@@ -10,6 +10,7 @@ on:
       - 'tests/pass219/test_vm81_event_delivery.py'
       - 'tests/pass219/test_pass219_inherited_pass205_1_19.*'
       - 'formal/lean/HHS/Pass220/ExecutionAtomic.lean'
+      - 'formal/lean/HHS/Pass220/DurableDelivery.lean'
       - 'formal/lean/HHS/Pass220/AgentScopeBoundary.lean'
       - '.github/workflows/pass219-vm81-execution-atomic.yml'
 permissions:
@@ -66,4 +67,5 @@ jobs:
           export LEAN_PATH="$PWD/formal/lean"
           root=formal/lean/HHS/Pass220
           lean -o "$root/AgentScopeBoundary.olean" "$root/AgentScopeBoundary.lean"
-          lean "$root/ExecutionAtomic.lean"
+          lean -o "$root/ExecutionAtomic.olean" "$root/ExecutionAtomic.lean"
+          lean -DwarningAsError=true "$root/DurableDelivery.lean"
