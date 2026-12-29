@@ -83,7 +83,7 @@ theorem writes_preserve {i j : Inbox} (w : Writes i j) (k : Key) (p : String)
     (stored : i k = some p) : j k = some p := by
   induction w with
   | empty => exact stored
-  | @next i j t key payload _ h ih =>
+  | @next j t key payload _ h ih =>
     have prev : j k = some p := ih
     obtain ⟨written, unchanged⟩ := durable_effect j t key payload h
     by_cases eq : k = key
