@@ -53,6 +53,10 @@ def test_typed_status_and_rejection_state_preservation_native_smoke(tmp_path: Pa
     if compiler is None:
         pytest.skip("C compiler unavailable")
     binary = tmp_path / "hhs_vm81_typed_status_smoke"
+    subprocess.run(
+        ["bash", "tools/pass219/build_exact_abi_link_support.sh", str(tmp_path), "full"],
+        cwd=ROOT, check=True,
+    )
     command = [
         compiler,
         "-std=c11",
@@ -64,7 +68,10 @@ def test_typed_status_and_rejection_state_preservation_native_smoke(tmp_path: Pa
         str(ROOT / "native_projects/hhs_vm81_native_development/c/hhs_vm81_typed_status_smoke.c"),
         str(ROOT / "native_projects/hhs_vm81_native_development/c/hhs_vm81_native_dev_abi.c"),
         str(ROOT / "hhs_runtime/c/hhs_runtime_abi.c"),
-        "-lm",
+        f"-I{ROOT / 'hhs_runtime/include'}",
+        str(tmp_path / "hhs_hash216.o"),
+        str(tmp_path / "hhs_pass219_vm81_pqc_cell_wall.o"),
+        "-lcrypto", "-lstdc++", "-pthread", "-lm",
         "-o",
         str(binary),
     ]

@@ -129,6 +129,8 @@ def _compile_and_run(
             str(tmp_path / "hhs_pass219_vm81_pqc_cell_wall.o"),
             "-lcrypto", "-lstdc++", "-pthread",
         ]
+    elif implementation == ROOT / "hhs_runtime/src/hhs_hash216.c":
+        support = ["-lcrypto"]
     command = [
         compiler,
         "-std=c11",
