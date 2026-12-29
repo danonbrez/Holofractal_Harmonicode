@@ -73,6 +73,33 @@ theorem retry_after_effect (i j : Inbox) (k : Key) (p : String)
   have stored := (durable_effect i j k p h).1
   exact ⟨by simp [deliver, stored], fun other ne => by simp [deliver, stored, Ne.symm ne]⟩
 
+/-- Any finite sequence of successful inbox operations, including retries. -/
+inductive Writes : Inbox → Inbox → Prop where
+  | empty (i : Inbox) : Writes i i
+  | next {i j t : Inbox} {k : Key} {p : String} :
+      Writes i j → deliver j k p = some t → Writes i t
+
+theorem writes_preserve {i j : Inbox} (w : Writes i j) (k : Key) (p : String)
+    (stored : i k = some p) : j k = some p := by
+  induction w with
+  | empty => exact stored
+  | @next i j t key payload _ h ih =>
+    have prev : j k = some p := ih
+    obtain ⟨written, unchanged⟩ := durable_effect j t key payload h
+    by_cases eq : k = key
+    · subst key
+      by_cases same : payload = p
+      · exact written.trans (congrArg some same)
+      · simp [deliver, prev, Ne.symm same] at h
+    · exact (unchanged k eq).trans prev
+
+/-- A key remains idempotent across intervening successful writes. -/
+theorem retry_interleaved (i j t : Inbox) (k : Key) (p : String)
+    (h : deliver i k p = some j) (w : Writes j t) :
+    deliver t k p = some t ∧ ∀ other, other ≠ p → deliver t k other = none := by
+  have stored := writes_preserve w k p (durable_effect i j k p h).1
+  exact ⟨by simp [deliver, stored], fun other ne => by simp [deliver, stored, Ne.symm ne]⟩
+
 /-- The verified ledger supplies the receipt plan followed by its contiguous ACKs.
     Positions may skip unrelated records. The plan order is an input from VM81. -/
 structure Batch where
@@ -183,5 +210,17 @@ theorem resume_after_ack (s : State) (b : Batch) (rest : List Key)
     (hr : ready s b = true) (hp : b.plan = b.acks ++ rest) :
     replay s [b] = some (advance s b rest) := by
   exact replay_complete s _ [b] ⟨hr, rest, hp, rfl⟩
+
+/-- Effect committed, ACK lost. Recovery resumes the same head and the
+    matching consumer can reply without a second write. The stored effect
+    is an explicit hypothesis, never inferred from an ACK string. -/
+theorem resume_unacknowledged (s : State) (b : Batch) (k : Key) (tail : List Key)
+    (hr : ready s b = true) (hp : b.plan = b.acks ++ (k :: tail))
+    (i j t : Inbox) (p : String) (effect : deliver i k p = some j) (w : Writes j t) :
+    Accept_delivery_path s [b] (advance s b (k :: tail)) ∧
+    (advance s b (k :: tail)).pending = k :: tail ∧ deliver t k p = some t := by
+  have path := (compose_delivery s (advance s b (k :: tail)) [b]).mp
+    (resume_after_ack s b (k :: tail) hr hp)
+  exact ⟨path.1, rfl, (retry_interleaved i j t k p effect w).1⟩
 
 end HHS.Pass220.DurableDelivery
