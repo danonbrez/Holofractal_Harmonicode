@@ -81,12 +81,32 @@ class HHSRuntimeController:
         self.replay_cache = []
         self.authority_audit_cache = []
         self._governed = None
+        self._event_stream = None
 
     @classmethod
-    def recover(cls, *, ledger_path, checkpoint, replay_inputs, events_reconciled_through):
+    def recover(cls, *, ledger_path, checkpoint, replay_inputs, events_reconciled_through=None,
+                event_lineage=None, event_consumers=None):
         """Resume an independently selected, verified local ethical tick lineage."""
         from hhs_python.runtime.hhs_vm81_recovery import reconstruct
-        return reconstruct(cls(), ledger_path, checkpoint, replay_inputs, events_reconciled_through)
+        controller = cls()
+        if event_lineage is not None or event_consumers is not None:
+            from hhs_python.runtime.hhs_vm81_events import EventStream
+            controller._event_stream = EventStream(event_lineage, event_consumers)
+        return reconstruct(controller, ledger_path, checkpoint, replay_inputs, events_reconciled_through)
+
+    def deliver_pending(self, handlers):
+        """Explicit post-commit delivery. Retry this method, never the tick."""
+        with self.runtime_lock:
+            if self._event_stream is None:
+                raise RuntimeError("durable delivery requires a governed event stream")
+            return self._event_stream.drain(self._governed, handlers)
+
+    @property
+    def pending_deliveries(self):
+        with self.runtime_lock:
+            if self._event_stream is None:
+                return ()
+            return tuple(item.identity for item in self._event_stream.pending)
 
     # =====================================================================
     # EVENT SYSTEM
@@ -276,6 +296,13 @@ class HHSRuntimeController:
                 "state_hash72": candidate.state_hash72,
                 "receipt_hash72": candidate.receipt_hash72,
             }
+            if self._event_stream is not None:
+                kinds = [EVENT_RUNTIME_STEP]
+                if runtime_state["converged"]:
+                    kinds.append(EVENT_CONVERGENCE)
+                if runtime_state["halted"]:
+                    kinds.append(EVENT_RUNTIME_HALT)
+                binding["events"] = self._event_stream.plan(kinds + [EVENT_RECEIPT_COMMIT])
             binding["binding_hash72"] = hash72_kernel_digest("VM81_BOUND_TICK", binding, width=72)
             receipt_data["admission_binding"] = binding
         if before != self._image(self.runtime):
@@ -297,6 +324,8 @@ class HHSRuntimeController:
         self.replay_cache.append(deepcopy(receipt_data))
         self.authority_audit_cache.append(deepcopy(receipt_data["authority_audit"]))
 
+        if self._event_stream is not None:
+            self._event_stream.enqueue(runtime_state, receipt_data)
         if historical:
             return packet
 

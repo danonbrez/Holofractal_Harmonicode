@@ -44,3 +44,38 @@ A subsequent ethical tick must extend the same image and ledger pin. The governe
 No unbound maintenance ticks, native changes outside the replay inputs, missing grants, ambiguous event histories or incomplete journal tails can be used to resume a governed lineage. Hold on any exception. This API does not automatically select a lineage, authenticate the caller, store an acknowledgement log or reconstruct missing inputs. Recovery and guarded continuation perform full-prefix validation. The verifier exercises process death, not hardware power loss.
 
 Run the existing verify_vm81_recovery_boundary.py and test_vm81_tick_atomicity.py suites. The process probe supplies its own known test evidence and confirmed event cursor. Production hosts must obtain both independently.
+
+## Durable event mode (new governed lineages)
+
+The cursor interface above remains available for legacy lineages. A new lineage can instead use the following protocol from its first ethical tick. The event plan is part of each admission binding before the runtime receipt is written. An event-enabled history cannot silently change consumers, switch lineage, remove the plan or override outstanding deliveries with an integer cursor.
+
+```python
+from hhs_python.runtime.hhs_runtime_controller import HHSRuntimeController
+from hhs_python.runtime.hhs_vm81_events import DurableInbox
+
+controller = HHSRuntimeController.recover(
+    ledger_path=owned_ledger,
+    checkpoint=approved_checkpoint,
+    replay_inputs=approved_replay_inputs,
+    event_lineage=stable_lineage_id,
+    event_consumers=("local-observer",),
+)
+handlers = {"local-observer": DurableInbox(observer_ledger)}
+controller.deliver_pending(handlers)
+# After each successful admit_and_execute_local(..., controller=controller),
+# call controller.deliver_pending(handlers) again before the next tick.
+```
+
+Each consumer must own a separate durable inbox path distinct from the controller ledger. Keep the path stable. Provision its directory and protect the data as runtime evidence. Use a unique owner-approved lineage identifier across deployments. Both ledgers require cooperating POSIX writers and durable flush.
+
+1. Runtime step, optional convergence and halt, then receipt commit are ordered by ordinal. Consumer IDs are sorted within each ordinal. Replay reconstructs the event payloads privately from the verified tick and restores the ordered pending queue.
+2. Delivery identity consists of version, lineage ID, consumer ID, runtime receipt entry position and Hash72, ordinal and kind. A handler receives a detached Delivery and must return its exact identity only after committing the logical effect. The reference inbox commits one entry per identity and verifies payload equality on retries.
+3. A successful reply appends one VM81_EVENT_ACK_V1 record under the same verified controller ledger pin. An ACK advances the ledger tip without advancing VM81. Checkpoint counts include ACKs. Supply replay inputs only for runtime receipts. Recovery rejects stray, repeated or out-of-order acknowledgements and never calls handlers. A pending delivery holds the next tick for that lineage.
+4. On an exception or lost reply, retry delivery with the same consumer and idempotency key. For ambiguous ledger writes, recover against a newly approved checkpoint first. Do not resubmit the action. The durable record of the receiving effect must survive across these attempts.
+5. Existing add_listener callbacks remain transient observations without a delivery guarantee. Do not duplicate a durable effect through them. No handler should wait for another thread to acquire this controller's runtime lock. Independent consumers that require independent availability should use separate lineages.
+
+The exactly-once property applies to the verified inbox entry. Calls may repeat. Arbitrary external services require their own atomic effect-and-key transaction, persistent deduplication, and authenticated replies. This protocol does not turn a callback return value into proof of an external effect. The reference path validates full ledgers and scans the inbox for a prior identity. Bounded-latency performance and hardware power loss are outside these tests.
+
+### Regression record
+
+Base 0b9890ec on PR #934. Changes touch the controller, governed recovery, event delivery module, event tests, hosted atomic workflow and this contract. Run `PYTHONPATH=. python tests/pass219/test_vm81_event_delivery.py -v` alongside the existing tick and restart probes. Process death is injected before the first call, after inbox commit and after ACK append. Two processes also race on one pending delivery. Other controls cover wrong replies, unavailable consumers, stale pins, changed lineage or consumers, invalid ACK ordering and conflicting inbox data.
