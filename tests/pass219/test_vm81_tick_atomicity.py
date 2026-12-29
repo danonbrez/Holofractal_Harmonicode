@@ -1,6 +1,7 @@
 """Exercise the real native controller with only the ledger path redirected."""
 import unittest
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 from functools import partial
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -11,7 +12,10 @@ import hhs_python.runtime.hhs_runtime_controller as ctrl
 from hhs_runtime import hhs_pass219_vm81_admission_bridge_v1 as bridge
 from hhs_runtime.hhs_authority_gate_v1 import HHSAuthorityViolation
 from hhs_runtime.hhs_unified_hash72_ledger_v1 import verify_unified_ledger
-from tools.pass219.verify_vm81_tick_atomicity import observe
+from hhs_runtime.hhs_unified_hash72_ledger_v1 import _raw_entries
+from tools.pass219.verify_vm81_tick_atomicity import (
+    _action, _epistemic, all_pass_invariants, observe,
+)
 
 
 class TickIsolation(unittest.TestCase):
@@ -100,6 +104,77 @@ class TickIsolation(unittest.TestCase):
         self.assertEqual(c.execution_history, [packet["runtime"]])
         packet["receipt"]["authority_audit"].clear()
         self.assertTrue(c.commit_receipt()["authority_audit"]["ok"])
+
+
+    def test_retained_handles_follow_publication_and_rejection(self):
+        c = self.controller()
+        original = c.runtime
+        state, tensor, receipt = original.state, original.tensor, original.receipt
+        for step in (1, 2):
+            c.step()
+            self.assertIs(c.runtime, original)
+            self.assertIs(c.runtime.state, state)
+            self.assertIs(c.runtime.tensor, tensor)
+            self.assertIs(c.runtime.receipt, receipt)
+            self.assertEqual((original.step, state.step, receipt.step), (step,) * 3)
+        tensor.transport = 1
+        with self.assertRaises(HHSAuthorityViolation):
+            c.step()
+        self.assertEqual((original.step, state.step, receipt.step), (2, 2, 2))
+        tensor.transport = 0
+        self.assertEqual(c.step()["step"], 3)
+
+    def test_action_commitment_survives_ledger_reload(self):
+        c = self.controller()
+        action = replace(_action(), external_effect_set=("relay.cooling",))
+        for n in range(2):
+            result = bridge.admit_and_execute_local(
+                action, all_pass_invariants(), _epistemic(), controller=c)
+            receipt = result["vm81_execution"]["receipt"]
+            binding = receipt["admission_binding"]
+            self.assertEqual(binding["prior_step"], n)
+            self.assertEqual(binding["receipt_hash72"], c.runtime.receipt_hash72)
+            self.assertEqual(binding["trace"], result["ethical_trace"]["trace_receipt_hash72"])
+            self.assertEqual(len(binding["binding_hash72"]), 72)
+            self.assertTrue(verify_unified_ledger(self.path)["ok"])
+            entry = _raw_entries(self.path)[-1]
+            self.assertEqual(entry["payload"]["admission_binding"], binding)
+            if n:
+                self.assertEqual(previous["post"], binding["pre"])
+                self.assertEqual(previous["receipt_hash72"], binding["prior_receipt"])
+            previous = binding
+
+    def test_reject_label_effect_and_substituted_action(self):
+        c = self.controller()
+        inputs = (_action(), tuple(all_pass_invariants()), _epistemic(), (), ())
+        expected = bridge.evaluate_action_v2(*inputs)
+        with self.assertRaises(ValueError):
+            c.authorized_tick("HHS_PASS219_ETHICAL_ADMISSION:" + expected.trace_receipt_hash72)
+        with self.assertRaises(bridge.VM81AdmissionBridgeError):
+            bridge.admit_and_execute_local(
+                replace(_action(), external_effect_set=("other",)),
+                inputs[1], inputs[2], controller=c)
+        with self.assertRaises(bridge.VM81AdmissionBridgeError):
+            c.authorized_action_tick(
+                inputs=(replace(_action(), action_id="other"), *inputs[1:]), expected=expected)
+        self.assertEqual(c.runtime.step, 0)
+        self.assertEqual(verify_unified_ledger(self.path)["entry_count"], 0)
+
+    def test_prestate_drift_blocks_commit(self):
+        c = self.controller()
+        gate = ctrl.assert_runtime_authorized
+
+        def drift(*args, **kwargs):
+            audit = gate(*args, **kwargs)
+            c.runtime.tensor.transport += 1
+            return audit
+
+        with patch.object(ctrl, "assert_runtime_authorized", drift):
+            with self.assertRaisesRegex(RuntimeError, "pre-state changed"):
+                bridge.admit_and_execute_local(
+                    _action(), all_pass_invariants(), _epistemic(), controller=c)
+        self.assertEqual(c.runtime.step, 0)
+        self.assertEqual(verify_unified_ledger(self.path)["entry_count"], 0)
 
 
 if __name__ == "__main__":

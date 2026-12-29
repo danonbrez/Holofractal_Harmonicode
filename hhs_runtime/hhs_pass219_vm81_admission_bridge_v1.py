@@ -99,6 +99,9 @@ def admit_and_execute_local(
 ) -> Dict[str, object]:
     """Evaluate, then enter the inherited VM81 authority path if admitted."""
 
+    declared_invariants = tuple(declared_invariants)
+    findings = tuple(findings)
+    counterexamples = tuple(counterexamples)
     refined = evaluate_action_v2(
         action,
         declared_invariants,
@@ -132,7 +135,15 @@ def admit_and_execute_local(
         controller = HHSRuntimeController()
 
     source = "HHS_PASS219_ETHICAL_ADMISSION:" + refined.trace_receipt_hash72
-    execution = _validated_authorized_tick(controller.authorized_tick(source=source))
+    if hasattr(controller, "authorized_action_tick"):
+        packet = controller.authorized_action_tick(
+            inputs=(action, declared_invariants, epistemic, findings, counterexamples),
+            expected=refined,
+        )
+    else:
+        # Legacy injected adapters use the original source-only interface.
+        packet = controller.authorized_tick(source=source)
+    execution = _validated_authorized_tick(packet)
     result["vm81_execution"] = execution
     result["canonical_vm81_mutation_performed"] = True
     return result

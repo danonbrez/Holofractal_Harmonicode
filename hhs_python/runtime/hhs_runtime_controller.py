@@ -21,6 +21,7 @@
 
 from __future__ import annotations
 
+import ctypes
 import time
 import uuid
 import threading
@@ -190,46 +191,109 @@ class HHSRuntimeController:
                 "reason": "DETACHED_RECEIPT_COMMIT_FORBIDDEN",
             }
 
+    @staticmethod
+    def _image(runtime):
+        return bytes(runtime.state), bytes(runtime.tensor), bytes(runtime.receipt)
+
+    def authorized_action_tick(self, *, inputs, expected):
+        """Re-evaluate frozen inputs against one protected local tick epoch."""
+        from hhs_runtime.hhs_pass219_vm81_admission_bridge_v1 import (
+            EthicalDecision, EvaluationPhase, VM81AdmissionBridgeError, evaluate_action_v2,
+        )
+
+        with self.runtime_lock:
+            before = self._image(self.runtime)
+            frozen = deepcopy(inputs)
+            action = frozen[0]
+            checked = evaluate_action_v2(*frozen, phase=EvaluationPhase.PROSPECTIVE)
+            if (checked != expected or
+                    checked.evaluation.decision is not EthicalDecision.EXECUTE_LOCAL_PROVISIONAL or
+                    tuple(checked.evaluation.scope.effective_scope) != action.effective_scope):
+                raise VM81AdmissionBridgeError("action or effective authority changed")
+            if not set(action.external_effect_set).issubset(action.effective_scope):
+                raise VM81AdmissionBridgeError("effect outside effective scope")
+            source = "HHS_PASS219_ETHICAL_ADMISSION:" + checked.trace_receipt_hash72
+            return self._tick_locked(source, before, (action, checked))
+
     def authorized_tick(self, source: str = "HHSRuntimeController.authorized_tick"):
-        """Keep candidate state and events private until both audits accept."""
+        """Plain provenance cannot stand in for an evaluated action."""
+        if source.startswith("HHS_PASS219_ETHICAL_ADMISSION:"):
+            raise ValueError("ethical tick requires structured admission")
+        with self.runtime_lock:
+            return self._tick_locked(source, self._image(self.runtime))
+
+    def _tick_locked(self, source, before, admission=None):
         from hhs_runtime.hhs_pass219_vm81_admission_bridge_v1 import (
             _validated_authorized_tick,
         )
 
-        with self.runtime_lock:
-            # The bridge owns value-only ctypes state, tensor and receipt.
-            candidate = deepcopy(self.runtime)
-            candidate.runtime_step()
-            runtime_state = candidate.export_runtime_dict()
-            receipt_source = f"{source}.receipt"
-            receipt_data = self._stage_receipt(candidate, receipt_source)
-            authority_audit = assert_runtime_authorized(
-                runtime_state,
-                source=source,
-                receipt=receipt_data,
-                require_receipt=True,
-            ).to_dict()
-            packet = _validated_authorized_tick({
-                "runtime": runtime_state,
-                "receipt": receipt_data,
-                "authority_audit": authority_audit,
-            })
+        # The bridge owns value-only ctypes state, tensor and receipt.
+        candidate = deepcopy(self.runtime)
+        candidate.runtime_step()
+        runtime_state = candidate.export_runtime_dict()
+        receipt_source = f"{source}.receipt"
+        receipt_data = self._stage_receipt(candidate, receipt_source)
+        authority_audit = assert_runtime_authorized(
+            runtime_state,
+            source=source,
+            receipt=receipt_data,
+            require_receipt=True,
+        ).to_dict()
+        packet = _validated_authorized_tick({
+            "runtime": runtime_state,
+            "receipt": receipt_data,
+            "authority_audit": authority_audit,
+        })
 
-            # No audit or packet rejection may occur after ledger publication.
-            self._publish_receipt(receipt_source, receipt_data)
-            self.runtime = candidate
-            self.execution_history.append(deepcopy(runtime_state))
-            self.replay_cache.append(deepcopy(receipt_data))
-            self.authority_audit_cache.append(deepcopy(receipt_data["authority_audit"]))
+        if admission is not None:
+            action, checked = admission
+            from hhs_runtime.hhs_hash72_kernel_authority_v1 import hash72_kernel_digest
 
-            # Listener writes must not change the accepted packet or replay data.
-            self.emit_event(EVENT_RUNTIME_STEP, deepcopy(runtime_state))
-            if runtime_state["converged"]:
-                self.emit_event(EVENT_CONVERGENCE, deepcopy(runtime_state))
-            if runtime_state["halted"]:
-                self.emit_event(EVENT_RUNTIME_HALT, deepcopy(runtime_state))
-            self.emit_event(EVENT_RECEIPT_COMMIT, deepcopy(receipt_data))
-            return packet
+            if candidate.step != self.runtime.step + 1:
+                raise RuntimeError("admission requires exactly one VM81 transition")
+            # Persist commitments, never raw narrative or native state bytes.
+            binding = {
+                "operation": "VM81_LOCAL_TICK_V1",
+                "trace": checked.trace_receipt_hash72,
+                "action": hash72_kernel_digest("VM81_ACTION", action.to_dict(), width=72),
+                "effects": hash72_kernel_digest("VM81_EFFECTS", {
+                    "effective": list(action.effective_scope),
+                    "external": list(action.external_effect_set),
+                }, width=72),
+                "evaluation": hash72_kernel_digest("VM81_EVALUATION", checked.to_dict(), width=72),
+                "prior_step": self.runtime.step,
+                "prior_receipt": self.runtime.receipt_hash72,
+                "pre": hash72_kernel_digest("VM81_IMAGE", [x.hex() for x in before], width=72),
+                "post": hash72_kernel_digest(
+                    "VM81_IMAGE", [x.hex() for x in self._image(candidate)], width=72),
+                "state_hash72": candidate.state_hash72,
+                "receipt_hash72": candidate.receipt_hash72,
+            }
+            binding["binding_hash72"] = hash72_kernel_digest("VM81_BOUND_TICK", binding, width=72)
+            receipt_data["admission_binding"] = binding
+        if before != self._image(self.runtime):
+            raise RuntimeError("VM81 pre-state changed during evaluation")
+        # Keep every retained bridge and ctypes reference live across publication.
+        copies = [(dst, src, ctypes.sizeof(dst))
+                  for dst, src in ((self.runtime.state, candidate.state),
+                                   (self.runtime.tensor, candidate.tensor),
+                                   (self.runtime.receipt, candidate.receipt))]
+
+        self._publish_receipt(receipt_source, receipt_data)
+        for dst, src, size in copies:
+            ctypes.memmove(ctypes.byref(dst), ctypes.byref(src), size)
+        self.execution_history.append(deepcopy(runtime_state))
+        self.replay_cache.append(deepcopy(receipt_data))
+        self.authority_audit_cache.append(deepcopy(receipt_data["authority_audit"]))
+
+        # Listener writes must not change the accepted packet or replay data.
+        self.emit_event(EVENT_RUNTIME_STEP, deepcopy(runtime_state))
+        if runtime_state["converged"]:
+            self.emit_event(EVENT_CONVERGENCE, deepcopy(runtime_state))
+        if runtime_state["halted"]:
+            self.emit_event(EVENT_RUNTIME_HALT, deepcopy(runtime_state))
+        self.emit_event(EVENT_RECEIPT_COMMIT, deepcopy(receipt_data))
+        return packet
 
     # =====================================================================
     # SANDBOXES
