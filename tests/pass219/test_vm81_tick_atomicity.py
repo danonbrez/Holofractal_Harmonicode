@@ -9,6 +9,7 @@ from threading import Event
 from unittest.mock import patch
 
 import hhs_python.runtime.hhs_runtime_controller as ctrl
+from hhs_python.runtime.hhs_vm81_recovery import RecoveryHold
 from hhs_runtime import hhs_pass219_vm81_admission_bridge_v1 as bridge
 from hhs_runtime.hhs_authority_gate_v1 import HHSAuthorityViolation
 from hhs_runtime.hhs_unified_hash72_ledger_v1 import verify_unified_ledger
@@ -175,6 +176,82 @@ class TickIsolation(unittest.TestCase):
                     _action(), all_pass_invariants(), _epistemic(), controller=c)
         self.assertEqual(c.runtime.step, 0)
         self.assertEqual(verify_unified_ledger(self.path)["entry_count"], 0)
+
+
+class Restart(unittest.TestCase):
+    def setUp(self):
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.path = Path(directory.name) / "restart.json"
+        self.args = (_action(), all_pass_invariants(), _epistemic())
+        self.empty = verify_unified_ledger(self.path)
+        self.first = self.resume(self.empty, 0)
+        self.tick(self.first)
+        self.pin = verify_unified_ledger(self.path)
+
+    def tick(self, controller):
+        return bridge.admit_and_execute_local(*self.args, controller=controller)
+
+    def resume(self, checkpoint, count):
+        return ctrl.HHSRuntimeController.recover(
+            ledger_path=self.path, checkpoint=checkpoint,
+            replay_inputs=[self.args] * count, events_reconciled_through=count)
+
+    def test_repeat_restart_then_continue_once(self):
+        self.tick(self.first)
+        pin = verify_unified_ledger(self.path)
+        snapshots = {p: p.read_bytes() for p in self.path.parent.iterdir()}
+        with patch.object(ctrl.HHSRuntimeController, "emit_event") as event:
+            a = self.resume(pin, 2)
+            b = self.resume(pin, 2)
+            event.assert_not_called()
+        self.assertEqual(snapshots, {p: p.read_bytes() for p in self.path.parent.iterdir()})
+        self.assertEqual(a.commit_receipt(), self.first.commit_receipt())
+        self.assertEqual(a.execution_history, self.first.execution_history)
+        self.assertEqual(a.replay_cache, self.first.replay_cache)
+        self.tick(a)
+        with self.assertRaises(RecoveryHold):
+            self.tick(b)
+        self.assertEqual(b.runtime.step, 2)
+        self.assertEqual(verify_unified_ledger(self.path)["entry_count"], 3)
+        self.assertEqual(self.resume(verify_unified_ledger(self.path), 3).runtime.step, 3)
+
+    def test_incomplete_stale_or_substituted_evidence(self):
+        other = (replace(self.args[0], action_id="other"), *self.args[1:])
+        for inputs, cursor in (([], 1), ([self.args]*2, 1), ([other], 1), ([self.args], 0)):
+            with self.assertRaises(RecoveryHold):
+                ctrl.HHSRuntimeController.recover(
+                    ledger_path=self.path, checkpoint=self.pin,
+                    replay_inputs=inputs, events_reconciled_through=cursor)
+        with self.assertRaises(RecoveryHold):
+            self.resume(self.empty, 0)
+        self.assertEqual(verify_unified_ledger(self.path), self.pin)
+
+    def test_uncertain_write_blocks_second_advance(self):
+        from hhs_runtime import hhs_unified_hash72_ledger_v1 as ledger
+        original = ledger.append_unified_entry
+
+        def lost_response(*args):
+            original(*args)
+            raise OSError("lost acknowledgement")
+
+        with patch.object(ledger, "append_unified_entry", lost_response):
+            with self.assertRaises(OSError):
+                self.tick(self.first)
+        with self.assertRaises(RecoveryHold):
+            self.tick(self.first)
+        pin = verify_unified_ledger(self.path)
+        self.assertEqual(pin["entry_count"], 2)
+        self.assertEqual(self.resume(pin, 2).runtime.step, 2)
+
+    def test_truncated_tail_blocks_resume_and_continuation(self):
+        from hhs_runtime.hhs_unified_hash72_ledger_v1 import _journal_path
+        with _journal_path(self.path).open("ab") as handle:
+            handle.write(b'{"entry":')
+        with self.assertRaises(RecoveryHold):
+            self.resume(self.pin, 1)
+        with self.assertRaises(RecoveryHold):
+            self.tick(self.first)
 
 
 if __name__ == "__main__":

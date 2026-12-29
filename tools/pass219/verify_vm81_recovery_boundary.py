@@ -3,6 +3,7 @@
 This checks replay from supplied inputs, not automated recovery of arbitrary
 controllers. No tests or child processes write to the default ledger.
 """
+import multiprocessing
 import os
 import subprocess
 import sys
@@ -51,14 +52,27 @@ def probe(directory, fault, code):
     assert run.returncode == code, run.returncode
     verified = verify_unified_ledger(path)
     assert verified["ok"] and verified["entry_count"] == int(fault != "before")
+    args = (_action(), all_pass_invariants(), _epistemic())
+    restored = ctrl.HHSRuntimeController.recover(
+        ledger_path=path, checkpoint=verified,
+        replay_inputs=[args] * verified["entry_count"],
+        events_reconciled_through=verified["entry_count"],
+    )
+    assert restored.runtime.step == verified["entry_count"]
+    assert verify_unified_ledger(path) == verified
     if fault == "before":
+        tick(restored)
+        assert verify_unified_ledger(path)["entry_count"] == 1
         return
     stored = _raw_entries(path)[0]["payload"]
     replay = directory / (fault + "-replay.json")
     original = ctrl.append_payload
     try:
         ctrl.append_payload = partial(original, ledger_path=replay)
-        tick(ctrl.HHSRuntimeController())
+        reference = ctrl.HHSRuntimeController()
+        tick(reference)
+        assert restored._image(restored.runtime) == reference._image(reference.runtime)
+        assert restored.commit_receipt() == reference.commit_receipt()
     finally:
         ctrl.append_payload = original
     assert verify_unified_ledger(replay)["ok"]
@@ -67,6 +81,42 @@ def probe(directory, fault, code):
     with _journal_path(path).open("ab") as handle:
         handle.write(b'{"entry":')
     assert not verify_unified_ledger(path)["ok"]
+
+
+def contender(path, pin, ready):
+    from hhs_python.runtime.hhs_vm81_recovery import RecoveryHold
+
+    controller = ctrl.HHSRuntimeController.recover(
+        ledger_path=path, checkpoint=pin, replay_inputs=[], events_reconciled_through=0)
+    ready.wait(timeout=30)
+    try:
+        tick(controller)
+    except RecoveryHold:
+        assert controller.runtime.step == 0
+        sys.exit(74)
+    assert controller.runtime.step == 1
+
+
+def concurrent_resume(directory):
+    path = directory / "contended.json"
+    pin = verify_unified_ledger(path)
+    context = multiprocessing.get_context("spawn")
+    ready = context.Barrier(2)
+    workers = [context.Process(target=contender, args=(path, pin, ready)) for _ in range(2)]
+    for worker in workers:
+        worker.start()
+    try:
+        for worker in workers:
+            worker.join(timeout=45)
+            assert not worker.is_alive()
+        assert sorted(w.exitcode for w in workers) == [0, 74]
+        verified = verify_unified_ledger(path)
+        assert verified["ok"] and verified["entry_count"] == 1
+    finally:
+        for worker in workers:
+            if worker.is_alive():
+                worker.terminate()
+                worker.join()
 
 
 if __name__ == "__main__":
@@ -78,3 +128,5 @@ if __name__ == "__main__":
         for fault, code in (("before", 71), ("durable", 72), ("callback", 73)):
             probe(Path(directory), fault, code)
             print(fault, "PASS")
+        concurrent_resume(Path(directory))
+        print("concurrent resume PASS")

@@ -26,4 +26,21 @@ The bridge and all three ctypes buffers keep their identities. Use runtime_lock 
 
 ## Verification boundary
 
-The Lean model proves rejection silence, accepted publication and protected-field preservation for finite paths under supplied validation flags. Its recovery view assumes a verified durable state. The model does not implement a storage engine. The Python tests check live handles, drift, rejection, successful durable reload and continuity across two admitted ticks. Automated process restart, recovery of historical unbound entries, durable event acknowledgements and cross-process writer coordination remain unverified. Keep the PR in draft.
+The Lean model proves rejection silence, accepted publication and protected-field preservation for finite paths under supplied validation flags. Its recovery view assumes a verified durable state. The model does not implement a storage engine. The Python tests check live handles, drift, rejection, successful durable reload and continuity across two admitted ticks. The original model leaves process recovery to the implementation. The governed restart protocol below covers cooperating writers and bound local receipts. Keep the PR in draft.
+
+## Governed restart entry point
+
+Call HHSRuntimeController.recover with the following keyword arguments in a POSIX process. The original constructor still starts a new runtime. A host resuming an existing lineage must use recover and must not fall back to the constructor after an error.
+
+- ledger_path selects a controller-owned ledger in an existing directory. All runtime receipts on that path must belong to one uninterrupted local ethical lineage from genesis. Other record kinds participate in ledger verification.
+- checkpoint is an independently approved verify_unified_ledger result for this exact path. The count, tip and accumulator must agree with a forced reload. Trusting the latest local file without an independent checkpoint cannot establish freshness.
+- replay_inputs supplies one ordered tuple of original positional arguments to admit_and_execute_local per committed tick. Retain these in authorized storage outside the receipt. The host must recover the original authority evidence before calling this entry point.
+- events_reconciled_through is the externally confirmed runtime step through which prior events have been reconciled. Pass zero for an empty lineage. The host owns acknowledgements and must hold an uncertain lineage. The argument is a caller assertion, not a delivery proof.
+
+The controller privately re-evaluates the supplied inputs using the existing VM81 path. Each generated receipt must match the corresponding canonical payload and source exactly. Replay consumes no new ledger entries and emits no historical callbacks. On success the controller contains the native image, receipt observations, history and caches. Register new listeners only after successful return.
+
+A subsequent ethical tick must extend the same image and ledger pin. The governed path rechecks the complete prefix and uses the existing parent-checked append under both the ledger thread lock and a POSIX advisory lock on its containing directory. This serializes cooperating restart writers. Do not mix them with ordinary writers, external file replacements, or concurrent compaction. A lost append acknowledgement requires reconciliation before a new attempt. A new request after a successful restart is a new operation. Replay does not deduplicate arbitrarily resubmitted business requests.
+
+No unbound maintenance ticks, native changes outside the replay inputs, missing grants, ambiguous event histories or incomplete journal tails can be used to resume a governed lineage. Hold on any exception. This API does not automatically select a lineage, authenticate the caller, store an acknowledgement log or reconstruct missing inputs. Recovery and guarded continuation perform full-prefix validation. The verifier exercises process death, not hardware power loss.
+
+Run the existing verify_vm81_recovery_boundary.py and test_vm81_tick_atomicity.py suites. The process probe supplies its own known test evidence and confirmed event cursor. Production hosts must obtain both independently.

@@ -80,6 +80,13 @@ class HHSRuntimeController:
         self.execution_history = []
         self.replay_cache = []
         self.authority_audit_cache = []
+        self._governed = None
+
+    @classmethod
+    def recover(cls, *, ledger_path, checkpoint, replay_inputs, events_reconciled_through):
+        """Resume an independently selected, verified local ethical tick lineage."""
+        from hhs_python.runtime.hhs_vm81_recovery import reconstruct
+        return reconstruct(cls(), ledger_path, checkpoint, replay_inputs, events_reconciled_through)
 
     # =====================================================================
     # EVENT SYSTEM
@@ -279,12 +286,19 @@ class HHSRuntimeController:
                                    (self.runtime.tensor, candidate.tensor),
                                    (self.runtime.receipt, candidate.receipt))]
 
-        self._publish_receipt(receipt_source, receipt_data)
+        historical = self._governed is not None and self._governed.historical is not None
+        if self._governed is None:
+            self._publish_receipt(receipt_source, receipt_data)
+        else:
+            self._governed.receipt(receipt_source, receipt_data, before, self._image(candidate))
         for dst, src, size in copies:
             ctypes.memmove(ctypes.byref(dst), ctypes.byref(src), size)
         self.execution_history.append(deepcopy(runtime_state))
         self.replay_cache.append(deepcopy(receipt_data))
         self.authority_audit_cache.append(deepcopy(receipt_data["authority_audit"]))
+
+        if historical:
+            return packet
 
         # Listener writes must not change the accepted packet or replay data.
         self.emit_event(EVENT_RUNTIME_STEP, deepcopy(runtime_state))
