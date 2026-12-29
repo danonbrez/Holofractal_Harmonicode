@@ -113,11 +113,16 @@ jobs:
       - name: Re-run inherited native Pass 219 ethical scope membrane
         run: make -C native_projects/hhs_pass219_ethical_scope_membrane clean test
 
+      - name: Build missing C++ cell wall for the direct C link
+        run: bash tools/pass219/build_exact_abi_link_support.sh /tmp/r03-support cell-wall-only
+
       - name: Strict-compile cumulative exact ABI
         run: >-
           gcc -O2 -std=c11 -Wall -Wextra -Werror
           -Ihhs_runtime/include -Ihhs_runtime/c -fPIC -shared
           hhs_runtime/c/hhs_runtime_exact_abi.c hhs_runtime/src/hhs_hash216.c
+          /tmp/r03-support/hhs_pass219_vm81_pqc_cell_wall.o
+          -lstdc++ -lcrypto -lm -pthread -Wl,-z,defs
           -o /tmp/libhhs_r03_r04_exact.so
 
       - name: Verify historical standalone public C ABI link contract
