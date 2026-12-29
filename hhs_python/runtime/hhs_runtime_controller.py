@@ -25,6 +25,7 @@ import time
 import uuid
 import threading
 
+from copy import deepcopy
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Callable, Any
 
@@ -100,18 +101,6 @@ class HHSRuntimeController:
     # EXECUTION
     # =====================================================================
 
-    def _step_uncommitted(self):
-        """Private transition primitive used only inside the receipt-atomic tick."""
-        self.runtime.runtime_step()
-        runtime_state = self.runtime.export_runtime_dict()
-        self.execution_history.append(runtime_state)
-        self.emit_event(EVENT_RUNTIME_STEP, runtime_state)
-        if runtime_state["converged"]:
-            self.emit_event(EVENT_CONVERGENCE, runtime_state)
-        if runtime_state["halted"]:
-            self.emit_event(EVENT_RUNTIME_HALT, runtime_state)
-        return runtime_state
-
     def step(self):
         """Advance exactly one production step with an inseparable receipt commit."""
         return self.authorized_tick(
@@ -137,15 +126,15 @@ class HHSRuntimeController:
     # RECEIPTS
     # =====================================================================
 
-    def _commit_receipt_unlocked(self, source: str):
-        """Mutating receipt primitive; caller must hold ``runtime_lock``."""
-        self.runtime.receipt_commit()
+    def _stage_receipt(self, candidate: HHSRuntimeBridge, source: str):
+        """Seal and audit only the private candidate."""
+        candidate.receipt_commit()
         receipt_data = {
-            "step": self.runtime.step,
-            "state_hash72": self.runtime.state_hash72,
-            "receipt_hash72": self.runtime.receipt_hash72,
+            "step": candidate.step,
+            "state_hash72": candidate.state_hash72,
+            "receipt_hash72": candidate.receipt_hash72,
         }
-        runtime_state = self.runtime.export_runtime_dict()
+        runtime_state = candidate.export_runtime_dict()
         authority_audit = assert_runtime_authorized(
             runtime_state,
             source=source,
@@ -154,6 +143,10 @@ class HHSRuntimeController:
         ).to_dict()
         receipt_data["authority_audit"] = authority_audit
 
+        return receipt_data
+
+    @staticmethod
+    def _publish_receipt(source: str, receipt_data: Dict):
         unified_ledger = append_payload(
             "RUNTIME_RECEIPT",
             source,
@@ -164,10 +157,6 @@ class HHSRuntimeController:
             "tip_hash72": unified_ledger.get("tip_hash72"),
             "ledger_hash72": unified_ledger.get("ledger_hash72"),
         }
-        self.replay_cache.append(receipt_data)
-        self.authority_audit_cache.append(authority_audit)
-        self.emit_event(EVENT_RECEIPT_COMMIT, receipt_data)
-        return receipt_data
 
     def commit_receipt(self):
         """Return already-authorized receipt lineage without mutating runtime state.
@@ -202,23 +191,45 @@ class HHSRuntimeController:
             }
 
     def authorized_tick(self, source: str = "HHSRuntimeController.authorized_tick"):
-        """Advance one runtime step and atomically seal its receipt lineage."""
+        """Keep candidate state and events private until both audits accept."""
+        from hhs_runtime.hhs_pass219_vm81_admission_bridge_v1 import (
+            _validated_authorized_tick,
+        )
+
         with self.runtime_lock:
-            runtime_state = self._step_uncommitted()
-            receipt_data = self._commit_receipt_unlocked(
-                source=f"{source}.receipt"
-            )
+            # The bridge owns value-only ctypes state, tensor and receipt.
+            candidate = deepcopy(self.runtime)
+            candidate.runtime_step()
+            runtime_state = candidate.export_runtime_dict()
+            receipt_source = f"{source}.receipt"
+            receipt_data = self._stage_receipt(candidate, receipt_source)
             authority_audit = assert_runtime_authorized(
                 runtime_state,
                 source=source,
                 receipt=receipt_data,
                 require_receipt=True,
             ).to_dict()
-            return {
+            packet = _validated_authorized_tick({
                 "runtime": runtime_state,
                 "receipt": receipt_data,
                 "authority_audit": authority_audit,
-            }
+            })
+
+            # No audit or packet rejection may occur after ledger publication.
+            self._publish_receipt(receipt_source, receipt_data)
+            self.runtime = candidate
+            self.execution_history.append(deepcopy(runtime_state))
+            self.replay_cache.append(deepcopy(receipt_data))
+            self.authority_audit_cache.append(deepcopy(receipt_data["authority_audit"]))
+
+            # Listener writes must not change the accepted packet or replay data.
+            self.emit_event(EVENT_RUNTIME_STEP, deepcopy(runtime_state))
+            if runtime_state["converged"]:
+                self.emit_event(EVENT_CONVERGENCE, deepcopy(runtime_state))
+            if runtime_state["halted"]:
+                self.emit_event(EVENT_RUNTIME_HALT, deepcopy(runtime_state))
+            self.emit_event(EVENT_RECEIPT_COMMIT, deepcopy(receipt_data))
+            return packet
 
     # =====================================================================
     # SANDBOXES
