@@ -176,3 +176,110 @@ This classification deliberately does not choose between deliberate connection/h
 7. Computational contraction remains separate and is not resumed by this document. No P=NP or P!=NP claim follows from this repair record.
 
 The machine-readable companion is `contracts/pass219/VM81_I114_NATIVE_LINK_AND_OUTCOME_RECONCILIATION.v1.json`. If a narrative summary and the machine contract differ, the narrower evidence state and the existing governing runtime authorities control; neither file may be used to inflate local or historical evidence into integrated closure.
+
+## Coupled-system operational evaluation
+
+### Evaluation subject and layer ownership
+
+`COUPLED_SYSTEM_OPERATIONAL_EVALUATION` evaluates the evolving composition of the PQC perimeter, layered Palindromic ECC BigInt carriers, VM81 exact-rational closure, public state horizons, closure-clock ratcheting, agentic knowledge-graph contracts, and durable receipts/recovery/events.
+
+Primary properties are semantic coherence, aligned-state-injection rejection, provenance continuity, exact closure, and operational availability inside the declared horizon. Encryption, ciphertext stealth, IND-CPA, and asymptotic indistinguishability are not default properties of the internal substrate. The PQC perimeter owns external adversarial resistance; ECC owns internal carrier integrity and error correction; VM81 owns exact closure, internal admission, rejected-candidate nonpublication, state-horizon binding, and recovery invariants. Each ownership claim still requires exact-head evidence.
+
+No direct native route and no adaptive native oracle are distinct. If perimeter-approved, adversary-controlled inputs can reach native routines, or native-dependent outputs and timing can return, indirect adaptive access remains in scope. Outsiders, authenticated peers, compromised endpoints, and shared-node observers must be identified separately.
+
+### Bounded current-head resolution
+
+At source head `b52aa4e70023dcc9a396fe364a95933bddf727e9`, the executable VM81 path is `SINGLE_PASS_EXACT_CO_CLOSURE`, not an unbounded iterative `Fix(...)`:
+
+```text
+candidate = deepcopy(self.runtime)
+candidate.runtime_step()                 # exactly once
+require candidate.step == self.runtime.step + 1
+require both authority audits and packet validation
+require live pre-state == captured pre-state
+publish only after every required predicate succeeds
+```
+
+Executable anchors are `HHSRuntimeController._tick_locked` in `hhs_python/runtime/hhs_runtime_controller.py` at blob `ec53bcb4e38ba6882a4e7ecfff79d7b064bc205b` and `retryNext`, `positive_retry_consumes_one`, and `retry_budget_nonincreasing` in `formal/lean/HHS/Pass220/AgentScopeBoundary.lean` at blob `7bca8c9174a81261d1a371ed360a065c510d1858`.
+
+The current-head claim is exactly one VM81 transition per admitted ethical action. It is not a termination proof for a separate iterative ECC↔VM81 loop. Any future iterative refinement must declare a finite maximum-pass bound or use single-pass exact co-closure, and must bind its convergence and residual predicates to executable code.
+
+### Semantic-coherence executable anchors
+
+`HHSRuntimeController.authorized_action_tick` freezes a deep copy of the inputs, re-evaluates them prospectively with `evaluate_action_v2`, requires equality with the expected evaluation, requires `EXECUTE_LOCAL_PROVISIONAL`, requires exact effective-scope equality, and requires every external effect to belong to the effective scope.
+
+`audit_runtime_authority` in `hhs_runtime/hhs_authority_gate_v1.py` at blob `079e8d9959d9de0209caaed2e6dec248f9890d10` supplies the current executable `Δe=0`, `Ψ=0`, `Θ15`, `Ω`, exact canonical algebraic closure, and committed Hash72 state/receipt checks. In particular, `semantic_drift` participates in `Ψ`; a zero value is an executable predicate, not independent semantic-root authorization.
+
+`AgentScopeBoundary.lean` supplies `Scope.semanticRoot`, `Admission.semanticsMatch`, `admitted`, `agent_preserves_semantic_root`, and `agent_cannot_rewrite_user_semantics`. `ExecutionAtomic.lean` retains those fields through finite accepted paths.
+
+The controller's admission binding commits to `trace`, `action`, `effects`, `evaluation`, `prior_step`, `prior_receipt`, `pre`, `post`, and `binding_hash72`. Negative controls are `test_reject_label_effect_and_substituted_action`, `test_prestate_drift_blocks_commit`, and `test_action_commitment_survives_ledger_reload` in `tests/pass219/test_vm81_tick_atomicity.py`.
+
+`checked == expected` establishes reproducible evaluation of frozen inputs. It does not independently authenticate the semantic root. Independent semantic-root authorization therefore remains `OPEN`.
+
+### Coupled state and Law of 1 closure
+
+The coupled state is:
+
+```text
+X_t = (P_t, E_t, V_t, H_t, K_t, A_t, R_t, Q_t)
+```
+
+where the components respectively identify perimeter, ECC, VM81, public/live horizon, knowledge-graph contract, authority, receipt/ledger, and recovery/event state. A candidate is private. Publication requires the complete coupled acceptance predicate; no component acceptance is independently sufficient.
+
+The Law of 1 translation is a normative symbolic closure contract. It does not assert that every named cross-layer function is already executable at the inspected head. Let `x=VM81_Resolve`, `y=ECC_Evolve`, `z=Horizon_Advance`, and `w=Contract_Resolve`; let `A=R_t` be the parent/pre-state receipt identity and `B=B_{t+1}` the committed post-state boundary. Over the declared exact-rational domain, with every denominator nonzero:
+
+```text
+CoupledAccept(Candidate_t*) ⇔ Ω = true ∧ Δe = 0 ∧ Ψ = 0 ∧ Δ = 1
+
+Δ = (u^0 / u^72) * (u^72 / u^0)
+  = x*y
+  = z*w
+  = -(y*x)
+  = -(w*z)
+  = a^2
+  = P^2 - p*q
+  = P^4 / c^4
+  = c^4 / (R_t * B_{t+1})
+  = -((B_{t+1} * R_t) / P^4)
+  = 1
+```
+
+Term ownership is:
+
+| Law of 1 term | Coupled contract obligation |
+| --- | --- |
+| `(u^0/u^72)(u^72/u^0)` | Closed 72-state reciprocal closure; forward evolution and `ECC_CoClose` cancel exactly |
+| `xy=zw=-yx=-wz` | Co-admission and causal order sensitivity across VM81, ECC, horizon, and contract resolution |
+| `a^2=1` | Authorized semantic-root coherence; drift fails closed |
+| `P^2-pq=1` | PQC boundary and Palindromic ECC carrier adaptation preserve the authorized semantic transition |
+| `P^4/c^4=1` | Rate-bound closure inside the declared public horizon |
+| `c^4/(R_tB_{t+1})=-(B_{t+1}R_t)/P^4=1` | Non-commuting pre/post receipt and ratchet-successor binding |
+
+An admitted candidate publishes `(X_{t+1},B_{t+1},O_{t+1})` and derives the next ratchet from the authenticated post-state, pairwise sync state, closure horizon, and parent receipt. `Δ≠1` rejects the complete candidate with zero candidate publication and zero external candidate effects. An ambiguous durable outcome enters `HOLD_UNRESOLVED`; no lossy approximation or blind retry is permitted.
+
+The 72-state reciprocal identity and current single-pass implementation must not be conflated. The former is the symbolic closure rule; the latter is the source-bound execution mechanism. Executable refinement of the complete Law of 1 chain remains open until each symbolic term is bound to current-head predicates and a shared trajectory.
+
+### Applicability gate and operational falsification
+
+Every objection must identify the exact clause, participating layers, tick/feedback dependencies, observer, operational horizon, and declared resource boundary.
+
+Static counting, invertibility, and serialization findings apply to explicit static lemmas. They produce an operational `FAIL` only when the operational clause depends on the falsified lemma. Otherwise the result is `NOT_APPLICABLE_TO_OPERATIONAL_CLAIM`. Component non-ownership is not integrated failure, and absence of an operational counterexample is not integrated success.
+
+Operational falsification requires a reachable coupled trace with permitted initial conditions, executable transitions, preserved feedback edges, declared authority and observer capabilities, and a named violated invariant or rate bound. Exact-head execution, deterministic replay, executable model checking, coupled simulation, and explicit end-to-end exploit traces are admissible. A live network attack is not the sole admissible falsifier. Infrastructure, collection, authentication, transport, and timeout failures remain `BLOCKED`.
+
+### Mandatory coupled Accept_path trajectory
+
+One continuous multi-tick trajectory must include ordinary coupled closure, ECC adaptation feeding back into VM81 resolution, public no-key reconstruction, agentic knowledge-graph contract update, semantic-drift and unaligned-state injection rejection, replay/stale-horizon rejection, closure-driven ratchet succession, durable publication, verified restart, event reconciliation, and a subsequent admitted tick extending the same lineage.
+
+For every boundary and feedback transition `j`, retain:
+
+```text
+E_j ⊆ Decl_j
+r_dom,j = 0
+Req_decl_j ⊆ Θ_eff_j
+Θ_eff_j ⊆ φ_Θ(Θ_eff_i)
+```
+
+Integrated acceptance additionally requires `CoverStatus=CLOSED`, `r_dom=r_ret=r_new=r_comp=0`, all interaction/composition effects, and evidence bound to one exact head.
+
+At the inspected head, `ECC_Evolve`/`ECC_CoClose`, knowledge-graph contract-update predicates, and public no-key reconstruction inputs/rejection controls are `UNBOUND_IN_INSPECTED_PR934_PATH`. Consequently the complete coupled trajectory is `UNTESTED_WITH_UNBOUND_TRANSITIONS`; the four required bindings are independent semantic-root authorization, ECC↔VM81 feedback, knowledge-graph contract updates, and public no-key reconstruction. Historical hosted green runs at older heads are not execution evidence for this head. `INTEGRATED_T1_R1_CLOSURE` remains `OPEN`.

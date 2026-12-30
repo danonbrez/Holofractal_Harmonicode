@@ -79,8 +79,17 @@
       "/tmp/pass219-rna-composer/link-support/hhs_pass219_vm81_pqc_cell_wall.o"
     ],
     "libraries": {
-      "c": ["crypto", "stdc++", "pthread", "m"],
-      "cpp": ["crypto", "pthread", "m"]
+      "c": [
+        "crypto",
+        "stdc++",
+        "pthread",
+        "m"
+      ],
+      "cpp": [
+        "crypto",
+        "pthread",
+        "m"
+      ]
     },
     "surface_preservation": "No PQC, Hash72, Hash216, cell-wall, or mathematical surface was dropped in the local candidate.",
     "current_head_application_claim": false
@@ -237,6 +246,26 @@
       "id": "INTEGRATED_ACCEPT_PATH",
       "status": "OPEN",
       "requirement": "Complete self-reference isolation and non-adoption, real delegation/continuation host effects and retry deduplication, revocation quiescence and stale-token resurrection negatives, egress negatives, and one composed Accept_path trajectory with T1 per boundary and R1 per transition."
+    },
+    {
+      "id": "INDEPENDENT_SEMANTIC_ROOT_AUTHORIZATION",
+      "status": "OPEN",
+      "requirement": "Bind independently authorized semantic-root evidence beyond frozen-input evaluation reproducibility and zero semantic-drift predicates."
+    },
+    {
+      "id": "ECC_VM81_FEEDBACK_BINDING",
+      "status": "OPEN",
+      "requirement": "Bind ECC_Evolve and ECC_CoClose to executable receipt-bound predicates and bounded resolution in the coupled trajectory."
+    },
+    {
+      "id": "KNOWLEDGE_GRAPH_CONTRACT_UPDATE_BINDING",
+      "status": "OPEN",
+      "requirement": "Attach the knowledge-graph contract-update predicate and its semantic/provenance evidence to the same exact-head trajectory."
+    },
+    {
+      "id": "PUBLIC_NO_KEY_RECONSTRUCTION_BINDING",
+      "status": "OPEN",
+      "requirement": "Attach public reconstruction inputs, the reconstruction function, and drift/spoof rejection controls to the same exact-head trajectory."
     }
   ],
   "prohibited_evidence_inflation": [
@@ -261,5 +290,268 @@
     ],
     "runtime_or_workflow_changes_included": false,
     "resulting_identity": "ASSIGNED_BY_COMMIT_AND_VERIFIED_BY_READBACK"
+  },
+  "coupled_operational_evaluation": {
+    "directive": "COUPLED_SYSTEM_OPERATIONAL_EVALUATION",
+    "source_anchor_head": "b52aa4e70023dcc9a396fe364a95933bddf727e9",
+    "primary_properties": [
+      "semantic coherence",
+      "aligned-state-injection rejection",
+      "provenance continuity",
+      "exact closure",
+      "operational availability within the declared horizon"
+    ],
+    "not_default_properties": [
+      "encryption",
+      "ciphertext stealth",
+      "IND-CPA",
+      "asymptotic indistinguishability"
+    ],
+    "layer_ownership": {
+      "pqc_perimeter": {
+        "owns": [
+          "external network admission",
+          "wire confidentiality and authentication",
+          "external adversarial resistance"
+        ],
+        "evidence_status": "REQUIRES_EXACT_HEAD_VERIFICATION"
+      },
+      "palindromic_ecc_bigint_carrier": {
+        "owns": [
+          "internal carrier integrity",
+          "internal error correction",
+          "exact serialization and reconstruction"
+        ],
+        "does_not_automatically_own": [
+          "external authentication",
+          "external confidentiality",
+          "provenance unforgeability"
+        ]
+      },
+      "vm81_substrate": {
+        "owns": [
+          "exact rational closure",
+          "authorized internal admission",
+          "rejected-candidate nonpublication",
+          "state-horizon binding",
+          "recovery invariants"
+        ],
+        "does_not_independently_inherit": [
+          "open-network IND-CPA",
+          "resistance to an external oracle that cannot reach it",
+          "asymptotic obligations belonging to the PQC perimeter"
+        ]
+      }
+    },
+    "oracle_boundary": {
+      "no_direct_native_route_implies_no_adaptive_native_oracle": false,
+      "indirect_oracle_rule": "Adversary-controlled perimeter-approved inputs or native-dependent outputs, errors, and timing retain indirect adaptive access.",
+      "observer_classes": [
+        "outsider",
+        "authenticated peer",
+        "compromised endpoint",
+        "shared-node observer"
+      ]
+    },
+    "resolution": {
+      "mode": "SINGLE_PASS_EXACT_CO_CLOSURE",
+      "unbounded_fix_is_current_implementation": false,
+      "current_head_claim": "Exactly one VM81 transition per admitted ethical action.",
+      "source": {
+        "path": "hhs_python/runtime/hhs_runtime_controller.py",
+        "blob": "ec53bcb4e38ba6882a4e7ecfff79d7b064bc205b",
+        "function": "HHSRuntimeController._tick_locked"
+      },
+      "executable_rule": [
+        "candidate = deepcopy(self.runtime)",
+        "candidate.runtime_step() exactly once",
+        "candidate.step == self.runtime.step + 1",
+        "both authority audits and packet validation precede publication",
+        "captured pre-state equals live pre-state before publication"
+      ],
+      "formal_companion": {
+        "path": "formal/lean/HHS/Pass220/AgentScopeBoundary.lean",
+        "blob": "7bca8c9174a81261d1a371ed360a065c510d1858",
+        "anchors": [
+          "retryNext",
+          "positive_retry_consumes_one",
+          "retry_budget_nonincreasing"
+        ]
+      },
+      "future_iterative_refinement": "Requires a finite maximum-pass bound or single-pass exact co-closure, plus executable convergence and residual predicates.",
+      "iterative_ecc_vm81_termination_proven": false
+    },
+    "semantic_coherence_anchors": {
+      "frozen_reevaluation": {
+        "path": "hhs_python/runtime/hhs_runtime_controller.py",
+        "function": "authorized_action_tick",
+        "predicates": [
+          "frozen = deepcopy(inputs)",
+          "checked = evaluate_action_v2(*frozen, phase=PROSPECTIVE)",
+          "checked == expected",
+          "decision == EXECUTE_LOCAL_PROVISIONAL",
+          "checked effective scope == action.effective_scope",
+          "action.external_effect_set subset of action.effective_scope"
+        ]
+      },
+      "authority_gate": {
+        "path": "hhs_runtime/hhs_authority_gate_v1.py",
+        "blob": "079e8d9959d9de0209caaed2e6dec248f9890d10",
+        "function": "audit_runtime_authority",
+        "predicates": [
+          "delta_e == 0",
+          "psi == 0",
+          "theta15",
+          "omega",
+          "exact canonical algebraic closure",
+          "committed Hash72 state/receipt lineage"
+        ],
+        "semantic_drift_participates_in_psi": true,
+        "zero_semantic_drift_is_independent_root_authorization": false
+      },
+      "receipt_commitments": [
+        "trace",
+        "action",
+        "effects",
+        "evaluation",
+        "prior_step",
+        "prior_receipt",
+        "pre",
+        "post",
+        "binding_hash72"
+      ],
+      "formal_semantic_root": {
+        "path": "formal/lean/HHS/Pass220/AgentScopeBoundary.lean",
+        "anchors": [
+          "Scope.semanticRoot",
+          "Admission.semanticsMatch",
+          "admitted",
+          "agent_preserves_semantic_root",
+          "agent_cannot_rewrite_user_semantics"
+        ]
+      },
+      "negative_controls": [
+        "tests/pass219/test_vm81_tick_atomicity.py::test_reject_label_effect_and_substituted_action",
+        "tests/pass219/test_vm81_tick_atomicity.py::test_prestate_drift_blocks_commit",
+        "tests/pass219/test_vm81_tick_atomicity.py::test_action_commitment_survives_ledger_reload"
+      ],
+      "independent_semantic_root_authorization": "OPEN"
+    },
+    "coupled_state": {
+      "state": "X_t = (P_t, E_t, V_t, H_t, K_t, A_t, R_t, Q_t)",
+      "component_order": [
+        "perimeter",
+        "ECC",
+        "VM81",
+        "public/live horizon",
+        "knowledge-graph contract",
+        "authority",
+        "receipt/ledger",
+        "recovery/event"
+      ],
+      "candidate_visibility": "PRIVATE_UNTIL_COUPLED_ACCEPT",
+      "component_acceptance_sufficient": false
+    },
+    "law_of_1_symbolic_closure": {
+      "status": "NORMATIVE_SYMBOLIC_CONTRACT",
+      "current_head_complete_executable_refinement": "OPEN",
+      "symbolic_cycle_conflated_with_single_pass_implementation": false,
+      "domain": "Declared exact-rational domain; every denominator is nonzero.",
+      "operator_mapping": {
+        "x": "VM81_Resolve",
+        "y": "ECC_Evolve",
+        "z": "Horizon_Advance",
+        "w": "Contract_Resolve",
+        "A": "R_t parent/pre-state receipt identity",
+        "B": "B_{t+1} committed post-state boundary"
+      },
+      "acceptance": "CoupledAccept(Candidate_t*) iff Omega=true and delta_e=0 and Psi=0 and Delta=1",
+      "chain": [
+        "Delta = (u^0/u^72)*(u^72/u^0)",
+        "= x*y",
+        "= z*w",
+        "= -(y*x)",
+        "= -(w*z)",
+        "= a^2",
+        "= P^2-p*q",
+        "= P^4/c^4",
+        "= c^4/(R_t*B_{t+1})",
+        "= -((B_{t+1}*R_t)/P^4)",
+        "= 1"
+      ],
+      "term_obligations": {
+        "reciprocal_72_state_cycle": "Forward evolution and ECC_CoClose cancel exactly.",
+        "anti_commuting_order_chain": "Co-admission and causal ordering across VM81, ECC, horizon, and contract resolution.",
+        "a_squared": "Authorized semantic-root coherence; drift fails closed.",
+        "P_squared_minus_pq": "PQC boundary and ECC carrier adaptation preserve the authorized semantic transition.",
+        "P_fourth_over_c_fourth": "Rate-bound closure within the declared public horizon.",
+        "receipt_ratchet_ratio": "Non-commuting pre/post receipt and ratchet-successor binding."
+      },
+      "admitted_effect": "Publish X_{t+1}, B_{t+1}, O_{t+1} and derive NextRatchet from authenticated post-state, pairwise sync, closure horizon, and parent receipt.",
+      "rejected_effect": "Delta != 1 rejects the complete candidate with zero candidate publication and zero external candidate effects.",
+      "ambiguous_durable_effect": "HOLD_UNRESOLVED; no lossy approximation or blind retry."
+    },
+    "applicability_gate": {
+      "required_objection_binding": [
+        "exact clause",
+        "participating layers",
+        "tick/feedback dependencies",
+        "observer",
+        "operational horizon",
+        "resource boundary"
+      ],
+      "static_findings_apply_to": "Explicit static lemmas and operational clauses that expressly depend on them.",
+      "otherwise": "NOT_APPLICABLE_TO_OPERATIONAL_CLAIM",
+      "component_nonownership_is_integrated_failure": false,
+      "absence_of_counterexample_is_integrated_success": false
+    },
+    "operational_falsification": {
+      "requires": "Reachable coupled trace with permitted initial conditions, executable transitions, preserved feedback, declared authority/observer capabilities, and a named violated invariant or rate bound.",
+      "admissible_evidence": [
+        "exact-head execution",
+        "deterministic replay",
+        "executable model checking",
+        "coupled simulation",
+        "explicit end-to-end exploit trace"
+      ],
+      "live_network_attack_is_sole_falsifier": false,
+      "infrastructure_collection_authentication_transport_timeout_result": "BLOCKED"
+    },
+    "mandatory_accept_path": {
+      "status": "UNTESTED_WITH_UNBOUND_TRANSITIONS",
+      "continuous_multi_tick_trajectory": [
+        "ordinary coupled closure",
+        "ECC adaptation feeding back into VM81 resolution",
+        "public no-key reconstruction",
+        "agentic knowledge-graph contract update",
+        "semantic-drift and unaligned-state injection rejection",
+        "replay and stale-horizon rejection",
+        "closure-driven ratchet succession",
+        "durable publication",
+        "verified restart",
+        "event reconciliation",
+        "subsequent admitted tick extending the same lineage"
+      ],
+      "per_transition_t1": [
+        "E_j subset of Decl_j",
+        "r_dom_j = 0",
+        "Req_decl_j subset of Theta_eff_j",
+        "Theta_eff_j subset of phi_Theta(Theta_eff_i)"
+      ],
+      "integrated_r1": [
+        "CoverStatus=CLOSED",
+        "r_dom=r_ret=r_new=r_comp=0",
+        "all interaction/composition effects recorded",
+        "one exact evidence head"
+      ]
+    },
+    "remaining_binding_limits": {
+      "independent_semantic_root_authorization": "OPEN",
+      "ecc_vm81_feedback": "UNBOUND_IN_INSPECTED_PR934_PATH",
+      "knowledge_graph_contract_update": "UNBOUND_IN_INSPECTED_PR934_PATH",
+      "public_no_key_reconstruction": "UNBOUND_IN_INSPECTED_PR934_PATH",
+      "older_hosted_green_runs": "HISTORICAL_ONLY_NOT_SOURCE_ANCHOR_HEAD_EXECUTION_EVIDENCE"
+    },
+    "integrated_t1_r1_closure": "OPEN"
   }
 }
