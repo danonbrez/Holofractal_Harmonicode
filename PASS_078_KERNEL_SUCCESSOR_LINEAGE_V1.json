@@ -18,24 +18,55 @@
       "repository_path": "hhs_runtime/HARMONICODE_VM_RUNTIME.c",
       "baseline_sha256": "d77a455747e7740114ea346ad136a1d03ed57cc12685d7ba047d526be119b884",
       "baseline_size": 55641,
-      "approved_current_sha256": "91ec97378f793e1f00d251538c9ed732222edf40896ed4c24c4d0e2733a46e53",
-      "approved_current_size": 75116,
-      "approved_current_git_blob": "92afd8d0e26119b6db6420740c05db25a37d389a",
+      "approved_current_sha256": "1c89bd8a084bb26e9de3afd62e781c478a41d5f307286cef343be2d24c9bab77",
+      "approved_current_size": 76686,
+      "approved_current_git_blob": "9a3fa1f25fb17d5c75eedee81eecbac4f6ca905a",
       "successor_pass": 220,
-      "successor_iteration": "I028",
-      "semantic_boundary": "LEGACY_OPCODE_PREFIX_0_23_PRESERVED_APPEND_ONLY_G3_24_34",
-      "validated_implementation_head": "8a750bb56d14fc9847166736bbbf2ca0660bff7f",
-      "repair_merge_commit": "86a66d32ba3c17430887cb4ff9fa0da7dbb4bf6f",
-      "repair_pr": 547,
-      "validation_run": 35723417642,
+      "successor_iteration": "VM81_RAW_WORD_TRANSPORT_REPAIR",
+      "semantic_boundary": "G3_OPCODES_0_34_PRESERVED_RAW648_WORDS_SEPARATE_FROM_DERIVED_PHASES_REIMPORT_RESETS_PROJECTION",
+      "validated_implementation_head": "bd04386b7dd7f4c2f76968a7510fff09bbd3fef2",
+      "repair_merge_commit": "f9fff4e20b55f7cc2385e1a39dda1dcf59a21585",
+      "repair_pr": 936,
+      "validation_run": 52824339143,
       "evidence_files": [
         ".github/workflows/pass220-i028-g3-ouroboros-vm81-opcodes.yml",
         "docs/pass220/PASS_220_I028_G3_OUROBOROS_VM81_OPCODES.md",
         "docs/operations/restart/PASS_220_I028_G3_OUROBOROS_VM81_OPCODES_RESTART.md",
         "evidence/pass220/i028_g3_ouroboros_wolfram_20260922_v1.output.json",
         "hhs_runtime/hhs_pass220_g3_ouroboros_opcode_registry_v1.py",
-        "tests/pass220/test_hhs_pass220_g3_ouroboros_vm81_native_v1.c"
-      ]
+        "tests/pass220/test_hhs_pass220_g3_ouroboros_vm81_native_v1.c",
+        "tests/hhs_vm81_carrier.c",
+        "tools/pass078/verify_vm81_transport.sh",
+        ".github/workflows/pass078-vm81-transport-lineage.yml"
+      ],
+      "validation_jobs": {
+        "head": 163517768272,
+        "merge": 163517767706
+      },
+      "implementation_base": "8059d28d5d4f41d1349ab3f31e89ad3aa842884a",
+      "previous_approved_successor": {
+        "repository_path": "hhs_runtime/HARMONICODE_VM_RUNTIME.c",
+        "baseline_sha256": "d77a455747e7740114ea346ad136a1d03ed57cc12685d7ba047d526be119b884",
+        "baseline_size": 55641,
+        "approved_current_sha256": "91ec97378f793e1f00d251538c9ed732222edf40896ed4c24c4d0e2733a46e53",
+        "approved_current_size": 75116,
+        "approved_current_git_blob": "92afd8d0e26119b6db6420740c05db25a37d389a",
+        "successor_pass": 220,
+        "successor_iteration": "I028",
+        "semantic_boundary": "LEGACY_OPCODE_PREFIX_0_23_PRESERVED_APPEND_ONLY_G3_24_34",
+        "validated_implementation_head": "8a750bb56d14fc9847166736bbbf2ca0660bff7f",
+        "repair_merge_commit": "86a66d32ba3c17430887cb4ff9fa0da7dbb4bf6f",
+        "repair_pr": 547,
+        "validation_run": 35723417642,
+        "evidence_files": [
+          ".github/workflows/pass220-i028-g3-ouroboros-vm81-opcodes.yml",
+          "docs/pass220/PASS_220_I028_G3_OUROBOROS_VM81_OPCODES.md",
+          "docs/operations/restart/PASS_220_I028_G3_OUROBOROS_VM81_OPCODES_RESTART.md",
+          "evidence/pass220/i028_g3_ouroboros_wolfram_20260922_v1.output.json",
+          "hhs_runtime/hhs_pass220_g3_ouroboros_opcode_registry_v1.py",
+          "tests/pass220/test_hhs_pass220_g3_ouroboros_vm81_native_v1.c"
+        ]
+      }
     },
     {
       "repository_path": "hhs_runtime/c/hhs_runtime_abi.c",

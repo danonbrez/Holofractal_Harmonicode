@@ -2,6 +2,9 @@ name: Pass 078 VM81 transport lineage
 on:
   pull_request:
     paths:
+      - 'tests/pass078/test_vm81_transport_lineage.py'
+      - 'PASS_078_KERNEL_FREEZE_MANIFEST.json'
+      - 'hhs_runtime/hhs_immutable_manifest_v1.py'
       - '.github/workflows/pass078-vm81-transport-lineage.yml'
       - 'tools/pass078/verify_vm81_transport.sh'
       - 'PASS_078_KERNEL_SUCCESSOR_LINEAGE_V1.json'
@@ -28,3 +31,8 @@ jobs:
         run: |
           git rev-parse HEAD
           bash tools/pass078/verify_vm81_transport.sh
+      - name: Verify Pass 078 manifest, repair ancestry and rejection controls
+        env:
+          GIT_NO_REPLACE_OBJECTS: '1'
+          PYTHONPATH: .
+        run: python3 tests/pass078/test_vm81_transport_lineage.py -v
