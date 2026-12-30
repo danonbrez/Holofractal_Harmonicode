@@ -55,6 +55,8 @@ ITERATION7_MERGE = "7b4825ae1437c2325bc9bb348086c0957cfd5c28"
 FROZEN_I135 = "5e593b384732ffb065480cdd2d1098f1f32a990e"
 VALIDATED_CORE_HEAD = "fbbc3ff37b6dea6c31e73612731e4e323a54475f"
 PUBLIC_API_SUCCESSOR_COMMIT = "8c44250da2962fc0616e0f2ddab68711b45e6351"
+PUBLIC_API_I182_COMMIT = "e380023bd5ae2c1b6cc59382ed555c8f4d2aa84c"
+PUBLIC_API_I182_BLOB = "ae816b73ebb5cb58ed0babeb2da8ee7389cacf35"
 PUBLIC_API_SUCCESSOR_BLOB = "5beff33c413afc384cff874581574cc71154243e"
 VALIDATED_CORE_RUN = 33160480090
 VALIDATED_CORE_JOB = 98813463244
@@ -113,7 +115,7 @@ def _text(path: Path) -> str:
 
 def _git(*args: str) -> str:
     completed = subprocess.run(
-        ["git", *args],
+        ["git", "--no-replace-objects", *args],
         cwd=ROOT,
         check=True,
         stdout=subprocess.PIPE,
@@ -180,7 +182,11 @@ def pass190_membrane_source_evidence() -> Dict[str, Any]:
                 "rev-parse", f"{PUBLIC_API_SUCCESSOR_COMMIT}:{path}"
             ) != PUBLIC_API_SUCCESSOR_BLOB:
                 raise RuntimeError("PASS190_PUBLIC_API_SUCCESSOR_DRIFT")
-            if _git_blob(path) != PUBLIC_API_SUCCESSOR_BLOB:
+            _git("merge-base", "--is-ancestor", PUBLIC_API_SUCCESSOR_COMMIT, PUBLIC_API_I182_COMMIT)
+            _git("merge-base", "--is-ancestor", PUBLIC_API_I182_COMMIT, "HEAD")
+            if _git("rev-parse", f"{PUBLIC_API_I182_COMMIT}:{path}") != PUBLIC_API_I182_BLOB:
+                raise RuntimeError("PASS190_I182_PUBLIC_API_DRIFT")
+            if _git_blob(path) != PUBLIC_API_I182_BLOB:
                 raise RuntimeError("PASS190_CURRENT_PUBLIC_API_SUCCESSOR_DRIFT")
         elif _git_blob(path) != expected:
             raise RuntimeError(f"PASS190_CURRENT_CORE_DRIFT:{path}")

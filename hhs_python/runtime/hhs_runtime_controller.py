@@ -33,6 +33,7 @@ from hhs_python.runtime.hhs_ctypes_bridge import (
 )
 from hhs_runtime.hhs_authority_gate_v1 import assert_runtime_authorized
 from hhs_runtime.hhs_unified_hash72_ledger_v1 import append_payload
+from hhs_runtime.hhs_vm81_receipt_provenance_v1 import RUNTIME_RECEIPT_KIND, RUNTIME_RECEIPT_SOURCE
 
 # ============================================================================
 # RUNTIME EVENTS
@@ -155,8 +156,9 @@ class HHSRuntimeController:
         receipt_data["authority_audit"] = authority_audit
 
         unified_ledger = append_payload(
-            "RUNTIME_RECEIPT",
-            source,
+            # The audit retains caller provenance. The ledger identifies its writer.
+            RUNTIME_RECEIPT_KIND,
+            RUNTIME_RECEIPT_SOURCE,
             receipt_data,
         )
         receipt_data["unified_ledger"] = {

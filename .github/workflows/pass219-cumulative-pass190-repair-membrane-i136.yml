@@ -109,7 +109,11 @@ jobs:
           test "$(git hash-object hhs_runtime/pass190/shell.py)" = "d723ef6f0a65fe055d8c2ebceeeb67635f2c0a77"
           test "$(git rev-parse 8de16e452084c9884899683818b6c01e17f2f226:hhs_backend/public_api_server.py)" = "6431f246ef973211b71d97c2137c482e3b7a11d6"
           test "$(git rev-parse 8c44250da2962fc0616e0f2ddab68711b45e6351:hhs_backend/public_api_server.py)" = "5beff33c413afc384cff874581574cc71154243e"
-          test "$(git hash-object hhs_backend/public_api_server.py)" = "5beff33c413afc384cff874581574cc71154243e"
+          export GIT_NO_REPLACE_OBJECTS=1
+          git merge-base --is-ancestor 8c44250da2962fc0616e0f2ddab68711b45e6351 e380023bd5ae2c1b6cc59382ed555c8f4d2aa84c
+          git merge-base --is-ancestor e380023bd5ae2c1b6cc59382ed555c8f4d2aa84c HEAD
+          test "$(git rev-parse e380023bd5ae2c1b6cc59382ed555c8f4d2aa84c:hhs_backend/public_api_server.py)" = "ae816b73ebb5cb58ed0babeb2da8ee7389cacf35"
+          test "$(git hash-object hhs_backend/public_api_server.py)" = "ae816b73ebb5cb58ed0babeb2da8ee7389cacf35"
           grep -F 'Canonical Pass170 public API gateway over the inherited Pass190 authority' hhs_backend/public_api_server.py
           test "$(git hash-object schemas/pass190/HHS_PYTHON_COMPATIBILITY_OPERATION_REGISTRY_V1.json)" = "d2f82c74d6fab051d009099155857d3ecde9b4b5"
           test "$(git hash-object schemas/pass190/HHS_HYDRATION_ADAPTER_REGISTRY_V1.json)" = "d80c8e949a310049852208784df9de594678f354"
@@ -119,7 +123,8 @@ jobs:
           test "$(git hash-object hhs_runtime/include/hhs_pass219_inherited_pass190_1_36.h)" = "88f7a93721f385b9e4355232b161fc46b823381c"
           test "$(git hash-object hhs_runtime/include/hhs_pass219_inherited_pass190_1_36.hpp)" = "a8226256f75366f6bd0c75f273f80ad7113ccd3c"
           test "$(git hash-object hhs_runtime/c/hhs_pass219_inherited_pass190_1_36.inc)" = "0b8e9e22152dc45e0b3c4c571ad748db018529df"
-          test "$(git hash-object hhs_runtime/hhs_pass219_cumulative_pass_membrane_i136_pass190.py)" = "54d554a326176adb8401765bf7a46fc07f5efb9f"
+          test "$(git rev-parse cf6c3f702af196d7774876d6142f1799cf27920d:hhs_runtime/hhs_pass219_cumulative_pass_membrane_i136_pass190.py)" = "54d554a326176adb8401765bf7a46fc07f5efb9f"
+          test "$(git hash-object hhs_runtime/hhs_pass219_cumulative_pass_membrane_i136_pass190.py)" = "7d3a976847dd740aa8ce232e8dc6f60d4390cf5c"
           test "$(git rev-parse 8de16e452084c9884899683818b6c01e17f2f226:hhs_runtime/include/hhs_runtime_exact_abi.h)" = "a157202400134c4a8ea2bca7a36b41c6d64c4147"
           test "$(git rev-parse 8de16e452084c9884899683818b6c01e17f2f226:hhs_runtime/c/hhs_runtime_exact_abi.c)" = "5ac5b1908fe25433cf082601d1adab43d87baf63"
           test "$(git hash-object tests/pass219/test_pass219_inherited_pass190_1_36.c)" = "deda6a89d913cef4840bd1e89f3d70d75fcd2d01"
@@ -193,18 +198,19 @@ jobs:
       - name: Compile aggregate exact ABI and Pass 190 C/C++ conformance
         run: |
           mkdir -p /tmp/pass219-i136-pass190
+          bash tools/pass219/build_exact_abi_link_support.sh "$RUNNER_TEMP/exact-support" full
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             -c hhs_runtime/c/hhs_runtime_exact_abi.c \
             -o /tmp/pass219-i136-pass190/exact.o
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219_inherited_pass190_1_36.c \
             /tmp/pass219-i136-pass190/exact.o \
-            -o /tmp/pass219-i136-pass190/pass190-c
+            "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219-i136-pass190/pass190-c
           /tmp/pass219-i136-pass190/pass190-c
           g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219_inherited_pass190_1_36.cpp \
             /tmp/pass219-i136-pass190/exact.o \
-            -o /tmp/pass219-i136-pass190/pass190-cpp
+            "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219-i136-pass190/pass190-cpp
           /tmp/pass219-i136-pass190/pass190-cpp
 
       - name: Record exact or synthetic evidence
@@ -248,7 +254,9 @@ jobs:
               'i136_membrane_commit': '8de16e452084c9884899683818b6c01e17f2f226',
               'historical_i136_public_api_blob': '6431f246ef973211b71d97c2137c482e3b7a11d6',
               'public_api_successor_commit': '8c44250da2962fc0616e0f2ddab68711b45e6351',
-              'current_public_api_blob': '5beff33c413afc384cff874581574cc71154243e',
+              'historical_public_api_successor_blob': '5beff33c413afc384cff874581574cc71154243e',
+              'current_public_api_commit': 'e380023bd5ae2c1b6cc59382ed555c8f4d2aa84c',
+              'current_public_api_blob': 'ae816b73ebb5cb58ed0babeb2da8ee7389cacf35',
               'historical_i136_exact_abi_h_blob': 'a157202400134c4a8ea2bca7a36b41c6d64c4147',
               'historical_i136_exact_abi_c_blob': '5ac5b1908fe25433cf082601d1adab43d87baf63',
               'governed_operation_count': 52,

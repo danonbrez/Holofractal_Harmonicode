@@ -1,0 +1,109 @@
+{
+  "schema": "HHS_PASS_219_OPTIMIZATION_GENERALIZATION_MANIFEST_V1",
+  "local_only": false,
+  "changed_paths": [
+    "hhs_backend/runtime/hhs_pass205_governed_continuation_v2.py",
+    "hhs_backend/runtime/hhs_pass205_governed_continuation_v3.py"
+  ],
+  "scope": "V2 and V3 require parity against full deterministic projection. No performance benefit is asserted. Targets identify validation obligations only. No measured gain or authority transfer is claimed.",
+  "optimization": {
+    "optimization_id": "PASS205_SPARSE_PROJECTION",
+    "compatible_object_classes": [
+      "continuation_projection"
+    ],
+    "required_operations": [
+      "PROJECT_SPARSE"
+    ],
+    "required_port_types": [
+      "dirty_frontier"
+    ]
+  },
+  "source": {
+    "descriptor_schema_id": "HHS_PASS_187_OBJECT_DESCRIPTOR_V1",
+    "logical_object_id": "v2.advance",
+    "object_class": "continuation_projection",
+    "operations": [
+      "PROJECT_SPARSE"
+    ],
+    "inputs": [
+      {
+        "name": "input",
+        "type": "dirty_frontier"
+      }
+    ],
+    "runtime_authority": "DERIVED_PROJECTION_ONLY",
+    "exactness_domain": "EXACT_INTEGER",
+    "modality_set": [
+      "continuation_projection"
+    ],
+    "state_schema": {
+      "schema": "continuation_projection"
+    },
+    "outputs": [
+      {
+        "name": "result",
+        "type": "projection"
+      }
+    ]
+  },
+  "targets": [
+    {
+      "descriptor_schema_id": "HHS_PASS_187_OBJECT_DESCRIPTOR_V1",
+      "logical_object_id": "v2.replay",
+      "object_class": "continuation_projection",
+      "operations": [
+        "PROJECT_SPARSE"
+      ],
+      "inputs": [
+        {
+          "name": "input",
+          "type": "dirty_frontier"
+        }
+      ],
+      "runtime_authority": "DERIVED_PROJECTION_ONLY",
+      "exactness_domain": "EXACT_INTEGER",
+      "modality_set": [
+        "continuation_projection"
+      ],
+      "state_schema": {
+        "schema": "continuation_projection"
+      },
+      "outputs": [
+        {
+          "name": "result",
+          "type": "projection"
+        }
+      ]
+    },
+    {
+      "descriptor_schema_id": "HHS_PASS_187_OBJECT_DESCRIPTOR_V1",
+      "logical_object_id": "_reconstructive_replay_v3",
+      "object_class": "continuation_projection",
+      "operations": [
+        "PROJECT_SPARSE"
+      ],
+      "inputs": [
+        {
+          "name": "input",
+          "type": "dirty_frontier"
+        }
+      ],
+      "runtime_authority": "DERIVED_PROJECTION_ONLY",
+      "exactness_domain": "EXACT_INTEGER",
+      "modality_set": [
+        "continuation_projection"
+      ],
+      "state_schema": {
+        "schema": "continuation_projection"
+      },
+      "outputs": [
+        {
+          "name": "result",
+          "type": "projection"
+        }
+      ]
+    }
+  ],
+  "target_evidence": [],
+  "declared_generalize_required": []
+}
