@@ -219,6 +219,38 @@ def _edge(source: Mapping[str, Any], relation: str, *, target: Mapping[str, Any]
     return body
 
 
+def _ers_derivation_edges(root, files, ctors_by_path):
+    """Index direct ERS factory references without importing candidate code."""
+    path = "hhs_runtime/pass220/ers_antipodal_derivations.py"
+    if path not in files:
+        return []
+    source = _text(Path(root).resolve(), path, files[path].get("size_bytes"))
+    if source is None:
+        raise ValueError("missing ERS derivation source")
+    nodes = {row["name"]: row for row in ctors_by_path.get(path, ())}
+    if not nodes or len(nodes) != len(ctors_by_path[path]):
+        raise ValueError("missing or ambiguous ERS constructors")
+    edges = []
+    for fn in ast.parse(source, filename=path).body:
+        if not isinstance(fn, ast.FunctionDef) or fn.name not in nodes:
+            continue
+        calls = sorted(
+            (node for node in ast.walk(fn) if isinstance(node, ast.Call)
+             and isinstance(node.func, ast.Name) and node.func.id.startswith("build_ers_")),
+            key=lambda node: (node.lineno, node.col_offset),
+        )
+        for index, call in enumerate(calls):
+            target = call.func.id
+            if target not in nodes:
+                raise ValueError(f"unresolved ERS dependency {target}")
+            edges.append(_edge(
+                nodes[fn.name], "REFERENCES_DERIVATION", target=nodes[target],
+                evidence=("AST_DIRECT_CALL", f"source_order={index}",
+                          f"line={call.lineno}", f"file_hash216={files[path]['hash216']}"),
+            ))
+    return edges
+
+
 def build_repository_hydration_knowledge_graph(repo_root: str | Path, dependency_graph: Mapping[str, Any], *, lane5_snapshot: Mapping[str, Any] | None = None) -> dict[str, Any]:
     files = _files(dependency_graph)
     source_root = str(dependency_graph.get("roots", {}).get("graph_root_hash216", ""))
@@ -263,6 +295,7 @@ def build_repository_hydration_knowledge_graph(repo_root: str | Path, dependency
                 overlap = sorted(cap_tokens & set(constructor["semantic_tokens"]))
                 if overlap:
                     edges.append(_edge(constructor, "SEMANTICALLY_ALIGNED_WITH_CAPABILITY", target=capability, evidence=("SAME_SOURCE_FILE","NAME_TOKEN_OVERLAP",*overlap)))
+    edges.extend(_ers_derivation_edges(repo_root, files, ctors_by_path))
     edges.sort(key=lambda x: (str(x["source_node_id"]), str(x["relation_type"]), str(x.get("target_node_id", x.get("target_file_path",""))), str(x["hash216"])))
     if len({str(x["hash216"]) for x in edges}) != len(edges):
         raise ValueError("knowledge edge identity collision")
