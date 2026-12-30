@@ -108,6 +108,7 @@ jobs:
       - name: Compile exact monolithic substrate and Pass159 proof bridge
         run: |
           mkdir -p /tmp/pass219-pass159-1-21-2
+          bash tools/pass219/build_exact_abi_link_support.sh "$RUNNER_TEMP/exact-support" full
           gcc -O2 -std=c11 -Wall -Wextra -Werror -pedantic \
             -Ihhs_runtime/include \
             -c hhs_runtime/c/hhs_runtime_exact_abi.c \
@@ -129,7 +130,7 @@ jobs:
             /tmp/pass219-pass159-1-21-2/exact.o \
             -L/tmp/pass159-build -lhhs_pass159 \
             -Wl,-rpath,/tmp/pass159-build \
-            -o /tmp/pass219-pass159-1-21-2/test-pass159-proof
+            "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219-pass159-1-21-2/test-pass159-proof
           /tmp/pass219-pass159-1-21-2/test-pass159-proof
 
       - name: Preserve verbatim source identity

@@ -77,43 +77,44 @@ jobs:
       - name: Compile cumulative exact ABI and I5 tests
         run: |
           mkdir -p /tmp/pass219b-i5
+          bash tools/pass219/build_exact_abi_link_support.sh "$RUNNER_TEMP/exact-support" full
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             -c hhs_runtime/c/hhs_runtime_exact_abi.c -o /tmp/pass219b-i5/exact.o
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219b_universal_phase_locality_1_0.c \
-            /tmp/pass219b-i5/exact.o -o /tmp/pass219b-i5/i5-c
+            /tmp/pass219b-i5/exact.o "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219b-i5/i5-c
           /tmp/pass219b-i5/i5-c
           g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219b_universal_phase_locality_1_0.cpp \
-            /tmp/pass219b-i5/exact.o -o /tmp/pass219b-i5/i5-cpp
+            /tmp/pass219b-i5/exact.o "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219b-i5/i5-cpp
           /tmp/pass219b-i5/i5-cpp
 
       - name: Preserve Pass 219B I1 exact semantics
         run: |
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219b_phase_quantized_hydration_1_0.c \
-            /tmp/pass219b-i5/exact.o -o /tmp/pass219b-i5/i1-c
+            /tmp/pass219b-i5/exact.o "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219b-i5/i1-c
           /tmp/pass219b-i5/i1-c
           g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219b_phase_quantized_hydration_1_0.cpp \
-            /tmp/pass219b-i5/exact.o -o /tmp/pass219b-i5/i1-cpp
+            /tmp/pass219b-i5/exact.o "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219b-i5/i1-cpp
           /tmp/pass219b-i5/i1-cpp
 
       - name: Preserve inherited RNA and Pass 206 membranes
         run: |
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219_rna_transcription_1_10.c \
-            /tmp/pass219b-i5/exact.o -o /tmp/pass219b-i5/rna-c
+            /tmp/pass219b-i5/exact.o "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219b-i5/rna-c
           /tmp/pass219b-i5/rna-c
           g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219_rna_transcription_1_10.cpp \
-            /tmp/pass219b-i5/exact.o -o /tmp/pass219b-i5/rna-cpp
+            /tmp/pass219b-i5/exact.o "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219b-i5/rna-cpp
           /tmp/pass219b-i5/rna-cpp
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219_inherited_pass206_1_18.c \
-            /tmp/pass219b-i5/exact.o -o /tmp/pass219b-i5/p206-c
+            /tmp/pass219b-i5/exact.o "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219b-i5/p206-c
           /tmp/pass219b-i5/p206-c
           g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219_inherited_pass206_1_18.cpp \
-            /tmp/pass219b-i5/exact.o -o /tmp/pass219b-i5/p206-cpp
+            /tmp/pass219b-i5/exact.o "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219b-i5/p206-cpp
           /tmp/pass219b-i5/p206-cpp

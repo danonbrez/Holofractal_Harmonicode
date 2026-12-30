@@ -154,12 +154,13 @@ jobs:
       - name: Compile aggregate exact ABI and Pass 186 C/C++ conformance
         run: |
           mkdir -p /tmp/pass219-i140-pass186
+          bash tools/pass219/build_exact_abi_link_support.sh "$RUNNER_TEMP/exact-support" full
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include             -c hhs_runtime/c/hhs_runtime_exact_abi.c             -o /tmp/pass219-i140-pass186/exact.o
           gcc -std=c11 -Wall -Wextra -Werror -pedantic             -Inative_projects/hhs_pass186_x64_vm81_q144/include             -c native_projects/hhs_pass186_x64_vm81_q144/src/hhs_pass186_x64_vm81_q144_abi.c             -o /tmp/pass219-i140-pass186/pass186.o
           gcc -c native_projects/hhs_pass186_x64_vm81_q144/src/hhs_pass186_x64_registers.S             -o /tmp/pass219-i140-pass186/registers.o
-          gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include             tests/pass219/test_pass219_inherited_pass186_1_40.c             /tmp/pass219-i140-pass186/exact.o             /tmp/pass219-i140-pass186/pass186.o             /tmp/pass219-i140-pass186/registers.o             -o /tmp/pass219-i140-pass186/pass186-c
+          gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include             tests/pass219/test_pass219_inherited_pass186_1_40.c             /tmp/pass219-i140-pass186/exact.o             /tmp/pass219-i140-pass186/pass186.o             /tmp/pass219-i140-pass186/registers.o             "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219-i140-pass186/pass186-c
           /tmp/pass219-i140-pass186/pass186-c
-          g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include             tests/pass219/test_pass219_inherited_pass186_1_40.cpp             /tmp/pass219-i140-pass186/exact.o             /tmp/pass219-i140-pass186/pass186.o             /tmp/pass219-i140-pass186/registers.o             -o /tmp/pass219-i140-pass186/pass186-cpp
+          g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include             tests/pass219/test_pass219_inherited_pass186_1_40.cpp             /tmp/pass219-i140-pass186/exact.o             /tmp/pass219-i140-pass186/pass186.o             /tmp/pass219-i140-pass186/registers.o             "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219-i140-pass186/pass186-cpp
           /tmp/pass219-i140-pass186/pass186-cpp
 
       - name: Record exact or synthetic evidence

@@ -114,18 +114,19 @@ jobs:
       - name: Compile cumulative exact ABI and Pass 197 repair conformance
         run: |
           mkdir -p /tmp/pass219-i129-pass197
+          bash tools/pass219/build_exact_abi_link_support.sh "$RUNNER_TEMP/exact-support" full
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             -c hhs_runtime/c/hhs_runtime_exact_abi.c \
             -o /tmp/pass219-i129-pass197/exact.o
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219_inherited_pass197_1_29.c \
             /tmp/pass219-i129-pass197/exact.o \
-            -o /tmp/pass219-i129-pass197/pass197-c
+            "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219-i129-pass197/pass197-c
           /tmp/pass219-i129-pass197/pass197-c
           g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219_inherited_pass197_1_29.cpp \
             /tmp/pass219-i129-pass197/exact.o \
-            -o /tmp/pass219-i129-pass197/pass197-cpp
+            "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219-i129-pass197/pass197-cpp
           /tmp/pass219-i129-pass197/pass197-cpp
 
       - name: Run repaired Pass 197 membrane preflight

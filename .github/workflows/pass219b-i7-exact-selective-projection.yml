@@ -89,6 +89,7 @@ jobs:
       - name: Compile cumulative exact ABI
         run: |
           mkdir -p /tmp/pass219b-i7
+          bash tools/pass219/build_exact_abi_link_support.sh "$RUNNER_TEMP/exact-support" full
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             -c hhs_runtime/c/hhs_runtime_exact_abi.c -o /tmp/pass219b-i7/exact.o
 
@@ -96,25 +97,25 @@ jobs:
         run: |
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219b_selective_projection_1_0.c \
-            /tmp/pass219b-i7/exact.o -o /tmp/pass219b-i7/i7-c
+            /tmp/pass219b-i7/exact.o "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219b-i7/i7-c
           /tmp/pass219b-i7/i7-c
 
       - name: Run I7 C++ conformance
         run: |
           g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219b_selective_projection_1_0.cpp \
-            /tmp/pass219b-i7/exact.o -o /tmp/pass219b-i7/i7-cpp
+            /tmp/pass219b-i7/exact.o "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219b-i7/i7-cpp
           /tmp/pass219b-i7/i7-cpp
 
       - name: Preserve inherited Pass 219B phase hydration
         run: |
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219b_phase_quantized_hydration_1_0.c \
-            /tmp/pass219b-i7/exact.o -o /tmp/pass219b-i7/phase-c
+            /tmp/pass219b-i7/exact.o "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219b-i7/phase-c
           /tmp/pass219b-i7/phase-c
           g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219b_phase_quantized_hydration_1_0.cpp \
-            /tmp/pass219b-i7/exact.o -o /tmp/pass219b-i7/phase-cpp
+            /tmp/pass219b-i7/exact.o "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219b-i7/phase-cpp
           /tmp/pass219b-i7/phase-cpp
 
       - name: Validate graphics capability surface
