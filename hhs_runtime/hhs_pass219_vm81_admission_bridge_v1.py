@@ -2,7 +2,7 @@
 
 This bridge consumes the Pass 218/219 R03/R04 reference trace, and only when
 the inherited Pass 219 membrane returns EXECUTE_LOCAL_PROVISIONAL does it
-invoke the existing HHSRuntimeController.authorized_tick path.
+invoke the existing HHSRuntimeController.authorized_action_tick path.
 
 The bridge does not create capability, consent, scope, or a second state
 authority. Non-executable ethical decisions produce no VM81 mutation.
@@ -99,6 +99,9 @@ def admit_and_execute_local(
 ) -> Dict[str, object]:
     """Evaluate, then enter the inherited VM81 authority path if admitted."""
 
+    declared_invariants = tuple(declared_invariants)
+    findings = tuple(findings)
+    counterexamples = tuple(counterexamples)
     refined = evaluate_action_v2(
         action,
         declared_invariants,
@@ -124,15 +127,13 @@ def admit_and_execute_local(
     if not allowed:
         return result
 
-    if controller is None:
-        # Lazy import ensures denied/held/simulation-only candidates do not
-        # instantiate the authoritative runtime merely to be rejected.
-        from hhs_python.runtime.hhs_runtime_controller import HHSRuntimeController
-
-        controller = HHSRuntimeController()
-
-    source = "HHS_PASS219_ETHICAL_ADMISSION:" + refined.trace_receipt_hash72
-    execution = _validated_authorized_tick(controller.authorized_tick(source=source))
+    if not callable(getattr(controller, "authorized_action_tick", None)):
+        raise VM81AdmissionBridgeError("structured authorized action controller required")
+    packet = controller.authorized_action_tick(
+        inputs=(action, declared_invariants, epistemic, findings, counterexamples),
+        expected=refined,
+    )
+    execution = _validated_authorized_tick(packet)
     result["vm81_execution"] = execution
     result["canonical_vm81_mutation_performed"] = True
     return result

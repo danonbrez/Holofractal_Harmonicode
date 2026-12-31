@@ -111,6 +111,7 @@ def test_native_hash216_immutable_vector_resolver_smoke(tmp_path: Path):
         str(C_ROOT / "hhs_hash216_vector_resolver_smoke.c"),
         str(C_ROOT / "hhs_hash216_vector_resolver_v1.c"),
         str(ROOT / "hhs_runtime/src/hhs_hash216.c"),
+        "-lcrypto",
         "-o",
         str(binary),
     ]

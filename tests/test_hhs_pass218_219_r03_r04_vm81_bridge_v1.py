@@ -155,8 +155,8 @@ class _FakeController:
             },
         }
 
-    def authorized_tick(self, source: str):
-        self.calls.append(source)
+    def authorized_action_tick(self, *, inputs, expected):
+        self.calls.append((inputs, expected))
         return self.execution
 
 
@@ -202,7 +202,8 @@ def test_bridge_uses_existing_authorized_tick_exactly_once_when_admitted_and_ver
     assert result["canonical_vm81_mutation_performed"] is True
     assert result["action_authority_minted"] is False
     assert len(controller.calls) == 1
-    assert controller.calls[0].startswith("HHS_PASS219_ETHICAL_ADMISSION:")
+    assert controller.calls[0][0][0] == _action()
+    assert controller.calls[0][1].trace_receipt_hash72 == result["ethical_trace"]["trace_receipt_hash72"]
     execution = result["vm81_execution"]
     assert execution["authority_audit"]["ok"] is True
     assert execution["receipt"]["state_hash72"] == STATE_HASH72
@@ -285,3 +286,12 @@ def test_bridge_rejects_audit_receipt_identity_mismatch():
         admit_and_execute_local(
             _action(), all_pass_invariants(), _epistemic(), controller=controller
         )
+
+
+def test_source_only_controller_cannot_claim_mutation():
+    class Legacy:
+        def authorized_tick(self, source):
+            pytest.fail("unbound tick")
+
+    with pytest.raises(VM81AdmissionBridgeError, match="structured"):
+        admit_and_execute_local(_action(), all_pass_invariants(), _epistemic(), controller=Legacy())

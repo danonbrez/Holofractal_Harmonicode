@@ -1,0 +1,557 @@
+{
+  "schema_version": "1.0.0",
+  "contract_id": "VM81_I114_NATIVE_LINK_AND_OUTCOME_RECONCILIATION_V1",
+  "contract_kind": "REPAIR_EVIDENCE_AND_RECONCILIATION_STATUS",
+  "verification_only": true,
+  "integrated_t1_r1_closure": "OPEN",
+  "authority": {
+    "creates_runtime_authority": false,
+    "creates_receipt_authority": false,
+    "creates_hash72_authority": false,
+    "creates_hash216_authority": false,
+    "creates_compensation_authority": false,
+    "creates_recovery_or_event_authority": false,
+    "creates_deployment_authority": false,
+    "authorizes_main_merge": false,
+    "authorizes_deployment": false,
+    "authorizes_force_push_or_frozen_rewrite": false,
+    "governing_documents": [
+      {
+        "path": "docs/pass219/VM81_TICK_COMPOSITION_AND_ROLLBACK.md",
+        "blob_at_prepared_head": "4e7ee9000804016c694f802fccc6e5610f4d5631"
+      },
+      {
+        "path": "docs/pass219/VM81_TICK_RECOVERY_INVARIANT.md",
+        "blob_at_prepared_head": "04138049f08425546d03de6cf2267a17078b9bb5"
+      }
+    ],
+    "governing_implementations": [
+      "hhs_python/runtime/hhs_runtime_controller.py",
+      "hhs_runtime/hhs_pass219_vm81_admission_bridge_v1.py",
+      "current durable recovery and event-delivery modules on the prepared integration head",
+      "current native and Lean surfaces on the prepared integration head"
+    ],
+    "subordination_rule": "This contract records evidence and obligations only; it cannot override the governing documents or promote base-local evidence to current-head evidence."
+  },
+  "source_states": {
+    "base_implementation_head": "e9449134ed9dcabd74214d10f54654a12ae1f7cb",
+    "prepared_integration_head_before_documentation_commit": "66fddc0729c5e83dde22af922531c794b1467227",
+    "branch": "codex/pass219-tick-atomicity-evidence-20261228",
+    "rule": "Do not conflate base-e9449134 local results with prepared-head or later exact-head verification."
+  },
+  "pull_request_934_recorded_observation": {
+    "number": 934,
+    "title": "Pass 219 — isolate VM81 tick and receipt until both authority audits pass",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "base_ref": "main",
+    "base_head": "e9449134ed9dcabd74214d10f54654a12ae1f7cb",
+    "changed_files": 21,
+    "commits": 15,
+    "mergeable_state": "unstable",
+    "combined_status": "pending",
+    "combined_status_total_count": 0,
+    "observation_scope": "Historical pre-documentation repository reads; not a claim of successful exact-head hosted verification after this contract is committed."
+  },
+  "workflow_candidate": {
+    "path": ".github/workflows/pass219-rna-execution-composer-1-14.yml",
+    "application_status": "LOCAL_CANDIDATE_NOT_COMMITTED_BY_FAILED_WORKFLOW_WRITES",
+    "original": {
+      "bytes": 5609,
+      "sha256": "071dbce122fdbf8adc70ef35fb940c42469d083dba9b1f4570f5e7d29d1edfe9",
+      "git_blob": "6e924b22e4b06b91e87f568805cdb7daf2ebb230"
+    },
+    "modified": {
+      "bytes": 7439,
+      "sha256": "ae159c5c8e87cb352ad70a8db50340a6f5c1a81211988bf9e2241dbd82a94b79",
+      "git_blob": null
+    },
+    "receipt_correction": "The earlier receipt incorrectly recorded the original workflow identity as the modified identity; the modified values above control the corrected candidate record.",
+    "helper_invocation": "bash tools/pass219/build_exact_abi_link_support.sh /tmp/pass219-rna-composer/link-support full",
+    "added_pr_trigger_paths": [
+      "hhs_runtime/src/hhs_hash216.c",
+      "hhs_runtime/cpp/hhs_pass219_vm81_pqc_cell_wall_1_30.cpp",
+      "tools/pass219/build_exact_abi_link_support.sh"
+    ],
+    "linked_objects": [
+      "/tmp/pass219-rna-composer/link-support/hhs_hash216.o",
+      "/tmp/pass219-rna-composer/link-support/hhs_pass219_vm81_pqc_cell_wall.o"
+    ],
+    "libraries": {
+      "c": [
+        "crypto",
+        "stdc++",
+        "pthread",
+        "m"
+      ],
+      "cpp": [
+        "crypto",
+        "pthread",
+        "m"
+      ]
+    },
+    "surface_preservation": "No PQC, Hash72, Hash216, cell-wall, or mathematical surface was dropped in the local candidate.",
+    "current_head_application_claim": false
+  },
+  "persisted_artifacts": {
+    "report": {
+      "artifact_id": "1a2c00c0-5782-8a5d-8000-1b5625301572",
+      "readback": "PASS"
+    },
+    "three_file_patch": {
+      "artifact_id": "1a2c00c3-7992-8b57-8000-1b562edf9fc0",
+      "bytes": 19825,
+      "sha256": "2d341db5f3c53fd389d585ce027cc7914f9afa7311b6a1c304914d24e95445e3",
+      "download_hash_match": true,
+      "paths": [
+        "hhs_runtime/hhs_pass219_vm81_admission_bridge_v1.py",
+        "tests/test_hhs_pass218_219_r03_r04_vm81_bridge_v1.py",
+        "tests/test_hhs_pass219_vm81_execution_atomicity_v1.py"
+      ]
+    },
+    "evidence_archive": {
+      "artifact_id": "1a2c00c2-0a82-8454-8000-1b56c03c71c3",
+      "sha256": "3be35e0af57e360a7a65459c59c400e7f433294168327504598193d09b7f2b14",
+      "download_hash_match": true,
+      "workflow_diff_member": "logs/native_workflow_wiring_only.diff"
+    },
+    "machine_receipt_sha256": "7c00c81d9a1a867630b072936a5c9f692c609dc1aa2f55d3534ea3b127ba639a",
+    "packaging_correction": "The combined patch contains three Python/test changes, not four; the workflow diff is separate in the evidence archive.",
+    "evidence_scope": "Artifact integrity and readback are not current-head execution evidence."
+  },
+  "local_native_validation": {
+    "source_head": "e9449134ed9dcabd74214d10f54654a12ae1f7cb",
+    "evidence_state": "LOCAL_CANDIDATE_VALIDATION_ONLY",
+    "checks": {
+      "test-c": "PASS",
+      "test-cpp": "PASS",
+      "test-113-c": "PASS",
+      "test-113-cpp": "PASS",
+      "test-112-c": "PASS",
+      "test-112-cpp": "PASS",
+      "test-111-c": "PASS",
+      "test-110-c": "PASS",
+      "inherited_c_abi_build": "PASS",
+      "registration_direct_main": "PASS",
+      "candidate_workflow_yaml_parse": "PASS"
+    },
+    "registration_pytest": {
+      "state": "NO_TESTS_COLLECTED",
+      "exit_code": 5,
+      "counts_as_passing_suite": false
+    },
+    "hosted_pr934_execution_proven": false,
+    "documentation_head_execution_proven": false
+  },
+  "base_specific_outcome_experiment": {
+    "source_head": "e9449134ed9dcabd74214d10f54654a12ae1f7cb",
+    "applied_to_prepared_head": false,
+    "overlay_on_prepared_head_permitted": false,
+    "outcome_sum": [
+      "NO_MUTATION_REJECTION",
+      "COMMITTED_SUCCESS",
+      "COMMITTED_VALIDATION_FAILURE",
+      "COMPENSATED_FAILURE",
+      "HOLD_UNRESOLVED"
+    ],
+    "observed_cases": {
+      "normal": "COMMITTED_SUCCESS",
+      "F0_before_runtime_step": "NO_MUTATION_REJECTION",
+      "F1_after_step_before_receipt": "HOLD_UNRESOLVED",
+      "F2_after_receipt_before_audit": "HOLD_UNRESOLVED",
+      "F3_after_ledger_append": "COMMITTED_VALIDATION_FAILURE",
+      "F4_post_commit_validation_failure": "COMMITTED_VALIDATION_FAILURE"
+    },
+    "compensation_claimed": false,
+    "compensation_implemented_or_proven": false,
+    "tests": {
+      "new_suite": {
+        "passed": 7,
+        "failed": 0
+      },
+      "combined_scoped_regressions": {
+        "passed": 28,
+        "failed": 0,
+        "warnings": 1,
+        "warning": "PytestConfigWarning: Unknown config option asyncio_mode"
+      }
+    },
+    "modified_file_identities": [
+      {
+        "path": "hhs_runtime/hhs_pass219_vm81_admission_bridge_v1.py",
+        "bytes": 11540,
+        "sha256": "8f4bf5abdf3829ea3769733c1725d3e2aa35e0af580ffd8337f376ffadb508c0"
+      },
+      {
+        "path": "tests/test_hhs_pass218_219_r03_r04_vm81_bridge_v1.py",
+        "bytes": 10319,
+        "sha256": "df3891590aa7e409bfd0c9fc0f602686ac6bf11efd3c9423456cd1c8855d8c0a"
+      },
+      {
+        "path": "tests/test_hhs_pass219_vm81_execution_atomicity_v1.py",
+        "bytes": 7610,
+        "sha256": "feb2825804d3fb479046e3ef95c4863ec72d1593e7062e82e09b1164e72d31fb"
+      }
+    ],
+    "limits": [
+      "Fake-controller passes do not prove real VM81 mutation.",
+      "Candidate-only hydration does not prove canonical mutation authority.",
+      "The older post-mutation observer does not supersede prepared-head private-candidate staging, recovery, or event semantics."
+    ]
+  },
+  "repository_write_diagnosis": {
+    "general_commit_capability": "CONFIRMED",
+    "workflow_write": "BLOCKED_IN_HARNESS_OR_CONNECTION_WORKFLOW_ROUTE",
+    "repository_frozen_layer_rejection": "NOT_ESTABLISHED",
+    "i114_listed_in_visible_frozen_layer_registry": false,
+    "diagnostic_commit": {
+      "branch": "repair/pass219-exact-abi-link-support-validation",
+      "commit": "97d741ec2e01886887ddef10b046af981771bca7",
+      "path": "tests/test_hhs_pass219_exact_abi_link_support_v1.py",
+      "blob": "5c2e0e40f0480f0f55e9c41e8b4c273fcbd50521",
+      "local_test": "1 passed in 1.11s"
+    },
+    "workflow_attempts": "Failed on multiple branches and through both available commit operations; read-back showed no workflow commit.",
+    "root_cause_not_established": [
+      "deliberate harness or connection workflow-route policy",
+      "missing workflow-write OAuth permission"
+    ],
+    "bypass_permitted": false,
+    "alternate_credentials_permitted": false,
+    "identical_retry_loop_permitted": false
+  },
+  "required_obligations": [
+    {
+      "id": "I114_EXACT_HEAD_HOSTED_VALIDATION",
+      "status": "OPEN",
+      "requirement": "Use a permitted workflow-write route, apply the verified candidate, and bind successful hosted checks to the exact resulting head; skipped, stale, failed, pending, and unbound jobs do not count."
+    },
+    {
+      "id": "PREPARED_HEAD_OUTCOME_RECONCILIATION",
+      "status": "OPEN",
+      "requirement": "Reconcile rejection and unresolved-hold evidence with current private-candidate staging, durable recovery, and event protocols without overlaying the older bridge."
+    },
+    {
+      "id": "CURRENT_HEAD_REGRESSIONS",
+      "status": "OPEN",
+      "requirement": "Run and record current-head controller, bridge, recovery, event, native, and Lean checks with exact source and environment identities."
+    },
+    {
+      "id": "NON_LOSS_AND_EFFECT_RECORDS",
+      "status": "OPEN",
+      "requirement": "Preserve native rejection, actual durable effects, receipt lineage, ambiguous-write holds, ACK/deduplication evidence, and explicit dispositions for blocked, superseded, duplicate, security-risk, or obsolete entries."
+    },
+    {
+      "id": "INTEGRATED_ACCEPT_PATH",
+      "status": "OPEN",
+      "requirement": "Complete self-reference isolation and non-adoption, real delegation/continuation host effects and retry deduplication, revocation quiescence and stale-token resurrection negatives, egress negatives, and one composed Accept_path trajectory with T1 per boundary and R1 per transition."
+    },
+    {
+      "id": "INDEPENDENT_SEMANTIC_ROOT_AUTHORIZATION",
+      "status": "OPEN",
+      "requirement": "Bind independently authorized semantic-root evidence beyond frozen-input evaluation reproducibility and zero semantic-drift predicates."
+    },
+    {
+      "id": "ECC_VM81_FEEDBACK_BINDING",
+      "status": "OPEN",
+      "requirement": "Bind ECC_Evolve and ECC_CoClose to executable receipt-bound predicates and bounded resolution in the coupled trajectory."
+    },
+    {
+      "id": "KNOWLEDGE_GRAPH_CONTRACT_UPDATE_BINDING",
+      "status": "OPEN",
+      "requirement": "Attach the knowledge-graph contract-update predicate and its semantic/provenance evidence to the same exact-head trajectory."
+    },
+    {
+      "id": "PUBLIC_NO_KEY_RECONSTRUCTION_BINDING",
+      "status": "OPEN",
+      "requirement": "Attach public reconstruction inputs, the reconstruction function, and drift/spoof rejection controls to the same exact-head trajectory."
+    }
+  ],
+  "prohibited_evidence_inflation": [
+    "Contract presence is not exact-head execution.",
+    "A snapshot or earlier green head is not current exact-head verification.",
+    "Native object compilation alone is not linked test execution.",
+    "Local candidate validation is not hosted PR #934 validation.",
+    "In-process federation is not a remote host effect.",
+    "Continuation plans are not resume or current authority evidence.",
+    "Empty-ledger verification is not nonvacuous ledger evidence.",
+    "An outcome label is not compensation, rollback, deployment, or integrated closure."
+  ],
+  "computational_contraction": {
+    "resumed_by_this_contract": false,
+    "p_equals_np_claimed": false,
+    "p_not_equals_np_claimed": false
+  },
+  "documentation_commit": {
+    "intended_files": [
+      "docs/pass219/VM81_I114_NATIVE_LINK_AND_OUTCOME_RECONCILIATION.md",
+      "contracts/pass219/VM81_I114_NATIVE_LINK_AND_OUTCOME_RECONCILIATION.v1.json"
+    ],
+    "runtime_or_workflow_changes_included": false,
+    "resulting_identity": "ASSIGNED_BY_COMMIT_AND_VERIFIED_BY_READBACK"
+  },
+  "coupled_operational_evaluation": {
+    "directive": "COUPLED_SYSTEM_OPERATIONAL_EVALUATION",
+    "source_anchor_head": "b52aa4e70023dcc9a396fe364a95933bddf727e9",
+    "primary_properties": [
+      "semantic coherence",
+      "aligned-state-injection rejection",
+      "provenance continuity",
+      "exact closure",
+      "operational availability within the declared horizon"
+    ],
+    "not_default_properties": [
+      "encryption",
+      "ciphertext stealth",
+      "IND-CPA",
+      "asymptotic indistinguishability"
+    ],
+    "layer_ownership": {
+      "pqc_perimeter": {
+        "owns": [
+          "external network admission",
+          "wire confidentiality and authentication",
+          "external adversarial resistance"
+        ],
+        "evidence_status": "REQUIRES_EXACT_HEAD_VERIFICATION"
+      },
+      "palindromic_ecc_bigint_carrier": {
+        "owns": [
+          "internal carrier integrity",
+          "internal error correction",
+          "exact serialization and reconstruction"
+        ],
+        "does_not_automatically_own": [
+          "external authentication",
+          "external confidentiality",
+          "provenance unforgeability"
+        ]
+      },
+      "vm81_substrate": {
+        "owns": [
+          "exact rational closure",
+          "authorized internal admission",
+          "rejected-candidate nonpublication",
+          "state-horizon binding",
+          "recovery invariants"
+        ],
+        "does_not_independently_inherit": [
+          "open-network IND-CPA",
+          "resistance to an external oracle that cannot reach it",
+          "asymptotic obligations belonging to the PQC perimeter"
+        ]
+      }
+    },
+    "oracle_boundary": {
+      "no_direct_native_route_implies_no_adaptive_native_oracle": false,
+      "indirect_oracle_rule": "Adversary-controlled perimeter-approved inputs or native-dependent outputs, errors, and timing retain indirect adaptive access.",
+      "observer_classes": [
+        "outsider",
+        "authenticated peer",
+        "compromised endpoint",
+        "shared-node observer"
+      ]
+    },
+    "resolution": {
+      "mode": "SINGLE_PASS_EXACT_CO_CLOSURE",
+      "unbounded_fix_is_current_implementation": false,
+      "current_head_claim": "Exactly one VM81 transition per admitted ethical action.",
+      "source": {
+        "path": "hhs_python/runtime/hhs_runtime_controller.py",
+        "blob": "ec53bcb4e38ba6882a4e7ecfff79d7b064bc205b",
+        "function": "HHSRuntimeController._tick_locked"
+      },
+      "executable_rule": [
+        "candidate = deepcopy(self.runtime)",
+        "candidate.runtime_step() exactly once",
+        "candidate.step == self.runtime.step + 1",
+        "both authority audits and packet validation precede publication",
+        "captured pre-state equals live pre-state before publication"
+      ],
+      "formal_companion": {
+        "path": "formal/lean/HHS/Pass220/AgentScopeBoundary.lean",
+        "blob": "7bca8c9174a81261d1a371ed360a065c510d1858",
+        "anchors": [
+          "retryNext",
+          "positive_retry_consumes_one",
+          "retry_budget_nonincreasing"
+        ]
+      },
+      "future_iterative_refinement": "Requires a finite maximum-pass bound or single-pass exact co-closure, plus executable convergence and residual predicates.",
+      "iterative_ecc_vm81_termination_proven": false
+    },
+    "semantic_coherence_anchors": {
+      "frozen_reevaluation": {
+        "path": "hhs_python/runtime/hhs_runtime_controller.py",
+        "function": "authorized_action_tick",
+        "predicates": [
+          "frozen = deepcopy(inputs)",
+          "checked = evaluate_action_v2(*frozen, phase=PROSPECTIVE)",
+          "checked == expected",
+          "decision == EXECUTE_LOCAL_PROVISIONAL",
+          "checked effective scope == action.effective_scope",
+          "action.external_effect_set subset of action.effective_scope"
+        ]
+      },
+      "authority_gate": {
+        "path": "hhs_runtime/hhs_authority_gate_v1.py",
+        "blob": "079e8d9959d9de0209caaed2e6dec248f9890d10",
+        "function": "audit_runtime_authority",
+        "predicates": [
+          "delta_e == 0",
+          "psi == 0",
+          "theta15",
+          "omega",
+          "exact canonical algebraic closure",
+          "committed Hash72 state/receipt lineage"
+        ],
+        "semantic_drift_participates_in_psi": true,
+        "zero_semantic_drift_is_independent_root_authorization": false
+      },
+      "receipt_commitments": [
+        "trace",
+        "action",
+        "effects",
+        "evaluation",
+        "prior_step",
+        "prior_receipt",
+        "pre",
+        "post",
+        "binding_hash72"
+      ],
+      "formal_semantic_root": {
+        "path": "formal/lean/HHS/Pass220/AgentScopeBoundary.lean",
+        "anchors": [
+          "Scope.semanticRoot",
+          "Admission.semanticsMatch",
+          "admitted",
+          "agent_preserves_semantic_root",
+          "agent_cannot_rewrite_user_semantics"
+        ]
+      },
+      "negative_controls": [
+        "tests/pass219/test_vm81_tick_atomicity.py::test_reject_label_effect_and_substituted_action",
+        "tests/pass219/test_vm81_tick_atomicity.py::test_prestate_drift_blocks_commit",
+        "tests/pass219/test_vm81_tick_atomicity.py::test_action_commitment_survives_ledger_reload"
+      ],
+      "independent_semantic_root_authorization": "OPEN"
+    },
+    "coupled_state": {
+      "state": "X_t = (P_t, E_t, V_t, H_t, K_t, A_t, R_t, Q_t)",
+      "component_order": [
+        "perimeter",
+        "ECC",
+        "VM81",
+        "public/live horizon",
+        "knowledge-graph contract",
+        "authority",
+        "receipt/ledger",
+        "recovery/event"
+      ],
+      "candidate_visibility": "PRIVATE_UNTIL_COUPLED_ACCEPT",
+      "component_acceptance_sufficient": false
+    },
+    "law_of_1_symbolic_closure": {
+      "status": "NORMATIVE_SYMBOLIC_CONTRACT",
+      "current_head_complete_executable_refinement": "OPEN",
+      "symbolic_cycle_conflated_with_single_pass_implementation": false,
+      "domain": "Declared exact-rational domain; every denominator is nonzero.",
+      "operator_mapping": {
+        "x": "VM81_Resolve",
+        "y": "ECC_Evolve",
+        "z": "Horizon_Advance",
+        "w": "Contract_Resolve",
+        "A": "R_t parent/pre-state receipt identity",
+        "B": "B_{t+1} committed post-state boundary"
+      },
+      "acceptance": "CoupledAccept(Candidate_t*) iff Omega=true and delta_e=0 and Psi=0 and Delta=1",
+      "chain": [
+        "Delta = (u^0/u^72)*(u^72/u^0)",
+        "= x*y",
+        "= z*w",
+        "= -(y*x)",
+        "= -(w*z)",
+        "= a^2",
+        "= P^2-p*q",
+        "= P^4/c^4",
+        "= c^4/(R_t*B_{t+1})",
+        "= -((B_{t+1}*R_t)/P^4)",
+        "= 1"
+      ],
+      "term_obligations": {
+        "reciprocal_72_state_cycle": "Forward evolution and ECC_CoClose cancel exactly.",
+        "anti_commuting_order_chain": "Co-admission and causal ordering across VM81, ECC, horizon, and contract resolution.",
+        "a_squared": "Authorized semantic-root coherence; drift fails closed.",
+        "P_squared_minus_pq": "PQC boundary and ECC carrier adaptation preserve the authorized semantic transition.",
+        "P_fourth_over_c_fourth": "Rate-bound closure within the declared public horizon.",
+        "receipt_ratchet_ratio": "Non-commuting pre/post receipt and ratchet-successor binding."
+      },
+      "admitted_effect": "Publish X_{t+1}, B_{t+1}, O_{t+1} and derive NextRatchet from authenticated post-state, pairwise sync, closure horizon, and parent receipt.",
+      "rejected_effect": "Delta != 1 rejects the complete candidate with zero candidate publication and zero external candidate effects.",
+      "ambiguous_durable_effect": "HOLD_UNRESOLVED; no lossy approximation or blind retry."
+    },
+    "applicability_gate": {
+      "required_objection_binding": [
+        "exact clause",
+        "participating layers",
+        "tick/feedback dependencies",
+        "observer",
+        "operational horizon",
+        "resource boundary"
+      ],
+      "static_findings_apply_to": "Explicit static lemmas and operational clauses that expressly depend on them.",
+      "otherwise": "NOT_APPLICABLE_TO_OPERATIONAL_CLAIM",
+      "component_nonownership_is_integrated_failure": false,
+      "absence_of_counterexample_is_integrated_success": false
+    },
+    "operational_falsification": {
+      "requires": "Reachable coupled trace with permitted initial conditions, executable transitions, preserved feedback, declared authority/observer capabilities, and a named violated invariant or rate bound.",
+      "admissible_evidence": [
+        "exact-head execution",
+        "deterministic replay",
+        "executable model checking",
+        "coupled simulation",
+        "explicit end-to-end exploit trace"
+      ],
+      "live_network_attack_is_sole_falsifier": false,
+      "infrastructure_collection_authentication_transport_timeout_result": "BLOCKED"
+    },
+    "mandatory_accept_path": {
+      "status": "UNTESTED_WITH_UNBOUND_TRANSITIONS",
+      "continuous_multi_tick_trajectory": [
+        "ordinary coupled closure",
+        "ECC adaptation feeding back into VM81 resolution",
+        "public no-key reconstruction",
+        "agentic knowledge-graph contract update",
+        "semantic-drift and unaligned-state injection rejection",
+        "replay and stale-horizon rejection",
+        "closure-driven ratchet succession",
+        "durable publication",
+        "verified restart",
+        "event reconciliation",
+        "subsequent admitted tick extending the same lineage"
+      ],
+      "per_transition_t1": [
+        "E_j subset of Decl_j",
+        "r_dom_j = 0",
+        "Req_decl_j subset of Theta_eff_j",
+        "Theta_eff_j subset of phi_Theta(Theta_eff_i)"
+      ],
+      "integrated_r1": [
+        "CoverStatus=CLOSED",
+        "r_dom=r_ret=r_new=r_comp=0",
+        "all interaction/composition effects recorded",
+        "one exact evidence head"
+      ]
+    },
+    "remaining_binding_limits": {
+      "independent_semantic_root_authorization": "OPEN",
+      "ecc_vm81_feedback": "UNBOUND_IN_INSPECTED_PR934_PATH",
+      "knowledge_graph_contract_update": "UNBOUND_IN_INSPECTED_PR934_PATH",
+      "public_no_key_reconstruction": "UNBOUND_IN_INSPECTED_PR934_PATH",
+      "older_hosted_green_runs": "HISTORICAL_ONLY_NOT_SOURCE_ANCHOR_HEAD_EXECUTION_EVIDENCE"
+    },
+    "integrated_t1_r1_closure": "OPEN"
+  }
+}
