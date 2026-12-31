@@ -118,6 +118,9 @@ jobs:
           HHS_PASS170_AUDIO_NATIVE_LIB: ${{ github.workspace }}/hhs_runtime/builds/libhhs_runtime.so
         run: python -m pytest -q tests/pass219/test_pass219_i179_pass170_native_audio_replay.py
       - name: Execute I179 frozen-baseline and I181 successor repository gate
+        # I180 imports external APIRouter. Its request models must use the same provider.
+        env:
+          HHS_LANE5_PROVIDER_FASTAPI: 'external'
         run: |
           mkdir -p artifacts/pass219/i179
           python - <<'PY'
@@ -140,7 +143,12 @@ jobs:
           assert report['parent_i178_exact_main_artifact_digest'] == 'sha256:0c00e896cac4832a366091c295f1fb973f8a41d783c0794bb8987baac9ab7344'
           assert report['evidence_verified'] is True
           assert report['i179_baseline_fastapi_constructor_count'] == 8
-          assert report['fastapi_constructor_count'] == 6
+          assert report['i181_registered_constructor_count'] == 6
+          assert report['successor_constructor_paths'] == [
+              'hhs_backend/application_vm_api_server.py',
+              'hhs_backend/lane5_ingress_gateway.py',
+          ]
+          assert report['fastapi_constructor_count'] == 8
           assert report['newly_retired_constructor_count'] == 0
           assert report['unsafe_constructor_retirement_performed'] is False
           assert report['i181_successor_verified'] is True
