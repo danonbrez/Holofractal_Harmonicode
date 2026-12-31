@@ -38,12 +38,18 @@ def _ws_paths(router) -> set[str]:
 
 
 def test_i181_repository_gate() -> None:
-    report = verify_i181_legacy_constructor_retirement(ROOT)
+    report = verify_i181_legacy_constructor_retirement(ROOT, current_successor=True)
     assert report["evidence_verified"] is True
     assert report["parent_i180_exact_main_verified"] is True
     assert report["parent_i180_exact_main_run"] == 34078826576
     assert report["parent_i180_exact_main_artifact"] == 10002996393
-    assert report["fastapi_constructor_count"] == 6
+    assert report["i181_registered_constructor_count"] == 6
+    assert report["successor_constructor_paths"] == [
+        "hhs_backend/application_vm_api_server.py",
+        "hhs_backend/lane5_ingress_gateway.py",
+        "scripts/production-backend-closure-verify.py",
+    ]
+    assert report["fastapi_constructor_count"] == 9
     assert report["newly_retired_constructor_count"] == 2
     assert report["cumulative_retired_constructor_count"] == 4
     assert report["migrated_http_route_count"] == 11

@@ -2,6 +2,7 @@
 
 #include "hhs_pass219_vm81_environmental_recovery_1_32.h"
 
+#include "hhs_hash216_bytes.h"
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -128,6 +129,74 @@ static uint32_t parse_mode(const char *mode) {
     if (strcmp(mode, "bad-pass") == 0)
         return HHS_PROBE_CASE_BAD_PASS;
     return UINT32_MAX;
+}
+
+/* Replay the same signed fixture twice and compare the private UQCEL record
+ * against the linked byte ABI. No unsigned mutation entry point is used. */
+static int signed_lineage_matches(
+    const HHSExactUQCELInputV1 *input, const HHSExactVM81Frame *candidate,
+    const HHSExactPass219Hash216TransitionViewV1 *parent, const uint8_t *raw
+) {
+    HHSExactVM81Frame committed;
+    HHSExactPass219RNAAdmissionV1 admission;
+    HHSExactPass219VM81PQCFirewallReceiptV1 firewall;
+    HHSExactPass219VM81PQCSignatureReceiptV1 signature;
+    HHSExactPass219VM81EnvironmentReceiptV1 environment;
+    char change[HHS_HASH72_BYTES_STRLEN], identity[HHS_HASH216_BYTES_STRLEN];
+    char first[HHS_HASH216_BYTES_STRLEN];
+    hhs_hash72_compute_bytes(raw, HHS_EXACT_VM81_FRAME_BYTES, change);
+    for (unsigned i = 0; i < 2; ++i) {
+        const HHSExactUQCELAdmissionV1 *record = &admission.composed.uqcel;
+        if (hhs_exact_pass219_vm81_environment_admit_signed(
+                220U, HHS_EXACT_PASS219_VM81_PQC_SIGNATURE_ALGORITHM_ML_DSA_65,
+                input, candidate, parent, 0, 0U, HHS_EXACT_PASS219_HOLO4_FEEDBACK_NONE,
+                0, &committed, &admission, &firewall, &signature, &environment)
+                != HHS_EXACT_STATUS_OK ||
+            firewall.pqc_authenticated != 1U || record->frame_committed != 1U ||
+            memcmp(candidate, &committed, sizeof(committed)) != 0)
+            return 0;
+        hhs_hash216_compute_bytes(record->hash216_triplet, HHS_HASH216_BYTES_LEN, identity);
+        if (memcmp(record->change_hash72, change, sizeof(change)) != 0 ||
+            memcmp(record->hash216_triplet, parent->receipt_hash72, 72U) != 0 ||
+            memcmp(record->hash216_triplet + 72U, change, 72U) != 0 ||
+            memcmp(record->hash216_triplet + 144U, record->receipt_hash72, 73U) != 0 ||
+            memcmp(record->hash216_identity, identity, sizeof(identity)) != 0)
+            return 0;
+        if (i == 0)
+            memcpy(first, record->hash216_triplet, sizeof(first));
+        else if (memcmp(first, record->hash216_triplet, sizeof(first)) != 0)
+            return 0;
+    }
+    return 1;
+}
+
+static int signed_profile_checks(
+    HHSExactUQCELInputV1 input, const HHSExactVM81Frame *candidate,
+    const HHSExactPass219Hash216TransitionViewV1 *parent, const uint8_t *raw
+) {
+    const uint8_t five = 5, seven = 7, four = 4, twenty_five = 25;
+    /* Exact big-endian P = 2^130 + 1, P^2 and P^2 - 15. */
+    static const uint8_t large[] = {4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1};
+    static const uint8_t square[] = {16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1};
+    static const uint8_t delta[] = {16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 242};
+    HHSExactUQCELInputV1 yx = input;
+    yx.P = view_of(&five);
+    yx.q = view_of(&seven);
+    yx.delta = view_of(&four);
+    yx.A = yx.B = view_of(&twenty_five);
+    yx.left_basis8 = HHS_EXACT_PHASE_Y;
+    yx.right_basis8 = HHS_EXACT_PHASE_X;
+    if (!signed_lineage_matches(&yx, candidate, parent, raw))
+        return 0;
+    input.P.bytes_be = large;
+    input.P.byte_length = sizeof(large);
+    input.A.bytes_be = square;
+    input.A.byte_length = sizeof(square);
+    input.B = input.A;
+    input.delta.bytes_be = delta;
+    input.delta.byte_length = sizeof(delta);
+    input.cell81 = 80U;
+    return signed_lineage_matches(&input, candidate, parent, raw);
 }
 
 int main(int argc, char **argv) {
@@ -289,6 +358,8 @@ int main(int argc, char **argv) {
             !canonical_receipt_minted || !transition_verified || !child_identity_matches ||
             !signature_verified || !environment_verified || !authority_handoff_exact)
             return fail("CANONICAL_COMMIT_ASSERTION_FAILED");
+        if (!signed_profile_checks(input, &candidate, &parent, raw))
+            return fail("SIGNED_PROFILE_LINEAGE_INVALID");
     } else {
         if (status == HHS_EXACT_STATUS_OK || !frame_is_zero(&committed) ||
             canonical_receipt_minted || firewall.decision == HHS_EXACT_PASS219_VM81_PQC_DECISION_COMMITTED) {

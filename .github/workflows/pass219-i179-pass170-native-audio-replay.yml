@@ -147,8 +147,9 @@ jobs:
           assert report['successor_constructor_paths'] == [
               'hhs_backend/application_vm_api_server.py',
               'hhs_backend/lane5_ingress_gateway.py',
+              'scripts/production-backend-closure-verify.py',
           ]
-          assert report['fastapi_constructor_count'] == 8
+          assert report['fastapi_constructor_count'] == 9
           assert report['newly_retired_constructor_count'] == 0
           assert report['unsafe_constructor_retirement_performed'] is False
           assert report['i181_successor_verified'] is True

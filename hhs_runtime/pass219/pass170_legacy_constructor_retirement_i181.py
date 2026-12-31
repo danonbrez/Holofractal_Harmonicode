@@ -94,6 +94,7 @@ _I181_PATHS = (
 _SUCCESSOR_PATHS = (
     "hhs_backend/application_vm_api_server.py",
     "hhs_backend/lane5_ingress_gateway.py",
+    "scripts/production-backend-closure-verify.py",
 )
 
 

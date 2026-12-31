@@ -227,6 +227,7 @@ def test_i179_successor_requires_exact_constructor_inventory() -> None:
     current = historical + [
         {"path": "hhs_backend/application_vm_api_server.py"},
         {"path": "hhs_backend/lane5_ingress_gateway.py"},
+        {"path": "scripts/production-backend-closure-verify.py"},
     ]
 
     def check(rows, current_successor=True):

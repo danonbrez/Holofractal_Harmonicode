@@ -126,7 +126,7 @@ def verify_i179_native_audio_replay_successor(
         )
     if i181.get("i181_registered_constructor_count") != _I181_SUCCESSOR_CONSTRUCTOR_COUNT:
         successor_blockers.append("PASS170_I179_I181_REGISTERED_COUNT_INVALID")
-    if i181.get("fastapi_constructor_count") != _I181_SUCCESSOR_CONSTRUCTOR_COUNT + 2:
+    if i181.get("fastapi_constructor_count") != _I181_SUCCESSOR_CONSTRUCTOR_COUNT + 3:
         successor_blockers.append("PASS170_I179_I181_SUCCESSOR_CONSTRUCTOR_COUNT_INVALID")
     if i181.get("newly_retired_constructor_count") != _I181_NEWLY_RETIRED_CONSTRUCTOR_COUNT:
         successor_blockers.append("PASS170_I179_I181_SUCCESSOR_RETIREMENT_COUNT_INVALID")
