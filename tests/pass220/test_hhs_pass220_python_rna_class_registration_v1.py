@@ -21,11 +21,16 @@ EXACT_C = ROOT / "hhs_runtime" / "c" / "hhs_runtime_exact_abi.c"
 INCLUDE = ROOT / "hhs_runtime" / "include"
 
 
-@pytest.fixture()
-def exact_abi_library(tmp_path: Path) -> Path:
+@pytest.fixture(scope="module")
+def exact_abi_library(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    tmp_path = tmp_path_factory.mktemp("exact-abi")
     cc = shutil.which("cc") or shutil.which("gcc")
     if not cc:
         pytest.skip("C compiler unavailable")
+    subprocess.run(
+        ["bash", "tools/pass219/build_exact_abi_link_support.sh", str(tmp_path), "full"],
+        cwd=ROOT, check=True,
+    )
     shared = tmp_path / "libhhs_runtime_exact_abi.so"
     subprocess.run(
         [
@@ -40,6 +45,9 @@ def exact_abi_library(tmp_path: Path) -> Path:
             "-shared",
             f"-I{INCLUDE}",
             str(EXACT_C),
+            str(tmp_path / "hhs_hash216.o"),
+            str(tmp_path / "hhs_pass219_vm81_pqc_cell_wall.o"),
+            "-lstdc++", "-lcrypto", "-lm", "-pthread", "-Wl,-z,defs",
             "-o",
             str(shared),
         ],

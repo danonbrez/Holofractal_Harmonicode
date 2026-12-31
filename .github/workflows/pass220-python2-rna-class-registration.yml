@@ -49,16 +49,17 @@ jobs:
         run: python -m pip install --disable-pip-version-check pytest
       - name: Compile aggregate exact ABI
         run: |
+          bash tools/pass219/build_exact_abi_link_support.sh "$RUNNER_TEMP/exact-support" full
           mkdir -p /tmp/pass220-python2
           gcc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -fPIC             -Ihhs_runtime/include             -c hhs_runtime/c/hhs_runtime_exact_abi.c             -o /tmp/pass220-python2/hhs_runtime_exact_abi.o
-          gcc -shared /tmp/pass220-python2/hhs_runtime_exact_abi.o             -o /tmp/pass220-python2/libhhs_runtime_exact_abi.so
+          gcc -shared /tmp/pass220-python2/hhs_runtime_exact_abi.o "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass220-python2/libhhs_runtime_exact_abi.so
       - name: Run C class registration conformance
         run: |
-          gcc -std=c11 -O2 -Wall -Wextra -Werror -pedantic             -Ihhs_runtime/include             tests/pass220/test_hhs_pass220_python_rna_class_registration_2_0.c             /tmp/pass220-python2/hhs_runtime_exact_abi.o             -o /tmp/pass220-python2/test-c
+          gcc -std=c11 -O2 -Wall -Wextra -Werror -pedantic             -Ihhs_runtime/include             tests/pass220/test_hhs_pass220_python_rna_class_registration_2_0.c             /tmp/pass220-python2/hhs_runtime_exact_abi.o "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass220-python2/test-c
           /tmp/pass220-python2/test-c
       - name: Run C++17 RNA cell-wall class conformance
         run: |
-          g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic             -Ihhs_runtime/include             tests/pass220/test_hhs_pass220_python_rna_class_registration_2_0.cpp             /tmp/pass220-python2/hhs_runtime_exact_abi.o             -o /tmp/pass220-python2/test-cpp
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic             -Ihhs_runtime/include             tests/pass220/test_hhs_pass220_python_rna_class_registration_2_0.cpp             /tmp/pass220-python2/hhs_runtime_exact_abi.o "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass220-python2/test-cpp
           /tmp/pass220-python2/test-cpp
       - name: Run Python/RNA registration parity
         env:
