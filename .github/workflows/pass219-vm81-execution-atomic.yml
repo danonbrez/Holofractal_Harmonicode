@@ -37,7 +37,8 @@ jobs:
       - name: Build full native runtime
         run: |
           git rev-parse HEAD
-          make -B c-abi
+          bash tools/pass219/build_exact_abi_link_support.sh "$RUNNER_TEMP/support" cell-wall-only
+          make -B c-abi LDFLAGS="$RUNNER_TEMP/support/hhs_pass219_vm81_pqc_cell_wall.o -lstdc++ -lm -lcrypto"
           ldd -r hhs_runtime/builds/libhhs_runtime.so
           sha256sum hhs_runtime/builds/libhhs_runtime.so
       - name: Inherited Pass 205 C and C++ continuation

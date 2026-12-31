@@ -72,7 +72,33 @@ class HHSRuntimeController:
     receipt or mutate runtime state.
     """
 
-    def __init__(self):
+    @staticmethod
+    def _semantic_root(action):
+        from dataclasses import fields
+        from hhs_runtime.hhs_hash72_kernel_authority_v1 import canonical_payload
+        from hhs_runtime.hhs_pass219_vm81_admission_bridge_v1 import (
+            ActionCandidate, VM81AdmissionBridgeError,
+        )
+
+        if type(action) is not ActionCandidate:
+            raise VM81AdmissionBridgeError("invalid semantic root action")
+        # canonical_payload has a fallback string encoder. Do not let arbitrary
+        # objects, floats or list aliases enter the authorization comparison.
+        for field in fields(action):
+            value = getattr(action, field.name)
+            if field.name in ("action_id", "intent", "originating_context"):
+                valid = type(value) is str
+            elif field.name == "reversible":
+                valid = type(value) is bool
+            else:
+                valid = type(value) is tuple and all(type(x) is str for x in value)
+            if not valid:
+                raise VM81AdmissionBridgeError("invalid semantic root field")
+        return canonical_payload(action.to_dict())
+
+    def __init__(self, *, authorized_action=None):
+        self._authorized_root = (None if authorized_action is None
+                                 else self._semantic_root(authorized_action))
         self.runtime = HHSRuntimeBridge()
         self.runtime_lock = threading.RLock()
         self.listeners: Dict[str, List[Callable]] = {}
@@ -85,10 +111,10 @@ class HHSRuntimeController:
 
     @classmethod
     def recover(cls, *, ledger_path, checkpoint, replay_inputs, events_reconciled_through=None,
-                event_lineage=None, event_consumers=None):
+                event_lineage=None, event_consumers=None, authorized_action=None):
         """Resume an independently selected, verified local ethical tick lineage."""
         from hhs_python.runtime.hhs_vm81_recovery import reconstruct
-        controller = cls()
+        controller = cls(authorized_action=authorized_action)
         if event_lineage is not None or event_consumers is not None:
             from hhs_python.runtime.hhs_vm81_events import EventStream
             controller._event_stream = EventStream(event_lineage, event_consumers)
@@ -230,6 +256,9 @@ class HHSRuntimeController:
 
         with self.runtime_lock:
             before = self._image(self.runtime)
+            root = self._authorized_root
+            if root is None or self._semantic_root(inputs[0]) != root:
+                raise VM81AdmissionBridgeError("independent semantic root required")
             frozen = deepcopy(inputs)
             action = frozen[0]
             checked = evaluate_action_v2(*frozen, phase=EvaluationPhase.PROSPECTIVE)
@@ -240,7 +269,7 @@ class HHSRuntimeController:
             if not set(action.external_effect_set).issubset(action.effective_scope):
                 raise VM81AdmissionBridgeError("effect outside effective scope")
             source = "HHS_PASS219_ETHICAL_ADMISSION:" + checked.trace_receipt_hash72
-            return self._tick_locked(source, before, (action, checked))
+            return self._tick_locked(source, before, (action, checked, root))
 
     def authorized_tick(self, source: str = "HHSRuntimeController.authorized_tick"):
         """Plain provenance cannot stand in for an evaluated action."""
@@ -255,6 +284,12 @@ class HHSRuntimeController:
         )
 
         # The bridge owns value-only ctypes state, tensor and receipt.
+        if admission is None and self._authorized_root is not None:
+            raise ValueError("scoped controller requires structured admission")
+        if admission is not None:
+            action, checked, root = admission
+            if root != self._authorized_root or root != self._semantic_root(action):
+                raise RuntimeError("semantic root changed before execution")
         candidate = deepcopy(self.runtime)
         candidate.runtime_step()
         runtime_state = candidate.export_runtime_dict()
@@ -273,7 +308,6 @@ class HHSRuntimeController:
         })
 
         if admission is not None:
-            action, checked = admission
             from hhs_runtime.hhs_hash72_kernel_authority_v1 import hash72_kernel_digest
 
             if candidate.step != self.runtime.step + 1:
@@ -281,6 +315,8 @@ class HHSRuntimeController:
             # Persist commitments, never raw narrative or native state bytes.
             binding = {
                 "operation": "VM81_LOCAL_TICK_V1",
+                "semantic_root_hash72": hash72_kernel_digest(
+                    "VM81_AUTHORIZED_SEMANTIC_ROOT_V1", root, width=72),
                 "trace": checked.trace_receipt_hash72,
                 "action": hash72_kernel_digest("VM81_ACTION", action.to_dict(), width=72),
                 "effects": hash72_kernel_digest("VM81_EFFECTS", {
@@ -305,6 +341,9 @@ class HHSRuntimeController:
                 binding["events"] = self._event_stream.plan(kinds + [EVENT_RECEIPT_COMMIT])
             binding["binding_hash72"] = hash72_kernel_digest("VM81_BOUND_TICK", binding, width=72)
             receipt_data["admission_binding"] = binding
+        if admission is not None and (
+                root != self._authorized_root or root != self._semantic_root(action)):
+            raise RuntimeError("semantic root changed before commit")
         if before != self._image(self.runtime):
             raise RuntimeError("VM81 pre-state changed during evaluation")
         # Keep every retained bridge and ctypes reference live across publication.

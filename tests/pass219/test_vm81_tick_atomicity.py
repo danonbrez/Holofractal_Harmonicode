@@ -26,7 +26,7 @@ class TickIsolation(unittest.TestCase):
                 result = observe(case)
                 self.assertTrue(result["passed"], result)
 
-    def controller(self):
+    def controller(self, approved=None):
         directory = TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.path = Path(directory.name) / "ledger.json"
@@ -34,7 +34,7 @@ class TickIsolation(unittest.TestCase):
                                 partial(ctrl.append_payload, ledger_path=self.path))
         redirect.start()
         self.addCleanup(redirect.stop)
-        return ctrl.HHSRuntimeController()
+        return ctrl.HHSRuntimeController(authorized_action=approved)
 
     def test_private_until_second_audit_and_retry(self):
         c = self.controller()
@@ -126,13 +126,14 @@ class TickIsolation(unittest.TestCase):
         self.assertEqual(c.step()["step"], 3)
 
     def test_action_commitment_survives_ledger_reload(self):
-        c = self.controller()
         action = replace(_action(), external_effect_set=("relay.cooling",))
+        c = self.controller(action)
         for n in range(2):
             result = bridge.admit_and_execute_local(
                 action, all_pass_invariants(), _epistemic(), controller=c)
             receipt = result["vm81_execution"]["receipt"]
             binding = receipt["admission_binding"]
+            self.assertEqual(len(binding["semantic_root_hash72"]), 72)
             self.assertEqual(binding["prior_step"], n)
             self.assertEqual(binding["receipt_hash72"], c.runtime.receipt_hash72)
             self.assertEqual(binding["trace"], result["ethical_trace"]["trace_receipt_hash72"])
@@ -146,7 +147,7 @@ class TickIsolation(unittest.TestCase):
             previous = binding
 
     def test_reject_label_effect_and_substituted_action(self):
-        c = self.controller()
+        c = self.controller(_action())
         inputs = (_action(), tuple(all_pass_invariants()), _epistemic(), (), ())
         expected = bridge.evaluate_action_v2(*inputs)
         with self.assertRaises(ValueError):
@@ -161,8 +162,49 @@ class TickIsolation(unittest.TestCase):
         self.assertEqual(c.runtime.step, 0)
         self.assertEqual(verify_unified_ledger(self.path)["entry_count"], 0)
 
+    def test_self_consistent_rewrites_never_step(self):
+        c = self.controller(_action())
+        with patch.object(type(c.runtime), "runtime_step") as step, patch.object(
+                ctrl, "append_payload") as append:
+            for change in (dict(intent="different"), dict(originating_context="other"),
+                           dict(authority_source_ids=("other",)), dict(reversible=False),
+                           dict(external_effect_set=("relay.cooling",)),
+                           dict(continuation_conditions=("retry",))):
+                inputs = (replace(_action(), **change), tuple(all_pass_invariants()),
+                          _epistemic(), (), ())
+                expected = bridge.evaluate_action_v2(*inputs)
+                with self.subTest(change=change), self.assertRaisesRegex(
+                        bridge.VM81AdmissionBridgeError, "semantic root"):
+                    c.authorized_action_tick(inputs=inputs, expected=expected)
+            with self.assertRaisesRegex(bridge.VM81AdmissionBridgeError, "semantic root"):
+                bridge.admit_and_execute_local(_action(), all_pass_invariants(),
+                                              _epistemic(), controller=ctrl.HHSRuntimeController())
+            step.assert_not_called()
+            append.assert_not_called()
+        self.assertEqual(c.execution_history, [])
+        self.assertEqual(c.replay_cache, [])
+
+    def test_authority_drift_and_plain_step_cannot_commit(self):
+        c = self.controller(_action())
+        with self.assertRaisesRegex(ValueError, "structured admission"):
+            c.step()
+        gate = ctrl.assert_runtime_authorized
+
+        def drift(*args, **kwargs):
+            result = gate(*args, **kwargs)
+            c._authorized_root = None
+            return result
+
+        with patch.object(ctrl, "assert_runtime_authorized", drift), patch.object(
+                ctrl, "append_payload") as append:
+            with self.assertRaisesRegex(RuntimeError, "semantic root changed"):
+                bridge.admit_and_execute_local(
+                    _action(), all_pass_invariants(), _epistemic(), controller=c)
+            append.assert_not_called()
+        self.assertEqual(c.runtime.step, 0)
+
     def test_prestate_drift_blocks_commit(self):
-        c = self.controller()
+        c = self.controller(_action())
         gate = ctrl.assert_runtime_authorized
 
         def drift(*args, **kwargs):
@@ -194,8 +236,17 @@ class Restart(unittest.TestCase):
 
     def resume(self, checkpoint, count):
         return ctrl.HHSRuntimeController.recover(
+            authorized_action=_action(),
             ledger_path=self.path, checkpoint=checkpoint,
             replay_inputs=[self.args] * count, events_reconciled_through=count)
+
+    def test_replay_requires_original_independent_authority(self):
+        for root in (None, replace(_action(), intent="rewritten")):
+            with self.assertRaisesRegex(RecoveryHold, "authorization"):
+                ctrl.HHSRuntimeController.recover(
+                    authorized_action=root, ledger_path=self.path, checkpoint=self.pin,
+                    replay_inputs=[self.args], events_reconciled_through=1)
+        self.assertEqual(verify_unified_ledger(self.path), self.pin)
 
     def test_repeat_restart_then_continue_once(self):
         self.tick(self.first)
@@ -221,6 +272,7 @@ class Restart(unittest.TestCase):
         for inputs, cursor in (([], 1), ([self.args]*2, 1), ([other], 1), ([self.args], 0)):
             with self.assertRaises(RecoveryHold):
                 ctrl.HHSRuntimeController.recover(
+                    authorized_action=_action(),
                     ledger_path=self.path, checkpoint=self.pin,
                     replay_inputs=inputs, events_reconciled_through=cursor)
         with self.assertRaises(RecoveryHold):

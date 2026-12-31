@@ -18,6 +18,7 @@ from tools.pass219.verify_vm81_tick_atomicity import _action, _epistemic, all_pa
 def resume(path, count, consumers=("sink",), lineage="lineage-1", cursor=None):
     pin = ledger.verify_unified_ledger(path)
     return HHSRuntimeController.recover(
+        authorized_action=_action(),
         ledger_path=path, checkpoint=pin, event_lineage=lineage,
         event_consumers=consumers, events_reconciled_through=cursor,
         replay_inputs=[(_action(), all_pass_invariants(), _epistemic())] * count)

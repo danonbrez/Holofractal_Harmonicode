@@ -54,6 +54,7 @@ from hhs_python.runtime.hhs_runtime_controller import HHSRuntimeController
 from hhs_python.runtime.hhs_vm81_events import DurableInbox
 
 controller = HHSRuntimeController.recover(
+    authorized_action=independently_approved_action,
     ledger_path=owned_ledger,
     checkpoint=approved_checkpoint,
     replay_inputs=approved_replay_inputs,

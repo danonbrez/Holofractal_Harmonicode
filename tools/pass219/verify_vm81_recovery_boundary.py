@@ -26,7 +26,7 @@ def tick(controller):
 
 
 def child(path, fault):
-    controller = ctrl.HHSRuntimeController()
+    controller = ctrl.HHSRuntimeController(authorized_action=_action())
     original = ctrl.append_payload
 
     def append(*args):
@@ -54,6 +54,7 @@ def probe(directory, fault, code):
     assert verified["ok"] and verified["entry_count"] == int(fault != "before")
     args = (_action(), all_pass_invariants(), _epistemic())
     restored = ctrl.HHSRuntimeController.recover(
+        authorized_action=_action(),
         ledger_path=path, checkpoint=verified,
         replay_inputs=[args] * verified["entry_count"],
         events_reconciled_through=verified["entry_count"],
@@ -69,7 +70,7 @@ def probe(directory, fault, code):
     original = ctrl.append_payload
     try:
         ctrl.append_payload = partial(original, ledger_path=replay)
-        reference = ctrl.HHSRuntimeController()
+        reference = ctrl.HHSRuntimeController(authorized_action=_action())
         tick(reference)
         assert restored._image(restored.runtime) == reference._image(reference.runtime)
         assert restored.commit_receipt() == reference.commit_receipt()
@@ -87,6 +88,7 @@ def contender(path, pin, ready):
     from hhs_python.runtime.hhs_vm81_recovery import RecoveryHold
 
     controller = ctrl.HHSRuntimeController.recover(
+        authorized_action=_action(),
         ledger_path=path, checkpoint=pin, replay_inputs=[], events_reconciled_through=0)
     ready.wait(timeout=30)
     try:

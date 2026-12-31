@@ -119,7 +119,11 @@ def reconstruct(controller, path, checkpoint, replay_inputs, events_reconciled_t
         target.historical = entry, dict(entry_count=index, tip_hash72=tip, ledger_hash72=accumulator)
         # Use the canonical admission, private native step and both audits.
         # Historical mode consumes one exact receipt without appending it.
-        result = admit_and_execute_local(*args, controller=controller)
+        from hhs_runtime.hhs_pass219_vm81_admission_bridge_v1 import VM81AdmissionBridgeError
+        try:
+            result = admit_and_execute_local(*args, controller=controller)
+        except VM81AdmissionBridgeError as exc:
+            raise RecoveryHold("replay authorization failed") from exc
         if not result["canonical_vm81_mutation_performed"] or target.historical is not None:
             raise RecoveryHold("replay was not admitted")
     if controller.runtime.step != count or accumulator != target.pin[2]:

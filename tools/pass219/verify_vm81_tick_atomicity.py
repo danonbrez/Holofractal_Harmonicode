@@ -61,7 +61,7 @@ def _epistemic(
 
 
 def observe(case):
-    c = ctrl.HHSRuntimeController()
+    c = ctrl.HHSRuntimeController(authorized_action=_action())
     if case == "flux":
         c.runtime.tensor.transport = 1
     initial = bytes(c.runtime.state), bytes(c.runtime.tensor), bytes(c.runtime.receipt)
