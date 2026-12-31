@@ -11,6 +11,7 @@ on:
       - 'hhs_runtime/include/hhs_runtime_exact_abi.h'
       - 'hhs_runtime/c/hhs_runtime_exact_abi.c'
       - 'hhs_backend/api/runtime_graphics_routes.py'
+      - 'hhs_backend/runtime/hhs_runtime_graphics_service_v1.py'
       - 'tests/pass219/test_pass219b_selective_projection_1_0.c'
       - 'tests/pass219/test_pass219b_selective_projection_1_0.cpp'
       - 'docs/pass219/PASS_219B_I7_EXACT_SELECTIVE_PROJECTION_OPTIMIZATION.md'
@@ -120,9 +121,39 @@ jobs:
 
       - name: Validate graphics capability surface
         run: |
-          python -m py_compile hhs_backend/api/runtime_graphics_routes.py
-          grep -q 'EXACT_RATIONAL_PRECOMPUTED_IDS_AND_CELL_RANGES' hhs_backend/api/runtime_graphics_routes.py
-          grep -q 'canonical_hash72_commit_allowed.*False' hhs_backend/api/runtime_graphics_routes.py
+          python - <<'PYTHON'
+          import ast
+          from pathlib import Path
+
+          def module(name):
+              path = Path("hhs_backend") / name
+              return ast.parse(path.read_text(), filename=str(path))
+
+          route = module("api/runtime_graphics_routes.py")
+          service = module("runtime/hhs_runtime_graphics_service_v1.py")
+          name = "runtime_graphics_capabilities_payload"
+          assert any(isinstance(node, ast.ImportFrom)
+                     and node.module == "hhs_backend.runtime.hhs_runtime_graphics_service_v1"
+                     and any(a.name == name and a.asname is None for a in node.names)
+                     for node in route.body)
+          handler, = [n for n in route.body if isinstance(n, ast.FunctionDef)
+                      and n.name == "runtime_graphics_capabilities"]
+          assert any(ast.unparse(d) == "router.get('/capabilities')" for d in handler.decorator_list)
+          assert [ast.unparse(stmt) for stmt in handler.body] == [f"return {name}()"]
+          provider, = [n for n in service.body if isinstance(n, ast.FunctionDef) and n.name == name]
+          result, = provider.body
+          assert isinstance(result, ast.Return) and isinstance(result.value, ast.Dict)
+          payload = result.value
+          keys = [ast.literal_eval(k) for k in payload.keys]
+          assert len(keys) == len(set(keys))
+          for field in ("selective_projection", "sparse_dirty_projection"):
+              projection = ast.literal_eval(payload.values[keys.index(field)])
+              if field == "selective_projection":
+                  assert projection["selector"] == "EXACT_RATIONAL_PRECOMPUTED_IDS_AND_CELL_RANGES"
+              for flag in ("canonical_hash72_commit_allowed", "canonical_state_mutation_allowed",
+                           "canonical_persistence_allowed"):
+                  assert projection[flag] is False, (field, flag)
+          PYTHON
 
       - name: Validate frozen evidence JSON and receipt classification
         run: |
