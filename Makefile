@@ -36,11 +36,18 @@ $(PASS159_CORE): $(PASS159_ROOT)/src/hhs159_core.c.gz | $(RUNTIME_BUILD_DIR)
 	mkdir -p $(dir $@)
 	gzip -dc $< > $@
 
-$(ABI_LIB): hhs_runtime/c/hhs_runtime_abi.c hhs_runtime/src/hhs_hash216.c hhs_runtime/c/hhs_runtime_abi.h hhs_runtime/include/hhs_hash216.h $(EXACT_ABI_DEPS) $(PASS159_CORE) $(PASS169_RUNTIME_BINDING_SRCS) | $(RUNTIME_BUILD_DIR)
+PQC_INCLUDES := -Inative_projects/hhs_pass188_bott_runtime/include -Inative_projects/hhs_pass189_hqlh_runtime/include
+PQC_SRCS := native_projects/hhs_pass188_bott_runtime/src/hhs_pass188_bott_runtime.c native_projects/hhs_pass189_hqlh_runtime/src/hhs_pass189_hqlh.c
+PQC_CELL_WALL := $(RUNTIME_BUILD_DIR)/hhs_pass219_vm81_pqc_cell_wall_1_30.o
+-include $(PQC_CELL_WALL:.o=.d)
+$(PQC_CELL_WALL): hhs_runtime/cpp/hhs_pass219_vm81_pqc_cell_wall_1_30.cpp | $(RUNTIME_BUILD_DIR)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=c++17 $(PQC_INCLUDES) -Ihhs_runtime/include -MMD -MP -fPIC -c $< -o $@
+
+$(ABI_LIB): hhs_runtime/c/hhs_runtime_abi.c hhs_runtime/src/hhs_hash216.c hhs_runtime/c/hhs_runtime_abi.h hhs_runtime/include/hhs_hash216.h $(EXACT_ABI_DEPS) $(PASS159_CORE) $(PASS169_RUNTIME_BINDING_SRCS) $(PQC_CELL_WALL) $(PQC_SRCS) | $(RUNTIME_BUILD_DIR)
 	$(CC) $(CFLAGS) $(PASS159_INCLUDES) -fPIC -shared \
 		hhs_runtime/c/hhs_runtime_abi.c hhs_runtime/src/hhs_hash216.c \
 		$(PASS159_CORE) $(PASS169_RUNTIME_BINDING_SRCS) \
-		-o $(ABI_LIB) $(LDFLAGS)
+		$(PQC_INCLUDES) $(PQC_SRCS) $(PQC_CELL_WALL) -o $(ABI_LIB) $(LDFLAGS) -lstdc++
 
 vm81: $(VM81_BIN)
 

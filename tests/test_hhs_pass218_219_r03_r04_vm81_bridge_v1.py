@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from dataclasses import replace
+
 import pytest
 
 from hhs_runtime.hhs_narrative_alignment_reasoning_engine_v1 import (
@@ -285,3 +287,79 @@ def test_bridge_rejects_audit_receipt_identity_mismatch():
         admit_and_execute_local(
             _action(), all_pass_invariants(), _epistemic(), controller=controller
         )
+
+
+@pytest.mark.parametrize("conditions", [
+    ("never relay.cooling",),
+    ("not relay.cooling",),
+    ("only relay",),
+    ("none relay.cooling",),
+    ("any relay.heating",),
+    ("all relay.cooling,relay.heating",),
+    ("only relay.cooling", "never relay.cooling"),
+    ("never relay.cooling", "only relay.cooling"),
+    ("relay.cooling only",),
+    ("not all relay.cooling",),
+    ("verify before commit",),
+    ("commit before verify",),
+    ("if verified",),
+    ("any relay.cooling if verified",),
+    ("never relay.heating,relay.cooling",),
+    ("only",),
+    ("",),
+    ("never relay.cooling\nonly relay.cooling",),
+])
+def test_unmet_or_unresolved_conditions_hold_before_tick(conditions):
+    controller = _FakeController()
+    result = admit_and_execute_local(
+        replace(_action(), continuation_conditions=conditions),
+        all_pass_invariants(), _epistemic(), controller=controller,
+    )
+    assert controller.calls == []
+    assert result["execution_allowed"] is False
+    assert result["canonical_vm81_mutation_performed"] is False
+    assert result["vm81_execution"] is None
+
+
+def test_conditions_preserve_order_in_tick_source_without_expanding_scope():
+    conditions = ("only relay.cooling", "never relay.heating", "all relay.cooling",
+                  "any relay.heating,relay.cooling", "none relay.heating")
+    controller = _FakeController()
+    for ordered in (conditions, conditions[::-1]):
+        result = admit_and_execute_local(
+            replace(_action(), continuation_conditions=ordered),
+            all_pass_invariants(), _epistemic(), controller=controller,
+        )
+        assert result["execution_allowed"]
+        assert result["effective_scope"] == ["relay.cooling"]
+    assert len(set(controller.calls)) == 2
+
+
+def test_external_effect_cannot_escape_scope_exclusion():
+    controller = _FakeController()
+    result = admit_and_execute_local(
+        replace(_action(), continuation_conditions=("never surveillance",),
+                external_effect_set=("surveillance",)),
+        all_pass_invariants(), _epistemic(), controller=controller,
+    )
+    assert result["ethical_decision"] == "DENY"
+    assert not controller.calls
+
+
+def test_unresolved_temporal_condition_is_not_reported_as_proven_violation():
+    result = admit_and_execute_local(
+        replace(_action(), continuation_conditions=("verify before commit",)),
+        all_pass_invariants(), _epistemic(), controller=_FakeController(),
+    )
+    assert result["ethical_decision"] in {"HOLD", "SIMULATE_ONLY"}
+
+
+def test_condition_cannot_restore_revoked_authority():
+    controller = _FakeController()
+    result = admit_and_execute_local(
+        replace(_action(), continuation_conditions=("only relay.cooling",),
+                revoked_or_expired_scope=("relay.cooling",)),
+        all_pass_invariants(), _epistemic(), controller=controller,
+    )
+    assert not result["execution_allowed"]
+    assert not controller.calls
