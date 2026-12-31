@@ -85,17 +85,18 @@ jobs:
       - name: Compile cumulative exact ABI
         run: |
           set -euo pipefail
+          bash tools/pass219/build_exact_abi_link_support.sh "$RUNNER_TEMP/exact-support" full
           mkdir -p /tmp/pass219-i147 artifacts/pass219/i147-dynamic-paradox
           gcc -O3 -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include             -c hhs_runtime/c/hhs_runtime_exact_abi.c             -o /tmp/pass219-i147/exact.o
 
       - name: Run C exact conformance
         run: |
-          gcc -O3 -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include             tests/pass219/test_pass219_dynamic_paradox_phase_cycle_1_0.c             /tmp/pass219-i147/exact.o             -o /tmp/pass219-i147/test-c
+          gcc -O3 -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include             tests/pass219/test_pass219_dynamic_paradox_phase_cycle_1_0.c             /tmp/pass219-i147/exact.o "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219-i147/test-c
           /tmp/pass219-i147/test-c
 
       - name: Run C++ exact conformance
         run: |
-          g++ -O3 -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include             tests/pass219/test_pass219_dynamic_paradox_phase_cycle_1_0.cpp             /tmp/pass219-i147/exact.o             -o /tmp/pass219-i147/test-cpp
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include             tests/pass219/test_pass219_dynamic_paradox_phase_cycle_1_0.cpp             /tmp/pass219-i147/exact.o "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219-i147/test-cpp
           /tmp/pass219-i147/test-cpp
 
       - name: Run typed Python semantics
@@ -128,7 +129,7 @@ jobs:
         run: |
           mkdir -p /tmp/pass219-i147-h36
           gcc -O3 -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include             -c hhs_runtime/c/hhs_runtime_exact_abi.c             -o /tmp/pass219-i147-h36/exact.o
-          gcc -O3 -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include             tests/pass219/test_pass219_harmonic36_factorization_fabric_1_0.c             /tmp/pass219-i147-h36/exact.o             -o /tmp/pass219-i147-h36/test-factorization
+          gcc -O3 -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include             tests/pass219/test_pass219_harmonic36_factorization_fabric_1_0.c             /tmp/pass219-i147-h36/exact.o "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219-i147-h36/test-factorization
           /tmp/pass219-i147-h36/test-factorization
 
       - uses: actions/upload-artifact@v4

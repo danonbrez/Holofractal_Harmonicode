@@ -253,11 +253,20 @@ def pass190_membrane_source_evidence() -> Dict[str, Any]:
         '"receipts"',
         "canonical_state_fabricated",
     )
+    # I182 moved the same operation signatures onto a composed APIRouter.
+    historical_api = _git("show", f"{VALIDATED_CORE_HEAD}:{PUBLIC_API_PATH}")
+    for signature in (
+        'get("/v1/system/status")',
+        'post("/v1/operations/{operation_id:path}")',
+        'websocket("/v1/receipts/ws")',
+    ):
+        if f"@app.{signature}" not in historical_api:
+            raise RuntimeError(f"PASS190_HISTORICAL_ROUTE_DRIFT:{signature}")
+        _require(PUBLIC_API_PATH, f"@router.{signature}")
     _require(
         PUBLIC_API_PATH,
-        '@app.get("/v1/system/status")',
-        '@app.post("/v1/operations/{operation_id:path}")',
-        '@app.websocket("/v1/receipts/ws")',
+        "router = build_pass170_router(provider)",
+        "target.include_router(router)",
         "_reject_float",
         "canonical_state_fabricated",
     )
