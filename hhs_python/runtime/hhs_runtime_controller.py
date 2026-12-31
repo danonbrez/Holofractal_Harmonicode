@@ -96,7 +96,8 @@ class HHSRuntimeController:
                 raise VM81AdmissionBridgeError("invalid semantic root field")
         return canonical_payload(action.to_dict())
 
-    def __init__(self, *, authorized_action=None):
+    def __init__(self, *, authorized_action=None, audio_authorization=None):
+        self._audio_authorization = audio_authorization
         self._authorized_root = (None if authorized_action is None
                                  else self._semantic_root(authorized_action))
         self.runtime = HHSRuntimeBridge()
@@ -111,10 +112,11 @@ class HHSRuntimeController:
 
     @classmethod
     def recover(cls, *, ledger_path, checkpoint, replay_inputs, events_reconciled_through=None,
-                event_lineage=None, event_consumers=None, authorized_action=None):
+                event_lineage=None, event_consumers=None, authorized_action=None,
+                audio_authorization=None):
         """Resume an independently selected, verified local ethical tick lineage."""
         from hhs_python.runtime.hhs_vm81_recovery import reconstruct
-        controller = cls(authorized_action=authorized_action)
+        controller = cls(authorized_action=authorized_action, audio_authorization=audio_authorization)
         if event_lineage is not None or event_consumers is not None:
             from hhs_python.runtime.hhs_vm81_events import EventStream
             controller._event_stream = EventStream(event_lineage, event_consumers)
@@ -248,6 +250,59 @@ class HHSRuntimeController:
     def _image(runtime):
         return bytes(runtime.state), bytes(runtime.tensor), bytes(runtime.receipt)
 
+    def _audio_feedback(self, action):
+        """Consume an independently selected I179 receipt through signed read-only replay."""
+        from hhs_runtime.hhs_pass219_vm81_admission_bridge_v1 import VM81AdmissionBridgeError
+
+        scope = "pass170.audio_language.feedback"
+        operation = "public.audio_language.feedback.run"
+        if action.action_id != operation and scope not in action.effective_scope:
+            return None
+        if action.action_id != operation or scope not in action.effective_scope:
+            raise VM81AdmissionBridgeError("audio operation and scope must agree")
+
+        from fastapi import HTTPException
+        from hhs_runtime.pass219.pass170_audio_transport_i178 import replay_audio_language_python
+
+        receipt = action.originating_context
+        if not receipt or not self._audio_authorization:
+            raise VM81AdmissionBridgeError("audio receipt and capability required")
+        try:
+            replay = replay_audio_language_python(receipt, authorization=self._audio_authorization)
+        except HTTPException as exc:
+            raise VM81AdmissionBridgeError("audio replay denied") from exc
+
+        original = replay["security_binding"]
+        current = replay["native_replay_binding"]
+        digest = original.get("harmonic_time_audio_ecc_digest72")
+        binding = original.get("binding_hash72")
+        if (replay["receipt_hash72"] != receipt or replay["reexecuted"] is not False
+                or replay["canonical_vm81_mutated"] is not False
+                or original.get("operation_id") != operation or original.get("required_scope") != scope
+                or original.get("principal") != current["principal"]
+                or original.get("harmonic_time_audio_ecc_valid") is not True
+                or original.get("harmonic_time_audio_ecc_schema") !=
+                    "HHS_HARMONIC_TIME_AUDIO_PHASE_ECC_WITNESS_V1"
+                or type(digest) is not str or len(digest) != 72
+                or current["original_binding_hash72"] != binding
+                or binding not in action.authority_source_ids or digest not in action.authority_source_ids):
+            raise VM81AdmissionBridgeError("audio ECC lineage mismatch")
+        for record, expected in ((original, binding), (current, current["replay_binding_hash72"])):
+            gate = record.get("native", {})
+            if (gate.get("binding_hash72") != expected or any(gate.get(k) is not True for k in (
+                    "admitted", "signed_capability_bound", "harmonic_time_audio_ecc_bound",
+                    "raw5184_audio_hydration_bound", "receipt_replay_binding_bound",
+                    "internal_pq_oriented_signal_bound", "auxiliary_persistence_only"))
+                    or any(gate.get(k) is not False for k in (
+                        "public_crypto_primitive", "standardized_pq_crypto_claim",
+                        "independent_key_or_kem_authority", "canonical_vm81_mutation_authority",
+                        "new_hash72_mint_authority", "hash216_persistence_authority",
+                        "floating_point_canonical_authority"))):
+                raise VM81AdmissionBridgeError("audio native boundary mismatch")
+        # A renewed replay token for the same principal must not alter historical bytes.
+        return {"receipt_hash72": receipt, "binding_hash72": binding,
+                "harmonic_time_audio_ecc_digest72": digest}
+
     def authorized_action_tick(self, *, inputs, expected):
         """Re-evaluate frozen inputs against one protected local tick epoch."""
         from hhs_runtime.hhs_pass219_vm81_admission_bridge_v1 import (
@@ -290,6 +345,7 @@ class HHSRuntimeController:
             action, checked, root = admission
             if root != self._authorized_root or root != self._semantic_root(action):
                 raise RuntimeError("semantic root changed before execution")
+            feedback = self._audio_feedback(action)
         candidate = deepcopy(self.runtime)
         candidate.runtime_step()
         runtime_state = candidate.export_runtime_dict()
@@ -332,6 +388,8 @@ class HHSRuntimeController:
                 "state_hash72": candidate.state_hash72,
                 "receipt_hash72": candidate.receipt_hash72,
             }
+            if feedback is not None:
+                binding["pass170_audio_feedback"] = feedback
             if self._event_stream is not None:
                 kinds = [EVENT_RUNTIME_STEP]
                 if runtime_state["converged"]:

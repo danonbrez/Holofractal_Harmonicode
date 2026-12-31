@@ -7,6 +7,9 @@ on:
       - 'tools/pass219/verify_vm81_tick_atomicity.py'
       - 'tools/pass219/verify_vm81_recovery_boundary.py'
       - 'tests/pass219/test_vm81_tick_atomicity.py'
+      - 'tests/pass219/test_vm81_audio_feedback.py'
+      - 'tests/pass219/test_pass219_i179_pass170_native_audio_replay.py'
+      - 'hhs_backend/pass170_audio_language_routes.py'
       - 'tests/pass219/test_vm81_event_delivery.py'
       - 'tests/pass219/test_pass219_inherited_pass205_1_19.*'
       - 'formal/lean/HHS/Pass220/ExecutionAtomic.lean'
@@ -54,8 +57,9 @@ jobs:
           python tools/pass219/verify_vm81_recovery_boundary.py
           python tests/pass219/test_vm81_tick_atomicity.py -v
           python tests/pass219/test_vm81_event_delivery.py -v
-          python -m pip install pytest==8.4.2
+          python -m pip install pytest==8.4.2 fastapi pydantic httpx cryptography
           python -m pytest -q tests/test_hhs_pass218_219_r03_r04_vm81_bridge_v1.py
+          python -m pytest -q tests/pass219/test_vm81_audio_feedback.py tests/pass219/test_pass219_i179_pass170_native_audio_replay.py
       - uses: leanprover/lean-action@v1
         with:
           build: false
