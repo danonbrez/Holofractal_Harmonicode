@@ -262,6 +262,25 @@ int main(int argc, char **argv) {
         signature.signature_is_canonical_receipt == 0U;
 
     if (probe_case == HHS_PROBE_CASE_COMMIT) {
+        /* The signed path owns the positive Pass 192 composition and lineage checks. */
+        const HHSExactPass219ComposedAdmissionV1 *record = &admission.composed;
+        const HHSExactPass192FibonacciCompressionV1 *fib = &record->fibonacci;
+        if (fib->compression_applied != 1U || fib->depth != 10U ||
+            fib->lo_shu_cell_count != 9U || fib->magnitude_row_count != 5U ||
+            fib->expanded_schedule_count != 45U || fib->shared_schedule_count != 1U ||
+            memchr(record->uqcel.receipt_hash72, 0, sizeof(record->uqcel.receipt_hash72)) !=
+                record->uqcel.receipt_hash72 + HHS_EXACT_HASH72_LEN ||
+            memchr(record->final_receipt_hash72, 0, sizeof(record->final_receipt_hash72)) !=
+                record->final_receipt_hash72 + HHS_EXACT_HASH72_LEN ||
+            memcmp(record->final_receipt_hash72, record->uqcel.receipt_hash72, HHS_EXACT_HASH72_LEN) == 0 ||
+            memcmp(record->final_hash216_triplet, parent.receipt_hash72, HHS_EXACT_HASH72_LEN) != 0 ||
+            memcmp(record->final_hash216_triplet + HHS_EXACT_HASH72_LEN,
+                   record->uqcel.change_hash72, HHS_EXACT_HASH72_LEN) != 0 ||
+            memcmp(record->final_hash216_triplet + 2U * HHS_EXACT_HASH72_LEN,
+                   record->final_receipt_hash72, HHS_EXACT_HASH72_STRLEN) != 0 ||
+            memchr(record->final_hash216_identity, 0, sizeof(record->final_hash216_identity)) !=
+                record->final_hash216_identity + HHS_EXACT_UQCEL_HASH216_TRIPLET_LEN)
+            return fail("SIGNED_FIBONACCI_LINEAGE_INVALID");
         if (status != HHS_EXACT_STATUS_OK || !committed_exact ||
             firewall.decision != HHS_EXACT_PASS219_VM81_PQC_DECISION_COMMITTED ||
             firewall.halted != 0U || firewall.parent_hash216_verified != 1U ||
