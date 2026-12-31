@@ -1,6 +1,7 @@
 """P205-R2 source and guarded deployment binding tests (no service mutation)."""
 from pathlib import Path
 import subprocess
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,6 +30,41 @@ class Pass205StateBinding(unittest.TestCase):
         self.assertIn('[[ $EUID -eq 0 && -f deployment/digitalocean/pass205_state/install.sh ]]', source)
         self.assertIn('bash deployment/digitalocean/pass205_state/install.sh', source)
         self.assertIn('Skipping system Pass 205 state installation outside a root deployment context.', source)
+
+    def test_build_reaches_language_check_without_host_provisioning(self):
+        # Run the actual hook with inert commands and a simulated root context.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            hook = root / "bin/post_compile"
+            hook.parent.mkdir()
+            installer = root / INSTALLER.relative_to(ROOT)
+            installer.parent.mkdir(parents=True)
+            installer.write_text("echo provisioned; exit 17\n")
+            lib = root / "hhs_runtime/builds/libhhs_runtime.so"
+            lib.parent.mkdir(parents=True)
+            lib.write_bytes(b"fixture")
+            for name in ("make", "systemctl", "language"):
+                tool = root / name
+                tool.write_text("#!/bin/sh\necho " + name + ' "$@"\n')
+                tool.chmod(0o755)
+            pid = root / "pid1"
+            manager = root / "manager"
+            manager.mkdir()
+            source = POST_COMPILE.read_text().replace("$EUID", "0")
+            hook.write_text(source.replace("/proc/1/comm", str(pid))
+                            .replace("/run/systemd/system", str(manager)))
+            for authorized, process in (("0", "systemd"), ("1", "init"), ("1", "systemd")):
+                pid.write_text(process + "\n")
+                result = subprocess.run(["bash", str(hook)], capture_output=True, text=True,
+                    env={"PATH": f"{root}:/usr/bin:/bin", "HHS_POST_COMPILE_PYTHON": "language",
+                         "HHS_PASS205_DEPLOY_AUTHORIZED": authorized})
+                if authorized == "1" and process == "systemd":
+                    self.assertEqual(result.returncode, 17)
+                    self.assertIn("provisioned", result.stdout)
+                else:
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertIn("--require-assistant", result.stdout)
+                    self.assertNotIn("provisioned", result.stdout)
 
     def test_installation_not_performed_by_unit_tests(self):
         self.assertTrue(INSTALLER.is_file())

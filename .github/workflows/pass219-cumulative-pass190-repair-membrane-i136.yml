@@ -124,7 +124,8 @@ jobs:
           test "$(git hash-object hhs_runtime/include/hhs_pass219_inherited_pass190_1_36.hpp)" = "a8226256f75366f6bd0c75f273f80ad7113ccd3c"
           test "$(git hash-object hhs_runtime/c/hhs_pass219_inherited_pass190_1_36.inc)" = "0b8e9e22152dc45e0b3c4c571ad748db018529df"
           test "$(git rev-parse cf6c3f702af196d7774876d6142f1799cf27920d:hhs_runtime/hhs_pass219_cumulative_pass_membrane_i136_pass190.py)" = "54d554a326176adb8401765bf7a46fc07f5efb9f"
-          test "$(git hash-object hhs_runtime/hhs_pass219_cumulative_pass_membrane_i136_pass190.py)" = "7d3a976847dd740aa8ce232e8dc6f60d4390cf5c"
+          test "$(git --no-replace-objects rev-parse 966c0715d320e0fb6ce419d0851de3adee590d1e:hhs_runtime/hhs_pass219_cumulative_pass_membrane_i136_pass190.py)" = "7d3a976847dd740aa8ce232e8dc6f60d4390cf5c"
+          test "$(git hash-object hhs_runtime/hhs_pass219_cumulative_pass_membrane_i136_pass190.py)" = "1f5c77f8b27a573e6ecbfa5e0e8fc521473a70af"
           test "$(git rev-parse 8de16e452084c9884899683818b6c01e17f2f226:hhs_runtime/include/hhs_runtime_exact_abi.h)" = "a157202400134c4a8ea2bca7a36b41c6d64c4147"
           test "$(git rev-parse 8de16e452084c9884899683818b6c01e17f2f226:hhs_runtime/c/hhs_runtime_exact_abi.c)" = "5ac5b1908fe25433cf082601d1adab43d87baf63"
           test "$(git hash-object tests/pass219/test_pass219_inherited_pass190_1_36.c)" = "deda6a89d913cef4840bd1e89f3d70d75fcd2d01"
@@ -164,12 +165,18 @@ jobs:
         working-directory: native_projects/hhs_pass190_operation_fabric
         run: make validate
 
+      - name: Link native runtime for Python authority checks
+        run: |
+          make -B c-abi
+          PYTHONPATH="$PWD" python tests/test_hhs_pr914_pass205_state_install_binding_v1.py
+
       - name: Revalidate I136 completion coordinator
         run: |
           PYTHONPATH="$PWD" python -m unittest -v tests.pass190.test_pass190_i136_completion_coordinator
 
       - name: Run cumulative Pass 190 membrane preflight
         run: |
+          PYTHONPATH="$PWD" python tests/pass219/test_pr914_i136_native_lineage.py
           PYTHONPATH="$PWD" python tests/pass219/test_pass219_cumulative_pass190_membrane_i136.py
 
       - name: Rehydrate actual repository through frozen I135
