@@ -395,3 +395,71 @@ class TestReciprocalSlots(unittest.TestCase):
                     values = {9 * base[r][c] + choices[r, c][base[i][j]]
                               for (r, i), (c, j) in unit}
                     self.assertEqual(len(values), 81)
+
+    def test_parent_register(self):
+        """Count labeled functions, without dividing by any symmetries."""
+        parent = set(product(INDICES, repeat=2))
+        diagonal = parent - self.slots
+        # Index 4 denotes the zero vector, and 2 is invertible modulo 3.
+        self.assertEqual([a for a in range(3) if 2 * a % 3 == 0], [0])
+        center = (4, 4)
+        fixed = {s for s in parent if s == opposite(s)}
+        self.assertEqual(fixed, {center})
+        # Equivariance at the center allows exactly the fixed outputs.
+        allowed = {y for y in parent if opposite(y) == y}
+        self.assertEqual(allowed, {center})
+        reps = {s for s in parent if s < opposite(s)}
+        d = sorted(reps & diagonal)
+        e = sorted(reps & self.slots)
+        self.assertEqual((len(reps), len(d), len(e)), (40, 4, 36))
+        self.assertEqual(parent, reps | {opposite(s) for s in reps} | fixed)
+        q, a, b = len(parent), len(diagonal), len(self.slots)
+        self.assertEqual(q**q, 3**324)
+        self.assertEqual(len(allowed) * q**len(reps), 3**160)
+        self.assertEqual(a**a * b**b, 2**216 * 3**162)
+        self.assertEqual(a**len(d) * b**len(e), 2**108 * 3**80)
+        # Anchor the diagonal by F(s)=s, compatible with inversion.
+        self.assertEqual(b**len(e), 2**108 * 3**72)
+        # One possible address convention: sorted diagonal representatives,
+        # then four output digits packed into two base-nine coordinates.
+        addresses = {(9 * r + i, 9 * c + j)
+                     for r, i, c, j in product(INDICES, repeat=len(d))}
+        self.assertEqual(addresses, set(product(range(81), repeat=2)))
+
+    def test_slot_dependent_encoding(self):
+        """Encode g at s=(r,c) by (g(r),g(c)). Each slot has its own bijection.
+
+        A single fixed bijection cannot intertwine the two involutions:
+        conjugation fixes eight labels while opposite fixes no slot in E.
+        Evaluating at the actual slot carries the reference pair along.
+        """
+        self.assertEqual(sum(g == conjugate(g) for g in self.labels), 8)
+        self.assertFalse(any(s == opposite(s) for s in self.slots))
+        for r, c in self.slots:
+            decoded = {(g[r], g[c]): g for g in self.labels}
+            self.assertEqual(set(decoded), self.slots)
+            u, v = opposite((r, c))
+            for g in self.labels:
+                h = conjugate(g)
+                self.assertEqual((h[u], h[v]), opposite((g[r], g[c])))
+
+    def test_nested_symbol_inversion(self):
+        """Check necessity and sufficiency over every candidate label pair."""
+        digits, _ = projection(base_grid_id="GENERATED_AR_PLUS_C",
+                               addition_law="Z3_X_Z3")
+        symbols = [[d - 1 for d in row] for row in digits]
+        # Same nucleus for the outer and inner symbol, including the pivot.
+        for r, c in product(INDICES, repeat=2):
+            u, v = opposite((r, c))
+            self.assertEqual(symbols[u][v], NEGATE[symbols[r][c]])
+        values = {v for row in symbols for v in row}
+        self.assertEqual(values, set(INDICES))
+        dual = set()
+        for g in self.labels:
+            partners = {h for h in self.labels
+                        if all(h[NEGATE[v]] == NEGATE[g[v]] for v in values)}
+            self.assertEqual(partners, {conjugate(g)})
+            if inverse(g) in partners:
+                dual.add(g)
+        self.assertEqual(dual, set(self.labels[:9]) | {NEGATE})
+        self.assertEqual(len(dual)**len(self.reps), 2**36 * 5**36)
