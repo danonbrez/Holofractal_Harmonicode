@@ -36,6 +36,9 @@ jobs:
     timeout-minutes: 20
     env:
       PYTHONPATH: .
+      # The I180 adapter and canonical application use external FastAPI models.
+      HHS_LANE5_PROVIDER_FASTAPI: external
+      HHS_LANE5_PROVIDER_FASTAPI_APPLICATION: external
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -66,7 +69,7 @@ jobs:
           import json
           from pathlib import Path
           from hhs_runtime.pass219.pass170_legacy_constructor_retirement_i181 import verify_i181_legacy_constructor_retirement
-          report = verify_i181_legacy_constructor_retirement('.')
+          report = verify_i181_legacy_constructor_retirement('.', current_successor=True)
           Path('artifacts/pass219/i181/legacy_constructor_retirement.json').write_text(
               json.dumps(report, indent=2, sort_keys=True) + '\n', encoding='utf-8'
           )
@@ -84,7 +87,13 @@ jobs:
           assert report['parent_i180_exact_main_artifact'] == 10002996393
           assert report['parent_i180_exact_main_artifact_digest'] == 'sha256:69d16fd63ab9b763998541e11ef28a725ed09ee4a74e8ae36108948b1a08a7e8'
           assert report['evidence_verified'] is True
-          assert report['fastapi_constructor_count'] == 6
+          assert report['i181_registered_constructor_count'] == 6
+          assert report['successor_constructor_paths'] == [
+              'hhs_backend/application_vm_api_server.py',
+              'hhs_backend/lane5_ingress_gateway.py',
+              'scripts/production-backend-closure-verify.py',
+          ]
+          assert report['fastapi_constructor_count'] == 9
           assert report['newly_retired_constructor_count'] == 2
           assert report['cumulative_retired_constructor_count'] == 4
           assert report['migrated_http_route_count'] == 11

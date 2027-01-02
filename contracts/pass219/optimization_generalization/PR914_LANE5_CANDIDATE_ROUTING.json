@@ -1,0 +1,108 @@
+{
+  "schema": "HHS_PASS_219_OPTIMIZATION_GENERALIZATION_MANIFEST_V1",
+  "local_only": false,
+  "changed_paths": [
+    "hhs_backend/runtime/hhs_admin_sql_lane5_continuation_v1.py"
+  ],
+  "scope": "The staged source feeds the inherited route optimizer. Validate other envelope constructors before reuse. Route selection grants no VM81 mutation or Hash216 authority. Targets identify validation obligations only. No measured gain or authority transfer is claimed.",
+  "optimization": {
+    "optimization_id": "LANE5_CANDIDATE_ROUTING",
+    "compatible_object_classes": [
+      "lane5_route_candidate"
+    ],
+    "required_operations": [
+      "OPTIMIZE"
+    ],
+    "required_port_types": [
+      "Lane5WorkloadEnvelope"
+    ]
+  },
+  "source": {
+    "descriptor_schema_id": "HHS_PASS_187_OBJECT_DESCRIPTOR_V1",
+    "logical_object_id": "continue_staged_to_lane5",
+    "object_class": "lane5_route_candidate",
+    "operations": [
+      "OPTIMIZE"
+    ],
+    "inputs": [
+      {
+        "name": "input",
+        "type": "Lane5WorkloadEnvelope"
+      }
+    ],
+    "runtime_authority": "CANDIDATE_ONLY",
+    "exactness_domain": "EXACT_INTEGER",
+    "modality_set": [
+      "lane5_route_candidate"
+    ],
+    "state_schema": {
+      "schema": "lane5_route_candidate"
+    },
+    "outputs": [
+      {
+        "name": "result",
+        "type": "route_candidate"
+      }
+    ]
+  },
+  "targets": [
+    {
+      "descriptor_schema_id": "HHS_PASS_187_OBJECT_DESCRIPTOR_V1",
+      "logical_object_id": "Lane5WorkloadEnvelope.from_bytes",
+      "object_class": "lane5_route_candidate",
+      "operations": [
+        "OPTIMIZE"
+      ],
+      "inputs": [
+        {
+          "name": "input",
+          "type": "Lane5WorkloadEnvelope"
+        }
+      ],
+      "runtime_authority": "CANDIDATE_ONLY",
+      "exactness_domain": "EXACT_INTEGER",
+      "modality_set": [
+        "lane5_route_candidate"
+      ],
+      "state_schema": {
+        "schema": "lane5_route_candidate"
+      },
+      "outputs": [
+        {
+          "name": "result",
+          "type": "route_candidate"
+        }
+      ]
+    },
+    {
+      "descriptor_schema_id": "HHS_PASS_187_OBJECT_DESCRIPTOR_V1",
+      "logical_object_id": "Lane5WorkloadEnvelope.from_file",
+      "object_class": "lane5_route_candidate",
+      "operations": [
+        "OPTIMIZE"
+      ],
+      "inputs": [
+        {
+          "name": "input",
+          "type": "Lane5WorkloadEnvelope"
+        }
+      ],
+      "runtime_authority": "CANDIDATE_ONLY",
+      "exactness_domain": "EXACT_INTEGER",
+      "modality_set": [
+        "lane5_route_candidate"
+      ],
+      "state_schema": {
+        "schema": "lane5_route_candidate"
+      },
+      "outputs": [
+        {
+          "name": "result",
+          "type": "route_candidate"
+        }
+      ]
+    }
+  ],
+  "target_evidence": [],
+  "declared_generalize_required": []
+}

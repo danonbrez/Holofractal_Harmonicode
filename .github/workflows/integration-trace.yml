@@ -1,0 +1,68 @@
+name: HHS repository integration trace
+on:
+  push:
+    branches: [main, feature/admin-resumable-sql-staging-20261114]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  trace:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Observe workflow registry and latest visible executions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/trace"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows?per_page=100" --jq '.workflows[]' > "$RUNNER_TEMP/registry"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs?per_page=100" --jq '.workflow_runs[]' > "$RUNNER_TEMP/recent"
+          jq -ns --slurpfile w "$RUNNER_TEMP/registry" --slurpfile r "$RUNNER_TEMP/recent" '
+            reduce $w[] as $x ({}; .[$x.path] = {
+              state:$x.state, workflow_id:$x.id,
+              recent:([$r[] | select(.workflow_id==$x.id) |
+                {head_sha,event,status,conclusion,created_at,html_url}][0])
+            })' > "$RUNNER_TEMP/status.json"
+      - name: Scan committed tree
+        if: always()
+        run: |
+          python -m pip install -r tools/integration-requirements.txt
+          python -m unittest discover -s tools/integration_tests -p test_hhs_integration_trace.py
+          status="$RUNNER_TEMP/status.json"
+          if ! test -s "$status"; then echo '{}' > "$status"; fi
+          python -P tools/hhs_integration_trace.py "$RUNNER_TEMP/trace" --status "$status"
+      - name: Load repository Lean toolchain
+        uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: false
+          build: false
+          test: false
+          lint: false
+      - name: Execute I053 negation and compile Lane 5 commuting check
+        run: |
+          lake build HHS.Mathlib.Rat.Equivalence
+          lake env lean --run tools/TraceExactRat.lean > "$RUNNER_TEMP/trace/exactrat.jsonl"
+          gcc -std=c11 -Wall -Wextra -Werror -shared -fPIC hhs_runtime/c/hhs_lane5_cognitive_commuting_v1.c -o "$RUNNER_TEMP/commute.so"
+      - name: Compose scoped Hash216 records over native Genesis
+        env:
+          GENESIS: ${{ runner.temp }}/trace/genesis.jsonl
+        run: |
+          python -m pip install jsonschema==4.25.1 cryptography
+          gcc -std=c11 -ffunction-sections -Wl,--gc-sections -Ihhs_runtime/include tools/hhs_trace_genesis.c -o "$RUNNER_TEMP/genesis"
+          "$RUNNER_TEMP/genesis" > "$GENESIS"
+          python -m unittest discover -s tools/integration_tests -p translation_checks.py
+          python -m unittest discover -s tools/integration_tests -p graph_checks.py
+          python -m tools.hhs_trace_graph "$RUNNER_TEMP/trace"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-trace-${{ github.sha }}
+          path: ${{ runner.temp }}/trace
+          if-no-files-found: error

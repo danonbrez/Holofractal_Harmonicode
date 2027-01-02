@@ -52,11 +52,11 @@ jobs:
       - name: Verify Pass205 continuation OpenSSL linkage before Python import
         run: |
           python - <<'PY'
-          from hhs_python.runtime.hhs_pass205_continuation_bridge import (
-              build_native_library, _library_path
+          from hhs_python.runtime.hhs_pass205_native_linked_build_v1 import (
+              build_pass205_native_linked_library,
           )
-          build_native_library(force=True)
-          assert _library_path().is_file()
+          library = build_pass205_native_linked_library(force=True)
+          assert library.is_file()
           PY
           ldd -r hhs_runtime/builds/libhhs_pass205_continuation.so
           readelf -d hhs_runtime/builds/libhhs_pass205_continuation.so | grep 'libcrypto'

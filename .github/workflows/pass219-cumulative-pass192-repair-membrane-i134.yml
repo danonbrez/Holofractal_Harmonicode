@@ -104,6 +104,7 @@ jobs:
           test "$(git rev-parse 8380d2dbc9cf1b0245f006eaa440b47a921d4901:hhs_runtime/include/hhs_pass219_inherited_pass193_1_33.h)" = "81605d5e7931041205bfe987e2e64e53572899c8"
           test "$(git rev-parse 8380d2dbc9cf1b0245f006eaa440b47a921d4901:hhs_runtime/c/hhs_pass219_inherited_pass193_1_33.inc)" = "12485b95b762a6dd5db1a62dfa16aaa3580e8b16"
           git merge-base --is-ancestor 2f8b36e44ca6019dbc2785ea02d2f2289f329f33 HEAD
+          test "$(git rev-parse 2f8b36e44ca6019dbc2785ea02d2f2289f329f33:tests/test_hhs_pass219_fibonacci_compression_compliance.py)" = "b615c6c192761bdb565c7e6cecf6daa03e95c8ab"
           test "$(git rev-parse 2f8b36e44ca6019dbc2785ea02d2f2289f329f33:hhs_backend/visual_server.py)" = "aefc759cccf3ebd75f81f220814a225a592b4140"
           test "$(git rev-parse 2f8b36e44ca6019dbc2785ea02d2f2289f329f33:hhs_runtime/hhs_pass219_cumulative_pass_membrane_i134_pass192.py)" = "820c810e447af90ec4e842768261f945894baa72"
           test "$(git rev-parse 2f8b36e44ca6019dbc2785ea02d2f2289f329f33:hhs_runtime/include/hhs_runtime_exact_abi.h)" = "4b2bd2b2fd4b92c230b1dec428e29c9778dd3c6c"
@@ -122,7 +123,7 @@ jobs:
           test "$(git hash-object schemas/pass192/HHS_PASS_192_CELLULAR_FIBONACCI_TENSOR_V1.schema.json)" = "697b0bf3ba811f82ef0a62b4e9bd3615d59bdcb9"
           test "$(git hash-object schemas/pass192/HHS_PASS_192_OPERATION_REGISTRY_V1.json)" = "33384a6886117c45b6b6ff96514ac85477fbb14d"
           test "$(git hash-object tests/pass192_193/test_pass192_193_contract_invariants.py)" = "a72e7b8ab6dc0f891540fe2192d92d80f4a0cf52"
-          test "$(git hash-object tests/test_hhs_pass219_fibonacci_compression_compliance.py)" = "b615c6c192761bdb565c7e6cecf6daa03e95c8ab"
+          test "$(git hash-object tests/test_hhs_pass219_fibonacci_compression_compliance.py)" = "9b402449e8c4566fad4ad526cd75b837a9ed5527"
           test "$(git hash-object tests/test_hhs_pass192_cellular_fibonacci_v1.py)" = "a0ce335f5e263c980f30d8427162d321a8ffa122"
           test "$(git hash-object tests/test_hhs_pass192_fibonacci_routes.py)" = "7586e0270a44b83e6838ca10d43ac33806143774"
           test "$(git hash-object tests/test_hhs_pass192_cli_v1.py)" = "250275392c6b1ee2809512673d7f1864243527a3"
@@ -196,17 +197,20 @@ jobs:
       - name: Compile aggregate exact ABI and Pass 192 C/C++ conformance
         run: |
           mkdir -p /tmp/pass219-i134-pass192
+          bash tools/pass219/build_exact_abi_link_support.sh /tmp/pass219-i134-pass192/support full
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             -c hhs_runtime/c/hhs_runtime_exact_abi.c \
             -o /tmp/pass219-i134-pass192/exact.o
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219_inherited_pass192_1_34.c \
             /tmp/pass219-i134-pass192/exact.o \
+            /tmp/pass219-i134-pass192/support/hhs_hash216.o /tmp/pass219-i134-pass192/support/hhs_pass219_vm81_pqc_cell_wall.o -lstdc++ -lcrypto -pthread -lm \
             -o /tmp/pass219-i134-pass192/pass192-c
           /tmp/pass219-i134-pass192/pass192-c
           g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219_inherited_pass192_1_34.cpp \
             /tmp/pass219-i134-pass192/exact.o \
+            /tmp/pass219-i134-pass192/support/hhs_hash216.o /tmp/pass219-i134-pass192/support/hhs_pass219_vm81_pqc_cell_wall.o -lcrypto -pthread -lm \
             -o /tmp/pass219-i134-pass192/pass192-cpp
           /tmp/pass219-i134-pass192/pass192-cpp
 

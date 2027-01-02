@@ -1,0 +1,367 @@
+{
+  "schema": "HHS_PR914_G2_SCOPED_OVERLAP_SEMANTIC_RECONCILIATION_V1",
+  "specified_on": "2026-12-17",
+  "repository": "danonbrez/Holofractal_Harmonicode",
+  "status": "SEMANTIC_DISPOSITIONS_SPECIFIED_COMPOSITION_AND_EXACT_HEAD_VALIDATION_PENDING",
+  "scope": "THREE_RECORDED_G2_SHARED_PATH_OVERLAPS_PLUS_DIRECTLY_BOUND_SUCCESSOR_NONLOSS_OBLIGATIONS",
+  "role_boundary": {
+    "contract_authority": "NORMATIVE_SPECIFICATION_ONLY",
+    "implementation_execution": "SEPARATE_IMPLEMENTATION_AGENT",
+    "semantic_disposition_is_integration_evidence": false,
+    "semantic_disposition_is_validation_evidence": false,
+    "contract_presence_is_candidate_or_release_evidence": false
+  },
+  "normative_inputs": {
+    "parent_gate": {
+      "path": "contracts/architecture/HHS_PR914_CUMULATIVE_OPEN_BRANCH_INTEGRATION_GATE_V1.json",
+      "blob_sha": "a7a505d6dd43ddbdc23331bdf2a7521b179e8fc8",
+      "requirement": "G0_THROUGH_G7_REMAIN_INDEPENDENTLY_BINDING",
+      "relaxation_permitted": false
+    },
+    "parent_g2_contract": {
+      "path": "contracts/architecture/HHS_PR914_G2_DEPENDENCY_CONFLICT_AND_CANDIDATE_COMPOSITION_CONTRACT_V1.json",
+      "blob_sha": "a9e83bbd435dc827a7276ea77ecccc476148f404",
+      "requirements_inherited": [
+        "G2-R1",
+        "G2-R2",
+        "G2-R3",
+        "G2-R5",
+        "G2-R6",
+        "G2-R7",
+        "G2-R8",
+        "G2-R9",
+        "G2-R10",
+        "G2-R11",
+        "G2-R12",
+        "G2-R13",
+        "G2-R14",
+        "G2-R15",
+        "G2-R16",
+        "G2-R17"
+      ],
+      "additional_requirements": "This artifact narrows semantic dispositions for three recorded events; it does not replace or relax any parent requirement."
+    },
+    "scoped_mechanical_record": {
+      "path": "contracts/architecture/HHS_PR914_G2_SCOPED_MECHANICAL_OVERLAPS_20261127.json",
+      "blob_sha": "2f379d4361ceea17734b9fe4e5510d446ecfc734",
+      "scope": "7_PR_FOCUSED_NOT_FULL_G0_G1_CENSUS",
+      "observed_overlap_pairs": 3,
+      "historical_coordinating_pr_head": "45c71e45cdf628a93049c8dbb26a756911b632a2",
+      "current_coordinating_pr_head": "8ce9fe748901766b6cfee73ca1c17895574b1ea1",
+      "current_head_differs_from_historical_record": true,
+      "all_six_noncoordinating_source_heads_match_historical_record": true
+    },
+    "corpus_nonloss_contract": {
+      "path": "contracts/architecture/HHS_PR914_G1_G2_CORPUS_NONLOSS_RECONCILIATION_AMENDMENT_V1.json",
+      "commit": "1de437d31947e3fedfab2f2fad9a37e2717ef1f7",
+      "blob_sha": "a03ce349f2751bfbee23df0857dd510ace9ee6e5",
+      "requirement": "PATH_AND_REQUIREMENT_LEDGER_NONLOSS_REMAINS_MANDATORY"
+    }
+  },
+  "specification_time_observation": {
+    "coordinating_pr": 914,
+    "coordinating_pr_head_refreshed": true,
+    "coordinating_pr_head": "8ce9fe748901766b6cfee73ca1c17895574b1ea1",
+    "coordinating_pr_base_ref": "main",
+    "coordinating_pr_base_sha": "26fc1403bfbc0a867371d2020c995d0c4e50c28c",
+    "coordinating_pr_open_unmerged": true,
+    "coordinating_pr_mergeable_state": "clean",
+    "source_pr_heads_refreshed": {
+      "900": "fc51d5382d1aaa37aaf8a1a71ecef2a4d454a0ec",
+      "901": "06f69b453c6c2f56cfddbff1ec83547bb24bc447",
+      "908": "14129a5595bb0eb03bc166ae9b46e04498357dc7",
+      "917": "5d85f49f5168be55804dde0336c1b1e976d9b4ac",
+      "918": "ac611d4f69216e0cd0c5f6b6bfd32588b484faa8",
+      "921": "5c7a1150cb9ed3fb65ffd6909807e62f019169c8"
+    },
+    "source_base_observations": {
+      "900": {"base_ref": "main", "base_sha": "41d194d2a319408cf0c44a8cf503134ea90ed57e"},
+      "901": {"base_ref": "main", "base_sha": "41d194d2a319408cf0c44a8cf503134ea90ed57e"},
+      "908": {"base_ref": "main", "base_sha": "5a44bac2f6f0ec063b0acb7709b69b0afcb08171"},
+      "917": {"base_ref": "main", "base_sha": "fe626f78d932f33749acc95bc13d66483c1440a1"},
+      "918": {"base_ref": "feature/ide-project-artificial-limits-repair-20261114", "base_sha": "5d85f49f5168be55804dde0336c1b1e976d9b4ac"},
+      "921": {"base_ref": "dev/pass220-runtime-os-webgl-v147-native-integration", "base_sha": "14129a5595bb0eb03bc166ae9b46e04498357dc7"}
+    },
+    "fresh_full_g0_g1_census_performed": false,
+    "exact_current_main_for_candidate_established": false,
+    "historical_stale_refs_cleared": false,
+    "clean_mergeability_is_semantic_or_release_evidence": false
+  },
+  "requirements": [
+    {
+      "id": "SOR-R1",
+      "requirement": "Bind composition and receipts to the exact reviewed heads and blobs in this artifact. Refresh every source and base immediately before composition; any movement invalidates the affected disposition, order, after-identity and validation binding.",
+      "prohibits": "Reusing this scoped review as current evidence after source, base, dependency or disposition movement."
+    },
+    {
+      "id": "SOR-R2",
+      "requirement": "Treat each semantic_assessment below as a composition instruction only. Keep its conflict receipt UNRESOLVED until a real integration commit, complete before/after identities, non-loss coverage, required reviews and successful exact-integration-head tests exist.",
+      "prohibits": "Converting source-level equivalence, additive compatibility or repair-successor identification into resolved integration credit."
+    },
+    {
+      "id": "SOR-R3",
+      "requirement": "For PR #914/#917, preserve PR #914's existing eligibility repair, admin-source-stream behavior and exact eligibility test while adding or explicitly reconciling PR #917's scope/evidence documentation. Do not restore MAX_PROJECT_FILES, MAX_PROJECT_BYTES or their synthetic rejection codes.",
+      "prohibits": "Dropping nonoverlapping PR #914 behavior or treating source/test equivalence as documentation and successor coverage."
+    },
+    {
+      "id": "SOR-R4",
+      "requirement": "Apply the 918-to-917 dependency in parent-before-dependent order. Compose PR #918's ZIP64 behavior only after the PR #917 eligibility baseline is represented, preserving classic ZIP output for small archives, deterministic stored bytes, UTF-8 paths, CRC32, traversal and duplicate rejection, exact 64-bit fields and independent-reader verification.",
+      "prohibits": "Claiming streaming, file-backed construction, unbounded browser memory or tested greater-than-4-GiB archives from ZIP64 support or the 65,536-entry fixture."
+    },
+    {
+      "id": "SOR-R5",
+      "requirement": "For PR #900/#901, preserve PR #900's USE_INSTANCING_COLOR shader guard and separate capture/workflow evidence, plus PR #901's additive optional RGB partition physics, controls, tests and workflow. PR #901 carries the guard on the shared particle path, but selecting one blob alone does not discharge either PR's nonoverlapping obligations.",
+      "prohibits": "Enabling RGB clustering or recoloring by default, removing inherited HNAN/acceleration/physics behavior, or treating the browser experiment as VM81 admission, canonical mutation or Hash72 append authority."
+    },
+    {
+      "id": "SOR-R6",
+      "requirement": "Compose PR #908 before PR #921. Preserve every nonoverlapping PR #908 capability, then use PR #921's repaired versions of the two shared Module194 Python paths and preserve every nonoverlapping PR #921 adapter, topology, checkpoint, receipt-verification, test and workflow contribution.",
+      "prohibits": "Selecting PR #908's malformed shared blobs, discarding PR #908's nonoverlapping runtime work, or treating fixture keys and candidate/read-only adapters as production authority."
+    },
+    {
+      "id": "SOR-R7",
+      "requirement": "Extend the requirement/capability and path ledgers to every changed path in PRs #900, #901, #908, #917, #918 and #921, not only the shared paths named here. Record each inclusion, equivalent coverage, supersession, deferral, block or exclusion with non-loss evidence and blocked dependents.",
+      "prohibits": "Whole-PR equivalence or non-loss claims derived solely from these focused shared-path comparisons."
+    },
+    {
+      "id": "SOR-R8",
+      "requirement": "Review frozen/canonical/security/authority impact for every composition step. Preserve singleton VM81 admission, Hash72-before-Hash216, Lane 5 native computation, native rejection, signed environmental admission and all frozen authorities.",
+      "prohibits": "Fixture promotion, browser token issuance, capability tokens in URLs, bodies, saved projects or logs, duplicate runtime/receipt authorities, native-rejection bypass or frozen-history rewrite."
+    },
+    {
+      "id": "SOR-R9",
+      "requirement": "Create one real immutable integration commit on a new integration branch from the refreshed exact main. Record parent, tree, source provenance, composition operation and resulting after-blob/tree identities; update the cumulative candidate manifest without using a hypothetical merge-tree OID as a candidate commit.",
+      "prohibits": "Mutating source branches, committing directly to main, force-pushing or claiming candidate_composed without the complete manifest."
+    },
+    {
+      "id": "SOR-R10",
+      "requirement": "Run focused tests against the exact integration commit and record run, job, conclusion and commit identity. Include eligibility and admin-source-stream tests, ZIP64 independent-reader verification, particle static/syntax and applicable browser/frame/source-integrity checks, Module194 Python and JavaScript tests, and all affected native/frozen/security checks.",
+      "prohibits": "Counting skipped, queued, stale, failed, unbound or unrelated checks as successful exact-head evidence."
+    },
+    {
+      "id": "SOR-R11",
+      "requirement": "Emit one parent-conformant conflict receipt per recorded overlap. RESOLVED_FOCUSED_VALIDATION_PASSED requires preserved requirement/capability IDs, nonoverlapping behavior disposition, residual risk, frozen/canonical and security/authority review, review authority and passing focused jobs bound to the integration commit.",
+      "prohibits": "Using RESOLVED_VALIDATION_PENDING, semantic assessment alone or green source-PR history to close G2."
+    },
+    {
+      "id": "SOR-R12",
+      "requirement": "Keep the five previously verified focused repair surfaces intact unless new exact-head evidence falsifies them. This artifact addresses only the three scoped overlaps and directly bound successor/non-loss gaps.",
+      "prohibits": "Reopening completed focused repairs merely because cumulative G0-G6 obligations remain open."
+    }
+  ],
+  "semantic_dispositions": [
+    {
+      "conflict_id": "G2-SO-001-PR914-PR917-PROJECT-LIFECYCLE",
+      "entry_ids": ["PR:000914", "PR:000917"],
+      "exact_source_heads": {
+        "PR:000914": "8ce9fe748901766b6cfee73ca1c17895574b1ea1",
+        "PR:000917": "5d85f49f5168be55804dde0336c1b1e976d9b4ac"
+      },
+      "paths_or_requirement_ids": [
+        "applications/holofractal_harmonizer/src/project-lifecycle.mjs",
+        "IDE_PROJECT_ELIGIBILITY_NONLOSS",
+        "ZIP64_SUCCESSOR_DEPENDENCY_918_REQUIRES_917"
+      ],
+      "before_blob_identities": {
+        "pr914_project_lifecycle": "6998e3a5617efa40c6bd3bf16672ec1271891f4a",
+        "pr917_project_lifecycle": "7ed20a053685741718179bfb6be055c1c12c4b97",
+        "shared_exact_project_eligibility_test": "bd8ce9310ba441fb5429975c78afa796ecf67662",
+        "pr914_current_eligibility_workflow": "e926ae5d0a4f6e0785f15f6de6fbc09176bde725",
+        "pr917_eligibility_documentation": "66ab7c310e7180db5d5f5bca61d67cd9579d72a8",
+        "pr914_project_zip": "97cd719307a623e21b7778918b1c2226bd15330e",
+        "pr918_project_zip": "862e675a2e23e8523e799be21e8ed9c5401e83bd"
+      },
+      "semantic_assessment": "PR914_CONTAINS_REQUIREMENT_EQUIVALENT_ELIGIBILITY_CORE_AND_EXACT_TEST__NO_INCOMPATIBLE_REQUIREMENT_FOUND_ON_SHARED_PATH__DOCUMENTATION_AND_PR918_SUCCESSOR_REMAIN_UNINTEGRATED",
+      "observed_coverage": {
+        "empty_files_and_targets_validation_present_in_both": true,
+        "arbitrary_file_count_and_source_byte_gates_absent_from_pr914": true,
+        "pr914_admin_source_stream_behavior_must_survive": true,
+        "pr917_documentation_path": "docs/pass220/HHS_VISUAL_IDE_PROJECT_ELIGIBILITY_BOUNDARY_REPAIR.md",
+        "pr917_documentation_present_in_pr914": false,
+        "pr918_base_equals_pr917_head": true,
+        "pr914_project_zip_remains_classic_zip_with_65535_entry_guard": true,
+        "zip64_test_workflow_and_documentation_present_in_pr914": false
+      },
+      "resolution_operation": "MANUAL_REQUIREMENT_PRESERVING_RESOLUTION",
+      "required_composition": [
+        "Retain PR #914 project-lifecycle behavior including admin-source-stream integration and eligibility validation.",
+        "Preserve or requirement-equivalently reconcile PR #917 documentation without fabricated history or evidence.",
+        "Compose PR #918 after PR #917, including its source, test, workflow and documentation obligations.",
+        "Record explicit before/after blob identities for project-lifecycle, project-zip, tests, workflows and documentation."
+      ],
+      "nonoverlapping_behavior_disposition": "PRESERVE_ALL_PR914_ADMIN_SOURCE_STREAM_AND_PR917_PR918_NONOVERLAPPING_REQUIREMENTS_PENDING_FULL_PATH_LEDGER",
+      "after_blob_or_tree_identities": "REQUIRED_AT_REAL_INTEGRATION_COMMIT",
+      "integration_commit": null,
+      "focused_test_receipts": [],
+      "status": "UNRESOLVED"
+    },
+    {
+      "conflict_id": "G2-SO-002-PR900-PR901-PARTICLE-SIMULATION",
+      "entry_ids": ["PR:000900", "PR:000901", "PR:000914"],
+      "exact_source_heads": {
+        "PR:000900": "fc51d5382d1aaa37aaf8a1a71ecef2a4d454a0ec",
+        "PR:000901": "06f69b453c6c2f56cfddbff1ec83547bb24bc447",
+        "PR:000914": "8ce9fe748901766b6cfee73ca1c17895574b1ea1"
+      },
+      "paths_or_requirement_ids": [
+        "examples/ParticleSimulation.html",
+        "INSTANCING_COLOR_SHADER_GUARD",
+        "I090_OPTIONAL_RGB_PARTITION_EXPERIMENT",
+        "PR900_FRAME_CAPTURE_WORKFLOW_AND_ASSETS"
+      ],
+      "before_blob_identities": {
+        "pr914_particle": {
+          "blob_sha": "dca15250c07863f9a3bdc9966a84db34eb8e5405",
+          "bytes": 1039523,
+          "sha256": "5453c29dc6e3e43966cca3ef18139522941e4c1a554d48a9c37d852c5c0e648b"
+        },
+        "pr900_particle": {
+          "blob_sha": "2b8f445b8982a9b37e7f8856d8f9471d9efc6fa8",
+          "bytes": 1039617,
+          "sha256": "534817997ffba13da8c1c99925fbdbcf7ed1e2516669514bc80bac47f55d824c"
+        },
+        "pr901_particle": {
+          "blob_sha": "951d67b2c978542e80ad7da4744d756cdffac75b",
+          "bytes": 1044732,
+          "sha256": "f87488ab2320854dbaade5266ffd6afeb7a1c856422826abd2d2c84d57754faf"
+        }
+      },
+      "semantic_assessment": "PR901_ADDITIVELY_CARRIES_PR900_SHADER_GUARD_PLUS_OPTIONAL_RGB_BEHAVIOR__CONTRIBUTIONS_ARE_COMPATIBLE__PR914_SHARED_PATH_CONTAINS_NEITHER",
+      "observed_coverage": {
+        "pr900_guard_requires_instance_color_only_under_use_instancing_color": true,
+        "pr914_actual_vtint_instance_color_site_unguarded": true,
+        "pr901_contains_pr900_guard": true,
+        "pr901_rgb_partition_controls_default_disabled": true,
+        "pr901_particle_count": 10368,
+        "pr901_contiguous_quadrant_size": 2592,
+        "pr901_hash72_append_performed": false,
+        "pr901_canonical_mutation_authority": false,
+        "pr914_rgb_partition_and_controls_present": false,
+        "pr914_particle_matches_pr908_and_pr921_particle_blob": true,
+        "shared_path_observation_covers_pr900_pr901_other_assets": false
+      },
+      "resolution_operation": "MANUAL_REQUIREMENT_PRESERVING_RESOLUTION",
+      "required_composition": [
+        "Integrate the guarded shader behavior and PR #900's separate frame-analysis workflow, benchmark/capture modifications and required evidence.",
+        "Integrate PR #901's RGB partition experiment and its tests/workflow while retaining default-disabled behavior and inherited physics/HNAN boundaries.",
+        "Verify baseline/default behavior and opt-in enabled behavior independently; record source-integrity and applicable dynamic frame receipts.",
+        "Do not infer V139 cumulative-alpha content, chase-camera views, monochrome channels, native admission or production evidence from these source changes."
+      ],
+      "nonoverlapping_behavior_disposition": "PRESERVE_BOTH_PRS_COMPLETE_NONOVERLAPPING_ASSETS_AND_REQUIREMENTS_PENDING_FULL_PATH_LEDGER",
+      "after_blob_or_tree_identities": "REQUIRED_AT_REAL_INTEGRATION_COMMIT",
+      "integration_commit": null,
+      "focused_test_receipts": [],
+      "status": "UNRESOLVED"
+    },
+    {
+      "conflict_id": "G2-SO-003-PR908-PR921-MODULE194-REPAIR-SUCCESSION",
+      "entry_ids": ["PR:000908", "PR:000921", "PR:000914"],
+      "exact_source_heads": {
+        "PR:000908": "14129a5595bb0eb03bc166ae9b46e04498357dc7",
+        "PR:000921": "5c7a1150cb9ed3fb65ffd6909807e62f019169c8",
+        "PR:000914": "8ce9fe748901766b6cfee73ca1c17895574b1ea1"
+      },
+      "paths_or_requirement_ids": [
+        "hhs_runtime/hhs_pass220_remote_ref_tree_reconciliation_v1.py",
+        "tests/pass220/test_hhs_pass220_v162_module194_ordered_hnan_native_boundary_v1.py",
+        "ORDERED_DEPENDENCY_921_REQUIRES_908",
+        "MODULE194_READ_ONLY_CANDIDATE_AUTHORITY_BOUNDARY"
+      ],
+      "before_blob_identities": {
+        "pr908_remote_ref_tree_reconciliation": "6adfe55322e1eb80ad3525beb7683880f9ba1132",
+        "pr921_remote_ref_tree_reconciliation": "b3c1af16e3e002dbee1fd74d3343181cc8524d4c",
+        "pr908_ordered_hnan_native_boundary_test": "d70fb4e3b71fd41e0ba3963e90cc4fc7cec4b10a",
+        "pr921_ordered_hnan_native_boundary_test": "c55ee912cb4a2ac176c3c394b238ca93a99da90b"
+      },
+      "semantic_assessment": "PR921_IS_DEPENDENT_REPAIR_SUCCESSOR_FOR_BOTH_SHARED_PATHS__ORDERED_REPLACEMENT_WITH_NONOVERLAP_PRESERVATION_REQUIRED__BOTH_PATHS_ABSENT_FROM_PR914",
+      "observed_coverage": {
+        "pr921_base_equals_pr908_head": true,
+        "required_order": [908, 921],
+        "literal_escaped_newline_defects_repaired_in_pr921_shared_blobs": true,
+        "pr908_nonoverlapping_capabilities_may_be_dropped": false,
+        "pr921_nonoverlapping_adapters_topology_checkpoints_tests_workflow_must_survive": true,
+        "shared_paths_present_in_pr914": false,
+        "signed_receipt_adapter_mints_native_receipt": false,
+        "fixture_or_test_keys_are_production_authority": false
+      },
+      "resolution_operation": "APPLY_VERIFIED_REPLACEMENT_AND_PRESERVE_NONOVERLAP",
+      "required_composition": [
+        "Apply all eligible PR #908 contributions first with complete provenance and requirement mapping.",
+        "At the PR #921 step, use PR #921's repaired blob for each shared path and retain every nonoverlapping PR #908 and PR #921 contribution.",
+        "Keep Module194 observation, graph, topology, QPV checkpoint and signed environmental VM81 verification candidate/read-only until actual trusted producers and acceptance evidence exist.",
+        "Run exact-integration-head Python source/test validation, Module194 JavaScript tests, source integrity and all affected native/security/frozen checks."
+      ],
+      "nonoverlapping_behavior_disposition": "PRESERVE_COMPLETE_PR908_BASE_THEN_PR921_SUCCESSOR_WITHOUT_CAPABILITY_OR_AUTHORITY_LOSS",
+      "after_blob_or_tree_identities": "REQUIRED_AT_REAL_INTEGRATION_COMMIT",
+      "integration_commit": null,
+      "focused_test_receipts": [],
+      "status": "UNRESOLVED"
+    }
+  ],
+  "dependency_obligations": [
+    {
+      "dependent_pr": 918,
+      "required_parent_pr": 917,
+      "topological_order": [917, 918],
+      "evidence": "PR918_EXACT_BASE_EQUALS_PR917_EXACT_HEAD",
+      "status": "PRESERVED_NOT_YET_COMPOSED"
+    },
+    {
+      "dependent_pr": 921,
+      "required_parent_pr": 908,
+      "topological_order": [908, 921],
+      "evidence": "PR921_EXACT_BASE_EQUALS_PR908_EXACT_HEAD",
+      "status": "PRESERVED_NOT_YET_COMPOSED"
+    }
+  ],
+  "resolved_receipt_acceptance": {
+    "required_fields": [
+      "conflict_id",
+      "entry_ids",
+      "exact_source_heads",
+      "paths_or_requirement_ids",
+      "before_blob_or_tree_identities",
+      "after_blob_or_tree_identities",
+      "integration_commit",
+      "integration_parent_and_tree",
+      "preserved_requirement_ids",
+      "preserved_capability_ids",
+      "nonoverlapping_behavior_disposition",
+      "exclusions_with_non_loss_records",
+      "frozen_and_canonical_review",
+      "security_and_authority_review",
+      "focused_test_receipts",
+      "residual_risk",
+      "review_authority",
+      "status"
+    ],
+    "successful_jobs_must_bind_exact_integration_commit": true,
+    "resolved_validation_pending_closes_overlap": false,
+    "independent_review_required_before_g2_completion": true
+  },
+  "current_boundary": {
+    "scoped_overlap_events": 3,
+    "semantic_dispositions_specified": 3,
+    "resolved_focused_validation_passed_receipts": 0,
+    "semantic_resolutions_completed": 0,
+    "g0_gate_passed": false,
+    "g1_complete": false,
+    "g2_complete": false,
+    "candidate_composed": false,
+    "integrated_validated": false,
+    "main_merge": "NOT_PERFORMED",
+    "production_deploy": "NOT_PERFORMED",
+    "implementation_next": "SEPARATE_AGENT_REFRESHES_COMPLETE_G0_G1_GRAPH_COMPOSES_REAL_CANDIDATE_AND_BINDS_EXACT_HEAD_RECEIPTS"
+  },
+  "non_authorization": {
+    "three_scoped_dispositions_constitute_full_census": false,
+    "three_scoped_dispositions_constitute_corpus_nonloss": false,
+    "candidate_composition_authorized_on_historical_main": false,
+    "alternate_vm81_hash72_hash216_or_receipt_authority_authorized": false,
+    "native_rejection_bypass_authorized": false,
+    "force_push_or_frozen_history_rewrite_authorized": false,
+    "fixture_or_genesis_parent_reclassified_as_production_authority": false,
+    "main_merge_authorized": false,
+    "production_deploy_authorized": false
+  }
+}

@@ -89,6 +89,7 @@ jobs:
       - name: Compile cumulative exact and inherited hydration substrates
         run: |
           mkdir -p /tmp/pass219-orthogonal-1-21
+          bash tools/pass219/build_exact_abi_link_support.sh "$RUNNER_TEMP/exact-support" cell-wall-only
           gcc -O2 -std=c11 -Wall -Wextra -Werror -pedantic \
             -Ihhs_runtime/include \
             -c hhs_runtime/c/hhs_runtime_exact_abi.c \
@@ -120,7 +121,7 @@ jobs:
             /tmp/pass219-orthogonal-1-21/pass188.o \
             /tmp/pass219-orthogonal-1-21/pass188-x86.o \
             /tmp/pass219-orthogonal-1-21/pass189.o \
-            -o /tmp/pass219-orthogonal-1-21/test-membrane
+            "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219-orthogonal-1-21/test-membrane
           /tmp/pass219-orthogonal-1-21/test-membrane
 
       - name: Prove every glyph lane retains the full verbatim program
@@ -139,11 +140,11 @@ jobs:
             -Ihhs_runtime/include \
             tests/pass219/test_pass219_monolithic_constraint_abi_1_20.c \
             /tmp/pass219-orthogonal-1-21/exact.o \
-            -o /tmp/pass219-orthogonal-1-21/test-monolithic
+            "/tmp/pass219-orthogonal-1-21/hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219-orthogonal-1-21/test-monolithic
           /tmp/pass219-orthogonal-1-21/test-monolithic
           gcc -O2 -std=c11 -Wall -Wextra -Werror -pedantic \
             -Ihhs_runtime/include \
             tests/pass219/test_pass219_octonion_runtime_1_19.c \
             /tmp/pass219-orthogonal-1-21/exact.o \
-            -o /tmp/pass219-orthogonal-1-21/test-octonion
+            "/tmp/pass219-orthogonal-1-21/hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219-orthogonal-1-21/test-octonion
           /tmp/pass219-orthogonal-1-21/test-octonion

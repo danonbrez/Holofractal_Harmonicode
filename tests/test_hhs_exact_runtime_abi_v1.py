@@ -15,6 +15,18 @@ from hhs_runtime.pass175.x86_64 import ExactX86Decoder
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def _exact_link_support(temp: Path) -> list[str]:
+    subprocess.run(
+        ["bash", "tools/pass219/build_exact_abi_link_support.sh", str(temp), "full"],
+        cwd=ROOT, check=True,
+    )
+    return [
+        str(temp / "hhs_hash216.o"),
+        str(temp / "hhs_pass219_vm81_pqc_cell_wall.o"),
+        "-lcrypto", "-lstdc++", "-pthread", "-lm",
+    ]
+
+
 def test_exact_abi_self_validation_and_descriptor() -> None:
     assert HHSExactRuntimeBridge.validate()
     descriptor = HHSExactRuntimeBridge.descriptor()
@@ -128,6 +140,7 @@ def test_pass219_i119_pass205_binding_and_membrane_conformance() -> None:
     env["PYTHONPATH"] = str(ROOT)
     with tempfile.TemporaryDirectory(prefix="hhs-i119-") as temp_dir:
         temp = Path(temp_dir)
+        support = _exact_link_support(temp)
         exact_obj = temp / "exact.o"
         c_bin = temp / "pass205-c"
         cpp_bin = temp / "pass205-cpp"
@@ -145,7 +158,7 @@ def test_pass219_i119_pass205_binding_and_membrane_conformance() -> None:
             [
                 "gcc", "-std=c11", "-Wall", "-Wextra", "-Werror", "-pedantic",
                 "-Ihhs_runtime/include", "tests/pass219/test_pass219_inherited_pass205_1_19.c",
-                str(exact_obj), "-o", str(c_bin),
+                str(exact_obj), *support, "-o", str(c_bin),
             ],
             cwd=ROOT,
             check=True,
@@ -156,7 +169,7 @@ def test_pass219_i119_pass205_binding_and_membrane_conformance() -> None:
             [
                 "g++", "-std=c++17", "-Wall", "-Wextra", "-Werror", "-pedantic",
                 "-Ihhs_runtime/include", "tests/pass219/test_pass219_inherited_pass205_1_19.cpp",
-                str(exact_obj), "-o", str(cpp_bin),
+                str(exact_obj), *support, "-o", str(cpp_bin),
             ],
             cwd=ROOT,
             check=True,
@@ -176,6 +189,7 @@ def test_pass219_i120_pass204_binding_and_membrane_conformance() -> None:
     env["PYTHONPATH"] = str(ROOT)
     with tempfile.TemporaryDirectory(prefix="hhs-i120-") as temp_dir:
         temp = Path(temp_dir)
+        support = _exact_link_support(temp)
         exact_obj = temp / "exact.o"
         c_bin = temp / "pass204-c"
         cpp_bin = temp / "pass204-cpp"
@@ -193,7 +207,7 @@ def test_pass219_i120_pass204_binding_and_membrane_conformance() -> None:
             [
                 "gcc", "-std=c11", "-Wall", "-Wextra", "-Werror", "-pedantic",
                 "-Ihhs_runtime/include", "tests/pass219/test_pass219_inherited_pass204_1_20.c",
-                str(exact_obj), "-o", str(c_bin),
+                str(exact_obj), *support, "-o", str(c_bin),
             ],
             cwd=ROOT,
             check=True,
@@ -204,7 +218,7 @@ def test_pass219_i120_pass204_binding_and_membrane_conformance() -> None:
             [
                 "g++", "-std=c++17", "-Wall", "-Wextra", "-Werror", "-pedantic",
                 "-Ihhs_runtime/include", "tests/pass219/test_pass219_inherited_pass204_1_20.cpp",
-                str(exact_obj), "-o", str(cpp_bin),
+                str(exact_obj), *support, "-o", str(cpp_bin),
             ],
             cwd=ROOT,
             check=True,
@@ -224,6 +238,7 @@ def test_pass219_i121_pass203_binding_and_membrane_conformance() -> None:
     env["PYTHONPATH"] = str(ROOT)
     with tempfile.TemporaryDirectory(prefix="hhs-i121-") as temp_dir:
         temp = Path(temp_dir)
+        support = _exact_link_support(temp)
         exact_obj = temp / "exact.o"
         c_bin = temp / "pass203-c"
         cpp_bin = temp / "pass203-cpp"
@@ -238,7 +253,7 @@ def test_pass219_i121_pass203_binding_and_membrane_conformance() -> None:
             [
                 "gcc", "-std=c11", "-Wall", "-Wextra", "-Werror", "-pedantic",
                 "-Ihhs_runtime/include", "tests/pass219/test_pass219_inherited_pass203_1_21.c",
-                str(exact_obj), "-o", str(c_bin),
+                str(exact_obj), *support, "-o", str(c_bin),
             ], cwd=ROOT, check=True, env=env,
         )
         subprocess.run([str(c_bin)], cwd=ROOT, check=True, env=env)
@@ -246,7 +261,7 @@ def test_pass219_i121_pass203_binding_and_membrane_conformance() -> None:
             [
                 "g++", "-std=c++17", "-Wall", "-Wextra", "-Werror", "-pedantic",
                 "-Ihhs_runtime/include", "tests/pass219/test_pass219_inherited_pass203_1_21.cpp",
-                str(exact_obj), "-o", str(cpp_bin),
+                str(exact_obj), *support, "-o", str(cpp_bin),
             ], cwd=ROOT, check=True, env=env,
         )
         subprocess.run([str(cpp_bin)], cwd=ROOT, check=True, env=env)
@@ -261,6 +276,7 @@ def test_pass219_i122_pass202_binding_and_membrane_conformance() -> None:
     env["PYTHONPATH"] = str(ROOT)
     with tempfile.TemporaryDirectory(prefix="hhs-i122-") as temp_dir:
         temp = Path(temp_dir)
+        support = _exact_link_support(temp)
         exact_obj = temp / "exact.o"
         c_bin = temp / "pass202-c"
         cpp_bin = temp / "pass202-cpp"
@@ -275,7 +291,7 @@ def test_pass219_i122_pass202_binding_and_membrane_conformance() -> None:
             [
                 "gcc", "-std=c11", "-Wall", "-Wextra", "-Werror", "-pedantic",
                 "-Ihhs_runtime/include", "tests/pass219/test_pass219_inherited_pass202_1_22.c",
-                str(exact_obj), "-o", str(c_bin),
+                str(exact_obj), *support, "-o", str(c_bin),
             ], cwd=ROOT, check=True, env=env,
         )
         subprocess.run([str(c_bin)], cwd=ROOT, check=True, env=env)
@@ -283,7 +299,7 @@ def test_pass219_i122_pass202_binding_and_membrane_conformance() -> None:
             [
                 "g++", "-std=c++17", "-Wall", "-Wextra", "-Werror", "-pedantic",
                 "-Ihhs_runtime/include", "tests/pass219/test_pass219_inherited_pass202_1_22.cpp",
-                str(exact_obj), "-o", str(cpp_bin),
+                str(exact_obj), *support, "-o", str(cpp_bin),
             ], cwd=ROOT, check=True, env=env,
         )
         subprocess.run([str(cpp_bin)], cwd=ROOT, check=True, env=env)
@@ -298,6 +314,7 @@ def test_pass219_i123_pass201_binding_and_membrane_conformance() -> None:
     env["PYTHONPATH"] = str(ROOT)
     with tempfile.TemporaryDirectory(prefix="hhs-i123-") as temp_dir:
         temp = Path(temp_dir)
+        support = _exact_link_support(temp)
         exact_obj = temp / "exact.o"
         c_bin = temp / "pass201-c"
         cpp_bin = temp / "pass201-cpp"
@@ -312,7 +329,7 @@ def test_pass219_i123_pass201_binding_and_membrane_conformance() -> None:
             [
                 "gcc", "-std=c11", "-Wall", "-Wextra", "-Werror", "-pedantic",
                 "-Ihhs_runtime/include", "tests/pass219/test_pass219_inherited_pass201_1_23.c",
-                str(exact_obj), "-o", str(c_bin),
+                str(exact_obj), *support, "-o", str(c_bin),
             ], cwd=ROOT, check=True, env=env,
         )
         subprocess.run([str(c_bin)], cwd=ROOT, check=True, env=env)
@@ -320,7 +337,7 @@ def test_pass219_i123_pass201_binding_and_membrane_conformance() -> None:
             [
                 "g++", "-std=c++17", "-Wall", "-Wextra", "-Werror", "-pedantic",
                 "-Ihhs_runtime/include", "tests/pass219/test_pass219_inherited_pass201_1_23.cpp",
-                str(exact_obj), "-o", str(cpp_bin),
+                str(exact_obj), *support, "-o", str(cpp_bin),
             ], cwd=ROOT, check=True, env=env,
         )
         subprocess.run([str(cpp_bin)], cwd=ROOT, check=True, env=env)
@@ -335,6 +352,7 @@ def test_pass219_i124_pass200c_binding_and_membrane_conformance() -> None:
     env["PYTHONPATH"] = str(ROOT)
     with tempfile.TemporaryDirectory(prefix="hhs-i124-") as temp_dir:
         temp = Path(temp_dir)
+        support = _exact_link_support(temp)
         exact_obj = temp / "exact.o"
         c_bin = temp / "pass200c-c"
         cpp_bin = temp / "pass200c-cpp"
@@ -349,7 +367,7 @@ def test_pass219_i124_pass200c_binding_and_membrane_conformance() -> None:
             [
                 "gcc", "-std=c11", "-Wall", "-Wextra", "-Werror", "-pedantic",
                 "-Ihhs_runtime/include", "tests/pass219/test_pass219_inherited_pass200c_1_24.c",
-                str(exact_obj), "-o", str(c_bin),
+                str(exact_obj), *support, "-o", str(c_bin),
             ], cwd=ROOT, check=True, env=env,
         )
         subprocess.run([str(c_bin)], cwd=ROOT, check=True, env=env)
@@ -357,7 +375,7 @@ def test_pass219_i124_pass200c_binding_and_membrane_conformance() -> None:
             [
                 "g++", "-std=c++17", "-Wall", "-Wextra", "-Werror", "-pedantic",
                 "-Ihhs_runtime/include", "tests/pass219/test_pass219_inherited_pass200c_1_24.cpp",
-                str(exact_obj), "-o", str(cpp_bin),
+                str(exact_obj), *support, "-o", str(cpp_bin),
             ], cwd=ROOT, check=True, env=env,
         )
         subprocess.run([str(cpp_bin)], cwd=ROOT, check=True, env=env)

@@ -117,6 +117,18 @@ def _compile_and_run(
     if compiler is None:
         pytest.skip("C compiler unavailable")
     binary = tmp_path / source.stem
+    support = ["-lcrypto"] if implementation == ROOT / "hhs_runtime/src/hhs_hash216.c" else []
+    if implementation == ROOT / "hhs_runtime/c/hhs_runtime_abi.c":
+        subprocess.run(
+            ["bash", "tools/pass219/build_exact_abi_link_support.sh", str(tmp_path), "full"],
+            cwd=ROOT,
+            check=True,
+        )
+        support = [
+            str(tmp_path / "hhs_hash216.o"),
+            str(tmp_path / "hhs_pass219_vm81_pqc_cell_wall.o"),
+            "-lcrypto", "-lstdc++", "-pthread",
+        ]
     command = [
         compiler,
         "-std=c11",
@@ -124,8 +136,10 @@ def _compile_and_run(
         "-Wall",
         "-Wextra",
         f"-I{include_dir}",
+        f"-I{ROOT / 'hhs_runtime/include'}",
         str(source),
         str(implementation),
+        *support,
         "-lm",
         "-o",
         str(binary),

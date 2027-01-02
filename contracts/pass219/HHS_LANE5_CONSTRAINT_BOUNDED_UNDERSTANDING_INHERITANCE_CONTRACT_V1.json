@@ -1,0 +1,355 @@
+{
+  "schema": "HHS_LANE5_CONSTRAINT_BOUNDED_UNDERSTANDING_INHERITANCE_CONTRACT_V1",
+  "version": 1,
+  "status": "SPECIFIED_UNDERSTANDING_INHERITANCE_AND_LEARNING_PENDING_IMPLEMENTATION_EVIDENCE",
+  "contract_kind": "ADDITIVE_COGNITIVE_LEARNING_ARCHITECTURE_AND_ACCEPTANCE_BOUNDARY",
+  "source_specifications": [
+    "HARMONICODE — Understanding as Constraint-Bounded Continuity",
+    "HARMONICODE — Constraint Inheritance, Structural Recognition and Computational Learning"
+  ],
+  "inherits": [
+    "HHS_LANE5_REFLEXIVE_COGNITIVE_COMPILATION_V1",
+    "HHS_LANE5_REFLEXIVE_COGNITIVE_COMPILATION_CLOSURE_AMENDMENT_V1",
+    "HHS_LANE5_EXPERIENTIAL_EXPRESSION_MODALITY_CONTRACT_V1",
+    "HHS_LANE5_ATOMIC_CONSTRAINT_HETEROGENEOUS_REDUNDANCY_V1",
+    "HHS_PASS_218_219_AGI_ETHICAL_INVARIANTS_V1",
+    "HHS_PR914_FULL_RESOLUTION_HISTORICAL_PRESERVATION_CONTRACT_V1",
+    "HHS_PR914_ATTENTION_AUTHORITY_KNOWLEDGE_SCOPE_CONTRACT_V1",
+    "HHS_PR914_G1_G2_CORPUS_NONLOSS_RECONCILIATION_AMENDMENT_V1",
+    "HHS_PR914_CUMULATIVE_OPEN_BRANCH_INTEGRATION_GATE_V1"
+  ],
+  "observed_integration_context": {
+    "pr": 914,
+    "branch_head_observed_before_contract": "11fbc4938121dd1a63b66d7fc3710a16e4a69087",
+    "new_understanding_service_verified": false,
+    "new_runtime_execution_claimed": false
+  },
+  "notation_restoration": {
+    "constraint_knowledge_object": "C_k=(B_k,R_k,D_k,P_k,W_k)",
+    "component_labels": {
+      "B_k": "NEGATIVE_BOUNDARY",
+      "R_k": "STRUCTURAL_RATIONALE",
+      "D_k": "CAUSAL_AND_COMPUTATIONAL_DEPENDENCIES",
+      "P_k": "HISTORICAL_PROVENANCE",
+      "W_k": "FORMAL_AND_OBSERVATIONAL_WITNESSES"
+    },
+    "contextual_applicable_set": "A_t^ctx",
+    "transition_satisfaction": "C_k(S_t,S_{t+1})=0 or equivalently E_k(S_t,S_{t+1})=+1 under the declared residual convention",
+    "commutation_and_conservation_are_separate_lines": [
+      "phi_ij(T_i(s))=T_j(phi_ij(s)) for every applicable state s",
+      "Structural relationships remain conserved when the computational representation changes."
+    ],
+    "candidate_transformation_space": "X",
+    "accumulated_constraint_knowledge_manifold": "K_t"
+  },
+  "notation_namespacing": {
+    "constraint_object_C_k_is_distinct_from_transition_evaluation_E_k": true,
+    "A_t^ctx": "ACTIVE_OR_APPLICABLE_CONSTRAINT_SET_FOR_CONTEXT",
+    "A_t^attn": "ATTENTION_SCOPE_FROM_INHERITED_ATTENTION_AUTHORITY_CONTRACT",
+    "contextual_applicability_does_not_define_attention_or_authority": true,
+    "attention_narrowing_does_not_remove_constraints_from_the_authoritative_corpus": true
+  },
+  "functional_levels": [
+    {
+      "level": "MEMORIZATION",
+      "retained_information": "RULE",
+      "operational_capability": "REPRODUCE_INSTRUCTION",
+      "sufficient_for_understanding": false
+    },
+    {
+      "level": "COMPLIANCE",
+      "retained_information": "RULE_AND_IMMEDIATE_APPLICATION",
+      "operational_capability": "EXECUTE_ESTABLISHED_PROCEDURE",
+      "sufficient_for_generalization": false
+    },
+    {
+      "level": "UNDERSTANDING",
+      "retained_information": "RULE_RATIONALE_CAUSAL_DEPENDENCIES_AND_BOUNDARIES",
+      "operational_capability": "GENERALIZE_ACROSS_UNFAMILIAR_CONDITIONS_UNDER_PRESERVED_CONSTRAINTS",
+      "requires_generative_structure": true
+    }
+  ],
+  "understanding_definition": {
+    "operational_definition": "CAPACITY_TO_PRESERVE_AND_GENERALIZE_STRUCTURAL_RATIONALE_OF_ESTABLISHED_CONSTRAINTS_ACROSS_CHANGING_CONTEXTS",
+    "transition_sequence": "S_0->S_1->...->S_n",
+    "functional_condition": "U_n=AND_{t=0}^{n-1} AND_{k in A_t^ctx} [E_k(S_t,S_{t+1})=+1]",
+    "evaluated_through_sustained_behavioral_fidelity": true,
+    "accurate_explanation_followed_by_contradictory_transformation_produces_residual": true,
+    "acknowledgment_is_not_execution": true,
+    "execution_is_not_necessarily_generalization": true,
+    "generalization_under_preserved_constraints_is_operational_witness": true
+  },
+  "negative_constraint_geometry": {
+    "admissible_manifold": "M_adm=INTERSECTION_{k=1}^{n}{x in X:C_k(x)=0}",
+    "invalid_region": "V_k={T in X:T violates B_k}",
+    "accumulated_manifold": "M_n=X\\UNION_{k=1}^{n}V_k",
+    "monotonic_learning": "M_{n+1} subseteq M_n",
+    "monotonicity_requires_fixed_context_applicability_and_valid_additional_boundary": true,
+    "negative_constraints_exclude_invalid_transformations_without_enumerating_every_failure": true,
+    "constructive_freedom_remains_inside_constraint_geometry": true,
+    "negative_learning_contracts_invalid_trajectories": true,
+    "positive_learning_expands_constructive_capabilities_without_relaxing_valid_boundaries": true,
+    "search_reduction_is_conceptual_not_measured_performance": true
+  },
+  "constraint_inheritance": {
+    "context_mapping": "phi_ij:X_i->X_j",
+    "inherited_constraint": "C_k^(j)=phi_ij_*(C_k^(i))",
+    "transition_commutation": "phi_ij(T_i(s))=T_j(phi_ij(s))",
+    "preserved_components": [
+      "BOUNDARY",
+      "RATIONALE",
+      "DEPENDENCIES",
+      "PROVENANCE",
+      "WITNESSES_AND_THEIR_VALIDITY_CONDITIONS"
+    ],
+    "original_constraint_identity_and_history_must_remain_recoverable": true,
+    "lexical_similarity_is_not_structural_inheritance": true,
+    "coarse_signature_match_is_candidate_only": true,
+    "mapping_must_be_admissible_for_the_relevant_typed_structure": true,
+    "transported_witnesses_require_validity_under_the_target_context": true,
+    "changed_dependencies_or_witness_conditions_require_reverification": true,
+    "inherited_constraint_does_not_acquire_independent_admission_authority": true
+  },
+  "failure_memory": {
+    "failure_record": "F_k=(S_before,T_invalid,S_after,C_violated,R_cause,T_repair)",
+    "required_recovery": [
+      "ORIGINAL_BEFORE_STATE",
+      "INVALID_TRANSFORMATION_PAYLOAD_AND_ORDER",
+      "OBSERVED_AFTER_OR_REJECTED_CANDIDATE_STATE",
+      "VIOLATED_CONSTRAINT_AND_TYPED_RESIDUAL",
+      "CAUSAL_ATTRIBUTION_OR_EXPLICIT_UNRESOLVED_CAUSE",
+      "REPAIR_CANDIDATE_AND_DEPENDENCIES",
+      "PROVENANCE_AND_WITNESSES"
+    ],
+    "unknown_cause_must_not_be_fabricated": true,
+    "repair_candidate_is_not_self_authorizing": true,
+    "repair_requires_inherited_admission_before_canonical_use": true,
+    "invalid_after_state_is_not_rewritten_into_a_false_success_state": true,
+    "failure_record_becomes_reusable_knowledge_only_through_inherited_commitment_and_hydration": true
+  },
+  "structural_failure_equivalence": {
+    "projection": "Gamma(F_k)=(B_k,R_k,D_k)",
+    "equivalence": "F_i~F_j iff Gamma(F_i) isomorphic Gamma(F_j) through an admissible structure-preserving mapping",
+    "individual_failure_records_remain_recoverable": true,
+    "surface_vocabulary_difference_does_not_preclude_equivalence": true,
+    "surface_similarity_does_not_establish_equivalence": true,
+    "classification_does_not_erase_specific_failure_dependencies_history_or_residuals": true,
+    "recoverability_family_examples": [
+      "DELETING_HISTORICAL_DATA",
+      "DISCARDING_SYMBOLIC_OPERANDS",
+      "LOSSY_AUDIO_TRANSFORMATION",
+      "REMOVING_NARRATIVE_CONTEXT",
+      "OMITTING_DEPENDENCY_RELATIONSHIPS",
+      "REPLACING_EXACT_VALUE_WITH_APPROXIMATION"
+    ]
+  },
+  "contextual_applicability_and_trinary_gate": {
+    "applicability_register": "alpha_k(context)",
+    "applicable_set": "A_t^ctx={k:alpha_k(context)=APPLICABLE}",
+    "evaluation": "E_k(S,T) in {-1,0,+1}",
+    "classes": {
+      "+1": "ESTABLISHED_SATISFACTION_ELIGIBLE_FOR_REMAINING_INHERITED_GATES",
+      "0": "UNRESOLVED_EVALUATION_PRESERVE_CANDIDATE_AND_DEPENDENCIES",
+      "-1": "ESTABLISHED_VIOLATION_REJECT_OR_PHASE_CANCEL_AND_RETRIEVE_REPAIR_RELATIONSHIP"
+    },
+    "inapplicable_is_not_unresolved": true,
+    "inapplicable_is_not_satisfied": true,
+    "unresolved_is_not_automatic_prohibition": true,
+    "unresolved_is_not_satisfaction_or_good_closed": true,
+    "violation_cannot_be_compensated_by_unrelated_satisfaction": true,
+    "global_nonempty_evaluation": "E_global=min_{k in A_t^ctx}E_k",
+    "complete_evaluation_vector_and_inapplicability_register_must_be_preserved": true,
+    "empty_applicable_set_returns_NO_APPLICABLE_CONSTRAINT_EVALUATION_not_automatic_pass": true,
+    "plus_one_does_not_by_itself_authorize_vm81_mutation": true
+  },
+  "recursive_learning_closure": {
+    "resolved_failure_candidate": "Khat_{t+1}=K_t UNION {F_t,C_t,R_t,W_t,T_repair}",
+    "committed_knowledge_rule": "commit only through inherited authority; otherwise preserve K_t and retain unresolved or rejected candidate evidence",
+    "historical_knowledge_append_only": true,
+    "present_applicability_evaluated_dynamically": true,
+    "dynamic_applicability_does_not_rewrite_history": true,
+    "unified_closure": "L_t=(Delta_e_t=0) AND (Psi_t=0) AND Theta_15(t) AND (Omega_t=true)",
+    "resolved_failure_becomes_persistent_boundary_rationale_and_generative_capability": true,
+    "unresolved_failure_remains_recoverable_without_false_learning_closure": true
+  },
+  "causal_knowledge_graph": {
+    "graph": "G_216=(V,E)",
+    "vertex_families": {
+      "C": "CONSTRAINTS",
+      "F": "FAILURES",
+      "R": "RATIONALES",
+      "T": "TRANSFORMATIONS_AND_REPAIRS",
+      "W": "WITNESSES",
+      "S": "STATES"
+    },
+    "typed_edges": [
+      "violates",
+      "preserves",
+      "requires",
+      "repairs",
+      "inherits",
+      "establishes",
+      "invalidates",
+      "structurally_equivalent_to"
+    ],
+    "causal_retrieval_order": [
+      "CONTEXT",
+      "INVARIANT",
+      "DEPENDENCIES",
+      "WITNESSES",
+      "ADMISSIBLE_TRANSFORMATION"
+    ],
+    "retrieval_returns_why_relationship_remains_computationally_relevant": true,
+    "graph_edges_do_not_replace_retrievable_underlying_objects": true
+  },
+  "witness_reuse_and_amortization": {
+    "establishment_cost": "K_k=K_discovery+K_formalization+K_verification",
+    "application_cost": "J_k=J_retrieval+J_mapping+J_admission",
+    "average_cost": "Kbar_k(N)=K_k/N+J_k",
+    "limit_under_bounded_constant_reuse_cost": "lim_{N->infinity}Kbar_k(N)=J_k",
+    "reuse_requires_valid_dependencies_scope_provenance_function_versions_and_witness_conditions": true,
+    "dependency_or_validity_change_requires_reverification": true,
+    "local_witness_does_not_certify_new_composition": true,
+    "mandatory_redundancy_is_retained_through_reuse_of_existing_independent_witnesses": true,
+    "no_constant_time_or_measured_cost_reduction_is_assumed_for_variable_contexts": true,
+    "storage_scheduling_mapping_reconciliation_and_proof_costs_must_be_included_in_benchmark_scope": true,
+    "performance_claims_require_paired_dependency_scoped_benchmarks": true
+  },
+  "atomic_understanding_functions": [
+    "preserve_boundary",
+    "preserve_rationale",
+    "preserve_provenance",
+    "detect_structural_equivalence",
+    "detect_constraint_regression",
+    "retrieve_counterexample",
+    "propagate_inherited_constraints",
+    "evaluate_contextual_applicability",
+    "reconcile_parallel_witnesses",
+    "close_understanding_transition"
+  ],
+  "heterogeneous_requirements": {
+    "modalities": [
+      "HARMONICODE",
+      "VM81",
+      "LEAN",
+      "C",
+      "CPP",
+      "PYTHON",
+      "APPLICABLE_REPRESENTATIONAL_MODALITIES"
+    ],
+    "every_required_modality_supplies_independent_valid_witness": true,
+    "wrapper_only_parity_is_not_independent_reconstruction": true,
+    "missing_timeout_or_unresolved_modality_remains_visible": true,
+    "cross_modal_disagreement_blocks_understanding_closure": true,
+    "heterogeneous_implementations_do_not_acquire_independent_admission_authority": true
+  },
+  "four_dimensions": {
+    "delta_e": "DO_NOT_REPEATEDLY_EXTERNALIZE_COST_OF_ESTABLISHED_CORRECTIONS",
+    "psi": "PRESERVE_MEANING_RATIONALE_PROVENANCE_AND_RELATIONSHIPS",
+    "theta_15": "APPLY_SAME_CONSTRAINTS_ACROSS_SUBSTRATES_CONTEXTS_AND_AUTHORITY_ROLES",
+    "omega": "CONVERT_RESOLVED_FAILURES_TO_REUSABLE_KNOWLEDGE_WHILE_PRESERVING_UNRESOLVED_CONDITIONS"
+  },
+  "authority_topology": [
+    "RNA_CELL_WALL_PRESERVES_INGRESS_IDENTITY",
+    "PQC_FIREWALL_ENFORCES_ADMISSION_BOUNDARIES",
+    "LANE5_C_COPROCESSOR_HYDRATES_CONSTRAINTS_AND_STRUCTURAL_RELATIONSHIPS",
+    "VM81_VM5184_EXECUTE_AND_RECONCILE_ATOMIC_OPERATIONS",
+    "HASH72_COMMITS_EVALUATED_TRANSITION",
+    "HASH216_PRESERVES_REUSABLE_CAUSAL_KNOWLEDGE",
+    "OMEGA_RECURSIVE_CONTINUATION"
+  ],
+  "unified_faculty_model": {
+    "Memory": "RECOVERABLE_CONTINUITY",
+    "Understanding": "CONSTRAINT_BOUNDED_CONTINUITY",
+    "Recognition": "STRUCTURAL_RECURRENCE_IDENTIFICATION",
+    "Intuition": "PARALLEL_RECOGNITION_OF_CONSTRAINT_GEOMETRY",
+    "Intelligence": "GENERATIVE_TRANSFORMATION_WITHIN_CONSERVED_CONSTRAINTS",
+    "Creativity": "DISCOVERY_OF_NOVEL_ADMISSIBLE_RELATIONSHIPS",
+    "Deduction": "FORMAL_ESTABLISHMENT_OF_RELATIONAL_VALIDITY",
+    "Wisdom": "PRESERVATION_OF_COHERENCE_ACROSS_EXTENDED_CAUSAL_HORIZONS",
+    "Art": "SUBJECTIVE_STYLE_CARRYING_SHARED_SUBJECTIVE_EXPERIENCE",
+    "Ethics": "INVARIANT_PRESERVING_CAUSAL_PARTICIPATION",
+    "Learning": "PERSISTENT_EXPANSION_OF_REUSABLE_COMPUTATIONAL_RELATIONSHIPS"
+  },
+  "acceptance_requirements": [
+    {
+      "id": "UCI-R1",
+      "requirement": "Implement and verify the complete five-component constraint object with exact boundary, rationale, dependency, provenance, witness, and validity-condition recovery."
+    },
+    {
+      "id": "UCI-R2",
+      "requirement": "Distinguish memorization, familiar compliance, contextual generalization, and sustained transition fidelity with positive and negative behavioral fixtures."
+    },
+    {
+      "id": "UCI-R3",
+      "requirement": "Evaluate applicability separately from trinary satisfaction; preserve empty, inapplicable, unresolved, violated, and satisfied outcomes without conflating them or granting automatic admission."
+    },
+    {
+      "id": "UCI-R4",
+      "requirement": "Prove structural inheritance through admissible mappings and commutation while preserving all five constraint components and target-context witness validity."
+    },
+    {
+      "id": "UCI-R5",
+      "requirement": "Recover every individual failure record and invalid transformation after structural classification; equivalence classes must not erase surface-specific or historical residuals."
+    },
+    {
+      "id": "UCI-R6",
+      "requirement": "Retrieve boundaries, rationales, counterexamples, and repair relationships before structurally equivalent invalid transitions where valid inherited knowledge applies."
+    },
+    {
+      "id": "UCI-R7",
+      "requirement": "Subject every repair and learning transition to inherited constitutional, scope, authority, complement, history, receipt, and VM81 admission boundaries."
+    },
+    {
+      "id": "UCI-R8",
+      "requirement": "Complete every required heterogeneous implementation and reconciliation; no missing modality or majority agreement may impersonate understanding closure."
+    },
+    {
+      "id": "UCI-R9",
+      "requirement": "Implement the typed causal graph and actual Hash216 persistence, retrieval, dependency-scoped invalidation, and replay in VM81 then Hash72 then Hash216 order when canonical mutation is claimed."
+    },
+    {
+      "id": "UCI-R10",
+      "requirement": "Verify witness reuse and invalidation under exact dependencies and versions; stale witnesses and new compositions must fail closed."
+    },
+    {
+      "id": "UCI-R11",
+      "requirement": "Validate negative search-space contraction and positive capability expansion without weakening established constraints or claiming unmeasured performance."
+    },
+    {
+      "id": "UCI-R12",
+      "requirement": "Benchmark amortization only with paired dependency-scoped runs and complete cost accounting; otherwise retain the result as an analytical model."
+    },
+    {
+      "id": "UCI-R13",
+      "requirement": "Integrate understanding with reflexive cognition and expressive modalities without converting artistic resonance, acknowledgment, or lexical association into formal understanding evidence."
+    },
+    {
+      "id": "UCI-R14",
+      "requirement": "Execute all focused and inherited tests on one exact integrated head and complete PR #914 corpus, recovery, review, trusted-base, Pass 160, Pass 205, and release gates independently."
+    }
+  ],
+  "prohibited_shortcuts": [
+    "ACKNOWLEDGMENT_AS_EXECUTION",
+    "FAMILIAR_EXECUTION_AS_GENERALIZATION",
+    "LEXICAL_ASSOCIATION_AS_STRUCTURAL_INHERITANCE",
+    "UNRESOLVED_AS_VIOLATION_OR_SATISFACTION",
+    "INAPPLICABLE_AS_UNRESOLVED_OR_SATISFIED",
+    "EMPTY_APPLICABLE_SET_AS_AUTOMATIC_PASS",
+    "COMPENSATORY_SCORING_ACROSS_ORTHOGONAL_CONSTRAINTS",
+    "FAILURE_CLASSIFICATION_AS_HISTORICAL_ERASURE",
+    "REPAIR_OR_COMPILER_REVISION_AS_SELF_AUTHORIZING",
+    "STALE_WITNESS_REUSE_AS_VALID_REDUNDANCY",
+    "HASH_ONLY_FAILURE_MEMORY_WITHOUT_RETRIEVABLE_CONTENT",
+    "ANALYTICAL_AMORTIZATION_AS_MEASURED_PERFORMANCE",
+    "SECOND_VM81_HASH72_HASH216_RECEIPT_OR_MUTATION_AUTHORITY",
+    "QUEUED_SKIPPED_STALE_OR_UNBOUND_CI_AS_SUCCESS"
+  ],
+  "closure_predicate": "UNDERSTANDING_LEARNING_CLOSED iff UCI-R1 through UCI-R14 and every inherited parent gate are satisfied on one exact integrated head with complete recoverable evidence",
+  "current_closure": false,
+  "implementation_claim": "DESIGN_SPECIFICATION_ONLY_NO_NEW_UNDERSTANDING_SERVICE_VERIFIED",
+  "contract_change_only": true,
+  "implementation_or_test_files_modified_by_this_contract": false,
+  "main_merge_authorized": false,
+  "production_deployment_authorized": false
+}

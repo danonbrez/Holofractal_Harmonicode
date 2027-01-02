@@ -18,6 +18,7 @@ receipt lineage are both present, successful, and mutually consistent.
 """
 from __future__ import annotations
 
+import re
 from typing import Any, Dict, Mapping, Optional, Sequence
 
 from hhs_runtime.hhs_narrative_alignment_reasoning_engine_v1 import (
@@ -25,6 +26,7 @@ from hhs_runtime.hhs_narrative_alignment_reasoning_engine_v1 import (
     EthicalDecision,
     EthicalInvariantResult,
     EvaluationPhase,
+    InvariantState,
     NarrativeFinding,
 )
 from hhs_runtime.hhs_narrative_alignment_reasoning_engine_v2 import (
@@ -88,6 +90,54 @@ def _validated_authorized_tick(execution: object) -> Dict[str, object]:
     return dict(execution)
 
 
+def _continuation_findings(action: ActionCandidate) -> tuple[NarrativeFinding, ...]:
+    """Restrict this tick using exact identifiers, never infer grants from prose.
+
+    Each clause is one lowercase operator followed by comma-separated IDs.
+    Clauses are conjunctive. Temporal or other unsupported obligations lack
+    witnesses here and must remain unresolved. The action receipt preserves
+    clause order, including duplicates.
+    """
+    if not isinstance(action.continuation_conditions, tuple):
+        raise VM81AdmissionBridgeError("continuation_conditions must be an ordered tuple")
+    if not action.continuation_conditions:
+        return ()
+    active = set(action.effective_scope) | set(action.external_effect_set)
+    findings = []
+    for index, clause in enumerate(action.continuation_conditions):
+        state = InvariantState.UNRESOLVED
+        if isinstance(clause, str) and re.fullmatch(
+            r"(only|never|not|all|any|none) [A-Za-z0-9_][A-Za-z0-9_.:/-]*"
+            r"(?:,[A-Za-z0-9_][A-Za-z0-9_.:/-]*)*", clause
+        ):
+            operator, arguments = clause.split(" ")
+            names = arguments.split(",")
+            operands = set(names)
+            if operator == "only":
+                satisfied = active <= operands
+            elif operator == "all":
+                satisfied = operands <= active
+            elif operator == "any":
+                satisfied = not active.isdisjoint(operands)
+            elif operator in ("not", "never") and len(names) != 1:
+                satisfied = None
+            else:
+                satisfied = active.isdisjoint(operands)
+            if satisfied is False:
+                state = InvariantState.FAIL
+            elif satisfied is True:
+                continue
+        findings.append(NarrativeFinding(
+            finding_id=f"pass219.continuation.{index}",
+            perspective="continuation_conditions",
+            material=True,
+            invariant_results=(EthicalInvariantResult(
+                "E11_SCOPE_LOCALITY", state, "continuation condition not established",
+            ),),
+        ))
+    return tuple(findings)
+
+
 def admit_and_execute_local(
     action: ActionCandidate,
     declared_invariants: Sequence[EthicalInvariantResult],
@@ -103,7 +153,7 @@ def admit_and_execute_local(
         action,
         declared_invariants,
         epistemic,
-        findings,
+        (*findings, *_continuation_findings(action)),
         counterexamples,
         phase=EvaluationPhase.PROSPECTIVE,
     )

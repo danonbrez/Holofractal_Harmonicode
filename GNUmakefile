@@ -65,6 +65,32 @@ PASS219_VM81_ADAPTER_I028_OBJ := $(RUNTIME_BUILD_DIR)/pass219/hhs_pass219_exact_
 
 PASS169_RUNTIME_BINDING_SRCS += $(PASS219_PQC_CELL_WALL_OBJ) $(PASS219_RNA_VM5184_ABI_OBJ) $(PASS220_COURSE_MODULE_ROUTE_OBJ) $(PASS219_NINE_LOOP_CELL_WALL_OBJ) $(PASS219_NINE_LOOP_SOURCE_CELL_WALL_OBJ) $(PASS219_NINE_LOOP_LARGE_CELL_WALL_OBJ) $(PASS219_NINE_LOOP_FEEDBACK_CELL_WALL_OBJ) $(PASS219_NINE_LOOP_TRAINING_SPECIMEN_CELL_WALL_OBJ) $(PASS219_NINE_LOOP_RELATION_DATASET_CELL_WALL_OBJ) $(PASS219_NINE_LOOP_GENERALIZATION_CELL_WALL_OBJ) $(PASS219_NINE_LOOP_KNOWLEDGE_HYDRATION_CELL_WALL_OBJ) $(PASS220_PHASE_LOCK_OBJ) $(PASS220_G72_GEAR_OBJ)
 PASS169_RUNTIME_BINDING_SRCS += $(PASS220_I086_CONWAY_OBJ) $(PASS220_I028_RNA_G3_BRIDGE_OBJ) $(PASS219_VM81_ADAPTER_I028_OBJ)
+# Additive pure Lane 5 multi-modality witness fold. This object carries no
+# VM81 admission, Hash72 mint, Hash216 persistence, or scheduling authority.
+PASS219_LANE5_ATOMIC_FOLD_SRC := hhs_runtime/c/hhs_lane5_atomic_constraint_reconcile_v1.c
+PASS219_LANE5_ATOMIC_FOLD_OBJ := $(RUNTIME_BUILD_DIR)/pass219/hhs_lane5_atomic_constraint_reconcile_v1.o
+PASS169_RUNTIME_BINDING_SRCS += $(PASS219_LANE5_ATOMIC_FOLD_OBJ)
+# Read-only reflexive cognitive compiler: finite-state structural relations.
+# No Hash72 mint, VM81 mutation, semantic authorization, or new scheduler.
+PASS219_LANE5_COGNITIVE_SRC := hhs_runtime/c/hhs_lane5_cognitive_commuting_v1.c
+PASS219_LANE5_COGNITIVE_OBJ := $(RUNTIME_BUILD_DIR)/pass219/hhs_lane5_cognitive_commuting_v1.o
+PASS169_RUNTIME_BINDING_SRCS += $(PASS219_LANE5_COGNITIVE_OBJ)
+$(ABI_LIB): $(PASS219_LANE5_COGNITIVE_OBJ)
+
+$(PASS219_LANE5_COGNITIVE_OBJ): $(PASS219_LANE5_COGNITIVE_SRC) \
+        hhs_runtime/c/hhs_lane5_cognitive_commuting_v1.h | $(RUNTIME_BUILD_DIR)
+	mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -Werror -pedantic -fPIC -c $< -o $@
+
+# The inherited Makefile parses prerequisites before this overlay expansion.
+$(ABI_LIB): $(PASS219_LANE5_ATOMIC_FOLD_OBJ)
+
+$(PASS219_LANE5_ATOMIC_FOLD_OBJ): $(PASS219_LANE5_ATOMIC_FOLD_SRC) \
+        hhs_runtime/c/hhs_lane5_atomic_constraint_reconcile_v1.h | $(RUNTIME_BUILD_DIR)
+	mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -Werror -pedantic -fPIC -c $< -o $@
+
+
 LDFLAGS += -lstdc++ -pthread -Wl,--version-script=$(PASS219_VM81_AUTHORITY_EXPORT_MAP)
 
 $(PASS219_PQC_CELL_WALL_OBJ): $(PASS219_PQC_CELL_WALL_SRC) \
@@ -206,3 +232,13 @@ setup-start:
 
 benchmark-ledger: c-kernel
 	python3 tools/benchmark_hhs_ledger_append_v1.py --entries $${HHS_BENCHMARK_ENTRIES:-300}
+
+# Additive source-specialized M005 local composition over inherited Lane5 lift.
+PASS220_COURSE_ERS_SRC := hhs_runtime/c/hhs_pass220_course_ers_composition_v1.c
+PASS220_COURSE_ERS_OBJ := $(RUNTIME_BUILD_DIR)/pass220/hhs_pass220_course_ers_composition_v1.o
+PASS169_RUNTIME_BINDING_SRCS += $(PASS220_COURSE_ERS_OBJ)
+$(ABI_LIB): $(PASS220_COURSE_ERS_OBJ)
+
+$(PASS220_COURSE_ERS_OBJ): $(PASS220_COURSE_ERS_SRC) hhs_runtime/include/hhs_pass220_course_ers_composition_v1.h hhs_runtime/include/hhs_pass219_hhcq_structural_phase_lift_1_33.h | $(RUNTIME_BUILD_DIR)
+	mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -std=c11 -Wall -Wextra -Werror -pedantic -fPIC -Ihhs_runtime/include -c $< -o $@

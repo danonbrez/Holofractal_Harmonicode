@@ -215,3 +215,30 @@ def test_i179_native_surface_is_additive_and_forbidden_authorities_absent() -> N
     assert "canonical_vm81_mutation_authority != 0U" in source
     assert "new_hash72_mint_authority != 0U" in source
     assert "hash216_persistence_authority != 0U" in source
+
+
+def test_i179_successor_requires_exact_constructor_inventory() -> None:
+    from hhs_runtime.pass219.pass170_legacy_constructor_retirement_i181 import (
+        _constructor_blockers,
+    )
+
+    registry = json.loads((ROOT / "HHS_FASTAPI_CONSTRUCTOR_REGISTRY_I181.json").read_text())
+    historical = registry["active_constructor_records"]
+    current = historical + [
+        {"path": "hhs_backend/application_vm_api_server.py"},
+        {"path": "hhs_backend/lane5_ingress_gateway.py"},
+        {"path": "scripts/production-backend-closure-verify.py"},
+    ]
+
+    def check(rows, current_successor=True):
+        inventory = {"fastapi_constructor_count": len(rows), "fastapi_constructors": rows}
+        return _constructor_blockers(registry, inventory, current_successor=current_successor)
+
+    assert not check(historical, False)
+    assert not check(current)
+    assert check(current, False)
+    assert check(historical)
+    assert check(current[:-1])
+    assert check(current + [current[-1]])
+    assert check(current[:-1] + [current[0]])
+    assert check(current[:-1] + [{"path": "hhs_backend/runtime/runtime_server.py"}])

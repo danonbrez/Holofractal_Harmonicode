@@ -82,10 +82,41 @@ def _live_migrated_http_signatures() -> set[tuple[str, str]]:
     return signatures
 
 
+# Later application factories are additional inventory, never retired aliases.
+_I181_PATHS = (
+    "applications/holofractal_harmonizer/ux_lab/server.py",
+    "hhs_backend/public_api_server.py",
+    "hhs_backend/runtime_os_source_only_server.py",
+    "hhs_backend/server.py",
+    "native_projects/hhs_ide_workspace/hhs_unified_runtime_api_v1.py",
+    "scripts/pass204_inherited_pass203_validation.py",
+)
+_SUCCESSOR_PATHS = (
+    "hhs_backend/application_vm_api_server.py",
+    "hhs_backend/lane5_ingress_gateway.py",
+    "scripts/production-backend-closure-verify.py",
+)
+
+
+def _constructor_blockers(registry, inventory, *, current_successor: bool) -> list[str]:
+    expected = _I181_PATHS + (_SUCCESSOR_PATHS if current_successor else ())
+    registered = [row.get("path") for row in registry.get("active_constructor_records", [])]
+    observed = [row.get("path") for row in inventory.get("fastapi_constructors", [])]
+    blockers = []
+    if sorted(registered, key=str) != sorted(_I181_PATHS):
+        blockers.append("PASS170_I181_REGISTRY_PATH_DRIFT")
+    if inventory.get("fastapi_constructor_count") != len(expected):
+        blockers.append("PASS170_I181_FASTAPI_CONSTRUCTOR_COUNT_DRIFT")
+    if sorted(observed, key=str) != sorted(expected):
+        blockers.append("PASS170_I181_FASTAPI_CONSTRUCTOR_PATH_DRIFT")
+    return blockers
+
+
 def verify_i181_legacy_constructor_retirement(
     repository_root: str | Path = ".",
     *,
     fail_closed: bool = True,
+    current_successor: bool = False,
 ) -> dict[str, Any]:
     root = Path(repository_root).resolve()
     blockers: list[str] = []
@@ -191,8 +222,9 @@ def verify_i181_legacy_constructor_retirement(
         blockers.append("PASS170_I181_MIGRATED_HTTP_PARITY_DRIFT")
 
     observed_constructor_count = inventory.get("inventory", {}).get("fastapi_constructor_count")
-    if observed_constructor_count != 6:
-        blockers.append("PASS170_I181_FASTAPI_CONSTRUCTOR_COUNT_DRIFT")
+    blockers.extend(_constructor_blockers(
+        registry, inventory.get("inventory", {}), current_successor=current_successor
+    ))
     parse_errors = inventory.get("inventory", {}).get("parse_errors") or []
     if parse_errors:
         blockers.append("PASS170_I181_PUBLIC_SURFACE_PARSE_ERRORS")
@@ -210,6 +242,8 @@ def verify_i181_legacy_constructor_retirement(
         "parent_i180_exact_main_artifact": PARENT_I180_ARTIFACT,
         "parent_i180_exact_main_artifact_digest": PARENT_I180_DIGEST,
         "fastapi_constructor_count": observed_constructor_count,
+        "i181_registered_constructor_count": registry.get("active_constructor_count"),
+        "successor_constructor_paths": list(_SUCCESSOR_PATHS) if current_successor else [],
         "newly_retired_constructor_count": 2,
         "cumulative_retired_constructor_count": 4,
         "migrated_http_route_count": len(live_http),

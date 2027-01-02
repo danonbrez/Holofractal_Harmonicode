@@ -1,0 +1,110 @@
+{
+  "schema": "HHS_PASS_219_OPTIMIZATION_GENERALIZATION_MANIFEST_V1",
+  "local_only": false,
+  "changed_paths": [
+    "hhs_backend/api/hhs_admin_source_stream_routes_v1.py",
+    "applications/holofractal_harmonizer/src/admin-source-stream.mjs",
+    "applications/holofractal_harmonizer/tests/admin-source-stream.test.mjs"
+  ],
+  "scope": "Exact source and typed handoff responses use Cache-Control no-store. Both browser requests and their tests enforce the same cache policy. Targets identify validation obligations only. No measured gain or authority transfer is claimed.",
+  "optimization": {
+    "optimization_id": "ADMIN_SOURCE_NO_STORE",
+    "compatible_object_classes": [
+      "admin_source_stream"
+    ],
+    "required_operations": [
+      "NO_STORE"
+    ],
+    "required_port_types": [
+      "HTTP"
+    ]
+  },
+  "source": {
+    "descriptor_schema_id": "HHS_PASS_187_OBJECT_DESCRIPTOR_V1",
+    "logical_object_id": "read_exact_staged_source",
+    "object_class": "admin_source_stream",
+    "operations": [
+      "NO_STORE"
+    ],
+    "inputs": [
+      {
+        "name": "input",
+        "type": "HTTP"
+      }
+    ],
+    "runtime_authority": "SOURCE_READBACK_ONLY",
+    "exactness_domain": "EXACT_ORDERED_BYTES",
+    "modality_set": [
+      "admin_source_stream"
+    ],
+    "state_schema": {
+      "schema": "admin_source_stream"
+    },
+    "outputs": [
+      {
+        "name": "result",
+        "type": "HTTP_NO_STORE"
+      }
+    ]
+  },
+  "targets": [
+    {
+      "descriptor_schema_id": "HHS_PASS_187_OBJECT_DESCRIPTOR_V1",
+      "logical_object_id": "admin-source-stream",
+      "object_class": "admin_source_stream",
+      "operations": [
+        "NO_STORE"
+      ],
+      "inputs": [
+        {
+          "name": "input",
+          "type": "HTTP"
+        }
+      ],
+      "runtime_authority": "SOURCE_READBACK_ONLY",
+      "exactness_domain": "EXACT_ORDERED_BYTES",
+      "modality_set": [
+        "admin_source_stream"
+      ],
+      "state_schema": {
+        "schema": "admin_source_stream"
+      },
+      "outputs": [
+        {
+          "name": "result",
+          "type": "HTTP_NO_STORE"
+        }
+      ]
+    },
+    {
+      "descriptor_schema_id": "HHS_PASS_187_OBJECT_DESCRIPTOR_V1",
+      "logical_object_id": "typed-source-handoff",
+      "object_class": "admin_source_stream",
+      "operations": [
+        "NO_STORE"
+      ],
+      "inputs": [
+        {
+          "name": "input",
+          "type": "HTTP"
+        }
+      ],
+      "runtime_authority": "SOURCE_READBACK_ONLY",
+      "exactness_domain": "EXACT_ORDERED_BYTES",
+      "modality_set": [
+        "admin_source_stream"
+      ],
+      "state_schema": {
+        "schema": "admin_source_stream"
+      },
+      "outputs": [
+        {
+          "name": "result",
+          "type": "HTTP_NO_STORE"
+        }
+      ]
+    }
+  ],
+  "target_evidence": [],
+  "declared_generalize_required": []
+}

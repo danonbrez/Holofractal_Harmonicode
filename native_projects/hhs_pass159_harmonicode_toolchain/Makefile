@@ -12,6 +12,9 @@ materialize:
 	@printf '%s  %s\n' '$(CAPSULE_SHA256)' '$(CAPSULE_ARCHIVE).tmp' | sha256sum -c -
 	@mv $(CAPSULE_ARCHIVE).tmp $(CAPSULE_ARCHIVE)
 	@tar -xzf $(CAPSULE_ARCHIVE) -C .
+	# The verified capsule predates the Hash216 EVP dependency. Link after inputs.
+	@sed -i '/ -c /!s/ -o / -lcrypto -o /' Makefile
+	@sed -i '/^add_library(hhs_pass159 /a find_package(OpenSSL REQUIRED COMPONENTS Crypto)\ntarget_link_libraries(hhs_pass159 PRIVATE OpenSSL::Crypto)' CMakeLists.txt
 	@cp $(CROSS_HOST_OVERRIDE) tools/compare_cross_host.py
 	@cp $(EVIDENCE_OVERRIDE) tools/generate_evidence.py
 	@chmod +x tools/compare_cross_host.py tools/generate_evidence.py

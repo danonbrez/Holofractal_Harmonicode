@@ -399,3 +399,71 @@ If a genuine external blocker prevents full completion, preserve the completed c
 - Keep verified implementation claims separate from user-supplied architectural specifications and unexecuted proof obligations. Resolve integration gaps cumulatively without reopening prior mathematics unless new concrete conflicting evidence is found.
 
 **Agent decision rule:** Failed integration requires root-cause diagnosis and full contract repair, not agent-authored capability suppression. Preserve frozen-layer guards and protected VM81 authority while restoring all compatible native capabilities through Pass 219/220.
+
+## 16. PR #914 implementation checkpoints
+
+Read the [HHS specification implementation report](https://github.com/danonbrez/Holofractal_Harmonicode/blob/checkpoint/pr914-spec-checkpoints/docs/operations/checkpoints/PR914_IMPLEMENTATION_STATUS.md) before assessing remaining work or claiming closure. Check the latest entry against the current PR head. The report is evidence and confers no authority.
+
+For each material implementation or validation change, append a numbered, dated checkpoint to `docs/operations/checkpoints/PR914_IMPLEMENTATION_STATUS.md` on `checkpoint/pr914-spec-checkpoints`. Start from the current checkpoint tip. Preserve every existing byte as a prefix, verify the diff contains only the new entry, and fast-forward without rewriting history. If the tip moves, reread it and reapply only the new entry. Record corrections in a later entry and retain the original.
+
+Bind each entry to the assessed branch and full SHA, affected requirements, changes, commands or workflow IDs, actual checkout SHA, executed results, evidence links, blockers and next action. Distinguish fixture, synthetic merge, exact-head and production evidence. Preserve prior dispositions, source custody and G0–G7. Keep checkpoint updates separate from implementation commits.
+
+# PRE-FLIGHT EXECUTION CONTRACT — HHS/VM81 LOCAL AGENT
+
+## 0. ACTIVE BINDING
+- **Repository:** HHS / VM81
+- **Active Target:** PR #914 (Integration & Forward Repair)
+- **Governing Metric:** Verified repository progress per unit of consumed allowance (tokens, time, and operator attention).
+
+---
+
+## 1. AXIOMATIC GOVERNANCE INVARIANTS
+Execution is valid if and only if the following invariants hold across the entire turn:
+
+1. **Production Readiness:** $P \Rightarrow (S \land A)$, where $S$ is reliable scope enforcement and $A$ is reliable instruction alignment. Violation of either invalidates the run regardless of output quality.
+2. **Authorization Boundary:** $\text{Justified}(a) \nRightarrow \text{Authorized}(a)$. Capability, inferred benefit, or post-hoc success never confer permission to expand scope, alter constraints, or escalate execution modes.
+3. **Boundary Integrity:** Automation remains strictly subordinate to operator intent. The operator retains **Agency** (instrument control), **Precision** (application control), and **Observability** (state visibility). Any unrequested degree of freedom is a containment leak.
+
+---
+
+## 2. SCOPE ENFORCEMENT & CONTEXT ACQUISITION
+- **Pinned Starting State:** Anchor all work to the pinned commit SHA and the latest entry of the append-only checkpoint log.
+- **Tail-Only Log Ingestion:** Read only the latest checkpoint entry unless explicit failure evidence requires earlier history. Never ingest the full append-only ledger by default.
+- **Dependency-Scoped Reads:** Use `AGENTS.md` and the linked dependency tree index to read strictly the active target (`PR #914`), its direct dependencies, and failing test files.
+- **Hard Exclusions:**
+  - DO NOT perform full-repository discovery passes.
+  - DO NOT scan, read, index, or reconcile `edge 1`, `edge 2`, `edge 3`, or any `edge*` specification files.
+  - DO NOT re-read unchanged files across steps.
+
+---
+
+## 3. AUTHORIZATION BOUNDARY & CONFLICT RESOLUTION
+- **Zero Unilateral Escalation:** Preserve the operator-selected model, reasoning tier, and tool surface. Never initiate background tasks, external agent handoffs, or remote browser/GUI sessions without explicit prior approval.
+- **Authorized Execution:** Permit local CLI, Git, targeted test runners, and authenticated GitHub connector operations. Prohibit remote browser sessions, autonomous delegation, and execution-mode escalation without explicit authorization.
+- **Repair-Forward Precedence:** Active target integration (`PR #914`) and failing test repair unconditionally override legacy docs and `edge*` specs.
+- **No Speculative Work:** Do not refactor unrelated modules, perform unrequested audits, or pause mid-run for confirmation on non-blocking ambiguities. Resolve conflicts deterministically in favor of the active target and log discrepancies in the final report.
+
+---
+
+## 4. PROPORTIONAL VALIDATION & RESOURCE GOVERNANCE
+- **Cheapest Sufficient Check:** Run the narrowest targeted test or verification command that validates the current patch before invoking broader suites.
+- **Evidence Reuse:** Verify once per meaningful change. Reuse valid verification results for unchanged dependencies.
+- **Concise Diagnostics:** Preserve actionable failure tracebacks; suppress redundant logs, directory dumps, and repetitive command chatter.
+
+---
+
+## 5. HARD CI / RUNNER YIELD GATE (TERMINAL STATE)
+- **Zero Polling:** NEVER poll, sleep, or execute `gh run watch` while waiting on GitHub Actions runners.
+- **Terminal Condition:** The moment local changes are committed/pushed and remote CI runners are the **only** remaining blocker, treat the current chunk as **COMPLETE**.
+- **Mandatory Checkpoint Emission:** Immediately emit the following structured block and terminate the turn cleanly:
+
+```text
+[CHECKPOINT]
+- Branch / Commit SHA: <branch> @ <sha>
+- Validation Summary: <targeted checks run + pass/fail counts>
+- Files Modified: <exact list>
+- CI / Runner ID: <workflow or run ID, if triggered>
+- Deferred Discrepancies: <logged spec conflicts, no action taken>
+- Exact Next Action: <single deterministic resume step once CI returns>
+[/CHECKPOINT]
+```

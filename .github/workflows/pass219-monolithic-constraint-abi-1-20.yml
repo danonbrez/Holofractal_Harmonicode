@@ -62,6 +62,7 @@ jobs:
       - name: Compile cumulative exact ABI
         run: |
           mkdir -p /tmp/pass219-monolithic-1-20
+          bash tools/pass219/build_exact_abi_link_support.sh "$RUNNER_TEMP/exact-support" full
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             -c hhs_runtime/c/hhs_runtime_exact_abi.c \
             -o /tmp/pass219-monolithic-1-20/exact.o
@@ -71,7 +72,7 @@ jobs:
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219_monolithic_constraint_abi_1_20.c \
             /tmp/pass219-monolithic-1-20/exact.o \
-            -o /tmp/pass219-monolithic-1-20/test-c
+            "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219-monolithic-1-20/test-c
           /tmp/pass219-monolithic-1-20/test-c
           /tmp/pass219-monolithic-1-20/test-c --dump-native-source > /tmp/pass219-monolithic-1-20/native.harmonicode
           cmp /tmp/pass219-monolithic-1-20/native.harmonicode \
@@ -91,7 +92,7 @@ jobs:
           g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219_monolithic_constraint_abi_1_20.cpp \
             /tmp/pass219-monolithic-1-20/exact.o \
-            -o /tmp/pass219-monolithic-1-20/test-cpp
+            "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219-monolithic-1-20/test-cpp
           /tmp/pass219-monolithic-1-20/test-cpp
 
       - name: Preserve ordered octonion runtime
@@ -99,10 +100,10 @@ jobs:
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219_octonion_runtime_1_19.c \
             /tmp/pass219-monolithic-1-20/exact.o \
-            -o /tmp/pass219-monolithic-1-20/i119-c
+            "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219-monolithic-1-20/i119-c
           /tmp/pass219-monolithic-1-20/i119-c
           g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219_octonion_runtime_1_19.cpp \
             /tmp/pass219-monolithic-1-20/exact.o \
-            -o /tmp/pass219-monolithic-1-20/i119-cpp
+            "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219-monolithic-1-20/i119-cpp
           /tmp/pass219-monolithic-1-20/i119-cpp

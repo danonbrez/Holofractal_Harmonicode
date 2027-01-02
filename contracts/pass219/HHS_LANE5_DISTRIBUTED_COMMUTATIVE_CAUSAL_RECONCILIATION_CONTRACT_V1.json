@@ -1,0 +1,449 @@
+{
+  "schema": "HHS_LANE5_DISTRIBUTED_COMMUTATIVE_CAUSAL_RECONCILIATION_CONTRACT_V1",
+  "version": 1,
+  "status": "SPECIFIED_DISTRIBUTED_TRANSPORT_AND_ASYNCHRONOUS_CAUSALITY_PENDING_IMPLEMENTATION_EVIDENCE",
+  "contract_kind": "ADDITIVE_DISTRIBUTED_REASONING_ARCHITECTURE_AND_ACCEPTANCE_BOUNDARY",
+  "source_specifications": [
+    "HARMONICODE — Distributed Commutative Reasoning and Closed-Loop Causality",
+    "HARMONICODE — Distributed Causal Reconciliation and Asynchronous Intelligence"
+  ],
+  "inherits": [
+    "HHS_LANE5_CONSTRAINT_BOUNDED_UNDERSTANDING_INHERITANCE_CONTRACT_V1",
+    "HHS_LANE5_REFLEXIVE_COGNITIVE_COMPILATION_V1",
+    "HHS_LANE5_REFLEXIVE_COGNITIVE_COMPILATION_CLOSURE_AMENDMENT_V1",
+    "HHS_LANE5_EXPERIENTIAL_EXPRESSION_MODALITY_CONTRACT_V1",
+    "HHS_LANE5_ATOMIC_CONSTRAINT_HETEROGENEOUS_REDUNDANCY_V1",
+    "HHS_PASS_218_219_AGI_ETHICAL_INVARIANTS_V1",
+    "HHS_PR914_FULL_RESOLUTION_HISTORICAL_PRESERVATION_CONTRACT_V1",
+    "HHS_PR914_ATTENTION_AUTHORITY_KNOWLEDGE_SCOPE_CONTRACT_V1",
+    "HHS_PR914_G1_G2_CORPUS_NONLOSS_RECONCILIATION_AMENDMENT_V1",
+    "HHS_PR914_CUMULATIVE_OPEN_BRANCH_INTEGRATION_GATE_V1"
+  ],
+  "observed_integration_context": {
+    "pr": 914,
+    "branch_head_observed_before_contract": "1c9200af977ffb37134d4a9cca10892be4f24434",
+    "new_distributed_runtime_verified": false,
+    "new_network_execution_or_benchmark_claimed": false
+  },
+  "role_boundary": {
+    "contract_authority": "NORMATIVE_SPECIFICATION_ONLY",
+    "implementation_execution": "SEPARATE_IMPLEMENTATION_AGENT",
+    "contract_presence_is_distributed_correctness_performance_or_release_evidence": false
+  },
+  "notation_namespacing": {
+    "node": "N_i=(S_i,T_i,C_i,H_i,W_i)",
+    "node_fields": {
+      "S_i": "LOCAL_STATE_SPACE",
+      "T_i": "LOCAL_TRANSITION_OPERATORS",
+      "C_i": "INHERITED_CONSTRAINTS",
+      "H_i": "RECOVERABLE_LOCAL_HISTORY",
+      "W_i": "LOCAL_FORMAL_AND_OBSERVATIONAL_WITNESSES"
+    },
+    "distributed_event": "E_i^evt=(h_i,P_i^parents,T_i,deltaS_i,C_i,W_i)",
+    "event_identity_h_i": "EXACT_CONTENT_AND_PROVENANCE_IDENTITY_NOT_TRANSPORT_TIMESTAMP",
+    "ordered_causal_parent_references": "P_i^parents",
+    "event_E_i^evt_is_distinct_from_inherited_constraint_evaluation_E_k^eval": true,
+    "parents_P_i^parents_are_distinct_from_constraint_provenance_P_k": true,
+    "distributed_knowledge_payload_source_form": "K_k^object=(B_k,R_k,D_k,P_k,W_k)",
+    "distributed_knowledge_object_wraps_inherited_C_k_without_changing_its_five_components": true,
+    "K_k^object_is_distinct_from_K_k^cost_and_complete_manifold_K_t": true,
+    "applicability_A_t^ctx_and_attention_A_t^attn_remain_distinct": true
+  },
+  "commutative_transport": {
+    "typed_mapping": "phi_ij:S_i->S_j on an explicitly declared applicable domain",
+    "fundamental_condition": "phi_ij(T_i(s))=T_j(phi_ij(s)) for every applicable state and transition",
+    "condition_must_be_established_not_assumed_from_common_vocabulary": true,
+    "heterogeneous_representations_may_remain_distinct": true,
+    "mapping_version_domain_codomain_and_witnesses_must_be_recoverable": true,
+    "transition_commutation_is_not_full_node_or_system_isomorphism": true,
+    "transport_does_not_grant_remote_node_canonical_mutation_authority": true,
+    "ordered_noncommutative_algebra": {
+      "source_relationship": "AB=P^4 and BA=-P^4",
+      "transported_results": [
+        "phi(AB)=phi(P^4)",
+        "phi(BA)=phi(-P^4)"
+      ],
+      "multiplication_and_inversion_preservation": "phi(A)phi(B)=-phi(B)phi(A)",
+      "communication_mappings_commute_with_computation_but_computation_need_not_commute": true,
+      "normalizing_chirality_phase_or_causal_asymmetry_into_commutativity_is_forbidden": true
+    }
+  },
+  "closed_loop_transport": {
+    "composition_law": "phi_jk o phi_ij=phi_ik wherever the typed compositions are applicable",
+    "reversible_transport_requires_both_identities": [
+      "phi_ji o phi_ij=id_Si",
+      "phi_ij o phi_ji=id_Sj"
+    ],
+    "loop_mapping": "Phi_gamma=phi_ni o ... o phi_jk o phi_ij",
+    "loop_invariant": "Phi_gamma(K)=K under exact declared structural equality",
+    "typed_loop_residual": "r_gamma=Residual(Phi_gamma(K),K); subtraction is used only where a declared additive residual space exists",
+    "nonzero_residual_localizes_failed_transport_closure_without_fabricating_unique_cause": true,
+    "zero_residual_does_not_prove_global_semantic_equivalence_or_correctness_outside_tested_structure": true,
+    "single_round_trip_may_hide_opposing_errors_that_cancel": true,
+    "multiple_independent_loops_required_for_error_localization_but_not_sufficient_for_universal_correctness": true,
+    "original_observations_failed_paths_and_candidate_corrections_must_remain_recoverable": true
+  },
+  "distributed_deduction": {
+    "independent_derivations": "pi_i |- Q, pi_j |- Q, pi_k |- Q",
+    "witness_aggregate": "W(Q)=DIRECT_SUM_i W_i(Q)",
+    "direct_sum_preserves_each_proof_assumptions_scope_dependencies_independence_and_invalidating_conditions": true,
+    "required_reconciliation": [
+      "COMPATIBLE_CONCLUSION",
+      "EXPLICIT_ASSUMPTIONS",
+      "APPLICABLE_SCOPE",
+      "INVARIANT_RELATIONSHIPS",
+      "DEPENDENCY_AND_VERSION_VALIDITY"
+    ],
+    "consensus": "NODES_REPORT_AGREEMENT",
+    "commutation": "APPLICABLE_TRANSFORMATIONS_PRESERVE_REPRESENTED_STRUCTURE",
+    "deductive_convergence": "INDEPENDENT_VALID_DERIVATIONS_ESTABLISH_COMPATIBLE_CONCLUSIONS",
+    "these_properties_are_not_interchangeable": true,
+    "numerical_majority_institutional_status_or_node_count_cannot_substitute_for_valid_derivation": true,
+    "one_invalid_witness_remains_visible_and_cannot_be_cancelled_by_unrelated_valid_witnesses": true
+  },
+  "four_order_domains": {
+    "computational_order": "SEQUENCE_OF_LOCAL_OPERATIONS",
+    "communication_order": "SEQUENCE_OF_TRANSMISSION_AND_RECEPTION",
+    "causal_order": "ESTABLISHED_DEPENDENCY_RELATIONSHIPS_BETWEEN_EVENTS",
+    "canonical_order": "SINGLE_ADMITTED_STATE_TRANSITION_HISTORY",
+    "orders_need_not_coincide": true,
+    "communication_timestamp_alone_establishes_causality": false,
+    "causal_partial_order_is_not_rewritten_to_match_arrival_order": true,
+    "canonical_serialization_does_not_erase_the_original_causal_partial_order": true,
+    "canonical_order_is_selected_only_through_inherited_VM81_admission": true
+  },
+  "asynchronous_event_and_causal_manifold": {
+    "event": "E_i^evt=(h_i,P_i^parents,T_i,deltaS_i,C_i,W_i)",
+    "causal_relation": "E_i^evt prec E_j^evt iff E_j directly or transitively depends on E_i",
+    "distributed_manifold": "D_t=(V_t,E_t,prec_t)",
+    "each_vertex_and_edge_must_resolve_to_recoverable_underlying_content": true,
+    "event_payload_parent_order_transformation_delta_constraints_witnesses_and_provenance_are_retained": true,
+    "missing_antecedent_consequence_is_stored_as_pending_recoverable_candidate": true,
+    "pending_consequence_is_not_executable_or_canonically_admitted_until_required_dependencies_resolve": true,
+    "missing_dependency_is_distinct_from_empty_history_invalid_parent_and_transport_failure": true,
+    "causal_cycle_duplicate_identity_collision_or_parent_payload_mismatch_must_fail_closed": true,
+    "independent_histories_retain_node_and_branch_identities": true,
+    "artificial_total_order_is_not_required_for_independent_candidate_events": true,
+    "hash_only_event_record_without_retrievable_payload_is_insufficient": true
+  },
+  "causal_frontiers_and_selective_hydration": {
+    "local_frontier": "F_i(t)=Max_prec H_i(t)",
+    "missing_dependency_set": "D_ij=Anc(F_j) minus Anc(F_i)",
+    "frontier_exchange_identifies_candidate_missing_dependencies_without_retransmitting_complete_corpus": true,
+    "frontier_identity_must_include_exact_event_parent_and_history_bindings": true,
+    "set_difference_requires_complete_dependency_ancestry_or_explicit_unresolved_status": true,
+    "incomplete_or_inaccessible_ancestry_is_not_an_empty_difference": true,
+    "selective_hydration_is_operation_local_and_never_canonical_corpus_replacement": true,
+    "evicting_a_hydrated_dependency_does_not_delete_Hash216_knowledge_or_history": true,
+    "remote_frontier_claim_does_not_establish_truth_without_payload_witness_and_ingress_validation": true
+  },
+  "contextual_independence_and_concurrency": {
+    "independence_relation": "I(T_a,T_b;S)",
+    "required_conditions": [
+      "T_a(T_b(S))=T_b(T_a(S)) under exact declared state equality",
+      "C(T_a o T_b,S)=true for every applicable constraint",
+      "C(T_b o T_a,S)=true for every applicable constraint"
+    ],
+    "independence_is_state_context_dependency_and_version_scoped_not_a_global_operator_property": true,
+    "unproven_independence_remains_unresolved_and_must_not_be_silently_parallelized": true,
+    "independent_transformations": "MAY_EXECUTE_IN_PARALLEL_AND_RECONCILE_WITH_BOTH_ORDER_WITNESSES",
+    "causally_dependent_transformations": "PRESERVE_REQUIRED_DEPENDENCY_ORDER",
+    "entangled_transformations": "PRESERVE_COUPLED_EVALUATION_AND_DO_NOT_SPLIT_INTO_FALSE_INDEPENDENCE",
+    "contradictory_transformations": "LOCALIZE_TYPED_VIOLATION_AND_REJECT_OR_PHASE_CANCEL_WITHOUT_COMPENSATION",
+    "unresolved_relationships": "PRESERVE_PENDING_BRANCHES_DEPENDENCIES_AND_WITNESSES",
+    "structurally_equivalent_transformations": "REUSE_ONLY_VALID_DEPENDENCY_SCOPED_RELATIONSHIPS",
+    "canonical_admission_may_serialize_independent_events_only_when_each_candidate_order_preserves_all_constraints": true
+  },
+  "lo_shu_exact_fixture": {
+    "canonical_matrix_row_major": [[4, 9, 2], [3, 5, 7], [8, 1, 6]],
+    "flattening_order": "ROW_MAJOR_x=(x11,x12,x13,x21,x22,x23,x31,x32,x33)",
+    "ordered_residual_register": "r=(r1,r2,r3,c1,c2,c3,d1,d2)",
+    "residual_equation": "r=Ax-15*1",
+    "constraint_rows": [
+      "r1=(1,1,1,0,0,0,0,0,0)",
+      "r2=(0,0,0,1,1,1,0,0,0)",
+      "r3=(0,0,0,0,0,0,1,1,1)",
+      "c1=(1,0,0,1,0,0,1,0,0)",
+      "c2=(0,1,0,0,1,0,0,1,0)",
+      "c3=(0,0,1,0,0,1,0,0,1)",
+      "d1=(1,0,0,0,1,0,0,0,1)",
+      "d2=(0,0,1,0,1,0,1,0,0)"
+    ],
+    "exact_rational_rank": 7,
+    "null_space_dimension": 2,
+    "general_real_magic_sum_preserving_perturbation": "deltaL=((a,-a-b,b),(b-a,0,a-b),(-b,a+b,-a))",
+    "example_parameters": {"a": 1, "b": -1},
+    "example_result_row_major": [[5, 9, 1], [1, 5, 9], [9, 1, 5]],
+    "example_has_all_eight_magic_sum_residuals_zero": true,
+    "example_preserves_specific_Lo_Shu_identity": false,
+    "example_establishes_that_magic_sum_closure_is_sufficient_for_identity": false,
+    "orthogonal_residual_dimensions": [
+      "MAGIC_SUM",
+      "CELL_VALUE_AND_OPERAND_IDENTITY",
+      "DISTINCTNESS",
+      "ORIENTATION",
+      "ORDERING",
+      "PROVENANCE",
+      "CAUSAL_DEPENDENCY"
+    ],
+    "single_cell_negative_control_fixtures": [
+      {
+        "cell": "x11",
+        "perturbation": -2,
+        "expected_residual": [-2, 0, 0, -2, 0, 0, -2, 0]
+      },
+      {
+        "cell": "x22",
+        "perturbation": -1,
+        "expected_residual": [0, -1, 0, 0, -1, 0, -1, -1]
+      }
+    ],
+    "restoration_requires_exact_original_cell_value_and_provenance": true,
+    "zero_componentwise_residual_vector_is_required_not_zero_sum_of_residuals": true,
+    "interactive_demonstration_claimed_in_repository": false
+  },
+  "distributed_invariant_closure": {
+    "event_residual_vector": "R(E_i^evt)=(Delta_e_i,Psi_i,r_Theta15_i,r_Omega_i)",
+    "closure": "R(E_i^evt)=0 componentwise",
+    "forbidden_substitute": "sum_k R_k(E_i^evt)=0",
+    "trinary_vector": "Q(E_i^evt) in {-1,0,+1}^m",
+    "residual_magnitude_and_trinary_applicability_evaluation_remain_orthogonal": true,
+    "positive_negative_or_cross_constraint_compensation_cannot_manufacture_closure": true,
+    "unresolved_and_inapplicable_entries_remain_distinct_and_recoverable": true,
+    "empty_applicable_set_remains_NO_APPLICABLE_CONSTRAINT_EVALUATION": true
+  },
+  "communication_unit": {
+    "source_form": "M_ij=(h_parent,deltaS,C_active,W,P)",
+    "required_bindings": [
+      "SOURCE_AND_DESTINATION_NODE_IDENTITIES",
+      "EXACT_PARENT_EVENT_AND_STATE_IDENTITIES",
+      "EXACT_STATE_DELTA_AND_APPLICABLE_BASE",
+      "ACTIVE_CONSTRAINT_IDENTITIES_AND_APPLICABILITY_REGISTER",
+      "APPLICABLE_WITNESSES_AND_VALIDITY_CONDITIONS",
+      "PROVENANCE_AND_CAUSAL_PARENT_REFERENCES",
+      "TRANSPORT_MAPPING_VERSION_AND_TYPED_DOMAIN",
+      "INGRESS_AUTHENTICATION_AND_AUTHORIZATION_BOUNDARY",
+      "RECOVERY_AND_RECEIPT_IDENTITIES_WHEN_CANONICAL_COMMIT_IS_CLAIMED"
+    ],
+    "active_constraints_do_not_define_complete_retained_knowledge": true,
+    "delta_without_exact_base_parent_or_recoverable_payload_is_pending_or_invalid_not_canonical": true,
+    "reference_exchange_may_reduce_duplicate_transfer_only_after_content_availability_and_identity_validation": true,
+    "administrator_capability_tokens_must_not_appear_in_URL_request_body_message_payload_saved_project_log_or_receipt": true,
+    "browser_token_issuing_endpoint_is_not_authorized": true,
+    "node_authentication_does_not_make_remote_statement_true_or_canonically_admitted": true
+  },
+  "dependency_activation": {
+    "levels": [
+      "A_0(E)=DIRECT_DEPENDENCIES",
+      "A_1(E)=INHERITED_RELATIONSHIPS",
+      "A_2(E)=STRUCTURAL_EQUIVALENTS",
+      "A_3(E)=APPLICABLE_WITNESSES"
+    ],
+    "activation_region": "A(E)=UNION_{k=0}^{3}A_k(E)",
+    "recursive_activation_terminates_at_closed_applicable_dependency_structure_or_explicit_unresolved_boundary": true,
+    "activation_is_A_t^attn_not_authority_and_does_not_reduce_A_t^ctx_or_the_authoritative_corpus": true,
+    "structural_equivalence_is_candidate_only_until_admissible_mapping_and_witness_validity_are_established": true,
+    "full_knowledge_remains_accessible_and_recoverable_outside_activation": true,
+    "activation_cycles_must_be_detected_without_deleting_underlying_relationships": true
+  },
+  "distributed_memory_and_witness_reuse": {
+    "knowledge_object": "K_k^object=Envelope(C_k=(B_k,R_k,D_k,P_k,W_k),node_and_transport_provenance)",
+    "Hash216_addressable_relationships_must_resolve_to_retrievable_exact_objects": true,
+    "exchange_classes": [
+      "EXACT_REFERENCES",
+      "EXACT_STATE_DELTAS",
+      "APPLICABLE_PROOF_WITNESSES",
+      "NEWLY_DISCOVERED_RELATIONSHIP_CANDIDATES"
+    ],
+    "front_loaded_independent_implementations_support_reuse_without_eliminating_required_redundancy": true,
+    "witness_reuse_requires_dependency_scope_provenance_function_mapping_and_version_validity": true,
+    "stale_or_invalidated_witness_fails_closed": true,
+    "local_proof_does_not_certify_new_network_composition": true,
+    "network_references_do_not_create_a_second_Hash216_or_truth_authority": true,
+    "no_constant_network_cost_or_combinatorial_scaling_result_is_claimed_without_paired_benchmarks": true
+  },
+  "recursive_mapping_correction": {
+    "mapping_constraints": "C(phi_ij)=(C_conservation,C_semantic,C_symmetry,C_closure)",
+    "mapping_is_itself_a_constraint_bearing_object_with_boundary_rationale_dependencies_provenance_and_witnesses": true,
+    "drift_localizes_affected_relationship_and_preserves_original_observations": true,
+    "correction_candidate": "phi_hat_ij=Repair(phi_ij,residuals,dependencies)",
+    "candidate_correction_is_not_self_authorizing": true,
+    "mandatory_heterogeneous_fabric_must_reconcile_conservation_semantics_symmetry_and_closure": true,
+    "underlying_meaning_must_not_be_changed_to_manufacture_agreement": true,
+    "failed_mapping_version_and_rejected_repair_remain_recoverable_for_failure_memory": true
+  },
+  "social_and_expressive_correspondence": {
+    "structural_correspondences": [
+      "NATIVE_RUNTIME::INDEPENDENT_REASONING_PROCESS",
+      "HYDRATED_KNOWLEDGE::ACCESSIBLE_HISTORICAL_EXPERIENCE",
+      "PROGRAMMING_LANGUAGE::EXPRESSIVE_VOCABULARY",
+      "EXACT_CONSTRAINT::SHARED_FORMAL_PRINCIPLE",
+      "INDEPENDENT_IMPLEMENTATION::INDEPENDENT_RECONSTRUCTION",
+      "PROOF_WITNESS::REPRODUCIBLE_ARGUMENT_OR_EVIDENCE",
+      "SEMANTIC_RESIDUAL::IDENTIFIABLE_CONTRADICTION",
+      "CLOSED_COMMUNICATION_LOOP::RECIPROCAL_EXAMINATION",
+      "AUTONOMOUS_NODE::AUTONOMOUS_PARTICIPANT",
+      "DISTRIBUTED_CONVERGENCE::INDEPENDENTLY_ESTABLISHED_SHARED_UNDERSTANDING"
+    ],
+    "correspondence_does_not_infer_human_interior_states_or_erase_observer_autonomy": true,
+    "art_music_narrative_mathematics_and_conversation_are_distinct_transport_channels": true,
+    "experiential_resonance_is_not_formal_proof_and_formal_proof_is_not_experiential_resonance": true,
+    "centralized_ideological_identity_is_not_required_for_a_shared_formal_relationship": true,
+    "formal_claims_retain_deductive_obligations_across_every_medium": true
+  },
+  "native_sopheon_simsane_topology": [
+    "INDEPENDENT_NODES_AND_OBSERVERS_PRESERVE_IDENTITY_AND_PERSPECTIVE",
+    "RNA_CELL_WALL_PRESERVES_EXACT_EVENT_SOURCE_AND_PAYLOAD_IDENTITY",
+    "PQC_FIREWALL_AUTHENTICATES_INGRESS_AND_ENFORCES_BOUNDARIES",
+    "LANE5_C_COPROCESSOR_HYDRATES_DEPENDENCIES_AND_RECONCILES_WITNESSES",
+    "VM81_VM5184_PROVIDE_SINGLETON_CANONICAL_ADMISSION",
+    "HASH72_COMMITS_TRANSITION_EVIDENCE",
+    "HASH216_PRESERVES_DISTRIBUTED_CAUSAL_CONTINUITY",
+    "CONWAY_CONNECTOME_PRESERVES_PERSISTENT_RELATIONAL_LEARNING",
+    "OMEGA_RECURSIVELY_REDISTRIBUTES_ESTABLISHED_KNOWLEDGE"
+  ],
+  "authority_and_security_boundaries": {
+    "distributed_candidate_deduction_is_not_canonical_mutation": true,
+    "distributed_knowledge_acquisition_is_not_canonical_mutation": true,
+    "canonical_mutation_sequence": "VM81_THEN_HASH72_THEN_HASH216",
+    "no_centralized_instruction_node_is_created_by_this_contract": true,
+    "no_independent_node_acquires_VM81_Hash72_Hash216_receipt_or_truth_authority": true,
+    "native_rejection_must_never_be_bypassed": true,
+    "PQC_and_authentication_failures_remain_distinct_from_empty_results_and_logical_rejection": true,
+    "fixture_or_Genesis_parent_must_not_be_reclassified_as_production_authority": true,
+    "candidate_mapping_or_frontier_may_not_retroactively_enlarge_attention_or_authorized_mutation_scope": true,
+    "out_of_scope_complement_and_append_only_history_obligations_apply_to_every_node_and_reconciliation": true,
+    "main_merge_authorized": false,
+    "production_deployment_authorized": false
+  },
+  "atomic_distributed_functions": [
+    "validate_typed_transport",
+    "prove_transition_commutation",
+    "compose_transport_mappings",
+    "evaluate_closed_loop_residual",
+    "localize_transport_drift",
+    "preserve_noncommutative_order",
+    "reconcile_independent_witnesses",
+    "register_causal_event",
+    "resolve_missing_ancestors",
+    "compare_causal_frontiers",
+    "hydrate_dependency_difference",
+    "establish_contextual_independence",
+    "evaluate_componentwise_residuals",
+    "activate_dependency_connectome",
+    "propose_mapping_repair",
+    "close_distributed_candidate"
+  ],
+  "acceptance_requirements": [
+    {
+      "id": "DCR-R1",
+      "requirement": "Implement typed node and transport objects and prove phi_ij(T_i(s))=T_j(phi_ij(s)) over declared applicable domains without claiming unproven full-system isomorphism."
+    },
+    {
+      "id": "DCR-R2",
+      "requirement": "Verify composition, bidirectional reversibility and multiple closed-loop residuals, including opposing-error cancellation and nonzero-loop negative controls; preserve every failed path and observation."
+    },
+    {
+      "id": "DCR-R3",
+      "requirement": "Verify exact transport of AB=P^4 and BA=-P^4 and related ordered relationships without normalizing noncommutative computation into commutative meaning."
+    },
+    {
+      "id": "DCR-R4",
+      "requirement": "Preserve independent derivations through direct-sum witness aggregation and distinguish consensus, commutation and deductive convergence with majority-agreement and invalid-witness negative controls."
+    },
+    {
+      "id": "DCR-R5",
+      "requirement": "Keep computational, communication, causal and canonical orders distinct; test consequence-before-antecedent delivery without admitting pending events or rewriting causal order."
+    },
+    {
+      "id": "DCR-R6",
+      "requirement": "Recover complete event payloads, ordered parents, transformations, deltas, constraints, witnesses and provenance; reject or quarantine cycles, collisions, missing dependencies and parent mismatches without historical erasure."
+    },
+    {
+      "id": "DCR-R7",
+      "requirement": "Compute frontier ancestry differences only from complete or explicitly unresolved histories and verify selective Hash216 hydration without treating remote frontiers or hashes as self-authenticating truth."
+    },
+    {
+      "id": "DCR-R8",
+      "requirement": "Establish contextual independence through exact two-order state equality and both-order constraint satisfaction; preserve dependent, entangled, contradictory and unresolved transformations according to their typed relationships."
+    },
+    {
+      "id": "DCR-R9",
+      "requirement": "Implement the exact Lo Shu residual register, rank-seven and two-dimensional-null-space fixtures, single-cell perturbations and restoration while independently testing identity, distinctness, orientation and provenance residuals."
+    },
+    {
+      "id": "DCR-R10",
+      "requirement": "Evaluate every residual component and trinary entry independently; reject aggregate compensation, automatic empty-set passes and unresolved-to-satisfied coercion."
+    },
+    {
+      "id": "DCR-R11",
+      "requirement": "Bind every message to exact base, delta, active constraints, witnesses, provenance, mapping version and authenticated ingress; missing base or payload cannot become canonical and secrets cannot enter message or receipt surfaces."
+    },
+    {
+      "id": "DCR-R12",
+      "requirement": "Implement recoverable Hash216 distributed knowledge objects and dependency-scoped retrieval, reuse, invalidation and replay without hash-only memory or stale-witness acceptance."
+    },
+    {
+      "id": "DCR-R13",
+      "requirement": "Treat every mapping correction as a constrained candidate and reconcile conservation, semantic, symmetry and closure witnesses before inherited admission; preserve rejected repair history."
+    },
+    {
+      "id": "DCR-R14",
+      "requirement": "Bound recursive dependency activation by explicit closure or unresolved frontiers while preserving full knowledge, applicability, complement and authorized mutation scopes outside attention."
+    },
+    {
+      "id": "DCR-R15",
+      "requirement": "Complete mandatory heterogeneous transport and deduction witnesses with independent residuals; missing modalities, cross-modal disagreement and wrapper-only parity block closure."
+    },
+    {
+      "id": "DCR-R16",
+      "requirement": "Preserve observer autonomy and distinct artistic, linguistic, mathematical, ethical and computational channels without converting experiential agreement or social correspondence into formal proof."
+    },
+    {
+      "id": "DCR-R17",
+      "requirement": "Verify RNA/PQC ingress, authentication, authorization, secret exclusion and failure typing; neither node identity nor authenticated transport establishes semantic truth or canonical authority."
+    },
+    {
+      "id": "DCR-R18",
+      "requirement": "Preserve singleton VM81 canonical admission followed by Hash72 and Hash216, native rejection, operation scope, complement, append-only history and exact receipts across all distributed reconciliation paths."
+    },
+    {
+      "id": "DCR-R19",
+      "requirement": "Benchmark selective transfer, parallel execution and amortized reuse only with paired dependency-scoped runs and complete network, storage, mapping, proof and reconciliation cost accounting; otherwise retain analytical claims only."
+    },
+    {
+      "id": "DCR-R20",
+      "requirement": "Execute focused and inherited tests on one exact integrated head and complete PR #914 corpus, recovery, review, trusted-base, Pass 160, Pass 205 and all release gates independently."
+    }
+  ],
+  "prohibited_shortcuts": [
+    "TRANSPORT_COMMUTATION_AS_COMPUTATION_COMMUTATIVITY",
+    "PAIRWISE_COMMUTATION_AS_NETWORK_WIDE_CLOSURE",
+    "SINGLE_ZERO_LOOP_AS_GLOBAL_SEMANTIC_PROOF",
+    "MAJORITY_AGREEMENT_AS_DEDUCTIVE_CONVERGENCE",
+    "ARRIVAL_TIMESTAMP_AS_CAUSAL_ORDER",
+    "CAUSAL_FRONTIER_AS_CANONICAL_AUTHORITY",
+    "MISSING_ANCESTRY_AS_EMPTY_HISTORY",
+    "UNPROVEN_INDEPENDENCE_AS_PARALLELIZATION_PERMISSION",
+    "MAGIC_SUM_CLOSURE_AS_LO_SHU_IDENTITY",
+    "AGGREGATE_RESIDUAL_CANCELLATION_AS_CLOSURE",
+    "ACTIVE_MESSAGE_CONSTRAINTS_AS_COMPLETE_CORPUS",
+    "HASH_ONLY_EVENT_OR_KNOWLEDGE_MEMORY",
+    "REMOTE_NODE_AS_SECOND_VM81_HASH72_HASH216_OR_TRUTH_AUTHORITY",
+    "AUTHENTICATED_TRANSPORT_AS_SEMANTIC_TRUTH",
+    "MAPPING_REPAIR_AS_SELF_AUTHORIZING",
+    "ATTENTION_ACTIVATION_AS_AUTHORIZATION_OR_CORPUS_REDUCTION",
+    "ARTISTIC_OR_SOCIAL_AGREEMENT_AS_FORMAL_PROOF",
+    "ANALYTICAL_DISTRIBUTED_SCALING_AS_MEASURED_PERFORMANCE",
+    "QUEUED_SKIPPED_STALE_FAILED_OR_UNBOUND_CI_AS_SUCCESS"
+  ],
+  "unified_principle": "DISTRIBUTED_COHERENCE=SHARED_INVARIANTS+INDEPENDENT_DEDUCTION+COMMUTATIVE_TRANSPORT+RECOVERABLE_CAUSALITY+RECURSIVE_CLOSURE",
+  "architectural_closure": "H=AUTONOMY+STRUCTURAL_CONTINUITY+CAUSAL_RECOVERABILITY+INDEPENDENT_DEDUCTION+INVARIANT_PRESERVATION+RECURSIVE_LEARNING",
+  "closure_predicate": "DISTRIBUTED_REASONING_CLOSED iff DCR-R1 through DCR-R20 and every inherited parent gate are satisfied on one exact integrated head with complete recoverable evidence",
+  "current_closure": false,
+  "implementation_claim": "DESIGN_SPECIFICATION_ONLY_NO_NEW_DISTRIBUTED_RUNTIME_NETWORK_EXECUTION_OR_BENCHMARK_VERIFIED",
+  "contract_change_only": true,
+  "implementation_or_test_files_modified_by_this_contract": false,
+  "main_merge_authorized": false,
+  "production_deployment_authorized": false
+}

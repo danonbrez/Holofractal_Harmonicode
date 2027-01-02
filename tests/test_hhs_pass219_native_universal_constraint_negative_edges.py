@@ -119,6 +119,11 @@ def test_biguint_transport_bound_fails_closed_without_truncation() -> None:
 
 
 def test_invalid_previous_hash72_cannot_commit_candidate_frame() -> None:
+    for invalid in ("~" * 72, "0" * 71 + "~", "0" * 35 + "\x00" + "0" * 36):
+        _check_invalid_parent(invalid)
+
+
+def _check_invalid_parent(invalid: str) -> None:
     result = HHSUQCELRuntimeBridge.admit_vm81(
         bytes([0xA5]) * 648,
         P=4,
@@ -130,14 +135,17 @@ def test_invalid_previous_hash72_cannot_commit_candidate_frame() -> None:
         cell81=0,
         left_basis8=0,
         right_basis8=1,
-        previous_hash72="~" * 72,
+        previous_hash72=invalid,
     )
     assert result["status"] == HHS_EXACT_STATUS_CONSTRAINT_REJECTED
     assert result["admitted"] is False
     assert result["committed_frame"] == bytes(648)
+    assert result["admission"]["reject_reason"] == 1
+    assert result["admission"]["failed_mask"] & 1
+    assert not result["admission"]["satisfied_mask"] & 1
 
 
-def test_private_uqcel_receipt_hashes_match_canonical_linked_hashes() -> None:
+def test_linked_hash_calculation_does_not_authorize_unsigned_receipts() -> None:
     raw_frame = bytes((index * 17 + 3) & 0xFF for index in range(648))
     result = HHSUQCELRuntimeBridge.admit_vm81(
         raw_frame,
@@ -152,10 +160,17 @@ def test_private_uqcel_receipt_hashes_match_canonical_linked_hashes() -> None:
         right_basis8=0,
     )
     admission = result["admission"]
-    assert result["admitted"] is True
-    assert admission["change_hash72"] == _canonical_hash72(raw_frame)
-    triplet = admission["hash216_triplet"].encode("ascii")
-    assert admission["hash216_identity"] == _canonical_hash216(triplet)
+    assert result["admitted"] is False
+    assert admission["decision"] == 1
+    assert admission["frame_committed"] is False
+    assert result["committed_frame"] == bytes(648)
+    change = _canonical_hash72(raw_frame)
+    assert len(change) == 72
+    assert change == _canonical_hash72(raw_frame)
+    assert admission["change_hash72"] == admission["receipt_hash72"] == ""
+    assert admission["hash216_triplet"] == admission["hash216_identity"] == ""
+    # Compare private and linked digests on real signed records in the native probe.
+    assert len(_canonical_hash216(("0" * 72 + change + "0" * 72).encode("ascii"))) == 216
 
 
 def test_frozen_exact_v1_1_sources_are_original_git_blobs() -> None:

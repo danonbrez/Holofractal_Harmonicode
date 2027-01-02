@@ -105,6 +105,7 @@ jobs:
             -Ihhs_runtime/include \
             -c hhs_runtime/c/hhs_runtime_exact_abi.c \
             -o /tmp/pass219-i121-validation/exact.o
+          bash tools/pass219/build_exact_abi_link_support.sh /tmp/pass219-i121-validation full
 
       - name: Diagnostic authority-router C and C++ conformance
         run: |
@@ -112,12 +113,18 @@ jobs:
             -Ihhs_runtime/include \
             tests/pass219/test_pass219_authority_router_1_21_6.c \
             /tmp/pass219-i121-validation/exact.o \
+            /tmp/pass219-i121-validation/hhs_hash216.o \
+            /tmp/pass219-i121-validation/hhs_pass219_vm81_pqc_cell_wall.o \
+            -lcrypto -lstdc++ -pthread -lm \
             -o /tmp/pass219-i121-validation/router-c
           /tmp/pass219-i121-validation/router-c
           g++ -O2 -std=c++17 -Wall -Wextra -Werror -pedantic \
             -Ihhs_runtime/include \
             tests/pass219/test_pass219_authority_router_1_21_6.cpp \
             /tmp/pass219-i121-validation/exact.o \
+            /tmp/pass219-i121-validation/hhs_hash216.o \
+            /tmp/pass219-i121-validation/hhs_pass219_vm81_pqc_cell_wall.o \
+            -lcrypto -lstdc++ -pthread -lm \
             -o /tmp/pass219-i121-validation/router-cpp
           /tmp/pass219-i121-validation/router-cpp
 

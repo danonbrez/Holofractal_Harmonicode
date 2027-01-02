@@ -1,0 +1,210 @@
+{
+  "schema": "HHS_PR914_ATTENTION_AUTHORITY_KNOWLEDGE_SCOPE_CONTRACT_V1",
+  "contract_date": "2026-11-30",
+  "repository": "danonbrez/Holofractal_Harmonicode",
+  "coordinating_pr": 914,
+  "coordinating_branch": "feature/admin-resumable-sql-staging-20261114",
+  "specified_at_head": "63861a5993fa0f5cb372be3b9e7ebbb30aed5c27",
+  "status": "SPECIFIED_OPERATION_SCOPE_AND_COMPLEMENT_PROOFS_PENDING",
+  "role_boundary": {
+    "contract_authority": "NORMATIVE_SPECIFICATION_ONLY",
+    "implementation_execution": "SEPARATE_IMPLEMENTATION_AGENT",
+    "contract_presence_is_scope_compliance_or_release_evidence": false
+  },
+  "amends_without_relaxing": {
+    "parent_gate": {
+      "path": "contracts/architecture/HHS_PR914_CUMULATIVE_OPEN_BRANCH_INTEGRATION_GATE_V1.json",
+      "blob_sha": "a7a505d6dd43ddbdc23331bdf2a7521b179e8fc8"
+    },
+    "corpus_nonloss_amendment": {
+      "path": "contracts/architecture/HHS_PR914_G1_G2_CORPUS_NONLOSS_RECONCILIATION_AMENDMENT_V1.json",
+      "commit": "1de437d31947e3fedfab2f2fad9a37e2717ef1f7",
+      "blob_sha": "a03ce349f2751bfbee23df0857dd510ace9ee6e5"
+    },
+    "historical_preservation_contract": {
+      "path": "contracts/architecture/HHS_PR914_FULL_RESOLUTION_HISTORICAL_PRESERVATION_CONTRACT_V1.json",
+      "commit": "63861a5993fa0f5cb372be3b9e7ebbb30aed5c27",
+      "blob_sha": "3d5ffa9fe37a249aeb9574252925d8951de993fc"
+    },
+    "alternate_or_competing_scope_or_knowledge_authority_created": false,
+    "existing_recovery_path_requirement_dependency_security_native_and_release_rules_relaxed": false
+  },
+  "purpose": "Separate the complete retained knowledge graph, the attention projection used by an operation, and the free parameters the operation is authorized to mutate. Require every operation to preserve the full-resolution complement of its effective mutable scope and to retain the complete historical graph independently of working-set size or computational focus.",
+  "formal_model": {
+    "knowledge_graph": "K_t is the complete full-resolution historical and present knowledge graph, including content, provenance, dependencies, relationships, and recoverability records.",
+    "variable_universe": "V_t = Dom(K_t), including existing variables, values, paths, relationships, and structural positions; potential additions are represented explicitly in the operation domain.",
+    "attention_scope": "A_t subseteq V_t is the subset of variables and relationships actively considered or activated for one operation.",
+    "authorized_free_parameters": "Theta_auth_t subseteq V_t is the independent authority-delimited set whose current values the operation may change, subject to all other contracts.",
+    "activated_parameters": "Theta_act_t subseteq A_t is the subset selected for activation by the operation.",
+    "effective_mutable_scope": "Theta_eff_t = Theta_act_t intersection Theta_auth_t",
+    "present_transition": "S_{t+1} = T(S_t; Theta_eff_t, A_t), where S_t is the present-state projection of K_t.",
+    "knowledge_transition": "K_{t+1} = AppendOnlyHistory(T(K_t; Theta_eff_t, A_t), Receipt(T)).",
+    "history_extension": "H_{t+1} = H_t append_only T_{t+1} under the full-resolution historical preservation contract.",
+    "mutation_support": "Supp(DeltaMutation(K_t)) subseteq Theta_eff_t, excluding the separately authorized append-only history and receipt domain.",
+    "complement_invariant": "ForAll x in V_t minus Theta_eff_t: Project(K_{t+1}, x) =_{Omega_x} Project(K_t, x).",
+    "out_of_scope_addition_rule": "An addition, deletion, rename, relation change, mode change, or structural mutation outside Theta_eff_t is a scope violation even when no existing out-of-scope value is overwritten.",
+    "attention_non_implication": "A_t subseteq K_t does not imply K_{t+1} subseteq A_t.",
+    "history_receipt_exception": "Append-only recording of the transition and its receipt is mandatory history extension, not permission to mutate existing out-of-scope knowledge.",
+    "authorized_deletion_rule": "Deletion of a current value inside Theta_auth_t remains an authorized transformation only when its complete before-state and recovery relationships remain retained.",
+    "attention_is_authorization": false,
+    "authority_without_activation_causes_mutation": false,
+    "working_set_is_complete_knowledge_graph": false
+  },
+  "scope_separation": {
+    "attention": "Selects active parameters and relationships for computation. It may reduce working memory, hydration, rendering, analysis, or test focus without reducing retained knowledge.",
+    "authority": "Defines permissible state transitions independently of attention. Attending to a parameter does not authorize changing it, and authorization alone does not activate it.",
+    "knowledge": "Remains the complete retained graph at full resolution, including variables and relationships outside the active operation.",
+    "history": "Retains lossless recoverability of every included prior state and transformation regardless of subsequent attention or mutation scopes.",
+    "not_attending_is_discarding": false,
+    "not_hydrating_is_deleting": false,
+    "not_testing_a_path_is_evidence_of_absence": false,
+    "focused_operation_is_corpus_scope_reduction": false
+  },
+  "attention_projection_rules": {
+    "projection": "Project(K_t, A_t) is a read-scoped view over the complete graph, not a destructive filter or canonical subset.",
+    "working_set": "W_t = Hydrate(Project(K_t, A_t)) is an operation-local computational working set derived from the graph.",
+    "working_set_retention_effect": "Evicting, releasing, compacting, summarizing, or regenerating W_t must not delete, downgrade, or make unrecoverable K_t or H_t.",
+    "context_limits": "Context windows, token limits, compaction, summaries, embeddings, path filters, and agent task focus are attention mechanisms and cannot redefine the authoritative corpus.",
+    "dynamic_scope": "Attention may expand or contract between operations by recording a new scope observation; no historical or current knowledge is discarded merely because it leaves A_t.",
+    "attention_scope_is_security_boundary": false,
+    "unattended_content_may_be_omitted_from_nonloss_ledgers": false,
+    "summary_or_embedding_may_replace_full_resolution_source": false
+  },
+  "lane5_hydration_and_egress_rules": {
+    "active_slice": "Lane 5 may hydrate only the active computational slice required for typed native execution.",
+    "canonical_source": "The full-resolution source graph and its historical relationships remain canonical and recoverable independently of the hydrated slice.",
+    "working_set_canonical_replacement": false,
+    "typed_ingress": "Ingress records exact source identities, selection scope, dependencies, and projection semantics without converting selection into retention policy.",
+    "typed_egress": "Egress may propose mutations only inside Theta_eff_t and must bind resulting values to exact source, operation, and authority identities.",
+    "native_rejection": "Native no-route, infrastructure unavailability, and proof-backed rejection remain distinct and are never bypassed through an enlarged attention or authority scope.",
+    "canonical_authorities": "Singleton VM81 admission, Hash72-before-Hash216, exact arithmetic, frozen layers, and receipt/truth authorities remain unchanged.",
+    "floating_point_canonical_authority_introduced": false,
+    "hydration_slice_may_be_persisted_as_complete_repository_or_knowledge_graph": false
+  },
+  "pr914_application": {
+    "example": "An operation attending to Lane 5 C coprocessor files and dependencies may mutate only its explicitly authorized effective scope; the manuscript, mathematical course, native services, prior commits, branch ancestry, and all other content remain retained at original resolution.",
+    "task_focus_defines_repository_corpus": false,
+    "changed_files_list_defines_preservation_universe": false,
+    "focused_ci_defines_corpus_nonloss": false,
+    "agent_context_or_compaction_defines_source_survival": false,
+    "integration_scope_rule": "Every PR, branch, current-main asset, requirement, and historical state remains in the authoritative reconciliation universe even when no active operation attends to it.",
+    "operation_scope_rule": "Each integration transformation must declare its attention, authorization, effective mutation scope, complement invariant, and append-only history receipt before promotion."
+  },
+  "operation_scope_record_schema": {
+    "required_for_every_integration_and_knowledge_mutation": true,
+    "required_fields": [
+      "operation_id",
+      "exact_history_and_knowledge_graph_identities",
+      "attention_scope_A_t",
+      "authorized_free_parameters_Theta_auth_t",
+      "activated_parameters_Theta_act_t",
+      "effective_mutable_scope_Theta_eff_t",
+      "scope_authority_reference",
+      "projection_and_hydration_receipt",
+      "out_of_scope_complement_manifest",
+      "before_after_object_and_relationship_identities",
+      "mutation_support_proof",
+      "append_only_history_and_receipt_identity",
+      "full_resolution_recovery_receipt",
+      "typed_ingress_egress_receipts_when_applicable",
+      "validation_receipts",
+      "review_authority",
+      "status"
+    ],
+    "scope_identities_require_exact_paths_variables_relationships_and_requirements": true,
+    "natural_language_task_title_is_effective_scope_proof": false,
+    "changed_files_alone_is_complement_proof": false,
+    "effective_scope_may_be_retroactively_enlarged_to_hide_mutation": false,
+    "unattended_out_of_scope_change_may_be_silently_reverted_without_history": false
+  },
+  "complement_preservation_proof": {
+    "required": true,
+    "universe": "Compute the complement against the complete operation variable universe, not merely files listed in the operation diff or attended source slice.",
+    "before_after_identity": "Retain exact before/after object, path, relationship, dependency, mode, and provenance identities sufficient to prove every out-of-scope element unchanged at Omega_x.",
+    "addition_and_deletion_detection": "Compare exact domain sets as well as values so unauthorized additions, deletions, renames, and relation changes cannot cancel or disappear.",
+    "history_separation": "Evaluate the mutation complement separately from the explicitly identified append-only history and receipt records.",
+    "collection_failure": "Unknown, inaccessible, or incomplete complement evidence fails closed and is never treated as an empty change set.",
+    "global_candidate_rule": "Focused operation proofs accumulate without replacing the complete path, requirement, and historical-recovery ledgers required for candidate closure."
+  },
+  "g1_g2_and_validation_amendments": {
+    "g1_required_additions": [
+      "Classify source and requirement scope independently from agent attention or task focus.",
+      "Retain every source and requirement outside all active operation scopes in the authoritative universe.",
+      "Record authority and effective scope for every proposed source disposition without treating attention as authorization."
+    ],
+    "g2_required_additions": [
+      "Attach an operation scope record to every composition, correction, replacement, deletion, and conflict-resolution transformation.",
+      "Prove mutation support inside the effective scope and full-resolution complement preservation after every operation.",
+      "Preserve append-only historical records independently from the mutable present-state complement.",
+      "Block promotion whenever an out-of-scope mutation, enlarged retroactive scope, or incomplete complement proof is detected."
+    ],
+    "native_and_lane5_validation": "Bind hydration/projection tests, typed ingress/egress, native rejection, and canonical-authority checks to the exact operation and candidate head without treating them as corpus-completeness tests.",
+    "focused_tests_may_substitute_for_complement_or_corpus_proofs": false,
+    "complement_proofs_may_substitute_for_behavioral_or_recovery_validation": false
+  },
+  "aggregation_invariants": {
+    "attention_scope_is_distinct_from_authorized_scope": true,
+    "authorized_scope_is_distinct_from_effective_mutable_scope": true,
+    "working_set_is_distinct_from_complete_knowledge_graph": true,
+    "mutation_complement_is_distinct_from_append_only_history_extension": true,
+    "every_operation_has_explicit_attention_authority_and_effective_scope": "MUST_BE_TRUE",
+    "every_out_of_scope_element_is_full_resolution_invariant": "MUST_BE_TRUE",
+    "every_operation_appends_exact_history_and_receipt": "MUST_BE_TRUE",
+    "leaving_attention_scope_erases_retention_or_recovery_obligation": false,
+    "unobserved_or_unattended_complement_may_be_assumed_unchanged": false
+  },
+  "failure_states": [
+    "SCOPE_ATTENTION_AUTHORITY_CONFLATED",
+    "SCOPE_EFFECTIVE_MUTATION_UNDECLARED",
+    "SCOPE_AUTHORITY_EXCEEDED",
+    "SCOPE_COMPLEMENT_MUTATED",
+    "SCOPE_COMPLEMENT_PROOF_INCOMPLETE",
+    "SCOPE_RETROACTIVE_ENLARGEMENT",
+    "SCOPE_WORKING_SET_PROMOTED_TO_CANONICAL",
+    "SCOPE_ATTENTION_FILTER_APPLIED_TO_CORPUS",
+    "SCOPE_CONTEXT_SUMMARY_SUBSTITUTED_FOR_SOURCE",
+    "SCOPE_HYDRATION_EGRESS_UNAUTHORIZED",
+    "SCOPE_HISTORY_EXTENSION_MISCLASSIFIED_AS_MUTATION",
+    "SCOPE_NATIVE_REJECTION_BYPASSED",
+    "SCOPE_RECOVERY_OR_VALIDATION_FAILED"
+  ],
+  "acceptance_evidence": [
+    "Complete operation scope records with exact attention, authorized, activated, and effective mutable domains.",
+    "Full-resolution before/after complement manifests and exact domain-set comparisons for every operation.",
+    "Append-only history, transformation, and recovery receipts satisfying the historical preservation contract.",
+    "Lane 5 projection, typed ingress/egress, native execution or rejection, and canonical-authority receipts where applicable.",
+    "Independent complete path, requirement, and historical ledgers unaffected by active attention scopes.",
+    "Exact-head focused and integration validation plus independent scope-complement review."
+  ],
+  "current_boundary": {
+    "g0_gate_passed": false,
+    "g1_complete": false,
+    "g2_complete": false,
+    "operation_scope_ledger_complete": false,
+    "complement_preservation_validated": false,
+    "historical_state_register_complete": false,
+    "transformation_ledger_complete": false,
+    "full_resolution_recovery_validated": false,
+    "candidate_path_closure_complete": false,
+    "candidate_requirement_closure_complete": false,
+    "candidate_composed": false,
+    "integrated_validated": false,
+    "main_merge": "NOT_PERFORMED",
+    "production_deploy": "NOT_PERFORMED",
+    "implementation_next": "SEPARATE_AGENT_BINDS_EVERY_TRANSFORMATION_TO_EXPLICIT_EFFECTIVE_SCOPE_COMPLEMENT_PROOF_AND_APPEND_ONLY_HISTORY_WITHOUT_NARROWING_THE_AUTHORITATIVE_CORPUS"
+  },
+  "non_authorization": {
+    "automatic_mass_merge_authorized": false,
+    "attention_scope_redefines_corpus_or_authority_authorized": false,
+    "working_set_or_hydration_slice_promoted_to_canonical_knowledge_authorized": false,
+    "alternate_vm81_hash72_hash216_receipt_mutation_or_truth_authority_authorized": false,
+    "native_rejection_bypass_authorized": false,
+    "force_push_frozen_history_rewrite_or_inherited_history_pruning_authorized": false,
+    "untrusted_failed_malicious_secret_or_expired_dependency_bulk_merge_authorized": false,
+    "fixture_or_genesis_parent_reclassified_as_production_authority": false,
+    "administrator_capability_token_in_url_body_saved_project_log_or_receipt_authorized": false,
+    "browser_token_issuing_endpoint_authorized": false,
+    "main_merge_authorized": false,
+    "production_deploy_authorized": false
+  }
+}

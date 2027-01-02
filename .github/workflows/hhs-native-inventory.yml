@@ -1,0 +1,41 @@
+name: HHS native inventory
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/hhs_unified_*.py'
+      - 'tests/test_hhs_unified_*.py'
+      - '.github/workflows/hhs-native-inventory.yml'
+      - 'contracts/architecture/HHS_UNIFIED_HASH216_DEPENDENCY_GRAPH_AMENDED_CONTRACT_V1.json'
+      - 'native_projects/hhs_pass190_operation_fabric/**'
+      - '**/*.[ch]'
+      - '**/*.cpp'
+      - '**/*.hpp'
+      - '**/*.inc'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pytest==8.4.2 jsonschema==4.25.1 tree-sitter==0.25.2 tree-sitter-c==0.24.1 tree-sitter-cpp==0.23.4
+      - name: Inventory regressions
+        run: python -m pytest -v tests/test_hhs_unified_*.py
+      - name: Discover exact source
+        run: python -m tools.hhs_unified_native_discovery_v1 "$(git --no-replace-objects rev-parse HEAD)" --summary
+      - run: make c-abi
+      - name: Reconcile observed exports and independently rebuild inventory
+        run: |
+          head=$(git --no-replace-objects rev-parse HEAD)
+          image=hhs_runtime/builds/libhhs_runtime.so
+          python -m tools.hhs_unified_native_discovery_v1 "$head" --elf "$image" > "$RUNNER_TEMP/inventory.json"
+          python -m tools.hhs_unified_native_discovery_v1 "$head" --elf "$image" --check "$RUNNER_TEMP/inventory.json" --summary

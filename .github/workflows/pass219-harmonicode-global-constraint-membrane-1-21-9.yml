@@ -46,6 +46,7 @@ jobs:
 
       - name: Prove frozen inherited semantic dependencies remain untouched
         run: |
+          export GIT_NO_REPLACE_OBJECTS=1
           git diff --exit-code f5d8fdc014d888f93c0d85d40d2a2c0c198eefdf HEAD -- \
             hhs_runtime/hhs_runtime_constraint_enforcement_binding_v1.py \
             hhs_runtime/hhs_zero_bypass_runtime_interposer_v1.py \
@@ -53,7 +54,20 @@ jobs:
             hhs_runtime/core_sandbox/hhs_octonion_digital_dna_u72_table_v1.py \
             hhs_runtime/hhs_pass129_invariant_delta_rational_projection_algebra_v1.py \
             HHS_PASS_169_HARMONICODE_SYNTAX_ALGEBRA_ENFORCEMENT_AND_VM81_EXACT_SYMBOLIC_CONSTRAINT_PROOF_RUNTIME.md \
-            native_projects/hhs_pass159_harmonicode_toolchain
+            native_projects/hhs_pass159_harmonicode_toolchain \
+            ':(exclude)native_projects/hhs_pass159_harmonicode_toolchain/Makefile' \
+            ':(exclude)native_projects/hhs_pass159_harmonicode_toolchain/CMakeLists.txt'
+          # Verify both ends of the OpenSSL build-only change separately.
+          prior=f5d8fdc014d888f93c0d85d40d2a2c0c198eefdf
+          linked=ab8537edbde300d08f625e5fe9d259c9c2f0428f
+          git merge-base --is-ancestor "$linked" HEAD
+          git diff --exit-code "$linked" HEAD -- native_projects/hhs_pass159_harmonicode_toolchain/Makefile native_projects/hhs_pass159_harmonicode_toolchain/CMakeLists.txt
+          test "$(git rev-parse "$prior:native_projects/hhs_pass159_harmonicode_toolchain/Makefile")" = "9f2675c644cb4ce1f621c7f6933e5c515f241b6e"
+          test "$(git rev-parse "$linked:native_projects/hhs_pass159_harmonicode_toolchain/Makefile")" = "38f15f16cbee8660e4fff1d0b77322b6139f7e45"
+          test "$(git hash-object native_projects/hhs_pass159_harmonicode_toolchain/Makefile)" = "38f15f16cbee8660e4fff1d0b77322b6139f7e45"
+          test "$(git rev-parse "$prior:native_projects/hhs_pass159_harmonicode_toolchain/CMakeLists.txt")" = "f1d1693442d425e528a7c05ecd4196a534c0a744"
+          test "$(git rev-parse "$linked:native_projects/hhs_pass159_harmonicode_toolchain/CMakeLists.txt")" = "d4c9f6986dd48ef20a667de86d1b361335e134f6"
+          test "$(git hash-object native_projects/hhs_pass159_harmonicode_toolchain/CMakeLists.txt)" = "d4c9f6986dd48ef20a667de86d1b361335e134f6"
           grep -F 'EXACT_ABI_DEPS := hhs_runtime/c/hhs_runtime_exact_abi.c $(wildcard hhs_runtime/c/*.inc)' Makefile
           grep -F '$(ABI_LIB): hhs_runtime/c/hhs_runtime_abi.c hhs_runtime/src/hhs_hash216.c hhs_runtime/c/hhs_runtime_abi.h hhs_runtime/include/hhs_hash216.h $(EXACT_ABI_DEPS)' Makefile
 
@@ -145,6 +159,7 @@ jobs:
       - name: Compile cumulative exact ABI
         run: |
           mkdir -p /tmp/pass219-global-membrane-1-21-9
+          bash tools/pass219/build_exact_abi_link_support.sh "$RUNNER_TEMP/exact-support" full
           gcc -O2 -std=c11 -Wall -Wextra -Werror -pedantic \
             -Ihhs_runtime/include \
             -c hhs_runtime/c/hhs_runtime_exact_abi.c \
@@ -156,7 +171,7 @@ jobs:
             -Ihhs_runtime/include \
             tests/pass219/test_pass219_harmonicode_global_constraint_membrane_1_21_9.c \
             /tmp/pass219-global-membrane-1-21-9/exact.o \
-            -o /tmp/pass219-global-membrane-1-21-9/test-c
+            "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219-global-membrane-1-21-9/test-c
           /tmp/pass219-global-membrane-1-21-9/test-c
 
       - name: Run C++ global membrane conformance
@@ -165,7 +180,7 @@ jobs:
             -Ihhs_runtime/include \
             tests/pass219/test_pass219_harmonicode_global_constraint_membrane_1_21_9.cpp \
             /tmp/pass219-global-membrane-1-21-9/exact.o \
-            -o /tmp/pass219-global-membrane-1-21-9/test-cpp
+            "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219-global-membrane-1-21-9/test-cpp
           /tmp/pass219-global-membrane-1-21-9/test-cpp
 
       - name: Re-run bounded I121.8 structural regressions

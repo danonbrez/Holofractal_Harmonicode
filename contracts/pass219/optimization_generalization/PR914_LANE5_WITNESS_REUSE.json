@@ -1,0 +1,304 @@
+{
+  "schema": "HHS_PASS_219_OPTIMIZATION_GENERALIZATION_MANIFEST_V1",
+  "local_only": false,
+  "changed_paths": [
+    "hhs_runtime/pass219/hhs_lane5_atomic_constraint_reference_v1.py"
+  ],
+  "scope": "Version, inputs, scope, provenance, ordered dependencies and dirty constraints govern reuse. A lookup cannot establish admission. Targets identify validation obligations only. No measured gain or authority transfer is claimed.",
+  "optimization": {
+    "optimization_id": "LANE5_WITNESS_REUSE",
+    "compatible_object_classes": [
+      "constraint_witness"
+    ],
+    "required_operations": [
+      "LOOKUP"
+    ],
+    "required_port_types": [
+      "WitnessQuery"
+    ]
+  },
+  "source": {
+    "descriptor_schema_id": "HHS_PASS_187_OBJECT_DESCRIPTOR_V1",
+    "logical_object_id": "lookup_cached_witness",
+    "object_class": "constraint_witness",
+    "operations": [
+      "LOOKUP"
+    ],
+    "inputs": [
+      {
+        "name": "input",
+        "type": "WitnessQuery"
+      }
+    ],
+    "runtime_authority": "REFERENCE_ONLY",
+    "exactness_domain": "EXACT_RATIONAL",
+    "modality_set": [
+      "PYTHON"
+    ],
+    "state_schema": {
+      "schema": "constraint_witness"
+    },
+    "outputs": [
+      {
+        "name": "result",
+        "type": "Witness_or_None"
+      }
+    ]
+  },
+  "targets": [
+    {
+      "descriptor_schema_id": "HHS_PASS_187_OBJECT_DESCRIPTOR_V1",
+      "logical_object_id": "C",
+      "object_class": "constraint_witness",
+      "operations": [
+        "LOOKUP"
+      ],
+      "inputs": [
+        {
+          "name": "input",
+          "type": "WitnessQuery"
+        }
+      ],
+      "runtime_authority": "REFERENCE_ONLY",
+      "exactness_domain": "EXACT_RATIONAL",
+      "modality_set": [
+        "C"
+      ],
+      "state_schema": {
+        "schema": "constraint_witness"
+      },
+      "outputs": [
+        {
+          "name": "result",
+          "type": "Witness_or_None"
+        }
+      ]
+    },
+    {
+      "descriptor_schema_id": "HHS_PASS_187_OBJECT_DESCRIPTOR_V1",
+      "logical_object_id": "CPP",
+      "object_class": "constraint_witness",
+      "operations": [
+        "LOOKUP"
+      ],
+      "inputs": [
+        {
+          "name": "input",
+          "type": "WitnessQuery"
+        }
+      ],
+      "runtime_authority": "REFERENCE_ONLY",
+      "exactness_domain": "EXACT_RATIONAL",
+      "modality_set": [
+        "CPP"
+      ],
+      "state_schema": {
+        "schema": "constraint_witness"
+      },
+      "outputs": [
+        {
+          "name": "result",
+          "type": "Witness_or_None"
+        }
+      ]
+    },
+    {
+      "descriptor_schema_id": "HHS_PASS_187_OBJECT_DESCRIPTOR_V1",
+      "logical_object_id": "VM81",
+      "object_class": "constraint_witness",
+      "operations": [
+        "LOOKUP"
+      ],
+      "inputs": [
+        {
+          "name": "input",
+          "type": "WitnessQuery"
+        }
+      ],
+      "runtime_authority": "REFERENCE_ONLY",
+      "exactness_domain": "EXACT_RATIONAL",
+      "modality_set": [
+        "VM81"
+      ],
+      "state_schema": {
+        "schema": "constraint_witness"
+      },
+      "outputs": [
+        {
+          "name": "result",
+          "type": "Witness_or_None"
+        }
+      ]
+    },
+    {
+      "descriptor_schema_id": "HHS_PASS_187_OBJECT_DESCRIPTOR_V1",
+      "logical_object_id": "LEAN4",
+      "object_class": "constraint_witness",
+      "operations": [
+        "LOOKUP"
+      ],
+      "inputs": [
+        {
+          "name": "input",
+          "type": "WitnessQuery"
+        }
+      ],
+      "runtime_authority": "REFERENCE_ONLY",
+      "exactness_domain": "EXACT_RATIONAL",
+      "modality_set": [
+        "LEAN4"
+      ],
+      "state_schema": {
+        "schema": "constraint_witness"
+      },
+      "outputs": [
+        {
+          "name": "result",
+          "type": "Witness_or_None"
+        }
+      ]
+    },
+    {
+      "descriptor_schema_id": "HHS_PASS_187_OBJECT_DESCRIPTOR_V1",
+      "logical_object_id": "HARMONICODE",
+      "object_class": "constraint_witness",
+      "operations": [
+        "LOOKUP"
+      ],
+      "inputs": [
+        {
+          "name": "input",
+          "type": "WitnessQuery"
+        }
+      ],
+      "runtime_authority": "REFERENCE_ONLY",
+      "exactness_domain": "EXACT_RATIONAL",
+      "modality_set": [
+        "HARMONICODE"
+      ],
+      "state_schema": {
+        "schema": "constraint_witness"
+      },
+      "outputs": [
+        {
+          "name": "result",
+          "type": "Witness_or_None"
+        }
+      ]
+    },
+    {
+      "descriptor_schema_id": "HHS_PASS_187_OBJECT_DESCRIPTOR_V1",
+      "logical_object_id": "WOLFRAM",
+      "object_class": "constraint_witness",
+      "operations": [
+        "LOOKUP"
+      ],
+      "inputs": [
+        {
+          "name": "input",
+          "type": "WitnessQuery"
+        }
+      ],
+      "runtime_authority": "REFERENCE_ONLY",
+      "exactness_domain": "EXACT_RATIONAL",
+      "modality_set": [
+        "WOLFRAM"
+      ],
+      "state_schema": {
+        "schema": "constraint_witness"
+      },
+      "outputs": [
+        {
+          "name": "result",
+          "type": "Witness_or_None"
+        }
+      ]
+    },
+    {
+      "descriptor_schema_id": "HHS_PASS_187_OBJECT_DESCRIPTOR_V1",
+      "logical_object_id": "CONWAY",
+      "object_class": "constraint_witness",
+      "operations": [
+        "LOOKUP"
+      ],
+      "inputs": [
+        {
+          "name": "input",
+          "type": "WitnessQuery"
+        }
+      ],
+      "runtime_authority": "REFERENCE_ONLY",
+      "exactness_domain": "EXACT_RATIONAL",
+      "modality_set": [
+        "CONWAY"
+      ],
+      "state_schema": {
+        "schema": "constraint_witness"
+      },
+      "outputs": [
+        {
+          "name": "result",
+          "type": "Witness_or_None"
+        }
+      ]
+    },
+    {
+      "descriptor_schema_id": "HHS_PASS_187_OBJECT_DESCRIPTOR_V1",
+      "logical_object_id": "NARRATIVE",
+      "object_class": "constraint_witness",
+      "operations": [
+        "LOOKUP"
+      ],
+      "inputs": [
+        {
+          "name": "input",
+          "type": "WitnessQuery"
+        }
+      ],
+      "runtime_authority": "REFERENCE_ONLY",
+      "exactness_domain": "EXACT_RATIONAL",
+      "modality_set": [
+        "NARRATIVE"
+      ],
+      "state_schema": {
+        "schema": "constraint_witness"
+      },
+      "outputs": [
+        {
+          "name": "result",
+          "type": "Witness_or_None"
+        }
+      ]
+    },
+    {
+      "descriptor_schema_id": "HHS_PASS_187_OBJECT_DESCRIPTOR_V1",
+      "logical_object_id": "GPU",
+      "object_class": "constraint_witness",
+      "operations": [
+        "LOOKUP"
+      ],
+      "inputs": [
+        {
+          "name": "input",
+          "type": "WitnessQuery"
+        }
+      ],
+      "runtime_authority": "REFERENCE_ONLY",
+      "exactness_domain": "EXACT_RATIONAL",
+      "modality_set": [
+        "GPU"
+      ],
+      "state_schema": {
+        "schema": "constraint_witness"
+      },
+      "outputs": [
+        {
+          "name": "result",
+          "type": "Witness_or_None"
+        }
+      ]
+    }
+  ],
+  "target_evidence": [],
+  "declared_generalize_required": []
+}

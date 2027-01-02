@@ -153,6 +153,17 @@ class HHSExactPass219RuntimeBridge:
         validation_status = int(_LIB.hhs_exact_uqcel_validate(
             ctypes.byref(input_value), ctypes.byref(validation)
         ))
+        # Mirror the inherited receipt precondition without invoking a mutator.
+        # Read the linked ABI alphabet rather than maintaining a second encoding.
+        alphabet = (c_char * uq.HHS_EXACT_HASH72_LEN).in_dll(
+            _LIB, "HHS_EXACT_HASH72_ALPHABET"
+        ).raw
+        if any(symbol not in alphabet for symbol in previous_hash72.encode("ascii")):
+            validation_status = uq.HHS_EXACT_STATUS_CONSTRAINT_REJECTED
+            validation.decision = uq.HHS_EXACT_UQCEL_DECISION_REJECT
+            validation.reject_reason = 1  # HHS_EXACT_UQCEL_REASON_SOURCE_HASH
+            validation.failed_mask |= 1  # HHS_UQCEL_CONSTRAINT_SOURCE
+            validation.satisfied_mask &= ~1
         base = uq._admission_dict(validation)
 
         # Preserve exact validation failures as diagnostics. No candidate frame

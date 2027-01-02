@@ -182,18 +182,19 @@ jobs:
       - name: Compile aggregate exact ABI and Pass 188 C/C++ conformance
         run: |
           mkdir -p /tmp/pass219-i138-pass188
+          bash tools/pass219/build_exact_abi_link_support.sh "$RUNNER_TEMP/exact-support" full
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             -c hhs_runtime/c/hhs_runtime_exact_abi.c \
             -o /tmp/pass219-i138-pass188/exact.o
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219_inherited_pass188_1_38.c \
             /tmp/pass219-i138-pass188/exact.o \
-            -o /tmp/pass219-i138-pass188/pass188-c
+            "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219-i138-pass188/pass188-c
           /tmp/pass219-i138-pass188/pass188-c
           g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219_inherited_pass188_1_38.cpp \
             /tmp/pass219-i138-pass188/exact.o \
-            -o /tmp/pass219-i138-pass188/pass188-cpp
+            "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219-i138-pass188/pass188-cpp
           /tmp/pass219-i138-pass188/pass188-cpp
 
       - name: Record exact or synthetic evidence

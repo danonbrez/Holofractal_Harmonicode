@@ -1,0 +1,370 @@
+{
+  "schema": "HHS_LANE5_ERSN_NATIVE_COMPOSITION_ACCEPTANCE_SPECIMEN_CONTRACT_V1",
+  "version": 1,
+  "status": "SPECIFIED_NATIVE_COMPOSITION_SPECIMEN_PENDING_EXACT_PAYLOAD_AND_EXECUTION",
+  "contract_kind": "ADDITIVE_EXECUTION_AND_WITNESS_BINDING_WITHOUT_NEW_NORMATIVE_REQUIREMENT_FAMILY",
+  "source_specifications": [
+    "PR914 ERSN Native Implementation Handoff",
+    "HHS_LANE5_EXACT_RATIONAL_SYMBOLIC_TENSOR_NETWORKING_CONTRACT_V1"
+  ],
+  "inherits": [
+    "HHS_LANE5_EXACT_RATIONAL_SYMBOLIC_TENSOR_NETWORKING_CONTRACT_V1",
+    "HHS_LANE5_BIDIRECTIONAL_SCHEDULING_UNIFIED_ARCHITECTURE_REFERENCE_V1",
+    "HHS_LANE5_DISTRIBUTED_COMMUTATIVE_CAUSAL_RECONCILIATION_CONTRACT_V1",
+    "HHS_LANE5_CONSTRAINT_BOUNDED_UNDERSTANDING_INHERITANCE_CONTRACT_V1",
+    "HHS_LANE5_DUAL_PERSPECTIVE_CONSTRAINT_COMPOSITION_CONTRACT_V1",
+    "HHS_PR914_FULL_RESOLUTION_HISTORICAL_PRESERVATION_CONTRACT_V1",
+    "HHS_PR914_CUMULATIVE_OPEN_BRANCH_INTEGRATION_GATE_V1"
+  ],
+  "normative_anchors": {
+    "ersn_contract": {
+      "path": "contracts/pass219/HHS_LANE5_EXACT_RATIONAL_SYMBOLIC_TENSOR_NETWORKING_CONTRACT_V1.json",
+      "commit": "60bb184981565997a6828661d51c524d2b896e68",
+      "blob_sha": "0cec2433a7df902bdf759350473c5a60936d363b",
+      "requirements": "ERSN-R1 through ERSN-R20"
+    },
+    "unified_reference": {
+      "path": "contracts/pass219/HHS_LANE5_BIDIRECTIONAL_SCHEDULING_UNIFIED_ARCHITECTURE_REFERENCE_V1.json",
+      "commit": "42306a58abe0d079ad80c6eda6074220b32500e2",
+      "blob_sha": "131d795b4d581ef7dec5272e0f56b74d277d20f8",
+      "requirements": "UCI-R1 through UCI-R14, DCR-R1 through DCR-R20 and DPC-R1 through DPC-R16"
+    },
+    "repository_contract": {
+      "path": "AGENTS.md",
+      "blob_sha_at_observed_head": "29d2785c3bd8a0f222d3792290ebf42e2f3147a4"
+    }
+  },
+  "observed_integration_context": {
+    "pr": 914,
+    "branch_head_observed_before_contract": "60bb184981565997a6828661d51c524d2b896e68",
+    "base_ref": "main",
+    "base_sha": "26fc1403bfbc0a867371d2020c995d0c4e50c28c",
+    "pr_open_unmerged": true,
+    "mergeable_state": "clean",
+    "new_native_implementation_or_specimen_execution_claimed": false
+  },
+  "role_boundary": {
+    "contract_authority": "NORMATIVE_SPECIFICATION_ONLY",
+    "implementation_execution": "SEPARATE_IMPLEMENTATION_AGENT",
+    "work_package_parallelism_is_independent_canonical_authority": false,
+    "contract_or_workflow_presence_is_specimen_closure_or_release_evidence": false
+  },
+  "inherited_acceptance_scope": {
+    "families": [
+      {"family": "UCI", "range": "UCI-R1 through UCI-R14", "count": 14},
+      {"family": "DCR", "range": "DCR-R1 through DCR-R20", "count": 20},
+      {"family": "DPC", "range": "DPC-R1 through DPC-R16", "count": 16},
+      {"family": "ERSN", "range": "ERSN-R1 through ERSN-R20", "count": 20}
+    ],
+    "total": 70,
+    "arithmetic": "14+20+16+20=70",
+    "additional_normative_acceptance_requirements_introduced": 0,
+    "execution_sections_map_existing_requirements_and_do_not_relax_them": true
+  },
+  "exact_head_workflow_observation": {
+    "head_sha": "60bb184981565997a6828661d51c524d2b896e68",
+    "collection": "GITHUB_ACTIONS_RUNS_HEAD_SHA_QUERY",
+    "total_count": 68,
+    "returned": 68,
+    "incomplete_results": false,
+    "completed_success": 66,
+    "completed_skipped": 1,
+    "completed_startup_failure": 1,
+    "completed_failure_conclusion": 0,
+    "handoff_snapshot_total": 66,
+    "handoff_snapshot_success": 65,
+    "handoff_snapshot_skipped": 1,
+    "handoff_snapshot_is_current_complete_collection": false,
+    "workflow_run_counts_are_individual_check_or_job_counts": false,
+    "skipped_run": {
+      "run_id": 49858607759,
+      "name": "Guarded Continuous Integration",
+      "event": "pull_request",
+      "success_credit": false
+    },
+    "startup_failure_run": {
+      "run_id": 49858587695,
+      "name": "HHS frozen-layer trusted-base guard",
+      "event": "pull_request_target",
+      "workflow_id": 408466006,
+      "jobs_total_count": 0,
+      "jobs": [],
+      "classification": "WORKFLOW_STARTUP_INFRASTRUCTURE_OR_CONFIGURATION_FAILURE_NOT_A_NATIVE_TEST_FAILURE",
+      "success_or_trusted_base_closure_credit": false,
+      "required_disposition": "DIAGNOSE_AND_RERUN_OR_REPAIR_AT_THE_EXACT_REQUIRED_HEAD_WITHOUT_WEAKENING_THE_GUARD"
+    },
+    "frozen_layer_source_guard": {
+      "run_id": 49858607833,
+      "name": "HHS frozen-layer source guard",
+      "conclusion": "success",
+      "exact_head_match": true,
+      "scope": "SOURCE_GUARD_ONLY_NOT_TRUSTED_BASE_OR_COMPLETE_RELEASE_CLOSURE"
+    }
+  },
+  "verified_native_inheritance_anchors": [
+    {
+      "capability": "FULL_TENSOR_HNAN_CLOSURE",
+      "run_id": 49858606410,
+      "workflow_id": 374719356,
+      "workflow_name": "Pass 220 I074 Full Tensor HNAN Closure Hydration",
+      "head_sha": "60bb184981565997a6828661d51c524d2b896e68",
+      "status": "completed",
+      "conclusion": "success",
+      "inheritance_requirements": ["ERSN-R2", "ERSN-R5", "ERSN-R18"]
+    },
+    {
+      "capability": "RECTANGULAR_TENSOR_HYDRATION",
+      "run_id": 49858607279,
+      "workflow_id": 374755252,
+      "workflow_name": "Pass 220 I075 Native Rectangular Tensor Power Hydration",
+      "head_sha": "60bb184981565997a6828661d51c524d2b896e68",
+      "status": "completed",
+      "conclusion": "success",
+      "inheritance_requirements": ["ERSN-R1", "ERSN-R2", "ERSN-R17"]
+    },
+    {
+      "capability": "EXACT_MATRIX_POWER_VM81_EXECUTION",
+      "run_id": 49858607916,
+      "workflow_id": 374803570,
+      "workflow_name": "Pass 220 I077 VM81 ExactMatrixPower Execution",
+      "head_sha": "60bb184981565997a6828661d51c524d2b896e68",
+      "status": "completed",
+      "conclusion": "success",
+      "inheritance_requirements": ["ERSN-R2", "ERSN-R6", "ERSN-R13"]
+    },
+    {
+      "capability": "PALINDROMIC_RNA_FIBONACCI_SYMBOLIC_TENSOR",
+      "run_id": 49858606485,
+      "workflow_id": 374628753,
+      "workflow_name": "Pass 220 I073 Palindromic RNA Fibonacci Symbolic Tensor",
+      "head_sha": "60bb184981565997a6828661d51c524d2b896e68",
+      "status": "completed",
+      "conclusion": "success",
+      "inheritance_requirements": ["ERSN-R1", "ERSN-R7", "ERSN-R8"]
+    },
+    {
+      "capability": "RNA_HASH72_DNA_PHASE_LOCK",
+      "run_id": 49858607035,
+      "workflow_id": 362169008,
+      "workflow_name": "Pass 220 I019 RNA Hash72 DNA Qudit Phase Lock",
+      "head_sha": "60bb184981565997a6828661d51c524d2b896e68",
+      "status": "completed",
+      "conclusion": "success",
+      "inheritance_requirements": ["ERSN-R3", "ERSN-R4", "ERSN-R12", "ERSN-R13"]
+    },
+    {
+      "capability": "NATIVE_LEAN4_MATHLIB",
+      "run_id": 49858607287,
+      "workflow_id": 369213342,
+      "workflow_name": "Pass 220 I048 Lean4 Native Mathlib1",
+      "head_sha": "60bb184981565997a6828661d51c524d2b896e68",
+      "status": "completed",
+      "conclusion": "success",
+      "inheritance_requirements": ["ERSN-R2", "ERSN-R3", "ERSN-R15"]
+    },
+    {
+      "capability": "LANE5_NATIVE_CAPABILITY_PROVIDER",
+      "run_id": 49858606026,
+      "workflow_id": 370094243,
+      "workflow_name": "Lane 5 Native Capability Provider",
+      "head_sha": "60bb184981565997a6828661d51c524d2b896e68",
+      "status": "completed",
+      "conclusion": "success",
+      "inheritance_requirements": ["ERSN-R17"]
+    },
+    {
+      "capability": "VM81_PQC_ENVIRONMENTAL_AUTHORITY_BOUNDARY",
+      "run_id": 49858607702,
+      "workflow_id": 356462947,
+      "workflow_name": "Pass 219 VM81 PQC + Environmental Authority Boundary v1",
+      "head_sha": "60bb184981565997a6828661d51c524d2b896e68",
+      "status": "completed",
+      "conclusion": "success",
+      "inheritance_requirements": ["ERSN-R13", "ERSN-R16", "ERSN-R17", "ERSN-R18"]
+    },
+    {
+      "capability": "HASH216_REPOSITORY_DEPENDENCY_INDEX",
+      "run_id": 49858606935,
+      "workflow_id": 368404989,
+      "workflow_name": "HHS Hash216 Repository Dependency Index",
+      "head_sha": "60bb184981565997a6828661d51c524d2b896e68",
+      "status": "completed",
+      "conclusion": "success",
+      "inheritance_requirements": ["ERSN-R8", "ERSN-R12", "ERSN-R17"]
+    }
+  ],
+  "verified_repair_baseline_anchors": [
+    {"capability": "SUDOKU_GENESIS_SCALING", "run_id": 49858607444, "conclusion": "success", "exact_head_match": true},
+    {"capability": "PASS205_PRODUCTION_CONTINUATION", "run_id": 49858606901, "conclusion": "success", "exact_head_match": true},
+    {"capability": "PASS205_MULTIMODAL_CONTINUATION", "run_id": 49858606050, "conclusion": "success", "exact_head_match": true},
+    {"capability": "PASS205_REPAIR_VALIDATION_BASE", "run_id": 49858607879, "conclusion": "success", "exact_head_match": true},
+    {"capability": "PASS202_I122_MEMBRANE", "run_id": 49858607799, "conclusion": "success", "exact_head_match": true},
+    {"capability": "PASS220_I021_LO_SHU_CLOSURE", "run_id": 49858607211, "conclusion": "success", "exact_head_match": true}
+  ],
+  "native_reuse_rule": {
+    "reuse_existing_constructors_interfaces_proofs_and_regression_surfaces": true,
+    "independent_reimplementation_of_existing_native_capabilities_required": false,
+    "workflow_success_proves_only_exercised_scope": true,
+    "existing_green_runs_do_not_execute_or_close_new_ERSN_functions": true,
+    "new_composition_requires_independent_exact_head_validation": true
+  },
+  "parallel_work_packages": [
+    {
+      "package": "01_EXACT_TENSOR_CONSTRUCTORS",
+      "requirements": ["ERSN-R1", "ERSN-R2", "ERSN-R6"],
+      "deliverables": ["NATIVE_RATIONAL_NORMALIZATION", "TYPED_DOMAIN_GUARDS", "EXACT_MULTISTEP_EXECUTION", "REPLAY_WITNESSES"],
+      "reuse_anchors": [49858606410, 49858607279, 49858607916]
+    },
+    {
+      "package": "02_ERS_PHASE_GEOMETRY",
+      "requirements": ["ERSN-R3", "ERSN-R4", "ERSN-R5"],
+      "deliverables": ["INHERITED_COS_H_SIN_H_BINDINGS", "CANONICAL_72_STATE_ADDRESSING", "COMPONENTWISE_RESIDUAL_WITNESSES"],
+      "reuse_anchors": [49858607035, 49858607287, 49858606410]
+    },
+    {
+      "package": "03_LOSSLESS_SYMBOLIC_REPRESENTATION",
+      "requirements": ["ERSN-R7", "ERSN-R8"],
+      "deliverables": ["TYPED_AST_ROUND_TRIPS", "ORDERED_LIST_AND_LEXICAL_PRESERVATION", "RECOVERABLE_TRANSFORMATION_PROVENANCE"],
+      "reuse_anchors": [49858606485, 49858606935]
+    },
+    {
+      "package": "04_DISTRIBUTED_TRANSPORT",
+      "requirements": ["ERSN-R9", "ERSN-R10", "ERSN-R11", "ERSN-R12", "ERSN-R14"],
+      "deliverables": ["REVERSIBLE_TYPED_TRANSPORT", "ORDERED_PRODUCT_PRESERVATION", "MESSAGE_ANCESTRY", "OUT_OF_ORDER_RECOVERY", "CAUSAL_REPLAY"],
+      "reuse_anchors": [49858606935, 49858607035]
+    },
+    {
+      "package": "05_NATIVE_AUTHORITY_AND_REDUNDANCY",
+      "requirements": ["ERSN-R13", "ERSN-R15", "ERSN-R16", "ERSN-R17", "ERSN-R18"],
+      "deliverables": ["HETEROGENEOUS_WITNESS_RECONCILIATION", "AUTHENTICATED_PQC_INGRESS", "SINGLETON_VM81_ADMISSION", "FAIL_CLOSED_NEGATIVE_CONTROLS"],
+      "reuse_anchors": [49858606026, 49858607702, 49858607287]
+    },
+    {
+      "package": "06_PERFORMANCE_AND_INTEGRATION",
+      "requirements": ["ERSN-R19", "ERSN-R20"],
+      "deliverables": ["EXACT_DIFFICULTY_WORKLOAD_MANIFEST", "PAIRED_BENCHMARKS", "COMPLETE_COST_ACCOUNTING", "CUMULATIVE_EXACT_HEAD_EVIDENCE"],
+      "reuse_anchors": [49858606935, 49858606026]
+    }
+  ],
+  "composition_order_rule": {
+    "development_may_parallelize_dependency_independent_functions": true,
+    "integration_order": "DERIVE_FROM_ACTUAL_REQUIREMENT_NATIVE_AND_CAUSAL_DEPENDENCY_GRAPH",
+    "package_number_is_not_semantic_or_release_priority": true,
+    "failed_or_missing_parent_capability_blocks_dependent_closure_without_deleting_dependent_work": true,
+    "all_packages_converge_on_one_typed_candidate_and_one_inherited_admission_path": true
+  },
+  "heterogeneous_execution_fabric": {
+    "shared_input": "(exact_symbolic_tensor_state,ordered_operands,inherited_constraint_identities,provenance)",
+    "representations": [
+      {"name": "Lean", "role": "INDEPENDENT_FORMAL_THEOREM_AND_PROOF_WITNESS"},
+      {"name": "VM81", "role": "CANONICAL_ADMISSION_AND_NATIVE_CONTINUITY_WITNESS_NOT_A_SECOND_AUTHORITY"},
+      {"name": "Harmonicode", "role": "HUMAN_READABLE_EXACT_SYMBOLIC_SOURCE_AND_TRANSFORMATION_WITNESS"},
+      {"name": "Python", "role": "INDEPENDENT_TYPED_EXECUTION_AND_SERIALIZATION_WITNESS"},
+      {"name": "C", "role": "NATIVE_LANE5_EXECUTION_AND_ABI_WITNESS"}
+    ],
+    "witness_aggregate": "W_specimen=DIRECT_SUM_{r in representations}W_r",
+    "required_residual_per_representation": "R_r=(Delta_e_r,Psi_r,r_Theta15_r,r_Omega_r)=0 componentwise",
+    "wrapper_only_parity_or_shared_misimplementation_is_not_independent_redundancy": true,
+    "missing_timeout_failed_or_disagreeing_representation_blocks_closure": true,
+    "one_representation_success_cannot_cancel_another_representations_violation": true
+  },
+  "integrated_acceptance_specimen": {
+    "status": "EXACT_PAYLOAD_AND_OPERATOR_IDENTITIES_MUST_BE_RECOVERED_AND_BOUND_BEFORE_EXECUTION",
+    "circuit": "X_0 --tau_1--> X_1 --tau_2--> X_2 --tau_3--> X_3",
+    "required_exact_bindings": [
+      "X_0 tensor shape coordinates ordered rationals source text and provenance",
+      "tau_1 tau_2 tau_3 typed operator identities versions domains guards and ordered operands",
+      "inherited cos_H sin_H and 72-state constructor identities where applicable",
+      "expected X_1 X_2 X_3 exact states and componentwise residuals",
+      "transport mapping identities and typed domains for every applicable node pair",
+      "message parent relations recovery references and expected canonical admission identity"
+    ],
+    "transformation_coverage": [
+      "RATIONAL_NORMALIZATION_AND_TYPED_EXACT_CONSTRUCTION",
+      "ORDERED_NONCOMMUTATIVE_MULTIPLICATION",
+      "ERS_PHASE_TRANSPORT_AND_72_STATE_ADDRESSING",
+      "INDEPENDENT_COMPONENTWISE_RESIDUAL_CLOSURE",
+      "LOSSLESS_SYMBOLIC_AND_BINARY_SERIALIZATION",
+      "OUT_OF_ORDER_MESSAGE_DELIVERY_AND_PENDING_RECOVERY",
+      "SINGLETON_NATIVE_ADMISSION_AND_HASH72_HASH216_RECEIPTS",
+      "COMPLETE_HISTORICAL_RECONSTRUCTION_AND_REPLAY"
+    ],
+    "transport_identities": [
+      "phi_ij(tau_k(X))=tau_j(phi_ij(X)) for every applicable transformation and typed node pair",
+      "phi_ji o phi_ij=id_Si AND phi_ij o phi_ji=id_Sj",
+      "phi_jk o phi_ij=phi_ik wherever typed composition applies"
+    ],
+    "ordered_product_witness": "Preserve AB=P^4, BA=-P^4 and xy/yx exactly through every representation and transport hop",
+    "message_reordering_witness": "Deliver a causally dependent consequence before its antecedent; retain it as pending and noncanonical, then reconstruct the exact causal order after the missing ancestor arrives",
+    "history_witness": "Recover every input, operation, output, residual, parent, mapping, witness, receipt and rejected negative control from repository-visible state",
+    "specimen_record": "S_accept=(exact_head,fixture_identities,representation_runs,transport_runs,residual_vectors,negative_controls,VM81_receipt,Hash72_receipt,Hash216_identity,replay_and_recovery_receipts)",
+    "closure_condition": "All applicable ERSN and inherited requirements mapped to the specimen have successful exact-head evidence, every required representation and node pair agrees under exact typed semantics, all residuals close componentwise, native admission and recovery succeed, and no unresolved required frontier remains",
+    "single_passing_path_or_single_zero_round_trip_is_complete_closure": false,
+    "specimen_closure_is_not_PR914_G0_G7_or_global_70_requirement_closure": true
+  },
+  "mandatory_negative_controls": [
+    "UNNORMALIZED_OR_ZERO_DENOMINATOR_RATIONAL",
+    "FLOAT_OR_TRANSCENDENTAL_APPROXIMATION_IN_CANONICAL_PATH",
+    "REORDERED_TENSOR_AXES_OR_OPERANDS",
+    "COMMUTATIVE_AB_BA_OR_XY_YX_COLLAPSE",
+    "ALTERED_LIST_LEXICAL_WIDTH_OR_LEADING_ZERO",
+    "WRONG_ERS_PHASE_OR_72_STATE_ADDRESS",
+    "SINGLE_NONZERO_RESIDUAL_COMPONENT",
+    "MISSING_OR_HASH_PAYLOAD_MISMATCHED_ANCESTOR",
+    "CONSEQUENCE_BEFORE_ANTECEDENT_ADMISSION_ATTEMPT",
+    "STALE_OR_NONREVERSIBLE_TRANSPORT_MAPPING",
+    "ONE_REPRESENTATION_DISAGREEMENT_OR_WRAPPER_ONLY_PARITY",
+    "UNAUTHORIZED_REMOTE_MUTATION_OR_TOKEN_DISCLOSURE",
+    "REPLAY_OR_HISTORICAL_RECONSTRUCTION_DRIFT"
+  ],
+  "benchmark_scaling": {
+    "scale_axes": ["TENSOR_DIMENSIONS", "TRANSFORMATION_DEPTH", "RATIONAL_NUMERATOR_AND_DENOMINATOR_BIT_GROWTH", "DEPENDENCY_DEPTH", "NETWORK_NODE_COUNT"],
+    "difficulty": "D(P_n)=log2|Omega_n^admissible| over the exact declared admissible state manifold",
+    "baseline": "Relevant matched-semantics floating-point tensor and verbose-text networking baseline declared before execution",
+    "paired_protocol": "Same fresh runner, interleaved repetitions, exact workload identity, raw runs and environment variance retained",
+    "complete_cost": "K_total=K_hydrate+K_execute+K_witness+K_reconcile+K_commit+K_network+K_storage",
+    "specimen_success_does_not_establish_scaling_or_superiority": true,
+    "no_compactness_bandwidth_latency_or_bottleneck_removal_claim_without_results": true
+  },
+  "evidence_mapping": [
+    {"specimen_surface": "EXACT_TENSOR_AND_MULTISTEP_CHAIN", "requirements": ["ERSN-R1", "ERSN-R2", "ERSN-R6"]},
+    {"specimen_surface": "ERS_PHASE_AND_COMPONENTWISE_INVARIANTS", "requirements": ["ERSN-R3", "ERSN-R4", "ERSN-R5"]},
+    {"specimen_surface": "HUMAN_READABLE_ROUND_TRIP_AND_PROVENANCE", "requirements": ["ERSN-R7", "ERSN-R8"]},
+    {"specimen_surface": "DISTRIBUTED_TRANSPORT_ORDER_AND_RECOVERY", "requirements": ["ERSN-R9", "ERSN-R10", "ERSN-R11", "ERSN-R12", "ERSN-R14"]},
+    {"specimen_surface": "NATIVE_AUTHORITY_REDUNDANCY_AND_NEGATIVE_CONTROLS", "requirements": ["ERSN-R13", "ERSN-R15", "ERSN-R16", "ERSN-R17", "ERSN-R18"]},
+    {"specimen_surface": "BENCHMARK_AND_CUMULATIVE_ACCEPTANCE", "requirements": ["ERSN-R19", "ERSN-R20"]}
+  ],
+  "prohibited_shortcuts": [
+    "REPORTED_HANDOFF_COUNTS_AS_CURRENT_WITHOUT_EXACT_HEAD_REFRESH",
+    "STARTUP_FAILURE_SKIPPED_OR_ZERO_JOB_RUN_AS_SUCCESS",
+    "FROZEN_SOURCE_GUARD_SUCCESS_AS_TRUSTED_BASE_OR_RELEASE_CLOSURE",
+    "EXISTING_NATIVE_RUN_AS_NEW_ERSN_EXECUTION_EVIDENCE",
+    "PARALLEL_WORK_PACKAGE_AS_INDEPENDENT_VM81_HASH72_HASH216_OR_SCHEDULER_AUTHORITY",
+    "PACKAGE_NUMBER_AS_DEPENDENCY_ORDER",
+    "SHARED_REPRESENTATION_NAME_AS_INDEPENDENT_WITNESS",
+    "WRAPPER_ONLY_PARITY_AS_HETEROGENEOUS_REDUNDANCY",
+    "CROSS_REPRESENTATION_OR_CROSS_CONSTRAINT_RESIDUAL_COMPENSATION",
+    "SPECIMEN_PASS_AS_GLOBAL_70_REQUIREMENT_OR_PR914_CLOSURE",
+    "UNBOUND_SYMBOLIC_PLACEHOLDER_AS_EXACT_ACCEPTANCE_FIXTURE",
+    "OUT_OF_ORDER_ARRIVAL_AS_CAUSAL_OR_CANONICAL_ORDER",
+    "HASH_ONLY_RECEIPT_AS_RECOVERABLE_PAYLOAD_AND_HISTORY",
+    "NATIVE_REJECTION_BYPASS_OR_FROZEN_HISTORY_REWRITE",
+    "UNPAIRED_BENCHMARK_AS_MEASURED_COMPACTNESS_OR_PERFORMANCE"
+  ],
+  "current_boundary": {
+    "native_inheritance_runs_verified": 9,
+    "repair_baseline_runs_verified": 6,
+    "parallel_work_packages_specified": 6,
+    "heterogeneous_representations_specified": 5,
+    "acceptance_specimen_exact_payload_bound": false,
+    "acceptance_specimen_executed": false,
+    "acceptance_specimen_closed": false,
+    "trusted_base_guard_closed": false,
+    "current_70_requirement_closure": false,
+    "main_merge": "NOT_PERFORMED",
+    "production_deploy": "NOT_PERFORMED",
+    "implementation_next": "SEPARATE_AGENT_RECOVERS_EXACT_FIXTURE_BINDINGS_COMPOSES_EXISTING_NATIVE_FUNCTIONS_AND_EXECUTES_SPECIMEN_ON_ONE_EXACT_HEAD"
+  },
+  "main_merge_authorized": false,
+  "production_deployment_authorized": false
+}

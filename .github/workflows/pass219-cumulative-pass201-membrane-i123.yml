@@ -92,10 +92,11 @@ jobs:
       - name: Compile cumulative exact ABI and Pass 201 conformance
         run: |
           mkdir -p /tmp/hhs-i123
+          bash tools/pass219/build_exact_abi_link_support.sh "$RUNNER_TEMP/exact-support" full
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include -c hhs_runtime/c/hhs_runtime_exact_abi.c -o /tmp/hhs-i123/exact.o
-          gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include tests/pass219/test_pass219_inherited_pass201_1_23.c /tmp/hhs-i123/exact.o -o /tmp/hhs-i123/pass201-c
+          gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include tests/pass219/test_pass219_inherited_pass201_1_23.c /tmp/hhs-i123/exact.o "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/hhs-i123/pass201-c
           /tmp/hhs-i123/pass201-c
-          g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include tests/pass219/test_pass219_inherited_pass201_1_23.cpp /tmp/hhs-i123/exact.o -o /tmp/hhs-i123/pass201-cpp
+          g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include tests/pass219/test_pass219_inherited_pass201_1_23.cpp /tmp/hhs-i123/exact.o "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/hhs-i123/pass201-cpp
           /tmp/hhs-i123/pass201-cpp
 
       - name: Run kernel-derived Pass 201 membrane preflight

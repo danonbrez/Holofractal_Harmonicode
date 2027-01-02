@@ -60,11 +60,15 @@ jobs:
           python-version: '3.11'
       - name: Install targeted test dependencies
         run: python -m pip install --disable-pip-version-check pytest 'cryptography>=45.0,<47.0'
+      - name: Build native cell wall for the standalone exact ABI
+        run: bash tools/pass219/build_exact_abi_link_support.sh "$RUNNER_TEMP/uqcel-support" cell-wall-only
       - name: Strict-compile additive exact ABI
         run: >-
           gcc -O2 -std=c11 -Wall -Wextra -Werror
           -Ihhs_runtime/include -Ihhs_runtime/c -fPIC -shared
           hhs_runtime/c/hhs_runtime_exact_abi.c hhs_runtime/src/hhs_hash216.c
+          "$RUNNER_TEMP/uqcel-support/hhs_pass219_vm81_pqc_cell_wall.o"
+          -lstdc++ -lcrypto -lm -pthread -Wl,-z,defs
           -o /tmp/libhhs_uqcel_exact.so
       - name: Build integrated shared ABI
         run: make c-abi

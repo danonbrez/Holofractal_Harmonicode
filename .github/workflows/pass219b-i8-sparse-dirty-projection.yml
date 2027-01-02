@@ -101,6 +101,7 @@ jobs:
       - name: Compile cumulative exact ABI
         run: |
           mkdir -p /tmp/pass219b-i8
+          bash tools/pass219/build_exact_abi_link_support.sh "$RUNNER_TEMP/exact-support" full
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             -c hhs_runtime/c/hhs_runtime_exact_abi.c -o /tmp/pass219b-i8/exact.o
 
@@ -108,36 +109,36 @@ jobs:
         run: |
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219b_sparse_dirty_projection_1_0.c \
-            /tmp/pass219b-i8/exact.o -o /tmp/pass219b-i8/i8-c
+            /tmp/pass219b-i8/exact.o "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219b-i8/i8-c
           /tmp/pass219b-i8/i8-c
 
       - name: Run I8 C++ conformance
         run: |
           g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219b_sparse_dirty_projection_1_0.cpp \
-            /tmp/pass219b-i8/exact.o -o /tmp/pass219b-i8/i8-cpp
+            /tmp/pass219b-i8/exact.o "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219b-i8/i8-cpp
           /tmp/pass219b-i8/i8-cpp
 
       - name: Preserve I7 selective projection conformance
         run: |
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219b_selective_projection_1_0.c \
-            /tmp/pass219b-i8/exact.o -o /tmp/pass219b-i8/i7-c
+            /tmp/pass219b-i8/exact.o "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219b-i8/i7-c
           /tmp/pass219b-i8/i7-c
           g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219b_selective_projection_1_0.cpp \
-            /tmp/pass219b-i8/exact.o -o /tmp/pass219b-i8/i7-cpp
+            /tmp/pass219b-i8/exact.o "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219b-i8/i7-cpp
           /tmp/pass219b-i8/i7-cpp
 
       - name: Preserve inherited Pass 219B phase hydration
         run: |
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219b_phase_quantized_hydration_1_0.c \
-            /tmp/pass219b-i8/exact.o -o /tmp/pass219b-i8/phase-c
+            /tmp/pass219b-i8/exact.o "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219b-i8/phase-c
           /tmp/pass219b-i8/phase-c
           g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219b_phase_quantized_hydration_1_0.cpp \
-            /tmp/pass219b-i8/exact.o -o /tmp/pass219b-i8/phase-cpp
+            /tmp/pass219b-i8/exact.o "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219b-i8/phase-cpp
           /tmp/pass219b-i8/phase-cpp
 
       - name: Validate sparse graphics capability surface
@@ -153,9 +154,20 @@ jobs:
               node for node in tree.body
               if isinstance(node, ast.FunctionDef) and node.name == 'runtime_graphics_capabilities'
           )
-          returned = next(node.value for node in ast.walk(function) if isinstance(node, ast.Return))
-          if not isinstance(returned, ast.Dict):
-              raise SystemExit('runtime_graphics_capabilities must return a literal dict')
+          module = 'hhs_backend.runtime.hhs_runtime_graphics_service_v1'
+          name = 'runtime_graphics_capabilities_payload'
+          assert any(isinstance(n, ast.ImportFrom) and n.module == module and
+                     any(a.name == name and not a.asname for a in n.names) for n in tree.body)
+          assert len(function.body) == 1 and isinstance(function.body[0], ast.Return)
+          call = function.body[0].value
+          assert isinstance(call, ast.Call) and isinstance(call.func, ast.Name)
+          assert call.func.id == name and not call.args and not call.keywords
+          service = pathlib.Path(*module.split('.')).with_suffix('.py')
+          payload, = (n for n in ast.parse(service.read_text('utf-8')).body
+                      if isinstance(n, ast.FunctionDef) and n.name == name)
+          assert len(payload.body) == 1 and isinstance(payload.body[0], ast.Return)
+          returned = payload.body[0].value
+          assert isinstance(returned, ast.Dict)
           sparse_node = None
           for key_node, value_node in zip(returned.keys, returned.values):
               if isinstance(key_node, ast.Constant) and key_node.value == 'sparse_dirty_projection':

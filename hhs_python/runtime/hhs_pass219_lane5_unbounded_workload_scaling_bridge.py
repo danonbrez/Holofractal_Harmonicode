@@ -28,6 +28,17 @@ UINT64_MAX = (1 << 64) - 1
 HHS_EXACT_STATUS_OK = 0
 
 
+class Lane5NativeCandidateUnresolved(ValueError):
+    """Existing native optimizer had no selectable route; not a VM81 rejection."""
+
+    def __init__(self, status: int, offered: int) -> None:
+        self.native_status = status
+        self.offered_candidates = offered
+        super().__init__(
+            f"Lane 5 stream produced no admissible candidate: status={status}, offered={offered}"
+        )
+
+
 class HHSExactBigUIntView(Structure):
     _fields_ = [
         ("struct_size", c_uint32),
@@ -411,9 +422,7 @@ class Pass219Lane5UnboundedWorkloadBridge:
             ctypes.byref(stream), ctypes.byref(receipt)
         )
         if status != HHS_EXACT_STATUS_OK:
-            raise ValueError(
-                f"Lane 5 stream produced no admissible candidate: status={status}, offered={offered}"
-            )
+            raise Lane5NativeCandidateUnresolved(status, offered)
         length = int(receipt.candidate_address_length)
         raw_address = bytes(receipt.candidate_address_be)[ADDRESS_BYTES - length:]
         selected_address = int.from_bytes(raw_address, "big")
@@ -448,6 +457,7 @@ __all__ = [
     "ADDRESS_BYTES",
     "DIGEST_BYTES",
     "FULL_MANIFOLD_MODULUS",
+    "Lane5NativeCandidateUnresolved",
     "Lane5RouteCandidate",
     "Lane5WorkloadEnvelope",
     "Pass219Lane5UnboundedWorkloadBridge",

@@ -106,15 +106,16 @@ jobs:
       - name: Compile cumulative exact ABI and Pass 203 conformance
         run: |
           mkdir -p /tmp/pass219-i121
+          bash tools/pass219/build_exact_abi_link_support.sh "$RUNNER_TEMP/exact-support" full
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             -c hhs_runtime/c/hhs_runtime_exact_abi.c -o /tmp/pass219-i121/exact.o
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219_inherited_pass203_1_21.c \
-            /tmp/pass219-i121/exact.o -o /tmp/pass219-i121/p203-c
+            /tmp/pass219-i121/exact.o "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219-i121/p203-c
           /tmp/pass219-i121/p203-c
           g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219_inherited_pass203_1_21.cpp \
-            /tmp/pass219-i121/exact.o -o /tmp/pass219-i121/p203-cpp
+            /tmp/pass219-i121/exact.o "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219-i121/p203-cpp
           /tmp/pass219-i121/p203-cpp
 
       - name: Run kernel-derived Pass 203 membrane preflight
@@ -126,10 +127,10 @@ jobs:
         run: |
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219_inherited_pass204_1_20.c \
-            /tmp/pass219-i121/exact.o -o /tmp/pass219-i121/p204-c
+            /tmp/pass219-i121/exact.o "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219-i121/p204-c
           /tmp/pass219-i121/p204-c
           g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ihhs_runtime/include \
             tests/pass219/test_pass219_inherited_pass204_1_20.cpp \
-            /tmp/pass219-i121/exact.o -o /tmp/pass219-i121/p204-cpp
+            /tmp/pass219-i121/exact.o "$RUNNER_TEMP/exact-support/hhs_hash216.o" "$RUNNER_TEMP/exact-support/hhs_pass219_vm81_pqc_cell_wall.o" -lstdc++ -lcrypto -lm -pthread -o /tmp/pass219-i121/p204-cpp
           /tmp/pass219-i121/p204-cpp
           PYTHONPATH="$PWD" python tests/pass219/test_pass219_cumulative_pass204_membrane_i120.py

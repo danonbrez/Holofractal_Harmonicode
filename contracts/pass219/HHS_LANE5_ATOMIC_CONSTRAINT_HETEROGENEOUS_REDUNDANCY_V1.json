@@ -1,0 +1,64 @@
+{
+  "schema": "HHS_LANE5_ATOMIC_CONSTRAINT_HETEROGENEOUS_REDUNDANCY_V1",
+  "status": "ADDITIVE_CANDIDATE_OBSERVATION_NO_CANONICAL_ADMISSION",
+  "source_invariants": "HHS_PASS_218_219_AGI_ETHICAL_INVARIANTS_v1.json",
+  "source_invariant_order": "invariant_order",
+  "native_membrane": "native_projects/hhs_pass219_ethical_scope_membrane",
+  "inherited_pure_operation_scheduler": "native_projects/hhs_pass190_operation_fabric",
+  "required_modalities": [
+    "HARMONICODE",
+    "LEAN4",
+    "VM81",
+    "C",
+    "CPP",
+    "PYTHON",
+    "WOLFRAM",
+    "CONWAY",
+    "NARRATIVE",
+    "GPU"
+  ],
+  "required_evidence_per_modality": [
+    "function_version_identity",
+    "input_identity",
+    "scope_identity",
+    "provenance_identity",
+    "ordered_dependency_witnesses",
+    "exact_residual",
+    "trinary_classification",
+    "witness_reference"
+  ],
+  "missing_witness": "UNRESOLVED_FAIL_CLOSED",
+  "discrepancy_policy": "PRESERVE_EXACT_DISAGREEMENT_NO_MAJORITY_VOTE",
+  "composition_admission": "INHERITED_PASS219_E01_E18_MEMBRANE_AND_VM81_ONLY",
+  "verified_candidate_specific_independent_providers": [],
+  "new_components": {
+    "native_C_pure_fold": "hhs_runtime/c/hhs_lane5_atomic_constraint_reconcile_v1.c",
+    "independent_Python_reference": "hhs_runtime/pass219/hhs_lane5_atomic_constraint_reference_v1.py",
+    "native_independent_parity_tests": "tests/pass219/test_lane5_atomic_constraint_redundancy_v1.py"
+  },
+  "witness_cache": {
+    "identity": "EXACT_TUPLE_NOT_NEW_HASH216_COMMIT",
+    "includes": [
+      "constraint_id",
+      "modality",
+      "implementation_ref",
+      "input_ref",
+      "scope_ref",
+      "provenance_ref",
+      "ordered_dependencies"
+    ],
+    "dependency_invalidation": "CALLER_DECLARED_DESCENDANTS;PASS190_SCHEDULER_RETAINED",
+    "reuse_promotes_canonical_composition": false
+  },
+  "integer_only": true,
+  "per_modality_production_coverage": "NOT_ESTABLISHED",
+  "lean_candidate_proofs_live": "NOT_ESTABLISHED",
+  "wolfram_candidate_witness_live": "NOT_ESTABLISHED",
+  "gpu_candidate_witness_live": "NOT_ESTABLISHED",
+  "conway_candidate_witness_live": "NOT_ESTABLISHED",
+  "candidate_good_closed": false,
+  "vm81_mutation_authority": false,
+  "hash72_mint_authority": false,
+  "hash216_persistence_authority": false,
+  "authorized_core_mutation": false
+}

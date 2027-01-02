@@ -55,6 +55,8 @@ ITERATION7_MERGE = "7b4825ae1437c2325bc9bb348086c0957cfd5c28"
 FROZEN_I135 = "5e593b384732ffb065480cdd2d1098f1f32a990e"
 VALIDATED_CORE_HEAD = "fbbc3ff37b6dea6c31e73612731e4e323a54475f"
 PUBLIC_API_SUCCESSOR_COMMIT = "8c44250da2962fc0616e0f2ddab68711b45e6351"
+PUBLIC_API_I182_COMMIT = "e380023bd5ae2c1b6cc59382ed555c8f4d2aa84c"
+PUBLIC_API_I182_BLOB = "ae816b73ebb5cb58ed0babeb2da8ee7389cacf35"
 PUBLIC_API_SUCCESSOR_BLOB = "5beff33c413afc384cff874581574cc71154243e"
 VALIDATED_CORE_RUN = 33160480090
 VALIDATED_CORE_JOB = 98813463244
@@ -88,6 +90,12 @@ NATIVE_BLOBS = {
     EXACT_HEADER_PATH: "a157202400134c4a8ea2bca7a36b41c6d64c4147",
     EXACT_SOURCE_PATH: "5ac5b1908fe25433cf082601d1adab43d87baf63",
 }
+I136_AGGREGATE_COMMIT = "8de16e452084c9884899683818b6c01e17f2f226"
+ABI_SUCCESSOR_COMMIT = "966c0715d320e0fb6ce419d0851de3adee590d1e"
+ABI_SUCCESSOR_BLOBS = {
+    EXACT_HEADER_PATH: "12e738c7df763fe85e2f7c1913e4ae5b9178378d",
+    EXACT_SOURCE_PATH: "6b4f3415760e340ea221a16bf0cb36fd55e9178c",
+}
 PASS191_FROZEN_BLOBS = {
     PASS191_MEMBRANE_PATH: "5aa26de7f8e52d682409b3932298d2d2d77f5fb1",
     PASS191_HEADER_PATH: "6086438875a1e43680a18e4034d4db9d8cc06160",
@@ -113,7 +121,7 @@ def _text(path: Path) -> str:
 
 def _git(*args: str) -> str:
     completed = subprocess.run(
-        ["git", *args],
+        ["git", "--no-replace-objects", *args],
         cwd=ROOT,
         check=True,
         stdout=subprocess.PIPE,
@@ -151,6 +159,22 @@ def _frozen_pass191_successor_evidence() -> Dict[str, Any]:
     }
 
 
+def _verify_native_lineage() -> None:
+    # Only the two aggregate translation surfaces have successors. The three
+    # Pass 190 component pins remain mandatory on the live checkout.
+    _git("merge-base", "--is-ancestor", I136_AGGREGATE_COMMIT, ABI_SUCCESSOR_COMMIT)
+    _git("merge-base", "--is-ancestor", ABI_SUCCESSOR_COMMIT, "HEAD")
+    for path, original in NATIVE_BLOBS.items():
+        if _git("rev-parse", f"{I136_AGGREGATE_COMMIT}:{path}") != original:
+            raise RuntimeError(f"PASS190_HISTORICAL_NATIVE_DRIFT:{path}")
+        expected = ABI_SUCCESSOR_BLOBS.get(path, original)
+        if _git("rev-parse", f"{ABI_SUCCESSOR_COMMIT}:{path}") != expected:
+            raise RuntimeError(f"PASS190_ABI_SUCCESSOR_DRIFT:{path}")
+        if (_git("rev-parse", f"HEAD:{path}") != expected
+                or _git_blob(path) != expected):
+            raise RuntimeError(f"PASS190_NATIVE_MEMBRANE_DRIFT:{path}")
+
+
 def pass190_membrane_source_evidence() -> Dict[str, Any]:
     for commit in (
         CONTRACT_AUTHORIZATION_COMMIT,
@@ -180,7 +204,11 @@ def pass190_membrane_source_evidence() -> Dict[str, Any]:
                 "rev-parse", f"{PUBLIC_API_SUCCESSOR_COMMIT}:{path}"
             ) != PUBLIC_API_SUCCESSOR_BLOB:
                 raise RuntimeError("PASS190_PUBLIC_API_SUCCESSOR_DRIFT")
-            if _git_blob(path) != PUBLIC_API_SUCCESSOR_BLOB:
+            _git("merge-base", "--is-ancestor", PUBLIC_API_SUCCESSOR_COMMIT, PUBLIC_API_I182_COMMIT)
+            _git("merge-base", "--is-ancestor", PUBLIC_API_I182_COMMIT, "HEAD")
+            if _git("rev-parse", f"{PUBLIC_API_I182_COMMIT}:{path}") != PUBLIC_API_I182_BLOB:
+                raise RuntimeError("PASS190_I182_PUBLIC_API_DRIFT")
+            if _git_blob(path) != PUBLIC_API_I182_BLOB:
                 raise RuntimeError("PASS190_CURRENT_PUBLIC_API_SUCCESSOR_DRIFT")
         elif _git_blob(path) != expected:
             raise RuntimeError(f"PASS190_CURRENT_CORE_DRIFT:{path}")
@@ -192,9 +220,7 @@ def pass190_membrane_source_evidence() -> Dict[str, Any]:
     if _git_blob(FOCUSED_WORKFLOW_PATH) != CURRENT_FOCUSED_WORKFLOW_BLOB:
         raise RuntimeError("PASS190_CURRENT_FOCUSED_WORKFLOW_DRIFT")
 
-    for path, expected in NATIVE_BLOBS.items():
-        if _git_blob(path) != expected:
-            raise RuntimeError(f"PASS190_NATIVE_MEMBRANE_DRIFT:{path}")
+    _verify_native_lineage()
 
     _require(
         COMPLETION_PATH,
@@ -227,11 +253,20 @@ def pass190_membrane_source_evidence() -> Dict[str, Any]:
         '"receipts"',
         "canonical_state_fabricated",
     )
+    # I182 moved the same operation signatures onto a composed APIRouter.
+    historical_api = _git("show", f"{VALIDATED_CORE_HEAD}:{PUBLIC_API_PATH}")
+    for signature in (
+        'get("/v1/system/status")',
+        'post("/v1/operations/{operation_id:path}")',
+        'websocket("/v1/receipts/ws")',
+    ):
+        if f"@app.{signature}" not in historical_api:
+            raise RuntimeError(f"PASS190_HISTORICAL_ROUTE_DRIFT:{signature}")
+        _require(PUBLIC_API_PATH, f"@router.{signature}")
     _require(
         PUBLIC_API_PATH,
-        '@app.get("/v1/system/status")',
-        '@app.post("/v1/operations/{operation_id:path}")',
-        '@app.websocket("/v1/receipts/ws")',
+        "router = build_pass170_router(provider)",
+        "target.include_router(router)",
         "_reject_float",
         "canonical_state_fabricated",
     )
@@ -256,7 +291,9 @@ def pass190_membrane_source_evidence() -> Dict[str, Any]:
         "validated_core_artifact_sha256": VALIDATED_CORE_ARTIFACT_SHA256,
         "historical_blobs": {str(path): value for path, value in HISTORICAL_BLOBS.items()},
         "core_blobs": {str(path): value for path, value in CORE_BLOBS.items()},
-        "native_blobs": {str(path): value for path, value in NATIVE_BLOBS.items()},
+        "historical_native_blobs": {str(p): v for p, v in NATIVE_BLOBS.items()},
+        "abi_successor_commit": ABI_SUCCESSOR_COMMIT,
+        "native_blobs": {str(p): v for p, v in {**NATIVE_BLOBS, **ABI_SUCCESSOR_BLOBS}.items()},
         "pass191_successor": successor,
     }
 

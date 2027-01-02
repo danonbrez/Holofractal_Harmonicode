@@ -117,14 +117,16 @@ def verify_i179_native_audio_replay_successor(
     historical_blockers = set(historical.get("evidence_blockers") or [])
     unexpected_historical_blockers = sorted(historical_blockers - _ALLOWED_SUCCESSOR_DRIFT)
 
-    i181 = verify_i181_legacy_constructor_retirement(root, fail_closed=False)
+    i181 = verify_i181_legacy_constructor_retirement(root, fail_closed=False, current_successor=True)
     successor_blockers: list[str] = []
     if i181.get("evidence_verified") is not True:
         successor_blockers.extend(
             f"PASS170_I179_I181_SUCCESSOR:{item}"
             for item in (i181.get("evidence_blockers") or ["EVIDENCE_NOT_VERIFIED"])
         )
-    if i181.get("fastapi_constructor_count") != _I181_SUCCESSOR_CONSTRUCTOR_COUNT:
+    if i181.get("i181_registered_constructor_count") != _I181_SUCCESSOR_CONSTRUCTOR_COUNT:
+        successor_blockers.append("PASS170_I179_I181_REGISTERED_COUNT_INVALID")
+    if i181.get("fastapi_constructor_count") != _I181_SUCCESSOR_CONSTRUCTOR_COUNT + 3:
         successor_blockers.append("PASS170_I179_I181_SUCCESSOR_CONSTRUCTOR_COUNT_INVALID")
     if i181.get("newly_retired_constructor_count") != _I181_NEWLY_RETIRED_CONSTRUCTOR_COUNT:
         successor_blockers.append("PASS170_I179_I181_SUCCESSOR_RETIREMENT_COUNT_INVALID")
@@ -154,6 +156,8 @@ def verify_i179_native_audio_replay_successor(
             "classification": CLASSIFICATION if evidence_verified else "PASS170_I179_EVIDENCE_FAILED",
             "i179_baseline_fastapi_constructor_count": _I179_BASELINE_CONSTRUCTOR_COUNT,
             "fastapi_constructor_count": i181.get("fastapi_constructor_count"),
+            "i181_registered_constructor_count": i181.get("i181_registered_constructor_count"),
+            "successor_constructor_paths": i181.get("successor_constructor_paths"),
             "i181_successor_verified": i181.get("evidence_verified") is True,
             "i181_newly_retired_constructor_count": i181.get("newly_retired_constructor_count"),
             "i181_cumulative_retired_constructor_count": i181.get("cumulative_retired_constructor_count"),

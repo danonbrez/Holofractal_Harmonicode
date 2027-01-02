@@ -8,6 +8,8 @@ execute_process(COMMAND ${GZIP_EXECUTABLE} -dc ${CMAKE_CURRENT_SOURCE_DIR}/src/h
 execute_process(COMMAND ${GZIP_EXECUTABLE} -dc ${CMAKE_CURRENT_SOURCE_DIR}/src/hhs159_cli.c.gz OUTPUT_FILE ${CMAKE_CURRENT_BINARY_DIR}/hhs159_cli.c COMMAND_ERROR_IS_FATAL ANY)
 execute_process(COMMAND ${GZIP_EXECUTABLE} -dc ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_pass159.c.gz OUTPUT_FILE ${CMAKE_CURRENT_BINARY_DIR}/test_pass159.c COMMAND_ERROR_IS_FATAL ANY)
 add_library(hhs_pass159 SHARED ${CMAKE_CURRENT_BINARY_DIR}/hhs159_core.c ../../hhs_runtime/src/hhs_hash216.c)
+find_package(OpenSSL REQUIRED COMPONENTS Crypto)
+target_link_libraries(hhs_pass159 PRIVATE OpenSSL::Crypto)
 target_include_directories(hhs_pass159 PUBLIC include src ../../hhs_runtime/include)
 target_compile_options(hhs_pass159 PRIVATE -Wall -Wextra -Werror -pedantic)
 add_executable(harmonicode ${CMAKE_CURRENT_BINARY_DIR}/hhs159_cli.c)
