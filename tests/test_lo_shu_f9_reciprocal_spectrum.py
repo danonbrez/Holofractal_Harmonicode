@@ -1,6 +1,25 @@
 """Exact Lo Shu spectrum witness, independent of runtime admission.
 
 Run with python -m unittest discover -s tests -p test_lo_shu_f9_reciprocal_spectrum.py
+Scope and interpretation
+------------------------
+Write P for the first polynomial and S for the sum. In M2(F3) the
+six roots X of P give exactly the six roots X-I of S by inversion.
+Inside F3[L], the forward exponents are 1,3 and the inverse exponents
+are 7,5 respectively. S(L)=L^2. A zero of S cannot simultaneously
+satisfy X^2=-I. If S occurs as a denominator, a zero only identifies
+a boundary. No cancellation, Boolean conversion or HNAN is assumed.
+
+For the 72 affine maps, the pointwise sum uses the same origin for all
+terms. Relative to a fixed pivot p, subtract sum(coefficients)*p from
+that sum, since each iterate contributes its own copy of the pivot.
+This accounts for two versus eighteen roots per polynomial. The choice
+of origin needs to be explicit in any application to nested layers.
+
+The label L^k -> u^(9k) preserves products for a primitive complex
+72nd root u. It cannot preserve addition since I+I=-I in characteristic
+three. This test grants no runtime authority or full circuit closure.
+
 The ordered coefficients below transcribe the eleven supplied polynomials
 in ascending degree, including zeros. The local generator L acts on centered
 row/column vectors. It does not represent either native ordered ledger channel.
@@ -37,7 +56,7 @@ def add(x, y, scale=1):
 def mul(x, y):
     a, b, c, d = x
     e, f, g, h = y
-    return tuple(v % 3 for v in (a*e+b*g, a*f+b*h, c*e+d*g, c*f+d*h))
+    return tuple(v % 3 for v in (a * e + b * g, a * f + b * h, c * e + d * g, c * f + d * h))
 
 
 def evaluate(poly, x):
@@ -82,7 +101,7 @@ class TestLoShuSpectrum(unittest.TestCase):
             coeffs = [0] * (len(p) + len(q) - 1)
             for i, a in enumerate(p):
                 for j, b in enumerate(q):
-                    coeffs[i+j] += a*b
+                    coeffs[i + j] += a * b
             self.assertEqual([v % 3 for v in coeffs], [v % 3 for v in expected])
 
     def test_all_roots_and_outputs(self):
@@ -99,13 +118,73 @@ class TestLoShuSpectrum(unittest.TestCase):
     def test_sudoku_traversals(self):
         board = [[add(action(L, r), c) for c in POINTS] for r in POINTS]
         units = board + list(zip(*board)) + [
-            [board[r+i][c+j] for i, j in product(range(3), repeat=2)]
+            [board[r + i][c + j] for i, j in product(range(3), repeat=2)]
             for r, c in product((0, 3, 6), repeat=2)
         ]
         for unit in units:
             self.assertEqual(len(set(unit)), 9)
         for i, point in enumerate(POINTS):
             for value, exponent in zip(
-                (board[4][i], board[i][4], board[i][i], board[i][8-i]), (0, 1, 2, 7)
+                (board[4][i], board[i][4], board[i][i], board[i][8 - i]), (0, 1, 2, 7)
             ):
                 self.assertEqual(value, add(action(orbit(L)[exponent], point), (0, 0)))
+
+
+def affine_residual(poly, matrix, shift, point):
+    """Pointwise sum of polynomial coefficients times affine iterates."""
+    value = (0, 0)
+    for coefficient in poly:
+        value = add(value, point, coefficient)
+        point = add(action(matrix, point), shift)
+    return value
+
+
+class TestSpectrumBoundaries(unittest.TestCase):
+    def test_all_81_matrices(self):
+        matrices = list(product(range(3), repeat=4))
+
+        def roots(poly):
+            return {x for x in matrices if evaluate(poly, x) == ZERO}
+
+        forward = roots(POLYS[0])
+        reverse = roots(TOTAL)
+        self.assertEqual(len(forward), 6)
+        self.assertEqual(len(reverse), 6)
+        self.assertEqual(reverse, roots(RECIPROCAL))
+        self.assertFalse(forward & reverse)
+        self.assertEqual({add(x, I, -1) for x in forward}, reverse)
+        for x in forward:
+            self.assertEqual(mul(x, add(x, I, -1)), I)
+            self.assertEqual(evaluate(TOTAL, x), mul(x, x))
+
+    def test_72_maps_with_fixed_and_moving_origins(self):
+        # A plain polynomial in an affine map depends on the origin. Test
+        # both the original origin and the displacement from a fixed point.
+        for poly, exponents in ((POLYS[0], {1, 3}), (TOTAL, {5, 7})):
+            fixed = set()
+            centered = set()
+            for k, matrix in enumerate(orbit(L)):
+                for shift in POINTS:
+                    values = [affine_residual(poly, matrix, shift, p) for p in POINTS]
+                    if all(v == (0, 0) for v in values):
+                        fixed.add((k, shift))
+                    # Only recenter maps with a unique fixed point.
+                    pivots = [p for p in POINTS if add(action(matrix, p), shift) == add(p, (0, 0))]
+                    if len(pivots) == 1:
+                        pivot = pivots[0]
+                        if all(add(v, pivot, -sum(poly)) == (0, 0) for v in values):
+                            centered.add((k, shift))
+            self.assertEqual(fixed, {(k, (0, 0)) for k in exponents})
+            self.assertEqual(centered, set(product(exponents, POINTS)))
+
+    def test_quadrature_and_phase_boundary(self):
+        powers = orbit(L)
+        minus_one = powers[4]
+        quadrature = {i for i, x in enumerate(powers) if mul(x, x) == minus_one}
+        self.assertEqual(quadrature, {2, 6})
+        for k in quadrature:
+            self.assertEqual(evaluate(TOTAL, powers[k]), minus_one)
+        # The eight complex labels preserve products, but their sums differ.
+        for i, j in product(range(8), repeat=2):
+            self.assertEqual(mul(powers[i], powers[j]), powers[(i+j) % 8])
+        self.assertEqual(add(I, I), minus_one)
