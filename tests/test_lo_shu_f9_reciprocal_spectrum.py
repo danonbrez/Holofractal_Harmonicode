@@ -287,3 +287,111 @@ class TestLoShuProjection(unittest.TestCase):
                 self.assertEqual(fixed[:9], [1] * 9)
             self.assertEqual(fixed[9:], [1] * 9)
         self.assertEqual(len(maps), 72)
+
+
+# Checkpoint 0023. Points use indices 0..8 in centered POINTS order.
+# Each label is the entire permutation of nine symbols, not a phase index.
+IDENTITY = tuple(INDICES)
+NEGATE = tuple(reversed(IDENTITY))
+
+
+def compose(left, right):
+    return tuple(left[i] for i in right)
+
+
+def inverse(g):
+    return tuple(g.index(i) for i in INDICES)
+
+
+def conjugate(g):
+    return compose(NEGATE, compose(g, NEGATE))
+
+
+def opposite(slot):
+    r, c = slot
+    return NEGATE[r], NEGATE[c]
+
+
+def nested_units():
+    """Interleave outer and inner bands so every block factors as 3x3 by 3x3."""
+    axes = sorted(product(INDICES, repeat=2), key=lambda p: (p[0] // 3, p[1] // 3))
+    for axis in axes:
+        yield [(axis, other) for other in axes]
+        yield [(other, axis) for other in axes]
+    for r, c in product(range(0, 81, 9), repeat=2):
+        yield list(product(axes[r:r + 9], axes[c:c + 9]))
+    yield list(zip(axes, axes))
+    yield list(zip(axes, reversed(axes)))
+
+
+class TestReciprocalSlots(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        labels = []
+        for matrix, shift in product(orbit(L), POINTS):
+            images = [add(action(matrix, p), shift) for p in POINTS]
+            labels.append(tuple(3 * ((a + 1) % 3) + (b + 1) % 3 for a, b in images))
+        cls.labels = tuple(labels)
+        cls.slots = {(r, c) for r, c in product(INDICES, repeat=2) if r != c}
+        cls.reps = sorted(s for s in cls.slots if s < opposite(s))
+
+    def test_position_orbits(self):
+        diagonal = {(r, r) for r in INDICES}
+        self.assertEqual({opposite(s) for s in diagonal}, diagonal)
+        self.assertEqual({s for s in diagonal if opposite(s) == s}, {(4, 4)})
+        self.assertEqual(len(self.reps), 36)
+        self.assertEqual(set(self.reps) | {opposite(s) for s in self.reps}, self.slots)
+        self.assertTrue(all(opposite(opposite(s)) == s for s in self.slots))
+
+    def test_coupling_counts_and_bijection_obstruction(self):
+        group = set(self.labels)
+        self.assertEqual(len(group), 72)
+        for law, fixed, pairs in ((inverse, 10, 31), (conjugate, 8, 32)):
+            with self.subTest(law=law.__name__):
+                self.assertEqual({law(g) for g in group}, group)
+                self.assertTrue(all(law(law(g)) == g for g in group))
+                self.assertEqual(sum(law(g) == g for g in group), fixed)
+                self.assertEqual(sum(g < law(g) for g in group), pairs)
+                # A bijection intertwining the two actions must preserve orbit
+                # sizes. A fixed label would repeat on two distinct cells.
+                self.assertLess(pairs, len(self.reps))
+                # Each independent representative chooses any label. Its
+                # partner is forced and applying the law twice restores it.
+                self.assertEqual(len(group) ** len(self.reps), 2**108 * 3**72)
+        self.assertTrue(all(compose(g, inverse(g)) == IDENTITY for g in group))
+        translations = set(self.labels[:9])  # first power is I
+        self.assertEqual({g for g in group if inverse(g) == conjugate(g)},
+                         translations | {NEGATE})
+
+    def test_nested_sudoku_for_all_local_choices(self):
+        # In every full unit, each outer symbol occurs at one outer slot
+        # with nine inner cells. These contain all nine inner symbols.
+        # A permutation per slot preserves this independently of other slots.
+        # Reading the nine outputs back in inner-symbol order recovers g.
+        digits, _ = projection(base_grid_id="GENERATED_AR_PLUS_C",
+                               addition_law="Z3_X_Z3")
+        base = [[d - 1 for d in row] for row in digits]
+        units = list(nested_units())
+        self.assertEqual(len(units), 243 + 2)
+        for unit in units:
+            by_symbol = {}
+            for (r, i), (c, j) in unit:
+                by_symbol.setdefault(base[r][c], []).append(((r, c), base[i][j]))
+            self.assertEqual(set(by_symbol), set(INDICES))
+            for cells in by_symbol.values():
+                self.assertEqual(len({slot for slot, _ in cells}), 1)
+                self.assertEqual(sorted(v for _, v in cells), list(INDICES))
+        for g in self.labels:
+            self.assertEqual(sorted(g), list(INDICES))
+        # Integration samples cover all labels at every off-diagonal slot.
+        for law in (inverse, conjugate):
+            for offset in range(len(self.labels)):
+                choices = {(r, r): IDENTITY for r in INDICES}
+                for n, s in enumerate(self.reps):
+                    g = self.labels[(n + offset) % len(self.labels)]
+                    choices[s] = g
+                    choices[opposite(s)] = law(g)
+                for unit in units:
+                    values = {9 * base[r][c] + choices[r, c][base[i][j]]
+                              for (r, i), (c, j) in unit}
+                    self.assertEqual(len(values), 81)
