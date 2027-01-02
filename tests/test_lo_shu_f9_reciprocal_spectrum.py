@@ -188,3 +188,102 @@ class TestSpectrumBoundaries(unittest.TestCase):
         for i, j in product(range(8), repeat=2):
             self.assertEqual(mul(powers[i], powers[j]), powers[(i+j) % 8])
         self.assertEqual(add(I, I), minus_one)
+
+
+# Projection audit. The two keyword-only fields identify each observation.
+# Transcribed from 251634.jpg, source SHA-256
+# c5988bcd87a0b3966a35111234ca49e1f27af1a82cffe3f404056a36dd49a754
+TILED = (
+    "735249681", "681735249", "249681735",
+    "357492816", "816357492", "492816357",
+    "573924168", "168573924", "924168573",
+)
+INDICES = range(9)
+
+
+def projection(*, base_grid_id, addition_law):
+    """Return the grid and ordered positive/negative diagonal symbol counts."""
+    if base_grid_id == "GRID1_BLOCK_TILED":
+        grid = [list(map(int, row)) for row in TILED]
+    elif base_grid_id == "GENERATED_AR_PLUS_C":
+        grid = []
+        for row in POINTS:
+            digits = []
+            for col in POINTS:
+                high, low = add(action(L, row), col)
+                digits.append(3 * ((high + 1) % 3) + (low + 1) % 3 + 1)
+            grid.append(digits)
+    else:
+        raise ValueError(base_grid_id)
+    if addition_law not in ("Z9_CYCLIC", "Z3_X_Z3"):
+        raise ValueError(addition_law)
+
+    def column(r, sign, t):
+        if addition_law == "Z9_CYCLIC":
+            return (sign * r + t) % 9
+        high = (sign * (r // 3) + t // 3) % 3
+        return 3 * high + (sign * (r % 3) + t % 3) % 3
+
+    return grid, {
+        sign: [len({grid[r][column(r, sign, t)] for r in INDICES}) for t in INDICES]
+        for sign in (1, -1)
+    }
+
+
+class TestLoShuProjection(unittest.TestCase):
+    def test_header_is_required_and_closed(self):
+        with self.assertRaises(TypeError):
+            projection(base_grid_id="GRID1_BLOCK_TILED")
+        with self.assertRaises(TypeError):
+            projection(addition_law="Z9_CYCLIC")
+        with self.assertRaises(ValueError):
+            projection(base_grid_id="unknown", addition_law="Z9_CYCLIC")
+        with self.assertRaises(ValueError):
+            projection(base_grid_id="GRID1_BLOCK_TILED", addition_law="unknown")
+
+    def test_four_contexts(self):
+        for name, law in product(
+            ("GRID1_BLOCK_TILED", "GENERATED_AR_PLUS_C"), ("Z9_CYCLIC", "Z3_X_Z3")
+        ):
+            with self.subTest(base_grid_id=name, addition_law=law):
+                grid, counts = projection(base_grid_id=name, addition_law=law)
+                units = grid + list(zip(*grid)) + [
+                    [grid[r + i][c + j] for i, j in product(range(3), repeat=2)]
+                    for r, c in product((0, 3, 6), repeat=2)
+                ]
+                for unit in units:
+                    self.assertEqual(sorted(unit), list(range(1, 10)))
+                self.assertEqual(grid[0][0], 7 if name == "GRID1_BLOCK_TILED" else 3)
+                for sign, offsets in ((1, (0, 3, 6)), (-1, (2, 5, 8))):
+                    for t, size in enumerate(counts[sign]):
+                        # For subtraction, floor division includes the borrow.
+                        carries = {(sign * b + t % 3) // 3 for b in range(3)}
+                        self.assertEqual(len(carries) == 1, t in offsets)
+                        full = law == "Z3_X_Z3" or t in offsets
+                        self.assertEqual(size, 9 if full else 6)
+                total = len(units) + sum(v.count(9) for v in counts.values())
+                self.assertEqual(total, 33 if law == "Z9_CYCLIC" else 45)
+
+    def test_linear_classes_and_fixed_points(self):
+        classes = (POLYS[0], RECIPROCAL, (1, 0, 1), (-1, 0, 1))
+        # The last bucket joins the two linear factors x-1 and x+1.
+        roots = [{x for x in product(range(3), repeat=4) if evaluate(p, x) == ZERO}
+                 for p in classes]
+        self.assertEqual([len(group) for group in roots[:3]], [6, 6, 6])
+        self.assertEqual(len(set.union(*roots[:3])), 18)
+        powers = orbit(L)
+        tags = [{k for k, x in enumerate(powers) if x in group} for group in roots]
+        self.assertEqual(tags, [{1, 3}, {5, 7}, {2, 6}, {0, 4}])
+        maps = set()
+        for tag in tags:
+            fixed = []
+            for k, t in product(sorted(tag), POINTS):
+                images = tuple(add(action(powers[k], p), t) for p in POINTS)
+                maps.add(images)
+                fixed.append(sum(y == add(p, (0, 0)) for p, y in zip(POINTS, images)))
+            if tag == {0, 4}:
+                self.assertEqual(sorted(fixed[:9]), [0] * 8 + [9])
+            else:
+                self.assertEqual(fixed[:9], [1] * 9)
+            self.assertEqual(fixed[9:], [1] * 9)
+        self.assertEqual(len(maps), 72)
